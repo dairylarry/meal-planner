@@ -46,20 +46,20 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 Two modes:
 
 - **Full week:** everything for all seven days, as if bought on Sunday. An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
-- **From today:** only what the remaining meals need. A day and meal picker sets the starting meal, so "from lunch" and "from dinner" work. It starts at today's breakfast.
+- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns each of that day's meals on or off; all are on by default, and changing the day turns them all back on. Later days are always included in full. A meal cooked as a batch that day is marked "(Batch)", and a leftover "(Prepped)".
 
 Layout:
 
 - Supermarket and Chinatown are tabs, one shown at a time, with item counts. They keep their place when switching between Full week and From today. Online and the Japanese market sit under More.
 - Within a store, grouped by class: meat and fish, dairy, other protein (from the catalog's `protein_group`), carbs, veg, fruit, aromatics, other.
-- Each line has the product name and quantity. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
+- Each line has the product name and quantity. Meat sold by weight shows ounces and pounds. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
 - Monthly staples sit in their own "restock if low" section.
 - Freeze and thaw reminders follow the list, collapsed.
-- **Ingredients by meal**, at the bottom: each meal with the ingredients being bought for it. A batch's ingredients appear once, under the cook.
+- **Ingredients by meal**, at the bottom: each meal with its macros (soup and sides included, as on its card) and the ingredients being bought for it. A batch's ingredients appear once, under the cook.
 
 Rules:
 
-- **Batches count as made.** If the starting meal is after a batch's cook, nothing in `cook_ingredients` is bought, including spare rice or sweet potato for another meal. Fresh extras and sides for the remaining portions are still bought. If the cook is at or after the starting meal, the whole batch is bought.
+- **Batches count as made.** If a batch's cook is before the first day, or is turned off under "Include", nothing in `cook_ingredients` is bought, including spare rice or sweet potato for another meal. Fresh extras and sides for the remaining portions are still bought. Otherwise the whole batch is bought.
 - **Open slots are never shopped.** Their food is assumed to be in the pantry.
 - **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
 - **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
@@ -120,15 +120,15 @@ The main test input is `src/lib/test/frozen-week.yml`, called the fixture below.
 
 The deploy workflow runs `npm test`, so a mismatch blocks publishing.
 
-"From today" deliberately differs from `shopping.rb --from`, which rebuys a share of a batch that's already cooked and has no meal-level start. The two agree when the start day splits no batch, so Sunday, Wednesday and Saturday starts are checked against Ruby. The rest is worked out by hand from the fixture:
+"From today" deliberately differs from `shopping.rb --from`, which rebuys a share of a batch that's already cooked and can't leave out single meals. The two agree when the start day splits no batch, so Sunday, Wednesday and Saturday starts are checked against Ruby. The rest is worked out by hand from the fixture:
 
 | Start | Expect |
 |---|---|
-| Sun 12/27 breakfast | Same quantities as Full week |
-| Sun 12/27 dinner | All of batch 1; no salmon for Sunday lunch |
-| Mon 12/28 breakfast | Nothing from batch 1, including Monday dinner's rice |
-| Tue 12/29 dinner | Tuesday's flank steak, all of batch 2, no Tuesday breakfast sardines |
-| Thu 12/31 breakfast | Nothing from batch 2, including Friday dinner's rice, except the fresh green beans for its leftovers |
+| Sun 12/27 | Same quantities as Full week |
+| Sun 12/27, dinner only | All of batch 1; no salmon for Sunday lunch |
+| Mon 12/28 | Nothing from batch 1, including Monday dinner's rice |
+| Tue 12/29, dinner only | Tuesday's flank steak, all of batch 2, no Tuesday breakfast sardines |
+| Thu 12/31 | Nothing from batch 2, including Friday dinner's rice, except the fresh green beans for its leftovers |
 
 Sides, unknown macros, a missing meal and an item not in the catalog aren't in the fixture. The tests make temporary edited copies of it for those, and compare them with Ruby too.
 

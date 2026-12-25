@@ -82,14 +82,14 @@ describe('spare sweet potato cooked with a batch', () => {
     expect(grams(list).filter((i) => i.meal === '2027-01-01 dinner')).toEqual([])
   })
   it('counts as made once the cook has passed', () => {
-    const list = build(path, { date: '2026-12-31', slot: 'breakfast' })
+    const list = build(path, { date: '2026-12-31' })
     expect(grams(list).filter((i) => i.meal === '2027-01-01 dinner')).toEqual([])
   })
 })
 
 describe('from a day that splits no batch matches shopping.rb --from', () => {
   it.each(['2026-12-27', '2026-12-30', '2027-01-02'])('%s breakfast', (date) => {
-    expectSameAsRuby(FIXTURE, { date, slot: 'breakfast' })
+    expectSameAsRuby(FIXTURE, { date })
   })
 })
 
@@ -102,11 +102,11 @@ describe('from a given meal', () => {
   const mealFoods = (list, key) => list.byMeal.find((m) => m.key === key)?.ingredients.filter((i) => !i.addOn).map((i) => i.id)
 
   it('Sunday breakfast is the full week', () => {
-    expect(build(FIXTURE, { date: '2026-12-27', slot: 'breakfast' })).toEqual(full)
+    expect(build(FIXTURE, { date: '2026-12-27' })).toEqual(full)
   })
 
   it('Sunday dinner: all of batch 1, no salmon for Sunday lunch', () => {
-    const list = build(FIXTURE, { date: '2026-12-27', slot: 'dinner' })
+    const list = build(FIXTURE, { date: '2026-12-27', slots: ['dinner'] })
     expect(need(list, 'chicken-breast')).toBe('1275 g') // 765 batch + 255 Thu + 255 Sat
     expect(need(full, 'salmon')).toBe('454 g needed')
     expect(need(list, 'salmon')).toBe('227 g needed') // Friday's only
@@ -114,7 +114,7 @@ describe('from a given meal', () => {
   })
 
   it('Monday: nothing from batch 1, including Monday dinner\'s rice', () => {
-    const list = build(FIXTURE, { date: '2026-12-28', slot: 'breakfast' })
+    const list = build(FIXTURE, { date: '2026-12-28' })
     expect(need(list, 'chicken-breast')).toBe('510 g')
     expect(need(list, 'napa-cabbage')).toBe('300 g') // Friday's side dish only
     expect(mealFoods(list, '2026-12-28 lunch')).toEqual([])
@@ -123,7 +123,7 @@ describe('from a given meal', () => {
   })
 
   it('Tuesday dinner: flank steak bought today and all of batch 2, no breakfast sardines', () => {
-    const list = build(FIXTURE, { date: '2026-12-29', slot: 'dinner' })
+    const list = build(FIXTURE, { date: '2026-12-29', slots: ['dinner'] })
     const flank = allItems(list).find((i) => i.id === 'flank-steak')
     expect(flank.later).toEqual([])
     expect(flank.now).toEqual({ buy: '8 oz', need: '227 g' })
@@ -133,11 +133,30 @@ describe('from a given meal', () => {
   })
 
   it('Thursday: batch 2 is made, but its fresh green beans are still bought', () => {
-    const list = build(FIXTURE, { date: '2026-12-31', slot: 'breakfast' })
+    const list = build(FIXTURE, { date: '2026-12-31' })
     expect(need(list, 'ground-beef')).toBeNull()
     expect(need(list, 'ground-turkey')).toBeNull()
     expect(list.restock.find((r) => r.id === 'brown-rice').weekUses).toBeNull()
     expect(allItems(list).find((i) => i.name === 'Frozen green beans').qty.need).toBe('400 g needed')
+  })
+
+  it('leaves out only the unselected meals of the first day', () => {
+    const all = build(FIXTURE, { date: '2026-12-29' })
+    const some = build(FIXTURE, { date: '2026-12-29', slots: ['breakfast', 'dinner'] })
+    const keys = (list) => list.byMeal.map((m) => m.key)
+    expect(keys(some)).toEqual(keys(all).filter((k) => !['2026-12-29 lunch', '2026-12-29 snack'].includes(k)))
+    expect(mealFoods(some, '2026-12-29 breakfast')).toEqual(mealFoods(all, '2026-12-29 breakfast'))
+  })
+
+  it('counts a batch as made when its cook is unselected', () => {
+    const list = build(FIXTURE, { date: '2026-12-27', slots: ['breakfast', 'lunch', 'snack'] })
+    expect(need(list, 'chicken-breast')).toBe('510 g') // no batch 1
+    expect(need(list, 'salmon')).toBe('454 g needed') // Sunday lunch's is still bought
+  })
+
+  it('with nothing selected, buys only for later days', () => {
+    const list = build(FIXTURE, { date: '2026-12-29', slots: [] })
+    expect(list.byMeal[0].key).toBe('2026-12-30 breakfast')
   })
 
   it('never shops an open slot', () => {
@@ -145,7 +164,7 @@ describe('from a given meal', () => {
   })
 
   it('after the last meal, or with no days, buys nothing', () => {
-    expect(build(FIXTURE, { date: '2027-01-03', slot: 'breakfast' }).stores).toEqual([])
+    expect(build(FIXTURE, { date: '2027-01-03' }).stores).toEqual([])
     expect(buildShopping({ week: { id: '2026-12-27' } }, standing, grocery).stores).toEqual([])
   })
 })

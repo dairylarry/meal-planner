@@ -16,6 +16,12 @@ export const formatMeal = (key) => {
   return `${formatDay(date)} ${slot}`
 }
 
+// "32 oz" -> "32 oz / 2 lb", for meat sold by weight. Pack sizes pass through.
+export const withPounds = (buy) => {
+  const oz = Number(buy.match(/^(\d+) oz$/)?.[1])
+  return oz ? `${buy} / ${num(oz / 16)} lb` : buy
+}
+
 const FRACTIONS = [[0.25, '1/4'], [0.33, '1/3'], [0.375, '3/8'], [0.5, '1/2'], [0.67, '2/3'], [0.75, '3/4']]
 function amountText(n) {
   if (typeof n !== 'number') return String(n)

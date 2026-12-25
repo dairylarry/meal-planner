@@ -6,7 +6,7 @@ import MealCard from '../components/MealCard'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { formatDay } from '../lib/dates'
-import { cap, formatMeal, num, titleCase } from '../lib/format'
+import { cap, formatMeal, num, titleCase, withPounds } from '../lib/format'
 import { remindersFor, today, week } from '../lib/plan'
 
 function Reminders({ date }) {
@@ -15,7 +15,7 @@ function Reminders({ date }) {
     <>
       {buy.length > 0 && (
         <ul className="reminders">
-          {buy.map((b) => <li key={b.id}>Buy {b.name.toLowerCase()} today, {b.qty.buy} ({cap(b.store)}), for {b.for.map(formatMeal).join(', ')}</li>)}
+          {buy.map((b) => <li key={b.id}>Buy {b.name.toLowerCase()} today, {withPounds(b.qty.buy)} ({cap(b.store)}), for {b.for.map(formatMeal).join(', ')}</li>)}
         </ul>
       )}
       <FreezeThaw freeze={freeze} thaw={thaw} />

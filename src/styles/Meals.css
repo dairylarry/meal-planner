@@ -29,8 +29,13 @@
 .day-strip button[aria-pressed='true'],
 .toggle button[aria-pressed='true'] { background: #111; border-color: #111; color: #fff; }
 
-.start { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.8rem; color: #555; }
+.start { display: grid; gap: 0.75rem; margin-top: 0.75rem; font-size: 0.8rem; color: #555; }
 .start select { display: block; width: 100%; min-height: 44px; margin-top: 0.2rem; padding: 0 0.5rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #111; }
+
+/* Pills, since any number can be on; the square toggle above is either/or */
+.include { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.2rem; }
+.include button { min-height: 44px; border: 1px solid #ccc; border-radius: 22px; background: #fff; color: #555; font-size: 0.9rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.include button[aria-pressed='true'] { background: #111; border-color: #111; color: #fff; }
 
 /* Store tabs: underlined, so they read as one level below the week toggle */
 .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; border-bottom: 1px solid #ccc; }

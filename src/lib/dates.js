@@ -19,9 +19,11 @@ export function formatDay(iso) {
 
 export const SLOTS = ['breakfast', 'lunch', 'snack', 'dinner']
 
-// Is this meal at or after `start` ({ date, slot })? No start means the whole week.
+// Is this meal being shopped for? `start` is { date, slots }: `slots` picks which of
+// that day's meals count (all, if left out), and every later day counts in full.
+// No start means the whole week.
 export function isFrom(start, date, slot) {
   if (!start) return true
   if (date !== start.date) return date > start.date
-  return SLOTS.indexOf(slot) >= SLOTS.indexOf(start.slot ?? 'breakfast')
+  return !start.slots || start.slots.includes(slot)
 }

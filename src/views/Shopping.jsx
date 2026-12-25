@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import FreezeThaw from '../components/FreezeThaw'
+import Macros from '../components/Macros'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { SLOTS, formatDay } from '../lib/dates'
-import { cap, formatAmount, titleCase } from '../lib/format'
+import { cap, formatAmount, titleCase, withPounds } from '../lib/format'
 import { shoppingFrom, today, week, when } from '../lib/plan'
 
 const STORES = {
@@ -24,11 +25,11 @@ function Item({ item }) {
         {item.name}
         {item.later.map((l) => (
           <span key={l.date} className="tag-chip tag-chip--badge badge badge--later">
-            {item.now ? `${l.qty.buy} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}`}
+            {item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}`}
           </span>
         ))}
       </span>
-      <span className="qty">{item.qty.buy}{item.qty.need && <small>{item.qty.need}</small>}</span>
+      <span className="qty">{withPounds(item.qty.buy)}{item.qty.need && <small>{item.qty.need}</small>}</span>
     </>
   )
   if (!shelf) return <li>{row}</li>
@@ -55,8 +56,16 @@ function Classes({ classes }) {
   ))
 }
 
+const mealAt = (date, slot) => week.days.find((d) => d.date === date)?.meals.find((m) => m.slot === slot)
+
+// "Dinner (Batch)" is cooked that day; "Lunch (Prepped)" comes from an earlier cook.
+const KIND_LABELS = { batch_cook: ' (Batch)', batch_leftover: ' (Prepped)' }
+function slotLabel(date, slot) {
+  return cap(slot) + (KIND_LABELS[mealAt(date, slot)?.kind] ?? '')
+}
+
 function mealStatus(meal) {
-  if (meal.kind === 'open_slot') return 'Eating out, nothing to buy.'
+  if (meal.kind === 'open_slot') return 'Eating out, nothing to buy. The macros above are the target.'
   if (meal.kind === 'batch_leftover') return 'Already prepped, nothing extra to buy.'
   return 'Nothing to buy.'
 }
@@ -69,6 +78,7 @@ function ByMeal({ meals }) {
         {meals.map((m) => (
           <section key={m.key}>
             <h4>{m.day} {cap(m.slot)}{m.title && ` · ${titleCase(m.title)}`}</h4>
+            <Macros macros={mealAt(...m.key.split(' ')).macros} proteinFirst />
             {m.ingredients.length === 0 ? <p>{mealStatus(m)}</p> : (
               <ul className="rows">
                 {m.ingredients.map((i, n) => (
@@ -89,8 +99,12 @@ function ByMeal({ meals }) {
 export default function Shopping() {
   const inWeek = when === 'current'
   const [fromToday, setFromToday] = useState(inWeek && today > week.start)
-  const [start, setStart] = useState({ date: inWeek ? today : week?.start, slot: 'breakfast' })
+  const [start, setStart] = useState({ date: inWeek ? today : week?.start, slots: SLOTS })
   const [store, setStore] = useState(TABS[0])
+  const toggleSlot = (s) => setStart({
+    ...start,
+    slots: start.slots.includes(s) ? start.slots.filter((x) => x !== s) : [...start.slots, s],
+  })
   const list = useMemo(() => week && shoppingFrom(fromToday ? start : null), [fromToday, start])
   if (!week?.days.length) return <Page title="Shopping List"><NoWeek /></Page>
 
@@ -107,15 +121,16 @@ export default function Shopping() {
       {fromToday && (
         <div className="start">
           <label>From
-            <select value={start.date} onChange={(e) => setStart({ ...start, date: e.target.value })}>
+            <select value={start.date} onChange={(e) => setStart({ date: e.target.value, slots: SLOTS })}>
               {week.days.map((d) => <option key={d.date} value={d.date}>{formatDay(d.date)}{d.date === today ? ' (today)' : ''}</option>)}
             </select>
           </label>
-          <label>Meal
-            <select value={start.slot} onChange={(e) => setStart({ ...start, slot: e.target.value })}>
-              {SLOTS.map((s) => <option key={s} value={s}>{cap(s)}</option>)}
-            </select>
-          </label>
+          <div role="group" aria-label="Include">
+            Include ({formatDay(start.date)} only)
+            <div className="include">
+              {SLOTS.map((s) => <button key={s} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
+            </div>
+          </div>
         </div>
       )}
 

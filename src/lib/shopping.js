@@ -1,6 +1,6 @@
 // Derives the shopping list from a week file. Port of scripts/shopping.rb, with
-// two deliberate differences in "from" mode: it can start at any meal, and a batch
-// cooked before the start counts as made, so none of it is bought again.
+// two deliberate differences in "from" mode: it can leave out some of the first
+// day's meals, and a batch cooked before the start (or left out) counts as made, so none of it is bought again.
 // Pure: takes data, imports no YAML.
 import { createCatalog } from './catalog.js'
 import { SLOTS, addDays, daysBetween, formatDay, isFrom } from './dates.js'
@@ -21,7 +21,7 @@ function classOf(c) {
   return CLASSES.includes(c.category) ? c.category : 'other'
 }
 
-// start: null for the full week, or { date, slot } for "from this meal on".
+// start: null for the full week, or { date, slots } for "from this day on" (see isFrom).
 export function buildShopping(file, standing, grocery, start = null) {
   const catalog = createCatalog(grocery)
   const uses = collectUses(file, standing.recipes ?? {}, catalog, start)

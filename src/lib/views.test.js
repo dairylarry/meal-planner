@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, titleCase } from './format.js'
+import { formatAmount, titleCase, withPounds } from './format.js'
 import { huelMenu, suggestHuel } from './huel.js'
 import { instructions } from './instructions.js'
 import { parseYaml } from './parse.js'
@@ -57,6 +57,10 @@ describe('instructions', () => {
     })
     expect(instructions({}).steps).toEqual([])
   })
+})
+
+it('adds pounds to a weight in ounces, not to a pack size', () => {
+  expect(['32 oz', '27 oz', '8 oz', '1 × 16 oz', '500 g'].map(withPounds)).toEqual(['32 oz / 2 lb', '27 oz / 1.7 lb', '8 oz / 0.5 lb', '1 × 16 oz', '500 g'])
 })
 
 it('puts titles in Title Case', () => {

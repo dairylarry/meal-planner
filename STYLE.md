@@ -40,6 +40,13 @@ The app is read-only, with no checkboxes or saved state; these apply only if it 
 - Page titles, menu items, section headings and meal names use Title Case. Names from the data go through `titleCase()` in `src/lib/format.js`.
 - Buttons, labels and body text stay in sentence case.
 
+## Units (this app only)
+
+- Energy is always `kcal` after a number: "2,300 kcal". Never "cal", "cals", "Cal" or "calories" after a number.
+- "Calories" is the name of the nutrient, for a row label or in a sentence ("calories are the hard target").
+- Macros are written out: Protein, Fat, Carbs, Fiber, in that order after kcal, in grams with a space ("23 g").
+- Text that comes from `data/` follows the same rules.
+
 ## Color Fills (this app only)
 
 - Each meal has one fill everywhere it appears: breakfast `#fff3d1`, lunch `#e3f1df`, snack `#fbe6e4`, dinner `#e8e4f5`.
