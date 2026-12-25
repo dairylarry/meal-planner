@@ -2,8 +2,8 @@
 # Every meal is standalone (no batches, no leftovers) and mix-and-match: any
 # breakfast + any lunch + the snack + any dinner lands within ~6% of 2,300 kcal,
 # with 200 g+ protein, 55 g+ fat and 30 g+ fiber.
-#   Breakfast: overnight oats on lifting days (Mon, Tue, Thu, Fri; jars made Sun
-#              and Wed night), savory oatmeal or eggs otherwise. ~350-410 kcal.
+#   Breakfast: overnight oats (jar made the night before; the gym-morning
+#              pick), savory oatmeal or eggs. ~350-410 kcal.
 #   Lunch:     tuna (no-cook), sardines + boiled eggs, egg scramble, chicken,
 #              shrimp or salmon (low-cook).
 #              ~590-690 kcal, 57 g+ P.
@@ -15,14 +15,16 @@
 #              with a tofu soup (egg drop by default, or miso); a frozen veg and a
 #              single-serving carb. ~1,060-1,120 kcal, 100 g+ P; the flank
 #              night is the big one (~1,180), so pair it with a lighter lunch.
-# Dates are a template (Sun-Sat); the app maps it by weekday.
+# The app shows it as Fixed Meals, an undated menu: repeated meals merge into one
+# card, so keep each repeat's title, ingredients and add_ons identical. The dates
+# are only there for the gate and shopping.rb.
 schema_version: 0.5
 week:
   id: "2027-01-03"
   built_date: 2026-12-25
   status: live
   source_ref: "../../workout-tracker/markdown/winter-2027.md"
-  banner_md: "Fallback week: no plan was generated for this week, so this is the standing one. Every meal stands alone, so swap any day's breakfast, lunch or dinner for another. Supermarket only."
+  banner_md: "Fixed meals: the standing menu for when no plan was generated. Every meal stands alone, so pick any breakfast, lunch, snack and dinner. Supermarket only."
 days:
   - date: 2027-01-03
     lifting: false
@@ -121,7 +123,7 @@ days:
               - { item: "chia seeds", amount: 1, unit: tsp, grams: 4, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
             steps:
-              - "Sunday night, 2 jars (today's and Tuesday's): 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia in each, stir, 1/2 cup frozen berries on top, lids on, into the fridge."
+              - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
               - "Eat cold."
             notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
       - slot: lunch
@@ -199,7 +201,8 @@ days:
               - { item: "chia seeds", amount: 1, unit: tsp, grams: 4, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
             steps:
-              - "The second jar from Sunday night. Eat cold."
+              - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
+              - "Eat cold."
             notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
@@ -351,7 +354,7 @@ days:
               - { item: "chia seeds", amount: 1, unit: tsp, grams: 4, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
             steps:
-              - "Wednesday night, 2 jars (today's and Friday's): 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia in each, stir, 1/2 cup frozen berries on top, lids on, into the fridge."
+              - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
               - "Eat cold."
             notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
       - slot: lunch
@@ -432,7 +435,8 @@ days:
               - { item: "chia seeds", amount: 1, unit: tsp, grams: 4, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
             steps:
-              - "The second jar from Wednesday night. Eat cold."
+              - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
+              - "Eat cold."
             notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
