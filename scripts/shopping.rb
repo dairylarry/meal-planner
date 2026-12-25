@@ -17,6 +17,11 @@
 #   - add_ons (soup) pull their ingredients from standing.recipes, per occurrence.
 #   - on_hand pantry is never bought. Every cadence:monthly item is ALWAYS listed
 #     under STANDING STAPLES as a restock-if-low reminder.
+#   - A catalog `topper` item (Huel toppers and the Huel base's frozen fruit) is
+#     ALWAYS listed. If the week uses it, it is an ordinary line. If not, it is
+#     tagged [topper]: one pack on the main trip, skipped if one is already on
+#     hand, so the Huel fallback always works. Monthly toppers stay under
+#     STANDING STAPLES, tagged only when the week does not use them.
 #   - open_slot meals (eaten out / options) are not shopped.
 # WHEN to buy (from each use's date and the catalog's perishable_days):
 #   - MAIN TRIP on the shop day (week start, or --from) for everything that keeps.
@@ -260,6 +265,14 @@ main.each do |id, uses|
   store, note = placement(id)
   buy[store] << { cat: CAT[id]["category"], name: CAT[id]["name"], qty: render_qty(id, rec_of(uses)), note: note, detail: detail_line(id) }
 end
+# Toppers the week doesn't buy: one pack each, so the Huel fallback always has one.
+CAT.items.each do |id, c|
+  next unless c["topper"] && !c["on_hand"] && c["cadence"] != "monthly"
+  next if main[id].any? || pickups.values.flatten.any? { |p| p[:id] == id }
+  store, note = placement(id)
+  unit = c.dig("pack", "unit")
+  buy[store] << { cat: c["category"], name: c["name"], qty: unit ? "1 × #{unit}" : "1", note: ["not in the plan; skip if you have one", note].compact.join("; "), detail: detail_line(id), topper: c["topper"] }
+end
 
 puts
 puts "MAIN TRIP — #{fmt(SHOP_DAY)} (everything that keeps)"
@@ -272,6 +285,7 @@ STORE_ORDER.each do |store|
   items.sort_by { |i| [CAT_ORDER.index(i[:cat]) || 99, i[:name]] }.each do |i|
     (puts "  #{i[:cat].upcase}"; last_cat = i[:cat]) if i[:cat] != last_cat
     line = "    [ ] #{i[:name].ljust(34)} #{i[:qty]}"
+    line += "   [topper]" if i[:topper]
     line += "   — #{i[:note]}" if i[:note]
     puts line
     puts "          #{i[:detail]}" if i[:detail]
@@ -316,6 +330,7 @@ unless restock.empty?
   puts "STANDING STAPLES — restock if low (bulk & monthly; not a weekly buy)"
   restock.sort_by { |_, c| [STORE_ORDER.index(c["store"]) || 99, c["name"]] }.each do |id, c|
     line = "    [ ] #{c['name'].ljust(34)} #{c['store']}"
+    line += "   [topper]" if c["topper"] && !USES.key?(id)
     if USES.key?(id)
       r = rec_of(USES[id])
       ctx = r[:grams].positive? ? "#{r[:grams].round} g" : (r[:count].positive? ? r[:count].to_i.to_s : nil)
@@ -326,7 +341,7 @@ unless restock.empty?
 end
 
 # Completeness against the master list: catalog items this week doesn't buy.
-unused = CAT.items.reject { |id, c| c["on_hand"] || c["cadence"] == "monthly" || USES.key?(id) }.map { |_, c| c["name"] }.sort
+unused = CAT.items.reject { |id, c| c["on_hand"] || c["cadence"] == "monthly" || c["topper"] || USES.key?(id) }.map { |_, c| c["name"] }.sort
 unless unused.empty?
   puts
   puts "NOT USED THIS WEEK (#{unused.size}): #{unused.join(', ')}"

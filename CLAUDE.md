@@ -38,7 +38,7 @@ Currently in **Cut 1: Jan 4 – Mar 28, 2027.** Targets live in [../workout-trac
 
 These are the ones that have actually been broken before. The full set is in the prompt.
 
-**Macros come from lab-analyzed sources** — USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB, CFCD — because that's what he logs against in Cronometer. Not label data (CRDB, UPC, Nutritionix), except the specific brands he logs from the label, listed in the prompt (Good Culture cottage cheese, StarKist tuna, Lifeway kefir, Orgain, Huel, Banza, Mestemacher, Core Power). Compute from **raw** weights.
+**Macros come from lab-analyzed sources** — USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB, CFCD — because that's what he logs against in Cronometer. Not label data (CRDB, UPC, Nutritionix), except the specific brands he logs from the label, listed in the prompt (Good Culture cottage cheese, StarKist tuna, Lifeway kefir, Orgain, Huel, Banza, Mestemacher). Compute from **raw** weights.
 
 **Standing recipe macros in `data/standing.yml` are the source of truth** (`docs/recipes.md` is the human copy; if the two disagree, flag it). Use the stated numbers. Do not recompute them from the ingredient list and do not "correct" them.
 

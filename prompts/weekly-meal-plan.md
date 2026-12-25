@@ -305,9 +305,10 @@ When a day still needs topping up, work down this order and stop as soon as it's
 1. **A bigger portion of the main.** Another 2 oz of chicken is 13 g for 60 kcal and costs about 30 cents.
 2. **Dairy.** Cottage cheese, Greek yogurt, kefir. 16–18 g per 100 kcal, cheap, and it's food.
 3. **Protein powder.** Fine as a fallback. **Use up the Boba Tea Protein (milk tea flavors) first, then Orgain**: ~150 kcal / 25 g a scoop, about 100–120 mg caffeine, so not in the evening. Cap total supplement protein around **40 g/day**; the overnight oats' 2 scoops (~42 g) are that day's allowance.
-4. **Core Power.** Last resort and portable use only. He does not want to be drinking or buying these regularly — a 4-pack should last a couple of weeks, not a few days. Never build a plan that leans on one daily.
 
-**Huel Black is a meal replacement, and that is a calorie argument rather than a ban.** At 400 kcal for 40 g protein it is 10 g per 100 kcal, because the 17 g fat, 28 g carbs and 11 g fiber are deliberate parts of a complete meal. Closing the same 40 g gap costs 180 kcal with chicken, 245 with cottage cheese and yogurt, 285 with Orgain.
+No ready-to-drink protein shakes (Core Power and the like): he doesn't drink them, and a Fairlife bottle or Huel covers the same need.
+
+**Huel Black is a meal replacement, and that is a calorie argument rather than a ban.** At 400 kcal for 40 g protein it is 10 g per 100 kcal, because the 16 g fat, 28 g carbs and 9 g fiber are deliberate parts of a complete meal. Closing the same 40 g gap costs 180 kcal with chicken, 245 with cottage cheese and yogurt, 285 with Orgain.
 
 ### Huel: the anytime fallback
 
@@ -350,8 +351,6 @@ Costs ~15 g of protein against the all-food day at the same calories, and still 
 
 
 What to avoid is the *unplanned* version: reaching for Huel at the end of a day already at 2,100 kcal and short on protein. That is a planning failure, not a Huel problem.
-
-Note that the four-step order above demotes Core Power on **cost and preference**, not on macros. At 220 kcal for 40 g it is one of the more calorie-efficient options available. Do not confuse the two objections when explaining a plan.
 
 **The snack is usually a protein plus a produce, any combination** (fruit-only when the day's protein is already met; see below). Protein: dairy, tuna, sardines, an egg-white omelette. Produce: fruit or raw vegetables (baby carrots, cucumber).
 
@@ -481,7 +480,7 @@ Do a verification pass on every number. The failure mode is optimistic calorie f
 
 - **Match the figures he will actually log.** He tracks in Cronometer using the lab-analyzed generic databases, NCCDB and USDA SR28. For meat that means the **"separable lean and fat, trimmed to 0 inch fat"** entry, not "separable lean only" — lean-only assumes he trimmed the cut himself, and he does not. Working values per 100 g raw: flank ~155 kcal, ribeye ~260, chicken breast ~120, ground beef 93/7 ~152, sockeye ~131, shrimp ~85, firm tofu ~144.
 - **Prefer a lab-analyzed source.** In Cronometer's source column those are USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB and CFCD. They carry a full micronutrient profile. Label-sourced entries (CRDB, UPC, Nutritionix) give macros only, with micros mostly blank.
-- **Almost everything here has a lab entry**, including Greek yogurt, sardines, natto, eggs, oats, rice, tofu and olive oil. Use the generic. Only these use a label-sourced entry, because no lab equivalent exists or he logs the brand: **Banza, Orgain, Huel Black, Mestemacher, Core Power, Lifeway kefir, Good Culture cottage cheese, StarKist tuna pouches.**
+- **Almost everything here has a lab entry**, including Greek yogurt, sardines, natto, eggs, oats, rice, tofu and olive oil. Use the generic. Only these use a label-sourced entry, because no lab equivalent exists or he logs the brand: **Banza, Orgain, Huel Black, Mestemacher, Lifeway kefir, Good Culture cottage cheese, StarKist tuna pouches.**
 - **Count the sauces.** Oyster sauce, soy, Shaoxing, cornstarch and chili crisp add 40–50 kcal to a stir-fry. They are not free.
 - **Count the oil as written.** 1 tbsp is 120 kcal, 1 tsp is 40.
 - **Fruit and the fermented sides count** even though they ride on the meal plate.
@@ -786,7 +785,6 @@ Preferred brands, where he has one:
 | Greek yogurt / skyr | **Fage Total 1%** (907 g tub) · **Icelandic Provisions** or **siggi's** (150 g cups). Interchangeable; keep it 1% |
 | Kefir | **Lifeway Low Fat (1%) Plain Unsweetened**, 32 fl oz. Not whole, not nonfat |
 | Milk | **Fairlife fat-free ultra-filtered**, 14 oz bottles. Not the 2%. A monthly staple: buy a couple whenever you see them, so the Huel fallback (one bottle) is always possible |
-| RTD shake | **Fairlife Core Power Elite** |
 | Sardines, breakfast | **MW Polar Smoked Brisling in Spring Water**, 3.52 oz |
 | Sardines, snack | **Season Wild Caught in Water**, 4.37 oz |
 | Bread | **Mestemacher whole rye**, vacuum pack |
@@ -834,7 +832,7 @@ Reference for setting `perishable_days` in the catalog:
 
 **Online is a catalog store** (`store: online`) for shelf-stable goods. He has Walmart+ and buys these by the case, monthly, not weekly. It keeps the Sunday supermarket trip to fresh food only.
 
-**Put here**, per `docs/grocery-list.md`: all tinned fish (StarKist tuna pouches, Season sardines, MW Polar brisling), Orgain, Huel Black, ProOmega fish oil. Everything else shelf-stable (Mestemacher, Banza, rice, oats, olive oil, canned tomatoes, chia, honey, Metamucil, Core Power) is bought in store, where the master list puts it.
+**Put here**, per `docs/grocery-list.md`: all tinned fish (StarKist tuna pouches, Season sardines, MW Polar brisling), Orgain, Huel Black, ProOmega fish oil. Everything else shelf-stable (Mestemacher, Banza, rice, oats, olive oil, canned tomatoes, chia, honey, Metamucil) is bought in store, where the master list puts it.
 
 **Never here:** anything fresh or frozen, all dairy, the entire Chinatown list.
 

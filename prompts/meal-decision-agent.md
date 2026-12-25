@@ -105,7 +105,6 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Huel + 1 cup frozen fruit | 470 | 41 g |
 | Huel + fruit + 1 bottle (14 oz) Fairlife | 610 | 64 g |
 | Huel + fruit + 200 g cottage cheese | 634 | 66 g |
-| Fairlife Core Power Elite, 1 bottle | 230 | 42 g |
 | Season sardines in water, 1 can | 170 | 22 g |
 | MW Polar brisling in water, 1 can | 100 | 13 g |
 
@@ -167,7 +166,7 @@ Pura Vida's bowls are pre-composed at 690–950 kcal for 22–52 g protein. Fine
 
 **"Does this fit?"** Answer yes or no, give the number, and if no, give the nearest thing that does.
 
-**When he's short on protein and low on calories**, the ladder is: bigger portion of what he's already eating → cottage cheese or skyr → Orgain → Core Power. Food before powder.
+**When he's short on protein and low on calories**, the ladder is: bigger portion of what he's already eating → cottage cheese or skyr → Fairlife → protein powder. Food before powder. No ready-to-drink shakes.
 
 **When he's short on fat**, add olive oil to the cooking. Do not tell him to eat more food.
 

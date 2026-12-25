@@ -157,8 +157,8 @@ standing:
     huel-smoothie:
       type: breakfast
       name: "Huel fruit smoothie"
-      macros: { calories: 470, protein_g: 41, fat_g: 17.5, carbs_g: 44, fiber_g: 14.5 }
-      source: "data/huel.yml base (470 · 41); Huel Black 2 scoops 17 g fat / 28 g carbs / 11 g fiber per the prompt, + 1 cup frozen fruit ~16 g carbs / 3.5 g fiber"
+      macros: { calories: 470, protein_g: 41, fat_g: 16.5, carbs_g: 44, fiber_g: 12.5 }
+      source: "data/huel.yml base (470 · 41); Huel Black 2 scoops 16 g fat / 28 g carbs / 9 g fiber per the US label, + 1 cup frozen fruit ~16 g carbs / 3.5 g fiber"
       ingredients:
         - { item: "Huel Black powder", amount: 2, unit: scoop, grams: 90, role: protein }
         - { item: "water", role: other, note: "to blend" }
