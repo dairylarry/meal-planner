@@ -15,6 +15,10 @@
 # outside the week, two snacks, a batch eaten past its 3-day window, a
 # breakfast that isn't a standing breakfast, missing grams.
 #
+# Extras (fallback only): a top-level `extras:` list of standalone meals not on a
+# day. Checked like a meal (slot, kind standard or snack, macros, steps, grams,
+# catalog items, unique title per slot), never counted in day totals.
+#
 # Shape (follows status): every dish and side has a non-empty `steps` list; rice
 # (catalog items with cooked_yield) says basis: dry or cooked; days
 # carry only date, lifting, office, holiday, meals.
@@ -102,6 +106,46 @@ end
 dups = dates.tally.select { |_, n| n > 1 }.keys
 fails << "duplicate day(s): #{dups.join(', ')}" unless dups.empty?
 notes << 'days are not in date order' unless dates.all? { |d| d.is_a?(Date) } && dates == dates.sort
+
+# ---- extras: menu meals not assigned to a day (the fallback's Fixed Meals) ---
+# Same shape as a day meal, checked the same way, but standalone only (standard
+# or snack) and outside the day totals; shopping.rb reads days only.
+extras = wk['extras'] || []
+fails << 'extras must be a list of meals' unless extras.is_a?(Array)
+titles = Hash.new { |h, k| h[k] = {} } # slot -> title -> the meal's content
+days.each { |d| (d['meals'] || []).each { |m| titles[m['slot']][m['title']] ||= m.reject { |k, _| k == 'slot' } } }
+Array(extras).each_with_index do |m, i|
+  where = "extras[#{i}] #{m['title'].inspect}"
+  fails << "#{where}: slot '#{m['slot']}' is not one of #{SLOTS.join(', ')}" unless SLOTS.include?(m['slot'])
+  fails << "#{where}: kind must be standard or snack (extras stand alone)" unless %w[standard snack].include?(m['kind'])
+  %w[batch batch_ref carb_from from target options sides].each { |k| fails << "#{where}: '#{k}' isn't allowed on an extra" if m.key?(k) }
+  fails << "#{where}: no title" if m['title'].to_s.strip.empty?
+  fails << "#{where}: title already used in #{m['slot']} (titles name one meal)" if titles[m['slot']].key?(m['title'])
+  titles[m['slot']][m['title']] = m
+  mac = m['macros'] || {}
+  miss = MK.reject { |k| mac[k].is_a?(Numeric) }
+  fails << "#{where}: macros missing #{miss.join(', ')}" unless miss.empty?
+  (m['add_ons'] || []).each { |a| fails << "#{where}: add_on '#{a}' not in standing.recipes" unless RECIPES.key?(a) }
+  if (alt = m['alt']).is_a?(Hash) && alt['source'] == 'huel'
+    fails << "#{where}: alt huel topper '#{alt['topper']}' not in huel.yml" unless topper_ok.(alt['topper'])
+  end
+  dishes = m['dishes'] || []
+  if m['slot'] == 'breakfast'
+    dishes.each { |d| fails << "#{where}: breakfast dish '#{d['id']}' is not a standing breakfast" unless BREAKFASTS.include?(d['id']) }
+  end
+  dishes.each { |d| fails << "#{where}: dish '#{d['id']}' has no steps" if Array(d['steps']).empty? }
+  ings = dishes.flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])
+  fails << "#{where}: no ingredients" if ings.empty?
+  ings.each do |ing|
+    ids = CAT.resolve(ing['item'], track: false)
+    fails << "#{where}: '#{ing['item']}' is not in data/grocery.yml" if ids.empty?
+    if ids.any? { |id| (CAT[id] || {})['cooked_yield'] } && !%w[dry cooked].include?(ing['basis'])
+      fails << "#{where}: '#{ing['item']}' needs basis: dry or cooked (rice weighs ~3x more cooked)"
+    end
+    fails << "#{where}: '#{ing['item']}' (role #{ing['role']}) has no grams" if %w[protein carb fat].include?(ing['role']) && ing['grams'].nil?
+  end
+end
+puts "EXTRAS: #{extras.size} (#{extras.map { |m| "#{m['slot']}: #{m['title']}" }.join('; ')})" unless Array(extras).empty?
 
 # ---- pass 1: collect batch declarations + their per-portion macros ----------
 batch_decl = {}       # id -> {cook_date, portions, carb_servings, dish}
