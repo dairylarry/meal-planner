@@ -13,7 +13,7 @@ targets:
   protein_g: { min: 200 }   # floor only, no ceiling; calories are the hard target
   fat_g: { floor: 55 }
   carbs_g: remainder
-  fiber_g: { min: 30 }      # floor only, no ceiling
+  fiber_g: { min: 30, flag_above: 45 }   # floor only; over 45 g is noted for comfort, never a fail
   # Dairy (catalog items with dairy: true — cottage cheese, yogurt/skyr, kefir).
   # ~200 g/day is an AVERAGE, so there's no per-day cap (skyr breakfast + cottage
   # snack is a standard day). Checked: week total, any one meal, and never the
@@ -21,3 +21,14 @@ targets:
   # solid, salty dairy.
   dairy_g: { week: 1400, meal_max: 250 }
   household: { people: 1, servings_per_meal: 1 }
+  # Assumptions behind these targets, shown on the app's targets page as plain
+  # bullets. Source: ../workout-tracker/markdown/winter-2027.md. If the step count
+  # or activity changes, the maintenance estimate (and so the deficit) changes too.
+  # Note: that estimate assumed 4–5x lifting; with 4x during the cut it leans
+  # slightly generous.
+  assumptions:
+    - "Maintenance: ~2,700–2,750 kcal"
+    - "~9k steps a day"
+    - "Lifting 4x a week"
+    - "Yoga 1–2x, pickleball 1x a week"
+    - "Easy run every other week"

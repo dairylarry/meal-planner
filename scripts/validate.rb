@@ -15,6 +15,9 @@
 # outside the week, two snacks, a batch eaten past its 3-day window, a
 # breakfast that isn't a standing breakfast, missing grams.
 #
+# Shape (follows status): every dish and side has a non-empty `steps` list; days
+# carry only date, lifting, office, holiday, meals.
+#
 # Dairy (catalog items with dairy: true): the same dairy twice in a day and a
 # week more than 10% over targets.dairy_g.week follow status; a week over the
 # cap, or one meal over meal_max, is a notice.
@@ -149,6 +152,8 @@ days.each do |day|
   slots = meals.map { |m| m['slot'] }
 
   (slots - SLOTS).uniq.each { |s| fails << "#{date}: unknown slot '#{s}'" }
+  extra = day.keys - %w[date lifting office holiday meals]
+  hard.("#{date}: unexpected day field(s) #{extra.join(', ')}; days carry date, lifting, office, holiday, meals") unless extra.empty?
   missing = SLOTS - slots
   hard.("#{date}: missing slot(s) #{missing.join(', ')}") unless missing.empty?
   slots.tally.each { |s, n| fails << "#{date}: #{n} #{s} meals (one of each a day)" if n > 1 && SLOTS.include?(s) }
@@ -226,6 +231,7 @@ days.each do |day|
     fails << "#{where}: open_slot has no target" if m['kind'] == 'open_slot' && m['target'].nil?
 
     dishes = (m['dishes'] || []) + (m['sides'] || [])
+    dishes.each { |d| hard.("#{where}: dish '#{d['id']}' has no steps") if Array(d['steps']).empty? }
     ings = dishes.flat_map { |d| (d['ingredients'] || []) + ((d['cook'] || {})['cook_ingredients'] || []) } + (m['ingredients'] || [])
     ings.each do |ing|
       if %w[protein carb fat].include?(ing['role']) && ing['grams'].nil?
@@ -262,16 +268,16 @@ days.each do |day|
     p = acc['protein_g']; pmin = targets.dig('protein_g', 'min'); pmax = targets.dig('protein_g', 'max')
     fails << "#{date}: protein #{p} under floor #{pmin}" if p < pmin
     notes << "#{date}: protein #{p} over #{pmax}" if pmax && p > pmax
-    line << "P #{p}"
+    line << "P #{p.round(1)}"
   else
-    line << "P #{acc['protein_g']}+?"
+    line << "P #{(acc['protein_g'] || 0).round(1)}+?"
   end
 
   if known['fat_g']
-    line << "F #{acc['fat_g']}"
+    line << "F #{acc['fat_g'].round(1)}"
     fails << "#{date}: fat #{acc['fat_g']} under floor #{targets.dig('fat_g', 'floor')}" if acc['fat_g'] < targets.dig('fat_g', 'floor')
   else
-    line << "F #{acc['fat_g'] || 0}+?"
+    line << "F #{(acc['fat_g'] || 0).round(1)}+?"
   end
 
   [['carbs_g', 'C'], ['fiber_g', 'fib']].each do |k, lbl|
@@ -281,6 +287,8 @@ days.each do |day|
     fmin = targets.dig('fiber_g', 'min'); fmax = targets.dig('fiber_g', 'max')
     notes << "#{date}: fiber #{acc['fiber_g'].round(1)} under the #{fmin} g floor" if acc['fiber_g'] < fmin
     notes << "#{date}: fiber #{acc['fiber_g'].round(1)} over #{fmax}" if fmax && acc['fiber_g'] > fmax
+    flag = targets.dig('fiber_g', 'flag_above')
+    notes << "#{date}: fiber #{acc['fiber_g'].round(1)} is a lot for one day (over ~#{flag} g); fine if intended" if flag && acc['fiber_g'] > flag
   end
 
   day_totals << { acc: acc, known: known }
@@ -341,7 +349,7 @@ batch_decl.each do |id, b|
   end
 
   used_c = b[:carb_servings] ? "  ·  carb servings #{eats.size + carbs.size}/#{b[:carb_servings]}" : ''
-  feeds  = (eats.map { |e| "#{e['date']} #{e['slot']}" } + carbs.map { |e| "#{e['date']} #{e['slot']} (rice)" }).join(', ')
+  feeds  = (eats.map { |e| "#{e['date']} #{e['slot']}" } + carbs.map { |e| "#{e['date']} #{e['slot']} (spare carb)" }).join(', ')
   puts "  batch #{id} (#{b[:dish]}): cook #{b[:cook_date]}, feeds #{eats.size}/#{b[:portions]}#{used_c}, day span #{span} -> #{feeds}"
 end
 undeclared = (batch_eats.keys + batch_carbs.keys).uniq - batch_decl.keys

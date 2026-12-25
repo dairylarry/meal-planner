@@ -1,6 +1,6 @@
 # ============================================================================
 # MEAL-PLAN WEEK FILE — TEMPLATE. Copy to data/weeks/<sunday>.yml and fill in.
-# The worked reference instance is data/weeks/2026-12-27.yml.
+# The worked reference instance is data/fixtures/test-week.yml (a frozen copy).
 #
 # LEAF-ONLY PRINCIPLE: write ONLY facts and the schedule. Everything that is a
 # sum or a roll-up is DERIVED by scripts/validate.rb and the app, and never
@@ -15,7 +15,7 @@
 # References resolved by the app/gate: add_ons [<id>] + supplements -> standing.yml;
 # recipe dish ids -> standing.yml; targets -> targets.yml; alt source huel -> huel.yml.
 #
-# Dish contract: `time` (one phrase), `steps` (a list, in order, with quantities),
+# Dish contract: `steps` (a pithy list, in order, with quantities),
 # `notes_md` (asides only). Same on sides, cooked snacks, standing recipes.
 # Ingredient contract: one list per dish; role (protein|carb|veg|aromatic|sauce|
 # fat|other); grams REQUIRED on anything macro-bearing (optional on negligible
@@ -64,7 +64,6 @@ days:
             name: "<Dish name>"
             ingredients:
               - { item: "<item>", amount: 0, unit: <unit>, grams: 0, role: protein }
-            time: "<N min active>"
             steps:              # in order, one action or tight group each, quantities included
               - "<step>"
             notes_md: "<optional asides: reasons, travel, swaps; never the time>"
@@ -83,7 +82,6 @@ days:
               - { item: "<protein>", amount: 0, unit: oz, grams: 0, role: protein }
               - { item: "<carb>",    amount: 0, unit: g,  grams: 0, role: carb }
               - { item: "<veg>",     amount: 0, unit: g,  grams: 0, role: veg }
-            time: "<N min active>"
             steps:              # in order, one action or tight group each, quantities included
               - "<step>"
             notes_md: "<optional asides: reasons, travel, swaps; never the time>"
@@ -99,6 +97,10 @@ days:
           - { item: "<protein source>", amount: 0, unit: g, grams: 0, role: protein }
           - { item: "<produce>",        amount: 1, unit: ea, grams: 0, role: other }
         notes_md: "<optional: e.g. why it's smaller than usual>"
+        # A snack that needs cooking (e.g. an egg-white omelette) also carries
+        # steps here, at the meal level:
+        #   steps:
+        #     - "<step>"
 
       - slot: dinner
         kind: batch_cook
@@ -118,7 +120,6 @@ days:
               - { item: "<protein>", amount: 0, unit: oz,  grams: 0, role: protein }
               - { item: "<veg>",     amount: 0, unit: g,   grams: 0, role: veg }
               - { item: "<carb>",    amount: 0, unit: cup, grams: 0, role: carb, basis: dry }
-            time: "<N min active>"
             steps:              # the cook in order; the last step is tonight's plate
               - "<step>"
             notes_md: "<optional asides>"
@@ -146,7 +147,6 @@ days:
         dishes:
           - id: <dish-id>
             name: "<Dish name>"
-            time: "<N min (reheat)>"
             steps:              # reheat steps specific to THIS dish
               - "<step>"
             notes_md: "<optional: travels, eat first>"

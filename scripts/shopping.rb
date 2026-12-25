@@ -294,7 +294,7 @@ unless thaw.empty?
     c = CAT[t[:id]]; u = t[:use]
     offset = (u[:date] - SHOP_DAY).to_i
     if offset.zero?
-      puts "    [ ] #{fmt(u[:date])}: quick-thaw #{c['name']} #{weight(u[:grams])} sealed in cold water, ~30 min — for #{u[:where]}"
+      puts "    [ ] #{fmt(u[:date])}: quick-thaw #{c['name']} #{weight(u[:grams])} sealed in cold water, about 10 min — for #{u[:where]}"
     else
       freeze = t[:freeze] ? " (set this #{weight(u[:grams])} aside and freeze it on arrival #{fmt(SHOP_DAY)})" : ""
       puts "    [ ] #{fmt(u[:date] - 1)} night: move #{c['name']} #{weight(u[:grams])} freezer → fridge#{freeze} — for #{u[:where]}"

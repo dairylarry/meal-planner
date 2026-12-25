@@ -68,7 +68,7 @@ Default when he says nothing: the standing rotation, miso as the soup on days th
 
 | File | Role |
 |---|---|
-| `templates/meals-week.template.yml` | Required shape of the week file. `data/weeks/2026-12-27.yml` is a full worked instance (the pre-cut test week). |
+| `templates/meals-week.template.yml` | Required shape of the week file. `data/fixtures/test-week.yml` is a full worked instance, a frozen copy; don't model on `data/weeks/`, which gets regenerated. |
 | `data/targets.yml` | Daily targets the gate checks against. |
 | `data/standing.yml` | Standing recipes keyed by id: soups (attached as `add_ons`), breakfasts, the snack rule, supplements, the eyeball guide. **Its recipe macros are the source of truth** — use them as stated, never recompute from ingredients. |
 | `data/huel.yml` | Huel base and topper table. Meals reference a topper by id. |
@@ -97,7 +97,7 @@ Per [winter-2027.md](../../workout-tracker/markdown/winter-2027.md), Cut 1: Jan 
 | Protein | **200 g floor**, no ceiling | Floor |
 | Fat | **55 g floor**, no band above it | Floats |
 | Carbs | the flexible remainder | Floats |
-| Fiber | **30 g floor**, no ceiling | Floor |
+| Fiber | **30 g floor**, no ceiling (the gate notes a day over ~45 g for comfort; over is fine) | Floor |
 | Sodium | roughly consistent day to day | Target |
 
 Reference split: **205 P / 70 F / 210 C ≈ 2,290.**
@@ -143,7 +143,7 @@ These are hard. A plan that violates them is wrong.
 - **A batch is one large dish, not several.** Never design a session producing four different things. One pot or pan, scaled up.
 - **Size batches to whole retail packages.** Ground beef comes in 1 lb packs, so a batch uses 1 lb or 2 lb, never 1.5. Same logic for anything sold in fixed units. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack. The check is on the week's total: one pack split across two fresh meals is fine, and `shopping.rb` says to freeze the later portion on arrival.
 - **A batch runs 3–4 portions and is eaten within 3–4 days including the cook day.**
-- **A batch cook is 30 minutes or less.** Quote **active time only.** Rice-cooker time does not count, and neither does anything else that runs itself — poaching, simmering, a steam bag. If a batch needs more than 30 active minutes, it is too complicated; simplify it.
+- **A batch cook is 30 minutes or less.** Count **active time only.** Rice-cooker time does not count, and neither does anything else that runs itself — poaching, simmering, a steam bag. If a batch needs more than 30 active minutes, it is too complicated; simplify it.
 - **The batch cook meal shows two ingredient lists: what you cook and what you eat.** A meal listing only the single portion is wrong — he'd have no idea he's meant to buy and cook three times that. Full batch quantities go in the dish's `cook.cook_ingredients`; the single portion as plated goes in the dish's `ingredients`; the meal's `macros` are that one portion. Declare the batch on the meal as `batch: { id, portions, carb_servings }` and say in `cook.storage_md` which meals the other portions feed. Sauces added fresh at eating time belong in the portion, not the batch. `shopping.rb` buys `cook_ingredients` once plus any per-portion extras times the portions, so getting the two lists right is what makes the shopping list right. A batch meal (the cook or a leftover) can also carry a fresh side, like a blanched green next to a reheated portion: put it under `sides` with its own `sides_macros`. The batch's `macros` stay the portion alone, so leftovers don't inherit the side.
 - **Carrots come two ways and are interchangeable:** baby carrots from the supermarket for snacks, regular carrots from Chinatown for cooking. Write whichever the meal needs, or use one for both to buy less.
 - **Reuse ingredients across the week** so a batch uses a large quantity of one or two items and the single-meal cooks draw from the same basket.
@@ -304,7 +304,7 @@ When a day still needs topping up, work down this order and stop as soon as it's
 
 1. **A bigger portion of the main.** Another 2 oz of chicken is 13 g for 60 kcal and costs about 30 cents.
 2. **Dairy.** Cottage cheese, Greek yogurt, kefir. 16–18 g per 100 kcal, cheap, and it's food.
-3. **Orgain powder.** Fine as a fallback. Cap total supplement protein around **40 g/day**.
+3. **Orgain powder.** Fine as a fallback. Cap total supplement protein around **40 g/day**; the overnight oats' 2 scoops (~42 g) are that day's allowance.
 4. **Core Power.** Last resort and portable use only. He does not want to be drinking or buying these regularly — a 4-pack should last a couple of weeks, not a few days. Never build a plan that leans on one daily.
 
 **Huel Black is a meal replacement, and that is a calorie argument rather than a ban.** At 400 kcal for 40 g protein it is 10 g per 100 kcal, because the 17 g fat, 28 g carbs and 11 g fiber are deliberate parts of a complete meal. Closing the same 40 g gap costs 180 kcal with chicken, 245 with cottage cheese and yogurt, 285 with Orgain.
@@ -629,7 +629,7 @@ The gate prints the week average. Cite its figures, never your own. If a figure 
 
 **Twenty minutes active, one pan.** This is a hard constraint, not a preference. The model is dump-and-stir: everything into a skillet or wok and move it around, or boil pasta, drain, combine. A microwave steam bag counts as zero effort and does not break the one-pan rule.
 
-- **State the active time on every dinner** in its `time`, and say whether it's a reheat (`"3 min (reheat)"`) or cooked fresh.
+- **Keep every dinner under 20 minutes active.** That's a planning rule; the time isn't written in the file.
 - A dinner needing three components across two pans is wrong. Redesign it or move it to lunch.
 - Reheated batch portions are the easiest wins. Lean on them for weeknights.
 - Lunches get more latitude. They are often reheated at work or displaced by office food.
@@ -700,14 +700,13 @@ Each meal carries `slot`, `kind` (standard, snack, batch_cook, batch_leftover, o
 - **Second dish** — optional leafy green or side. One vegetable, one technique, under six minutes.
 - **Soup** — never a dish. It's an add-on: `add_ons: [miso-soup]`.
 - **`ingredients`** — what goes in the pan for that dish.
-- **`time`** — the active time as one short phrase, no markdown: `"12 min active"`, `"3 min (reheat)"`. Only here, not repeated in the steps or notes.
-- **`steps`** — the cooking instructions as a list, in order, one action or tight group per item, with quantities. For a batch cook, the last step is tonight's plate (`storage_md` stays as it is).
+- **`steps`** — the cooking instructions as a pithy list, in order, one action or tight group per item, with quantities. For a batch cook, the last step is tonight's plate (`storage_md` stays as it is).
 - **`notes_md`** — asides only: reasons, storage, travel, swaps. Optional.
-- The same `time` / `steps` / `notes_md` go on `sides`, on a snack that needs cooking (at the meal level), and on standing soups and breakfasts.
+- The same `steps` / `notes_md` go on `sides`, on a snack that needs cooking (at the meal level), and on standing soups and breakfasts.
 - **Spare batch starch** — a meal that eats a batch's spare rice serving, or sweet potato cooked with the batch, says `carb_from: <batch id>` and still lists it in its ingredients and macros. The batch already bought it, so `shopping.rb` doesn't buy it twice, and the gate counts it against the batch's `carb_servings`.
 - **Sides on batch meals** — a `batch_cook` or `batch_leftover` meal lists a fresh side under `sides` (same shape as `dishes`) with `sides_macros` (all five). The gate adds `sides_macros` to the day, and `shopping.rb` buys the side for that day.
 
-**Write the steps stupid-simple.** Terse imperatives, comma-separated, no prose, no "gently" or "until fragrant". Give the action, the time, and the cue. Assume nothing is obvious. The register to match, one step each:
+**Keep the steps pithy.** These are easy recipes built to hit macros, not to show technique, so each step is short and plain: terse imperatives, comma-separated, no prose, no "gently" or "until fragrant", no backstory. Give the action, the cook time, and the cue. Assume nothing is obvious. The register to match, one step each:
 
 > Chicken into cold water, bring to a bare simmer, 15 min, kill the heat, leave it in the liquid 10 min, shred with two forks.
 
@@ -738,7 +737,7 @@ Name the meal after the main dish, not the dish plus its parts: "Ground Beef Ski
 
 **There is no Extras block.** A shake or snack is the day's one `snack` meal.
 
-**Don't write a week summary, a batch-check table or a cook-session list.** The gate derives the summary and the batch check. The cook sessions are the `batch_cook` meals, with active time in their `time`. Produce sequencing (which green for which day, and why) goes in each green's `notes_md`.
+**Don't write a week summary, a batch-check table or a cook-session list.** The gate derives the summary and the batch check. The cook sessions are the `batch_cook` meals. Produce sequencing (which green for which day, and why) goes in each green's `notes_md`.
 
 ### Shopping list (derived, never written)
 

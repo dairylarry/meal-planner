@@ -9,15 +9,16 @@ import { parseYaml } from '../parse.js'
 export const ROOT = resolve(fileURLToPath(import.meta.url), '../../../..')
 const read = (p) => readFileSync(resolve(ROOT, p), 'utf8')
 
-export const FIXTURE = resolve(ROOT, 'data/fixtures/test-week.yml')
+export const FIXTURE = resolve(ROOT, 'src/lib/test/frozen-week.yml')
 export const loadWeek = (path) => parseYaml(read(path))
 export const standing = parseYaml(read('data/standing.yml')).standing
 export const huel = parseYaml(read('data/huel.yml')).huel
 export const grocery = parseYaml(read('data/grocery.yml')).catalog
 
-// The fixture plus any real weeks.
+// The frozen week, the shared fixture and any real weeks.
 export const weekPaths = [
   FIXTURE,
+  resolve(ROOT, 'data/fixtures/test-week.yml'),
   ...readdirSync(resolve(ROOT, 'data/weeks')).filter((f) => f.endsWith('.yml')).map((f) => resolve(ROOT, 'data/weeks', f)),
 ]
 
@@ -64,8 +65,8 @@ export function rubyValidate(path) {
       batches.push({
         id: b[1], dish: b[2], cookDate: b[3], portions: Number(b[5]),
         carbServings: b[7] ? Number(b[7]) : null, daySpan: Number(b[8]),
-        eatenAt: feeds.filter((f) => !f.endsWith('(rice)')),
-        spareEatenAt: feeds.filter((f) => f.endsWith('(rice)')).map((f) => f.replace(' (rice)', '')),
+        eatenAt: feeds.filter((f) => !f.endsWith('(spare carb)')),
+        spareEatenAt: feeds.filter((f) => f.endsWith('(spare carb)')).map((f) => f.replace(' (spare carb)', '')),
       })
     }
   }

@@ -27,7 +27,6 @@ standing:
         - { item: "miso", amount: 1, unit: tbsp, grams: 17, role: sauce }
         - { item: "wakame", amount: 5, unit: g, grams: 5, role: veg, prep: "dried, rehydrated" }
         - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic, prep: sliced }
-      time: "6 min"
       steps:
         - "Bring water to a bare simmer."
         - "Mushrooms in first, 2 min; then tofu and wakame, 2 more."
@@ -49,7 +48,6 @@ standing:
         - { item: "liquid egg whites", amount: "6–8 tbsp", grams: 105, role: protein }
         - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
         - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
-      time: "6 min"
       steps:
         - "Oats and peas into the water, simmer."
         - "Nearly done, take it off the heat and stir the egg whites in; keep stirring so they thicken into the porridge rather than scramble."
@@ -80,7 +78,6 @@ standing:
       ingredients:
         - { item: "yogurt or skyr", amount: 1, unit: container, grams: 150, role: protein }
         - { item: "honey", amount: 1, unit: tsp, grams: 7, role: other, optional: true }
-      time: "1 min"
       steps:
         - "Skyr in a bowl, 1 tsp honey over."
       variations:   # skyr has no set bowl size: scale it up or down freely, per 100 g
@@ -94,7 +91,6 @@ standing:
       source: "200 g Good Culture 2% per the prompt's snack table (same figure as the snack block)"
       ingredients:
         - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
-      time: "1 min"
       steps:
         - "Cottage cheese in a bowl."
       variations:   # no set bowl size: scale it up or down freely, per 100 g
@@ -110,7 +106,6 @@ standing:
         - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein, note: "1–2 eggs" }
         - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat, note: "for cooking" }
         - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
-      time: "5 min"
       steps:
         - "1 tsp olive oil in a cold pan, eggs in, low heat, lid on, 3 min."
         - "Toast 1 slice rye."
@@ -132,7 +127,6 @@ standing:
         - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat, note: "to fry the egg" }
         - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
         - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
-      time: "4 min"
       steps:
         - "Toast 1 slice rye."
         - "1 tsp oil in a cold pan, 1 egg in, low heat, lid on, 3 min."
@@ -154,7 +148,6 @@ standing:
         - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
         - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
         - { item: "frozen berry mix", amount: "1/2 cup", grams: 70, role: other, optional: true, note: "or fresh raspberries/strawberries if the jar is eaten within 3 days" }
-      time: "2 min (the night before)"
       steps:
         - "Oats, Fairlife, Orgain and chia into a jar, berries on top."
         - "Stir, lid on, into the fridge overnight."
@@ -169,7 +162,6 @@ standing:
         - { item: "Huel Black powder", amount: 2, unit: scoop, grams: 90, role: protein }
         - { item: "water", role: other, note: "to blend" }
         - { item: "frozen fruit", amount: "1 cup", grams: 140, role: other }
-      time: "2 min"
       steps:
         - "2 scoops Huel Black, 1 cup frozen fruit and water into the blender; blend."
 

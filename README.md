@@ -34,7 +34,8 @@ Training blocks and nutrition targets live in the separate [`workout-tracker`](.
 
 | File | Role |
 |---|---|
-| `data/weeks/<sunday>.yml` | One file per week, leaf-only. `2026-12-27.yml` is the pre-cut test week, a full worked instance. |
+| `data/weeks/<sunday>.yml` | One file per week, leaf-only. `2026-12-27.yml` is the pre-cut test week. |
+| `data/fixtures/test-week.yml` | A frozen, verified week: the worked example for the generator. The app's tests also check it against the Ruby scripts (their main input is their own `src/lib/test/frozen-week.yml`). Refreshed deliberately, not on every regeneration. |
 | `data/targets.yml` | Daily targets: 2,300 kcal (the one hard target), 200 g protein floor, 55 g fat floor, 30 g fiber floor, dairy caps. |
 | `data/standing.yml` | Standing recipes by id (soups, breakfasts), the snack rule, supplements, the office eyeball guide. **Its recipe macros are the source of truth.** |
 | `data/huel.yml` | Huel base and topper table, referenced by id from meal swaps. |
