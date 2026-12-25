@@ -10,6 +10,7 @@
 - Chickpea pasta
 - Barilla protein pasta
 - Oats
+- Quinoa — a carb swap, alone or 2:1 with white rice
 
 ### Veg and fruit
 

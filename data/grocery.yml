@@ -401,6 +401,14 @@ catalog:
     cadence: monthly
     main_list: true    # always on the main trip, tagged restock if low
     supermarket_alt: { item: "brown rice", note: "supermarket carries it", free: true }
+  quinoa:
+    name: "Quinoa"
+    aka: ["quinoa"]
+    category: carb
+    store: supermarket
+    pack: { unit: "bag" }
+    cadence: monthly
+    note: "a carb swap, alone or 2:1 with white rice"
   white-rice:
     name: "White rice"
     cooked_yield: 2.8   # g cooked per g dry. USDA: raw ~355–365 kcal/100 g, cooked ~130.

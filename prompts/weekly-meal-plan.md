@@ -642,7 +642,7 @@ If a dish genuinely cannot be done in 20 minutes, it belongs in a cook session, 
 
 **Brown rice is the default.** White is the fallback for days he wants it faster or simpler. Plan brown unless there's a reason not to, and note white as the swap rather than the baseline. Brown takes roughly 45–50 min in the cooker against ~30 for white, which is the whole tradeoff.
 
-A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (sweet potato, Banza, Barilla Protein+, oats) are in `data/swaps.yml`.
+A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (sweet potato, Banza, Barilla Protein+, oats, quinoa, a 2:1 white rice and quinoa mix) are in `data/swaps.yml`.
 
 **Always say dry or cooked for rice.** Ingredients carry the dry weight with `basis: dry`, since that's what the macros use; an ingredient weighed cooked says `basis: cooked`. Steps and notes give both where it helps: "75 g dry (≈230 g cooked) brown rice". When splitting a batch into containers, give the cooked weight per container so he can portion by scale. Convert with the catalog's `cooked_yield` (brown 3.1, white 2.8) rather than recalculating. The gate fails a live week if a rice ingredient has no `basis`.
 
