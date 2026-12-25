@@ -64,7 +64,7 @@ Rules:
 
 ### Daily Macro Targets
 
-Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+". Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once.
+Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+". Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once. The plan's assumptions (`targets.assumptions`), such as daily steps and lifting days, are listed below the table.
 
 ### Huel
 
@@ -107,7 +107,7 @@ src/views/            one component per route
 
 ## Testing
 
-The main test input is `data/fixtures/test-week.yml`, a frozen week that is never published. The Ruby scripts are the spec. `npm test` (needs Ruby) runs them and the JS on the fixture and on any files in `data/weeks/`, and compares:
+The main test input is `src/lib/test/frozen-week.yml`, called the fixture below. The tests name its meals and amounts, so it isn't refreshed with new plans, and it is never published. The Ruby scripts are the spec. `npm test` (needs Ruby) runs them and the JS on the fixture, on `data/fixtures/test-week.yml` and on any files in `data/weeks/`, and compares:
 
 - Day totals, week average and batch accounting against `validate.rb`.
 - Full-week quantities against `shopping.rb`, with its main trip and pickups combined.
