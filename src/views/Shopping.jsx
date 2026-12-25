@@ -62,14 +62,12 @@ const mealAt = (date, slot) => week.days.find((d) => d.date === date)?.meals.fin
 
 // "Dinner (Batch)" is cooked that day; "Lunch (Prepped, 2 left)" comes from an earlier
 // cook, with the servings of it left from that day on.
-const servingsLeft = (date, meal) =>
-  week.days.filter((d) => d.date >= date).flatMap((d) => d.meals).filter((m) => m.batchId === meal.batchId).length
-
 function slotLabel(date, slot) {
   const meal = mealAt(date, slot)
   if (meal?.kind === 'batch_cook') return `${cap(slot)} (Batch)`
   if (meal?.kind !== 'batch_leftover') return cap(slot)
-  return `${cap(slot)} (Prepped, ${servingsLeft(date, meal)} left)`
+  const left = week.days.filter((d) => d.date >= date).flatMap((d) => d.meals).filter((m) => m.batchId === meal.batchId)
+  return `${cap(slot)} (Prepped, ${left.length} left)`
 }
 
 // Everything on, except food that's already made.
@@ -89,15 +87,6 @@ function RiceNote({ rice }) {
         : `cook ${amount} for ${servings(rice.servings)}${extra > 0 ? `, ${extra} g extra` : ''}.`}
     </li>
   )
-}
-
-// Says what checking a prepped meal would do, while it's unchecked.
-function PreppedHints({ start }) {
-  return SLOTS.filter((s) => mealAt(start.date, s)?.kind === 'batch_leftover' && !start.slots.includes(s)).map((s) => (
-    <p key={s} className="hint">
-      {cap(s)} is already made. Don't have it? Check it to buy ingredients for {servings(servingsLeft(start.date, mealAt(start.date, s)))}.
-    </p>
-  ))
 }
 
 // What checking a prepped meal adds.
@@ -180,7 +169,9 @@ export default function Shopping() {
               {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
             </div>
           </div>
-          <PreppedHints start={start} />
+          {SLOTS.some((s) => mealAt(start.date, s)?.kind === 'batch_leftover') && (
+            <p className="hint">Don't have a prepped meal? Check it to add its ingredients.</p>
+          )}
           {list.remade.map((b) => <Remade key={b.id} batch={b} />)}
         </div>
       )}
