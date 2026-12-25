@@ -130,7 +130,7 @@ catalog:
     macro_ref: { basis: "200 g", calories: 164, protein_g: 25, fat_g: 5, carbs_g: 7, fiber_g: 0, source: label }
     substitute: { item: "2% cottage cheese", note: "any brand; log the generic 2% lab entry; about 4 g less protein per 200 g, so top up elsewhere", macro_ref: { basis: "200 g", calories: 162, protein_g: 21, fat_g: 4.5, carbs_g: 9.5, fiber_g: 0, source: lab } }
     spec_match: "2% milkfat, ~12.5 g protein per 100 g"
-    topper: "Huel topper"
+    topper: "Shake topper"
   greek-yogurt:
     name: "Greek yogurt / skyr"
     aka: ["skyr", "skyr 1%", "yogurt", "yogurt or skyr"]
@@ -139,7 +139,7 @@ catalog:
     store: supermarket
     pack: { unit: "container", grams: 150 }
     dairy: true
-    topper: "Huel topper"
+    topper: "Shake topper"
   kefir:
     name: "Kefir"
     substitute: { item: "plain low-fat kefir", note: "any brand, unsweetened; log the generic lab entry", macro_ref: { basis: "1 cup (240 ml)", calories: 98, protein_g: 9.1, fat_g: 2.2, carbs_g: 11, fiber_g: 0, source: lab } }
@@ -153,7 +153,7 @@ catalog:
     spec_match: "1% low fat, plain unsweetened; not whole, not nonfat"
     pack: { unit: "32 oz bottle", grams: 946 }
     perishable_days: 14
-    topper: "Huel topper"
+    topper: "Shake topper"
   fairlife-milk:
     name: "Fairlife fat-free milk"
     substitute: { item: "fat-free milk", note: "regular skim has less protein: ~8 g per cup vs Fairlife's 13", macro_ref: { basis: "14 fl oz", calories: 145, protein_g: 14.5, fat_g: 0.4, carbs_g: 21, fiber_g: 0, source: lab } }
@@ -163,8 +163,8 @@ catalog:
     store: supermarket
     pack: { unit: "14 fl oz bottle", grams: 414 }
     cadence: monthly
-    topper: "Huel topper"
-    note: "buy a couple whenever you see them: one bottle is the Huel-fallback topper; overnight oats take 1/2 cup per jar"
+    topper: "Shake topper"
+    note: "buy a couple whenever you see them: one bottle is a shake topper (Huel or Boba); overnight oats take 1/2 cup per jar"
 
   # ---- carb ----
   rye:
@@ -557,7 +557,7 @@ catalog:
     name: "Orgain protein powder"
     substitute: { item: "protein powder", note: "match ~14 g protein per 100 kcal, not scoop size" }
     aka: ["orgain", "orgain protein powder"]
-    topper: "Huel topper"
+    topper: "Shake topper"
     category: protein
     protein_group: other
     store: online

@@ -17,10 +17,10 @@
 #   - add_ons (soup) pull their ingredients from standing.recipes, per occurrence.
 #   - on_hand pantry is never bought. Every cadence:monthly item is ALWAYS listed
 #     under STANDING STAPLES as a restock-if-low reminder.
-#   - A catalog `topper` item (Huel toppers and the Huel base's frozen fruit) is
+#   - A catalog `topper` item (shake toppers, for Huel or Boba, and the Huel base's frozen fruit) is
 #     ALWAYS listed. If the week uses it, it is an ordinary line. If not, it is
 #     tagged [topper]: one pack on the main trip, skipped if one is already on
-#     hand, so the Huel fallback always works. Monthly toppers stay under
+#     hand, so a shake always has its topper. Monthly toppers stay under
 #     STANDING STAPLES, tagged only when the week does not use them.
 #   - open_slot meals (eaten out / options) are not shopped.
 # WHEN to buy (from each use's date and the catalog's perishable_days):
@@ -265,7 +265,7 @@ main.each do |id, uses|
   store, note = placement(id)
   buy[store] << { cat: CAT[id]["category"], name: CAT[id]["name"], qty: render_qty(id, rec_of(uses)), note: note, detail: detail_line(id) }
 end
-# Toppers the week doesn't buy: one pack each, so the Huel fallback always has one.
+# Toppers the week doesn't buy: one pack each, so a shake always has its topper.
 CAT.items.each do |id, c|
   next unless c["topper"] && !c["on_hand"] && c["cadence"] != "monthly"
   next if main[id].any? || pickups.values.flatten.any? { |p| p[:id] == id }
