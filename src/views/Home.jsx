@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { VERSION } from '../constants/version'
 
 const LINKS = [
   ['/meals', 'Meals'],
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <main className="home">
       <h1>Meal Planner</h1>
+      <p className="app-version">v {VERSION}</p>
       <nav className="home-nav">
         {LINKS.map(([to, label]) => <button key={to} onClick={() => navigate(to)}>{label}</button>)}
       </nav>

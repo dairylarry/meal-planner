@@ -99,6 +99,7 @@ src/views/            one component per route
 - Views only use what `src/lib/` returns, never raw YAML field names. A schema change should stop at `src/lib/`.
 - Everything in `src/lib/` except `data.js` and `plan.js` takes data as arguments and doesn't import from Vite, so Node can run it later as the generator's gate.
 - Dates stay `YYYY-MM-DD` strings. By default js-yaml turns an unquoted date into UTC midnight, which displays as the previous day in US time zones, so `parse.js` uses a schema without dates.
+- The Home page shows the version from `src/constants/version.js`. Bump it with every shipped app change (minor by default), as in workout-tracker. New week files don't need a bump.
 - An unknown macro displays as "—", never 0, and marks its total as partial.
 - `notes_md` and the master list need a Markdown renderer with table support.
 
