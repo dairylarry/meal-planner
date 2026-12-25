@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
+import FreezeThaw from '../components/FreezeThaw'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { SLOTS, formatDay } from '../lib/dates'
-import { cap, formatAmount, formatMeal, num } from '../lib/format'
+import { cap, formatAmount } from '../lib/format'
 import { shoppingFrom, today, week, when } from '../lib/plan'
 
 const STORES = {
@@ -11,6 +12,8 @@ const STORES = {
   japanese: ['Japanese market'],
   online: ['Online'],
 }
+// The two stores you walk around in; the rest go under More.
+const TABS = ['supermarket', 'chinatown']
 const CLASSES = { meat: 'Meat and fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
 
 function Item({ item }) {
@@ -43,9 +46,18 @@ function Item({ item }) {
   )
 }
 
+function Classes({ classes }) {
+  return classes.map((c) => (
+    <div key={c.class}>
+      <h3>{CLASSES[c.class]}</h3>
+      <ul className="rows panel">{c.items.map((i) => <Item key={i.id} item={i} />)}</ul>
+    </div>
+  ))
+}
+
 function mealStatus(meal) {
   if (meal.kind === 'open_slot') return 'Eating out, nothing to buy.'
-  if (meal.kind === 'batch_leftover') return 'Leftover, nothing extra to buy.'
+  if (meal.kind === 'batch_leftover') return 'Already prepped, nothing extra to buy.'
   return 'Nothing to buy.'
 }
 
@@ -74,22 +86,16 @@ function ByMeal({ meals }) {
   )
 }
 
-function thawText(t) {
-  const what = `${num(Math.round(t.grams))} g ${t.name.toLowerCase()}`
-  if (t.freezeOn) {
-    return `Freeze ${what} when you get home. ${formatDay(t.doOn)} night: move it to the fridge, for ${formatMeal(t.for)}.`
-  }
-  return t.method === 'overnight'
-    ? `${formatDay(t.doOn)} night: move ${what} to the fridge, for ${formatMeal(t.for)}.`
-    : `${formatDay(t.doOn)}: thaw ${what} in cold water, 30 min, for ${formatMeal(t.for)}.`
-}
-
 export default function Shopping() {
   const inWeek = when === 'current'
   const [fromToday, setFromToday] = useState(inWeek && today > week.start)
   const [start, setStart] = useState({ date: inWeek ? today : week?.start, slot: 'breakfast' })
+  const [store, setStore] = useState(TABS[0])
   const list = useMemo(() => week && shoppingFrom(fromToday ? start : null), [fromToday, start])
   if (!week?.days.length) return <Page title="Shopping list"><NoWeek /></Page>
+
+  const classesOf = (id) => list.stores.find((s) => s.store === id)?.classes ?? []
+  const itemCount = (id) => classesOf(id).reduce((n, c) => n + c.items.length, 0)
 
   return (
     <Page title="Shopping list">
@@ -114,30 +120,24 @@ export default function Shopping() {
       )}
 
       {list.unmatched.length > 0 && <p className="warning">Not on this list, because the catalog doesn't know them: {list.unmatched.join(', ')}</p>}
-      {list.stores.length === 0 && <p>Nothing left to buy this week.</p>}
-      {list.stores.map(({ store, classes }) => {
-        const [name, hint] = STORES[store]
-        return (
-          <section key={store}>
-            <h2>{name}{hint && <small>{hint}</small>}</h2>
-            {classes.map((c) => (
-              <div key={c.class}>
-                <h3>{CLASSES[c.class]}</h3>
-                <ul className="rows panel">{c.items.map((i) => <Item key={i.id} item={i} />)}</ul>
-              </div>
-            ))}
-          </section>
-        )
-      })}
-
-      {list.thaw.length > 0 && (
-        <section>
-          <h2>Freeze and thaw</h2>
-          <ul className="reminders">{list.thaw.map((t, n) => <li key={n}>{thawText(t)}</li>)}</ul>
-        </section>
-      )}
+      <div className="tabs">
+        {TABS.map((id) => (
+          <button key={id} aria-pressed={store === id} onClick={() => setStore(id)}>
+            {STORES[id][0]} <small>{itemCount(id)}</small>
+          </button>
+        ))}
+      </div>
+      <p className="store-hint">{STORES[store][1]}</p>
+      {itemCount(store) > 0 ? <Classes classes={classesOf(store)} /> : <p>Nothing to buy here.</p>}
 
       <h2>More</h2>
+      <FreezeThaw freeze={list.thaw.filter((t) => t.freezeOn)} thaw={list.thaw} dates />
+      {Object.keys(STORES).filter((id) => !TABS.includes(id) && itemCount(id) > 0).map((id) => (
+        <details key={id} className="card">
+          <summary><span className="title">{STORES[id][0]}</span><small>{itemCount(id)} to buy</small></summary>
+          <div className="card-body"><Classes classes={classesOf(id)} /></div>
+        </details>
+      ))}
       <details className="card">
         <summary><span className="title">Restock if low</span></summary>
         <div className="card-body">

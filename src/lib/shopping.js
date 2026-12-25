@@ -141,6 +141,12 @@ const mealKeys = (uses) => [...new Set([...uses].sort(byTime).map((u) => `${u.da
 // ---- when: buy now, buy later, or freeze and thaw --------------------------------
 
 function planPurchase(c, list, shopDay) {
+  const plan = scheduleTrips(c, list, shopDay)
+  // Some food thaws in minutes, so the catalog can switch its reminder off.
+  return c.thaw_reminder === false ? { ...plan, thaw: [] } : plan
+}
+
+function scheduleTrips(c, list, shopDay) {
   const uses = [...list].sort(byTime)
   const thawOf = (u, freeze) => {
     const sameDay = u.date === shopDay

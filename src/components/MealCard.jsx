@@ -1,5 +1,6 @@
 import Macros from './Macros'
 import Markdown from './Markdown'
+import Steps from './Steps'
 import { formatDay } from '../lib/dates'
 import { cap, formatAmount, formatMeal } from '../lib/format'
 import { eyeballGuide, huelFor } from '../lib/plan'
@@ -30,7 +31,7 @@ function Dish({ dish, showName }) {
         </>
       )}
       <Ingredients items={dish.ingredients} />
-      <Markdown>{dish.notes}</Markdown>
+      <Steps how={dish.how} />
       {dish.cook?.storage && <><h5>Storage</h5><Markdown>{dish.cook.storage}</Markdown></>}
     </section>
   )
@@ -78,7 +79,7 @@ export default function MealCard({ meal, office }) {
         <span className="slot">
           {cap(meal.slot)}
           {meal.kind === 'batch_cook' && <span className="tag-chip tag-chip--badge badge">Batch cook</span>}
-          {meal.kind === 'batch_leftover' && <span className="tag-chip tag-chip--badge badge">Leftover</span>}
+          {meal.kind === 'batch_leftover' && <span className="tag-chip tag-chip--badge badge">Prepped</span>}
         </span>
         <span className="title">{cap(meal.title)}{meal.addOns.map((a) => ` + ${a.name.toLowerCase()}`)}</span>
         <Macros macros={meal.macros} />
@@ -86,6 +87,7 @@ export default function MealCard({ meal, office }) {
       <div className="card-body">
         {meal.kind === 'open_slot' && <p>The macros above are the target for this meal.</p>}
         <Ingredients items={meal.ingredients} />
+        {meal.how && <Steps how={meal.how} />}
         <Markdown>{meal.notes}</Markdown>
         {[...meal.dishes, ...meal.sides].map((d, n) => <Dish key={d.id ?? n} dish={d} showName={several} />)}
         {meal.addOns.map((a) => (
@@ -93,7 +95,7 @@ export default function MealCard({ meal, office }) {
             <h4>{a.name}</h4>
             {a.macros && <Macros macros={a.macros} />}
             <Ingredients items={a.ingredients} />
-            <Markdown>{a.notes}</Markdown>
+            <Steps how={a.how} />
           </section>
         ))}
         {meal.options.map((o) => <Option key={o.id} option={o} />)}

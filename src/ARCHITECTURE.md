@@ -24,13 +24,14 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 - Opens on today, with all four meals shown at once.
 - A Sun–Sat strip switches days. A "Week" button shows all seven days.
 - A meal card shows the slot, title and macros. Tapping it shows ingredients, steps and the Huel option.
-- Card macros include soup and sides. The day total is shown against target, with supplements on their own line so the cards add up to it.
-- A leftover takes its macros and ingredients from its cook meal, and shows its own reheat steps.
+- Card macros include soup and sides. The day total sits in its own box, calories large and against target. A line below says what supplements add, so the cards add up to it. Macros are rounded to whole numbers on screen only.
+- Instructions show as one step per line. The app uses a dish's `steps` list when there is one, and otherwise splits its notes by sentence.
+- A leftover is tagged "Prepped". It takes its macros and ingredients from its cook meal, and shows its own reheat steps.
 - A snack has no title in the data, so its title is built from its ingredients.
 - An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eyeball_guide` in `standing.yml`).
-- A day's header shows its workout or activity, and any office or holiday flag.
+- A day's header shows any office or holiday flag.
 - The "Week" view opens with the week's banner and ends with its appendix notes.
-- Freeze and thaw reminders appear on the day they're due, assuming a Sunday shop.
+- Freeze and thaw reminders appear on the day they're due, assuming a Sunday shop. They're collapsed, with separate Freeze and Thaw lists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder is never collapsed.
 
 #### Huel on a meal
 
@@ -47,11 +48,11 @@ Two modes:
 
 Layout:
 
-- Grouped by store: supermarket, Chinatown, then Japanese market and online.
+- Supermarket and Chinatown are tabs, one shown at a time, with item counts. They keep their place when switching between Full week and From today. Online and the Japanese market sit under More.
 - Within a store, grouped by class: meat and fish, dairy, other protein (from the catalog's `protein_group`), carbs, veg, fruit, aromatics, other.
 - Each line has the product name and quantity. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
 - Monthly staples sit in their own "restock if low" section.
-- Freeze and thaw reminders follow the list.
+- Freeze and thaw reminders follow the list, collapsed.
 - **Ingredients by meal**, at the bottom: each meal with the ingredients being bought for it. A batch's ingredients appear once, under the cook.
 
 Rules:
@@ -89,6 +90,7 @@ src/lib/catalog.js    ingredient -> catalog item (port of scripts/lib/catalog.rb
 src/lib/week.js       resolved meals, day totals, week average (from validate.rb)
 src/lib/shopping.js   shopping list, buy-later tags, freeze and thaw (from shopping.rb)
 src/lib/huel.js       Huel menu and the suggestion for a meal
+src/lib/instructions.js  cooking steps from a dish
 src/lib/targets.js    targets as display rows
 src/lib/format.js     display text
 src/lib/plan.js       the week on screen, resolved once for the views
@@ -99,7 +101,7 @@ src/views/            one component per route
 - Views only use what `src/lib/` returns, never raw YAML field names. A schema change should stop at `src/lib/`.
 - Everything in `src/lib/` except `data.js` and `plan.js` takes data as arguments and doesn't import from Vite, so Node can run it later as the generator's gate.
 - Dates stay `YYYY-MM-DD` strings. By default js-yaml turns an unquoted date into UTC midnight, which displays as the previous day in US time zones, so `parse.js` uses a schema without dates.
-- The Home page shows the version from `src/constants/version.js`. Bump it with every shipped app change (minor by default), as in workout-tracker. New week files don't need a bump.
+- The Home page shows the version from `src/constants/version.js`. The rule for bumping it is in `CLAUDE.md`.
 - An unknown macro displays as "—", never 0, and marks its total as partial.
 - `notes_md` and the master list need a Markdown renderer with table support.
 

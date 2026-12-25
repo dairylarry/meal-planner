@@ -9,6 +9,14 @@ const value = (t, unit) => {
   return t.max != null ? `up to ${t.max}${unit}` : null
 }
 
+// The same target in a few characters, for under a number.
+function goal(t, key) {
+  if (typeof t === 'number') return `${key === 'calories' ? 'target ' : ''}${t.toLocaleString('en-US')}`
+  const min = t?.min ?? t?.floor
+  if (min != null) return t.max != null ? `${min}–${t.max}` : `min ${min}`
+  return t?.max != null ? `max ${t.max}` : null
+}
+
 export const TARGET_LABELS = { calories: 'Calories', protein_g: 'Protein', fat_g: 'Fat', carbs_g: 'Carbs', fiber_g: 'Fiber' }
 
 export function targetRows(targets) {
@@ -16,6 +24,7 @@ export function targetRows(targets) {
     key,
     label,
     value: value(targets[key], key === 'calories' ? ' kcal' : ' g'),
+    goal: goal(targets[key], key),
   }))
   if (targets.dairy_g?.week) {
     rows.push({ key: 'dairy_g', label: 'Dairy', value: `up to ~${targets.dairy_g.week.toLocaleString('en-US')} g a week` })

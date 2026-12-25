@@ -2,6 +2,7 @@
 // and batch accounting. Port of the derivations in scripts/validate.rb (not its
 // checks: the Ruby gate still does those). Pure: takes data, imports no YAML.
 import { SLOTS, addDays, daysBetween } from './dates.js'
+import { instructions } from './instructions.js'
 
 export const MACROS = ['calories', 'protein_g', 'fat_g', 'carbs_g', 'fiber_g']
 
@@ -30,7 +31,7 @@ const toDish = (d) => ({
   id: d.id,
   name: d.name,
   ingredients: d.ingredients ?? [],
-  notes: d.notes_md ?? null,
+  how: instructions(d),
   cook: d.cook ? { ingredients: d.cook.cook_ingredients ?? [], storage: d.cook.storage_md ?? null } : null,
 })
 
@@ -61,7 +62,7 @@ export function resolveWeek(file, standing) {
     const own = m.kind === 'open_slot' ? m.target : (m.macros ?? cook?.meal.macros)
     const addOns = (m.add_ons ?? []).map((id) => {
       const r = recipes[id] ?? {}
-      return { id, name: r.name ?? id, macros: r.macros ?? null, ingredients: r.ingredients ?? [], notes: r.notes_md ?? null }
+      return { id, name: r.name ?? id, macros: r.macros ?? null, ingredients: r.ingredients ?? [], how: instructions(r) }
     })
     const sides = (m.sides ?? []).map(toDish)
 
@@ -89,6 +90,7 @@ export function resolveWeek(file, standing) {
       addOns,
       options: (m.options ?? []).map((o) => resolveOption(o, standing)),
       notes: m.notes_md ?? null,
+      how: m.steps ? instructions({ ...m, notes_md: null }) : null, // a snack that needs cooking
       noSwapNote: m.no_alt_md ?? null,
       alt: m.alt ? { topper: m.alt.topper ?? 'none', notes: m.alt.notes_md ?? null } : null,
       batchId: m.batch?.id ?? m.batch_ref ?? null,
@@ -105,8 +107,6 @@ export function resolveWeek(file, standing) {
     return {
       date: day.date,
       lifting: Boolean(day.lifting),
-      workout: day.workout ?? null,
-      activity: day.activity ?? null,
       office: Boolean(day.office),
       holiday: day.holiday ?? null,
       meals,

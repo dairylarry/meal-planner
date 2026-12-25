@@ -1,45 +1,44 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import Macros from '../components/Macros'
+import FreezeThaw from '../components/FreezeThaw'
+import { MacroTotal } from '../components/Macros'
 import Markdown from '../components/Markdown'
 import MealCard from '../components/MealCard'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { formatDay } from '../lib/dates'
-import { targets } from '../lib/data'
 import { cap, formatMeal, num } from '../lib/format'
 import { remindersFor, today, week } from '../lib/plan'
-import { targetRows } from '../lib/targets'
 
 function Reminders({ date }) {
   const { buy, freeze, thaw } = remindersFor(date)
-  const grams = (t) => `${num(Math.round(t.grams))} g ${t.name.toLowerCase()}`
-  // In the order you'd do them.
-  const lines = [
-    ...thaw.filter((t) => t.method === 'cold-water').map((t) => `Thaw ${grams(t)}, sealed in cold water for 30 min, for ${formatMeal(t.for)}`),
-    ...buy.map((b) => `Buy ${b.name.toLowerCase()} today, ${b.qty.buy} (${cap(b.store)}), for ${b.for.map(formatMeal).join(', ')}`),
-    ...freeze.map((t) => `After shopping: freeze ${grams(t)} for ${formatMeal(t.for)}`),
-    ...thaw.filter((t) => t.method === 'overnight').map((t) => `Tonight: move ${grams(t)} to the fridge for ${formatMeal(t.for)}`),
-  ]
-  if (!lines.length) return null
-  return <ul className="reminders">{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+  return (
+    <>
+      {buy.length > 0 && (
+        <ul className="reminders">
+          {buy.map((b) => <li key={b.id}>Buy {b.name.toLowerCase()} today, {b.qty.buy} ({cap(b.store)}), for {b.for.map(formatMeal).join(', ')}</li>)}
+        </ul>
+      )}
+      <FreezeThaw freeze={freeze} thaw={thaw} />
+    </>
+  )
+}
+
+function Supplements({ macros }) {
+  const parts = [macros.calories && `${num(macros.calories)} kcal`, ...[['protein_g', 'protein'], ['fat_g', 'fat'], ['carbs_g', 'carbs'], ['fiber_g', 'fiber']]
+    .map(([k, label]) => macros[k] && `${num(macros[k])} g ${label}`)].filter(Boolean)
+  return parts.length > 0 && <p className="supplements">Total includes supplements: {parts.join(', ')}</p>
 }
 
 function Day({ day }) {
-  const tags = [day.workout, day.activity && cap(day.activity), day.office && 'Office', day.holiday].filter(Boolean)
+  const tags = [day.office && 'Office', day.holiday].filter(Boolean)
   return (
     <section className="day">
       <h2>{formatDay(day.date)}{day.date === today && ' · Today'}</h2>
       {tags.length > 0 && <p className="tags">{tags.map((t) => <span key={t} className="tag-chip tag-chip--badge badge">{t}</span>)}</p>}
-      <div className="total">
-        <Macros macros={day.total} />
-        <small>
-          Target {targetRows(targets).filter((r) => ['calories', 'protein_g', 'fat_g', 'fiber_g'].includes(r.key))
-            .map((r) => (r.key === 'calories' ? r.value : `${r.label.toLowerCase()} ${r.value}`)).join(' · ')}
-        </small>
-      </div>
+      <MacroTotal macros={day.total} />
       <Reminders date={day.date} />
       {day.meals.map((m) => <MealCard key={m.key} meal={m} office={day.office} />)}
-      {day.supplements && <p className="supplements">Supplements <Macros macros={day.supplements} hideUnknown /></p>}
+      {day.supplements && <Supplements macros={day.supplements} />}
     </section>
   )
 }
@@ -71,7 +70,7 @@ export default function Meals() {
       {showWeek ? (
         <>
           <Markdown>{week.banner}</Markdown>
-          {week.average && <div className="total"><small>Daily average</small><Macros macros={week.average} /></div>}
+          {week.average && <MacroTotal macros={week.average} label="Daily average" />}
           {week.days.map((d) => <Day key={d.date} day={d} />)}
           {week.appendix.length > 0 && <h2>Notes</h2>}
           {week.appendix.map((a) => <section key={a.tag}><h3>{cap(a.tag)}</h3><Markdown>{a.text}</Markdown></section>)}

@@ -150,6 +150,13 @@ describe('from a given meal', () => {
   })
 })
 
+it('gives no thaw reminder to food the catalog marks as quick to thaw', () => {
+  const catalog = { ...grocery, salmon: { ...grocery.salmon, thaw_reminder: false } }
+  const list = buildShopping(loadWeek(FIXTURE), standing, catalog)
+  expect(list.thaw.some((t) => t.id === 'salmon')).toBe(false)
+  expect(allItems(list).find((i) => i.id === 'salmon').qty.need).toBe('454 g needed')
+})
+
 describe('protein groups', () => {
   const classOf = (catalog, id) => buildShopping(loadWeek(FIXTURE), standing, catalog).stores
     .flatMap((s) => s.classes).find((c) => c.items.some((i) => i.id === id)).class

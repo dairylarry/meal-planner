@@ -71,7 +71,7 @@ describe('resolved meals', () => {
     const left = meal('2026-12-28 lunch')
     expect(left.ownMacros).toEqual(cook.ownMacros)
     expect(left.dishes[0].ingredients).toEqual(cook.dishes[0].ingredients)
-    expect(left.dishes[0].notes).not.toEqual(cook.dishes[0].notes)
+    expect(left.dishes[0].how).not.toEqual(cook.dishes[0].how)
     expect(left.cookedOn).toBe('2026-12-27')
   })
 
