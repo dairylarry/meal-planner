@@ -15,7 +15,7 @@
 #              with a tofu soup (egg drop by default, or miso); a frozen veg and a
 #              single-serving carb. ~1,060-1,120 kcal, 100 g+ P; the flank
 #              night is the big one (~1,180), so pair it with a lighter lunch.
-# extras: menu meals not on a day (turkey mapo tofu), shown as extra cards.
+# extras: menu meals not on a day (mapo turkey), shown as extra cards.
 # The app shows it as Fixed Meals, an undated menu: repeated meals merge into one
 # card, so keep each repeat's title, ingredients and add_ons identical. The dates
 # are only there for the gate and shopping.rb.
@@ -576,28 +576,28 @@ days:
 extras:
   - slot: dinner
     kind: standard
-    title: "Turkey Mapo Tofu"
+    title: "Mapo Turkey over Rice"
     add_ons: []
-    macros: { calories: 1155.1, protein_g: 155.3, fat_g: 41.4, carbs_g: 52, fiber_g: 12.8 }
+    macros: { calories: 1086.1, protein_g: 123.1, fat_g: 32.2, carbs_g: 81.8, fiber_g: 13.5 }
     dishes:
       - id: fallback-turkey-mapo
-        name: "Turkey Mapo Tofu"
+        name: "Mapo Turkey over Rice"
         ingredients:
           - { item: "ground turkey", amount: 1, unit: lb, grams: 454, role: protein }
-          - { item: "firm tofu", amount: 8, unit: oz, grams: 227, role: protein }
-          - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
+          - { item: "olive oil", amount: 1, unit: tbsp, grams: 13.5, role: fat }
           - { item: "doubanjiang", amount: 1, unit: tbsp, grams: 18, role: sauce }
           - { item: "garlic", amount: 2, unit: clove, grams: 6, role: aromatic }
           - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
           - { item: "cornstarch", amount: 1, unit: tsp, grams: 3, role: sauce }
           - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
-          - { item: "frozen broccoli", amount: 150, unit: g, grams: 150, role: veg }
-          - { item: "brown rice", amount: 37, unit: g, grams: 37, role: carb, basis: dry }
+          - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+          - { item: "frozen broccoli", amount: 300, unit: g, grams: 300, role: veg }
+          - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
         steps:
-          - "37 g dry brown rice into a pot of boiling water, 30 min, drain (about 115 g cooked)."
-          - "150 g frozen broccoli, covered, microwave 4 min, drain."
-          - "Wok medium-high, 2 tsp olive oil, 1 lb ground turkey, break it up, 5 min until no pink."
+          - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
+          - "300 g frozen broccoli, covered, microwave 5 min, drain."
+          - "Wok medium-high, 1 tbsp olive oil, 1 lb ground turkey, break it up, 5 min until no pink."
           - "2 cloves garlic and 5 g ginger, minced, and 1 tbsp doubanjiang, 1 min."
-          - "1/2 cup water and 8 oz tofu in cubes, simmer 3 min. 1 tsp cornstarch in a splash of water, stir in until glossy."
+          - "1/2 cup water, simmer 2 min. 1 tsp cornstarch in a splash of water, stir in until glossy. Heat off, 1 tsp sesame oil."
           - "Sliced scallion on top. Over the rice, broccoli alongside."
-        notes_md: "The tofu is in the dish, so no soup. A whole 1 lb pack of turkey. **Beef instead:** 1 lb 93/7 in place of the turkey is ~180 kcal more, so skip the rice and the oil (the beef renders its own): about the same day. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap** for the half rice serving: 160 g frozen orange sweet potato · 40 g dry Banza or Barilla Protein+."
+        notes_md: "Mapo-style, with lean turkey and no tofu, so the protein sits with the other dinners. Turkey is very lean, which is why it takes a full tablespoon of oil plus the sesame oil. **Beef instead:** 1 lb 93/7 in place of the turkey, and skip both oils (the beef renders its own): about the same. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap**, same calories as the 75 g dry rice: 320 g frozen orange sweet potato (microwave 7 min) · 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 81 g dry Banza (boil a minute under the box time) · 81 g dry Barilla Protein+ (boil 10 min). Banza adds ~13 g protein, Barilla ~8."
