@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest'
+import { startOfWeek } from './dates.js'
+import { cleanPicks, countPicks, fixedMenu, fixedShopping } from './fixed.js'
+import { ROOT, grocery, loadWeek, rubyShopping, standing } from './test/ruby.js'
+
+const PATH = 'data/fallback-week.yml'
+const file = loadWeek(PATH)
+const menu = fixedMenu(file, standing)
+const everything = Object.fromEntries(menu.map((e) => [e.id, e.perWeek]))
+const shop = (picks) => fixedShopping(menu, picks, standing, grocery)
+const items = (list) => list.stores.flatMap((s) => s.classes.flatMap((c) => c.items))
+
+describe('fixed menu', () => {
+  it('has every meal of the week, with repeats merged under unique ids', () => {
+    expect(countPicks(menu, everything)).toBe(file.days.flatMap((d) => d.meals).length)
+    expect(new Set(menu.map((e) => e.id)).size).toBe(menu.length)
+    expect(new Set(menu.map((e) => `${e.slot} ${e.meal.title}`)).size).toBe(menu.length)
+    // Fixed Meals has no batches or open slots, so the list can treat every meal alone.
+    expect(menu.filter((e) => !['standard', 'snack'].includes(e.meal.kind))).toEqual([])
+  })
+  it('drops saved picks it cannot use', () => {
+    const { id } = menu[0]
+    expect(cleanPicks(menu, { [id]: 2, gone: 3 })).toEqual({ [id]: 2 })
+    for (const bad of [0, -1, 1.5, '2', null]) expect(cleanPicks(menu, { [id]: bad })).toEqual({})
+    expect(cleanPicks(menu, null)).toEqual({})
+  })
+})
+
+describe('fixed shopping list', () => {
+  it('matches shopping.rb when every meal of the week is picked', () => {
+    const rb = rubyShopping(`${ROOT}/${PATH}`)
+    const line = (i) => `${i.store} | ${i.name} | ${i.qty.need ? `${i.qty.buy}  (${i.qty.need})` : i.qty.buy}`
+    const plain = (s) => s.replace(/ {3}\[.*$/, '').replace(/^\w{3} \S+ /, '') // no tags, no pickup day
+    expect(items(shop(everything)).map(line).sort()).toEqual([...rb.main, ...rb.pickups].map(plain).sort())
+  })
+  it('adds up servings and leaves out meals not picked', () => {
+    const flank = menu.find((e) => /flank/i.test(e.meal.title))
+    const grams = (list) => items(list).find((i) => i.id === 'flank-steak')?.qty.need
+    expect([1, 2].map((n) => grams(shop({ [flank.id]: n })))).toEqual(['454 g', '908 g'])
+    const list = shop({ [flank.id]: 2 })
+    expect(items(list).some((i) => i.id === 'chicken-breast')).toBe(false)
+    expect(list.byMeal).toHaveLength(1)
+    expect(list.byMeal[0]).toMatchObject({ servings: 2, meal: { title: flank.meal.title } })
+    expect(list.byMeal[0].ingredients.filter((i) => i.id === 'flank-steak')).toHaveLength(1)
+  })
+  it('says how long fresh meat keeps, with no dates', () => {
+    const list = shop(everything)
+    const keep = Object.fromEntries(items(list).map((i) => [i.id, i.keep]))
+    expect(keep).toMatchObject({ 'chicken-breast': 'Use within 2 days or freeze', 'flank-steak': 'Use within 1 day or freeze', salmon: null, eggs: null })
+    expect(items(list).flatMap((i) => i.later)).toEqual([])
+    expect(list.thaw).toEqual([])
+  })
+  it('is empty with nothing picked', () => expect(items(shop({}))).toEqual([]))
+})
+
+it('finds the Sunday a week starts on', () => {
+  expect(['2027-01-03', '2027-01-04', '2027-01-09'].map(startOfWeek)).toEqual(Array(3).fill('2027-01-03'))
+})

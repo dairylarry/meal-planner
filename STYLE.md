@@ -18,7 +18,7 @@ Copied from `../workout-tracker/STYLE.md` so the two apps look and behave alike.
 
 ## Edit & Save Flows
 
-The app is read-only, with no checkboxes or saved state; these apply only if it ever gains an edit state.
+The app never edits the plan. Its only saved state is the Fixed Meals switch and quantities, which save on each tap, so they have no Save button. The rules below apply only if it ever gains an edit state.
 
 - **Page-level edit/save actions go at the bottom** of the page content, full-width, and static (never sticky/fixed).
 - **Co-locate entry and exit.** An edit-mode trigger and the control that ends it (`Save`/`Cancel`/`Done`) live in the same bottom action zone — never put the trigger at the top and the save at the bottom.
@@ -51,6 +51,7 @@ The app is read-only, with no checkboxes or saved state; these apply only if it 
 
 - Each meal has one fill everywhere it appears: breakfast `#fff3d1`, lunch `#e3f1df`, snack `#fbe6e4`, dinner `#e8e4f5`.
 - The Shopping List's Include buttons use the same fills when on, with a check. Off is white with an empty circle, so state never depends on color alone.
+- In Fixed Meals, a row is white until it's picked, then takes its meal's fill. The number beside it says the same thing, so state never depends on color alone.
 - Fill the card's header only. Ingredients and steps stay on white, and so does the day's macro total.
 - Freeze and thaw is a slim, borderless `#e4e4e4` bar, so it doesn't read as a meal.
 - Text on a fill stays `#111` or `#555`.

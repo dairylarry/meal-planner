@@ -6,6 +6,9 @@ const toIso = (ms) => new Date(ms).toISOString().slice(0, 10)
 export const addDays = (iso, n) => toIso(toUtc(iso) + n * DAY_MS)
 export const daysBetween = (from, to) => Math.round((toUtc(to) - toUtc(from)) / DAY_MS)
 
+// The Sunday on or before a date.
+export const startOfWeek = (iso) => addDays(iso, -new Date(toUtc(iso)).getUTCDay())
+
 export function isIsoDate(s) {
   return /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(toUtc(s)) && toIso(toUtc(s)) === s
 }

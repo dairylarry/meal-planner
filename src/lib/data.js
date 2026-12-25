@@ -14,6 +14,10 @@ const weekFiles = import.meta.glob('../../data/weeks/*.yml', {
   eager: true,
 })
 
+// The meals behind Fixed Meals. A glob, so the app still builds without the file.
+const fallbackFiles = import.meta.glob('../../data/fallback-week.yml', { query: '?raw', import: 'default', eager: true })
+export const fallbackWeek = Object.values(fallbackFiles).map(parseYaml)[0] ?? null
+
 export const targets = parseYaml(targetsRaw).targets
 export const standing = parseYaml(standingRaw).standing
 export const catalog = parseYaml(groceryRaw).catalog

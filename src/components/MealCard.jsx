@@ -93,6 +93,28 @@ function Huel({ meal }) {
   )
 }
 
+// Everything under a meal's header: ingredients, steps, options and the Huel swap.
+export function MealBody({ meal, office }) {
+  return (
+    <>
+      {meal.kind === 'open_slot' && <p>The macros above are the target for this meal.</p>}
+      <Ingredients items={meal.ingredients} />
+      {meal.how && <Steps how={meal.how} />}
+      <Markdown>{meal.notes}</Markdown>
+      <Dishes meal={meal} />
+      {meal.options.map((o) => <Option key={o.id} option={o} />)}
+      {meal.kind === 'open_slot' && office && eyeballGuide && (
+        <section>
+          <h4>Judging a Catered Plate</h4>
+          <EyeballGuide />
+        </section>
+      )}
+      {meal.noSwapNote && <Markdown>{meal.noSwapNote}</Markdown>}
+      <Huel meal={meal} />
+    </>
+  )
+}
+
 export default function MealCard({ meal, office }) {
   return (
     <details className={`card meal--${meal.slot}`}>
@@ -105,22 +127,7 @@ export default function MealCard({ meal, office }) {
         <span className="title">{titleCase(meal.title)}{meal.addOns.map((a) => ` + ${titleCase(a.name)}`)}</span>
         <Macros macros={meal.macros} label={macrosCover(meal)} />
       </summary>
-      <div className="card-body">
-        {meal.kind === 'open_slot' && <p>The macros above are the target for this meal.</p>}
-        <Ingredients items={meal.ingredients} />
-        {meal.how && <Steps how={meal.how} />}
-        <Markdown>{meal.notes}</Markdown>
-        <Dishes meal={meal} />
-        {meal.options.map((o) => <Option key={o.id} option={o} />)}
-        {meal.kind === 'open_slot' && office && eyeballGuide && (
-          <section>
-            <h4>Judging a Catered Plate</h4>
-            <EyeballGuide />
-          </section>
-        )}
-        {meal.noSwapNote && <Markdown>{meal.noSwapNote}</Markdown>}
-        <Huel meal={meal} />
-      </div>
+      <div className="card-body"><MealBody meal={meal} office={office} /></div>
     </details>
   )
 }

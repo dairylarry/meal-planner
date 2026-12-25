@@ -4,7 +4,7 @@ Status: v1 is built. The logic in `src/lib/` is tested against the Ruby scripts.
 
 ## What it is
 
-A static, read-only, phone-first site on GitHub Pages, used while shopping and cooking. There is no server, no login, no saved state and no checkboxes. The YAML is bundled at build time and every view is computed in the browser. Each push to `main` redeploys.
+A static, read-only, phone-first site on GitHub Pages, used while shopping and cooking. There is no server, no login and no checkboxes. The only saved state is the Fixed Meals switch and quantities, kept in the browser. The YAML is bundled at build time and every view is computed in the browser. Each push to `main` redeploys.
 
 ## Views
 
@@ -21,7 +21,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 | `#/swaps` | Swaps | `huel.yml`, `swaps.yml` |
 | `#/eating-out` | Eating Out | `standing.yml` |
 
-Meals and Shopping List link to each other from the top right corner.
+Meals and Shopping List link to each other from the top right corner. Under that link, both have the "Fixed meals" switch.
 
 ### Meals
 
@@ -86,6 +86,17 @@ Three tabs:
 
 From `eating_out` in `standing.yml`: general rules, then the places grouped by area, then the eyeball guide. A place shows its name, where its macros come from, and the macros; tapping it shows what to order and notes. A new place there shows up without a code change. One with no macros shows none.
 
+### Fixed Meals
+
+`data/fallback-week.yml` as an undated menu, in place of the dated week on both Meals and Shopping List.
+
+- **When it's on:** by itself when no plan covers this week, or when switched on. Flipping the switch overrides that until Sunday, so it can't hide a new plan. Switching it off with no plan for this week shows the nearest upcoming or latest past week.
+- **Meals:** each different meal is one row, with its title, kcal and protein, and a quantity. Meals merge when slot, title, ingredients and add-ons match, so repeats must stay identical in the file. Tapping a row opens the usual detail. One kind of meal shows at a time, starting with breakfast; "All" (`#/meals/all`) shows every kind.
+- **Select all** picks a full week: each meal as often as the file has it. It and "Deselect all" change only the meals shown.
+- **Shopping List:** what the picked meals need, as one trip. There are no dates, so no pickup days or thaw reminders. Fresh food that keeps 3 days or less is tagged, such as "Use within 2 days or freeze", from the catalog. Ingredients by Meal gives amounts for one serving.
+- **Saved** in local storage on that device only: `fixed-mode` (with the week it applies to) and `fixed-picks`. Quantities stay until changed. Saved meals that have left the menu are ignored.
+- There's no daily total: a mix isn't checked against the targets.
+
 ## Today's date
 
 One function, `getToday()`, supplies the date to every view. Nothing else reads the clock.
@@ -93,7 +104,7 @@ One function, `getToday()`, supplies the date to every view. Nothing else reads 
 1. A `?today=YYYY-MM-DD` override in the URL wins, for testing any day. It goes before the `#`: `/meal-planner/?today=2026-12-29#/shopping`.
 2. Otherwise it returns the phone's local date, but never earlier than `2026-12-27`. This is the beta rule. It stops having any effect on that date and can then be deleted.
 
-The current week is the one containing today. If there is none, show the nearest upcoming week, then the latest past week, clearly labeled. Meals and Shopping List show the week's dates under the title, whatever day is picked. If there are no week files, show an empty state. The test fixture is never shown on the live site.
+The current week is the one containing today. If there is none, Fixed Meals comes on. With it switched off, show the nearest upcoming week, then the latest past week, clearly labeled. Meals and Shopping List show the week's dates under the title, whatever day is picked. If there are no week files, show an empty state. The test fixture is never shown on the live site.
 
 ## Code layout
 
@@ -107,6 +118,8 @@ src/lib/week.js       resolved meals, day totals, week average (from validate.rb
 src/lib/shopping.js   shopping list, buy-later tags, freeze and thaw (from shopping.rb)
 src/lib/proteins.js   the meat and fish on a day's meals
 src/lib/prepare.js    breakfasts to make the night before
+src/lib/fixed.js      Fixed Meals: the menu, and the shopping list for what's picked
+src/lib/saved.js      the two things kept in local storage
 src/lib/huel.js       Huel menu and the suggestion for a meal
 src/lib/instructions.js  cooking steps from a dish
 src/lib/swaps.js      the carb swap to suggest for one serving of rice
@@ -118,7 +131,7 @@ src/views/            one component per route
 ```
 
 - Views only use what `src/lib/` returns, never raw YAML field names. A schema change should stop at `src/lib/`.
-- Everything in `src/lib/` except `data.js` and `plan.js` takes data as arguments and doesn't import from Vite, so Node can run it later as the generator's gate.
+- Everything in `src/lib/` except `data.js`, `plan.js` and `saved.js` takes data as arguments and doesn't import from Vite, so Node can run it later as the generator's gate.
 - Dates stay `YYYY-MM-DD` strings. By default js-yaml turns an unquoted date into UTC midnight, which displays as the previous day in US time zones, so `parse.js` uses a schema without dates.
 - The Home page shows the version from `src/constants/version.js`. The rule for bumping it is in `CLAUDE.md`.
 - An unknown macro displays as "—", never 0, and marks its total as partial.
@@ -130,6 +143,7 @@ The main test input is `src/lib/test/frozen-week.yml`, called the fixture below.
 
 - Day totals, week average and batch accounting against `validate.rb`.
 - Full-week quantities against `shopping.rb`, with its main trip and pickups combined.
+- Fixed Meals with a full week picked against `shopping.rb` on `data/fallback-week.yml`.
 
 The deploy workflow runs `npm test`, so a mismatch blocks publishing.
 

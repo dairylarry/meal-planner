@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import FixedToggle from '../components/FixedToggle'
 import FreezeThaw from '../components/FreezeThaw'
 import Macros from '../components/Macros'
 import Page, { NoWeek } from '../components/Page'
@@ -6,7 +8,8 @@ import WeekLabel from '../components/WeekLabel'
 import { swaps } from '../lib/data'
 import { SLOTS, formatDay } from '../lib/dates'
 import { cap, formatAmount, formatMeal, macrosCover, titleCase, withPounds } from '../lib/format'
-import { shoppingFrom, today, week, when } from '../lib/plan'
+import { fixedShoppingFor, shoppingFrom, today, week, when } from '../lib/plan'
+import { useFixedMode, usePicks } from '../lib/saved'
 import { bestCarbSwap } from '../lib/swaps'
 
 const STORES = {
@@ -30,6 +33,7 @@ const itemTags = (item) => [
   { kind: 'restock', text: item.restock && 'Restock if low' },
   { kind: 'week', text: item.restock && !item.unplanned && 'For this week' },
   { kind: 'topper', text: item.topper },
+  { kind: 'keep', text: item.keep }, // Fixed Meals only
   ...item.later.map((l) => ({ kind: 'later', text: item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}` })),
 ]
 
@@ -118,16 +122,17 @@ function mealStatus(meal) {
   return 'Nothing to buy.'
 }
 
-function ByMeal({ meals }) {
+// sections: [{ key, heading, meal, ingredients, status }]
+function ByMeal({ sections }) {
   return (
     <details className="card">
       <summary><span className="title">Ingredients by Meal</span></summary>
       <div className="card-body">
-        {meals.map((m) => (
+        {sections.map((m) => (
           <section key={m.key}>
-            <h4>{m.day} {cap(m.slot)}{m.title && ` · ${titleCase(m.title)}`}</h4>
-            <MealMacros meal={mealAt(...m.key.split(' '))} />
-            {m.ingredients.length === 0 ? <p>{mealStatus(m)}</p> : (
+            <h4>{m.heading}</h4>
+            <MealMacros meal={m.meal} />
+            {m.ingredients.length === 0 ? <p>{m.status}</p> : (
               <ul className="rows">
                 {m.ingredients.map((i, n) => (
                   <li key={n}>
@@ -144,49 +149,14 @@ function ByMeal({ meals }) {
   )
 }
 
-export default function Shopping() {
-  const inWeek = when === 'current'
-  const [fromToday, setFromToday] = useState(inWeek && today > week.start)
-  const [start, setStart] = useState(() => week && startOn(inWeek ? today : week.start))
+// The list itself, the same for a dated week and for Fixed Meals.
+function StoreList({ list, sections }) {
   const [store, setStore] = useState(TABS[0])
-  const toggleSlot = (s) => setStart({
-    ...start,
-    slots: start.slots.includes(s) ? start.slots.filter((x) => x !== s) : [...start.slots, s],
-  })
-  const list = useMemo(() => week && shoppingFrom(fromToday ? start : null), [fromToday, start])
-  if (!week?.days.length) return <Page title="Shopping List"><NoWeek /></Page>
-
   const classesOf = (id) => list.stores.find((s) => s.store === id)?.classes ?? []
   const itemCount = (id) => classesOf(id).reduce((n, c) => n + c.items.length, 0)
 
   return (
-    <Page title="Shopping List" shortcut={{ label: 'Meals', to: '/meals' }}>
-      <WeekLabel />
-      <div className="toggle">
-        <button aria-pressed={!fromToday} onClick={() => setFromToday(false)}>Full week</button>
-        <button aria-pressed={fromToday} onClick={() => setFromToday(true)}>From today</button>
-      </div>
-      {!fromToday && <p className="store-hint">From {formatDay(week.start)}</p>}
-      {fromToday && (
-        <div className="start">
-          <label>From
-            <select value={start.date} onChange={(e) => setStart(startOn(e.target.value))}>
-              {week.days.map((d) => <option key={d.date} value={d.date}>{formatDay(d.date)}{d.date === today ? ' (today)' : ''}</option>)}
-            </select>
-          </label>
-          <div role="group" aria-label="Include">
-            Include (For {formatDay(start.date)} only)
-            <div className="include">
-              {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
-            </div>
-          </div>
-          {SLOTS.some((s) => mealAt(start.date, s)?.kind === 'batch_leftover') && (
-            <p className="hint">Don't have a prepped meal? Check it to add its ingredients.</p>
-          )}
-          {list.remade.map((b) => <Remade key={b.id} batch={b} />)}
-        </div>
-      )}
-
+    <>
       {list.unmatched.length > 0 && <p className="warning">Not on this list, because the catalog doesn't know them: {list.unmatched.join(', ')}</p>}
       <div className="tabs">
         {TABS.map((id) => (
@@ -232,7 +202,96 @@ export default function Shopping() {
           </ul>
         </div>
       </details>
-      <ByMeal meals={list.byMeal} />
+      <ByMeal sections={sections} />
+    </>
+  )
+}
+
+function WeekShopping() {
+  const inWeek = when === 'current'
+  const [fromToday, setFromToday] = useState(inWeek && today > week.start)
+  const [start, setStart] = useState(() => week && startOn(inWeek ? today : week.start))
+  const toggleSlot = (s) => setStart({
+    ...start,
+    slots: start.slots.includes(s) ? start.slots.filter((x) => x !== s) : [...start.slots, s],
+  })
+  const list = useMemo(() => week && shoppingFrom(fromToday ? start : null), [fromToday, start])
+  if (!week?.days.length) return <NoWeek />
+
+  const sections = list.byMeal.map((m) => ({
+    key: m.key,
+    heading: `${m.day} ${cap(m.slot)}${m.title ? ` · ${titleCase(m.title)}` : ''}`,
+    meal: mealAt(...m.key.split(' ')),
+    ingredients: m.ingredients,
+    status: mealStatus(m),
+  }))
+
+  return (
+    <>
+      <WeekLabel />
+      <div className="toggle">
+        <button aria-pressed={!fromToday} onClick={() => setFromToday(false)}>Full week</button>
+        <button aria-pressed={fromToday} onClick={() => setFromToday(true)}>From today</button>
+      </div>
+      {!fromToday && <p className="store-hint">From {formatDay(week.start)}</p>}
+      {fromToday && (
+        <div className="start">
+          <label>From
+            <select value={start.date} onChange={(e) => setStart(startOn(e.target.value))}>
+              {week.days.map((d) => <option key={d.date} value={d.date}>{formatDay(d.date)}{d.date === today ? ' (today)' : ''}</option>)}
+            </select>
+          </label>
+          <div role="group" aria-label="Include">
+            Include (For {formatDay(start.date)} only)
+            <div className="include">
+              {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
+            </div>
+          </div>
+          {SLOTS.some((s) => mealAt(start.date, s)?.kind === 'batch_leftover') && (
+            <p className="hint">Don't have a prepped meal? Check it to add its ingredients.</p>
+          )}
+          {list.remade.map((b) => <Remade key={b.id} batch={b} />)}
+        </div>
+      )}
+
+      <StoreList list={list} sections={sections} />
+    </>
+  )
+}
+
+function FixedShopping() {
+  const navigate = useNavigate()
+  const [picks] = usePicks()
+  const list = useMemo(() => fixedShoppingFor(picks), [picks])
+  const total = list.byMeal.reduce((n, m) => n + m.servings, 0)
+  if (!total) {
+    return (
+      <>
+        <p>No meals picked yet. The list is built from the meals you pick.</p>
+        <button className="action" onClick={() => navigate('/meals')}>Pick meals</button>
+      </>
+    )
+  }
+  const sections = list.byMeal.map((m) => ({
+    key: m.id,
+    heading: `${cap(m.meal.slot)} · ${titleCase(m.meal.title)}${m.servings > 1 ? ` × ${m.servings} (amounts for one)` : ''}`,
+    meal: m.meal,
+    ingredients: m.ingredients,
+    status: 'Nothing to buy.',
+  }))
+  return (
+    <>
+      <p className="week-label">For {total} picked {total === 1 ? 'meal' : 'meals'}</p>
+      <StoreList list={list} sections={sections} />
+    </>
+  )
+}
+
+export default function Shopping() {
+  const [fixed, setFixed] = useFixedMode()
+  return (
+    <Page title="Shopping List" shortcut={{ label: 'Meals', to: '/meals' }} toggle={<FixedToggle on={fixed} onChange={setFixed} />}>
+      {fixed ? <FixedShopping /> : <WeekShopping />}
     </Page>
   )
 }

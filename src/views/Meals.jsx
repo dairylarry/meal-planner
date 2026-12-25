@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import FixedToggle from '../components/FixedToggle'
 import FreezeThaw from '../components/FreezeThaw'
 import { MacroTotal } from '../components/Macros'
 import Markdown from '../components/Markdown'
@@ -8,6 +9,8 @@ import WeekLabel from '../components/WeekLabel'
 import { formatDay } from '../lib/dates'
 import { cap, formatMeal, num, titleCase, withPounds } from '../lib/format'
 import { proteinsFor, remindersFor, today, week } from '../lib/plan'
+import { useFixedMode } from '../lib/saved'
+import FixedMeals from './FixedMeals'
 
 function Reminders({ day }) {
   const { buy, freeze, thaw, prepare } = remindersFor(day.date)
@@ -43,17 +46,17 @@ function Day({ day }) {
   )
 }
 
-export default function Meals() {
+function WeekMeals() {
   const { date } = useParams()
   const navigate = useNavigate()
-  if (!week?.days.length) return <Page title="Meals"><NoWeek /></Page>
+  if (!week?.days.length) return <NoWeek />
 
   const showWeek = date === 'week'
   const day = week.days.find((d) => d.date === date) ?? week.days.find((d) => d.date === today) ?? week.days[0]
   const go = (to) => navigate(`/meals/${to}`, { replace: true })
 
   return (
-    <Page title="Meals" shortcut={{ label: 'Shopping List', to: '/shopping' }}>
+    <>
       <WeekLabel />
       <nav className="day-strip" aria-label="Choose a day">
         {week.days.map((d) => {
@@ -76,6 +79,15 @@ export default function Meals() {
           {week.appendix.map((a) => <section key={a.tag}><h3>{titleCase(a.tag)}</h3><Markdown>{a.text}</Markdown></section>)}
         </>
       ) : <Day key={day.date} day={day} />}
+    </>
+  )
+}
+
+export default function Meals() {
+  const [fixed, setFixed] = useFixedMode()
+  return (
+    <Page title="Meals" shortcut={{ label: 'Shopping List', to: '/shopping' }} toggle={<FixedToggle on={fixed} onChange={setFixed} />}>
+      {fixed ? <FixedMeals /> : <WeekMeals />}
     </Page>
   )
 }

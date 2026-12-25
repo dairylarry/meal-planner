@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 
 // shortcut: { label, to }, a link to a related page in the top right corner
-export default function Page({ title, shortcut, children }) {
+// toggle: a control under the shortcut, level with the title
+export default function Page({ title, shortcut, toggle, children }) {
   const navigate = useNavigate()
   return (
     <main className="page">
@@ -9,7 +10,7 @@ export default function Page({ title, shortcut, children }) {
         <button className="back" onClick={() => navigate('/')}>← Home</button>
         {shortcut && <button className="back" onClick={() => navigate(shortcut.to)}>{shortcut.label} →</button>}
       </nav>
-      {title && <h1>{title}</h1>}
+      {title && (toggle ? <div className="title-row"><h1>{title}</h1>{toggle}</div> : <h1>{title}</h1>)}
       {children}
     </main>
   )

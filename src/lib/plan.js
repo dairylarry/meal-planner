@@ -1,6 +1,7 @@
 // The week the app is showing, resolved once from the bundled data.
 import { createCatalog } from './catalog.js'
-import { catalog, huel, standing, weeks } from './data.js'
+import { catalog, fallbackWeek, huel, standing, weeks } from './data.js'
+import { fixedMenu, fixedShopping } from './fixed.js'
 import { suggestHuel } from './huel.js'
 import { prepareOn } from './prepare.js'
 import { proteinsOn } from './proteins.js'
@@ -20,6 +21,8 @@ export const eyeballGuide = guide
   : null
 
 export const shoppingFrom = (start) => buildShopping(picked.week, standing, catalog, start)
+export const fixedMeals = fallbackWeek ? fixedMenu(fallbackWeek, standing) : []
+export const fixedShoppingFor = (picks) => fixedShopping(fixedMeals, picks, standing, catalog)
 export const proteinsFor = (day) => proteinsOn(day, week, createCatalog(catalog))
 export const huelFor = (meal) => suggestHuel(meal, week, huel)
 
