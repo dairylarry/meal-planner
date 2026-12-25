@@ -77,7 +77,10 @@
 .macros small { display: block; font-size: 0.7rem; color: #555; }
 
 .badge { background: #e5e5e5; color: #333; }
-.badge--later { background: #111; color: #fff; margin-left: 0.4rem; }
+.badge--restock { background: #fde5cf; color: #7a3e10; }
+.badge--week { background: #d9e9f7; color: #1d4a73; }
+.badge--topper { background: #f0e0f0; color: #6a2f68; }
+.badge--later { background: #111; color: #fff; }
 
 .page .start .hint { margin: -0.25rem 0 0; color: #555; font-size: 0.8rem; line-height: 1.4; }
 .start .reminders { margin: 0; color: #111; font-size: 0.85rem; }
@@ -159,7 +162,9 @@ summary::-webkit-details-marker { display: none; }
 .page .rows li.has-shelf { display: block; padding: 0; }
 .has-shelf summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: 0.6rem 0.8rem; }
 .has-shelf summary > span:first-child { text-decoration: underline dotted #999; text-underline-offset: 3px; }
-.rows .badge { margin: 0 0.4rem 0 0; }
+/* inline-flex keeps the name's underline off the tags */
+.item-tags { display: inline-flex; width: 100%; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
+.item-tags .badge { margin: 0; padding: 0.1rem 0.4rem; font-size: 0.65rem; white-space: nowrap; }
 .has-shelf .badge { text-decoration: none; }
 .has-shelf summary > span:first-child small { display: inline-block; } /* keeps the underline off the note */
 .shelf { padding: 0 0.8rem 0.6rem; }

@@ -381,7 +381,7 @@ catalog:
   psyllium:
     name: "Metamucil / psyllium husk"
     aka: ["psyllium", "psyllium husk", "metamucil"]
-    category: other
+    category: supplement   # never on the shopping list; bought separately
     store: supermarket
     pack: { unit: "tub" }
     cadence: monthly
@@ -409,7 +409,6 @@ catalog:
     store: chinatown
     pack: { unit: "5 lb bag", grams: 2268 }
     cadence: monthly
-    main_list: true    # always on the main trip, tagged restock if low
     supermarket_alt: { item: "white rice", note: "supermarket carries it", free: true }
 
   # ---- veg ----
@@ -589,7 +588,7 @@ catalog:
     name: "Nordic Naturals ProOmega 2000"
     substitute: { item: "fish oil softgels", note: "match ~2,150 mg EPA+DHA per daily dose" }
     aka: ["proomega", "nordic naturals proomega 2000"]
-    category: supplement
+    category: supplement   # never on the shopping list; bought separately
     store: online
     pack: { unit: "bottle" }
     cadence: monthly

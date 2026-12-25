@@ -221,7 +221,7 @@ describe('protein groups', () => {
 })
 
 describe('staples on the main list', () => {
-  const STAPLES = ['brown-rice', 'white-rice', 'salmon', 'shrimp', 'berries-frozen', 'fairlife-milk']
+  const STAPLES = ['brown-rice', 'salmon', 'shrimp', 'berries-frozen', 'fairlife-milk']
   const find = (list, id) => allItems(list).find((i) => i.id === id)
 
   it('are listed every week, tagged, and never under restock', () => {
@@ -236,10 +236,17 @@ describe('staples on the main list', () => {
     expect(find(list, 'miso')).toMatchObject({ restock: true, store: 'japanese' })
     expect(list.restock.some((r) => r.id === 'miso')).toBe(false)
   })
+  it('do not include white rice or supplements', () => {
+    const list = build(FIXTURE)
+    expect(find(list, 'white-rice')).toBeUndefined()
+    expect(list.restock.map((r) => r.id)).toContain('white-rice')
+    expect([...allItems(list), ...list.restock].filter((i) => grocery[i.id].category === 'supplement')).toEqual([])
+  })
   it('show what the week needs, or one pack', () => {
     const list = build(FIXTURE)
     expect(find(list, 'fairlife-milk').qty.need).toBe('240 g needed')
-    expect(find(list, 'white-rice')).toMatchObject({ unplanned: true, qty: { buy: '1 × 5 lb bag', need: null } })
+    const later = build(FIXTURE, { date: '2027-01-02' })
+    expect(find(later, 'brown-rice')).toMatchObject({ unplanned: true, qty: { buy: '1 × 2 lb bag', need: null } })
   })
 })
 

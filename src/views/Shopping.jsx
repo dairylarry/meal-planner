@@ -19,22 +19,28 @@ const STORES = {
 const TABS = ['supermarket', 'chinatown']
 const CLASSES = { meat: 'Meat and Fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other Protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
 
-const Tag = ({ text }) => text && <span className="tag-chip tag-chip--badge badge">{text}</span>
+// Tags sit on their own line under the item's name, each kind in its own color.
+function Tags({ tags }) {
+  const shown = tags.filter((t) => t.text)
+  if (!shown.length) return null
+  return <span className="item-tags">{shown.map((t) => <span key={t.text} className={`tag-chip tag-chip--badge badge badge--${t.kind}`}>{t.text}</span>)}</span>
+}
+
+const itemTags = (item) => [
+  { kind: 'restock', text: item.restock && 'Restock if low' },
+  { kind: 'week', text: item.restock && !item.unplanned && 'For this week' },
+  { kind: 'topper', text: item.topper },
+  ...item.later.map((l) => ({ kind: 'later', text: item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}` })),
+]
 
 function Item({ item }) {
   const { shelf } = item
   const row = (
     <>
       <span>
-        {item.name}{' '}
-        <Tag text={item.restock ? 'Restock if low' : item.topper} />
-        <Tag text={item.restock && !item.unplanned && 'For this week'} />
-        {item.later.map((l) => (
-          <span key={l.date} className="tag-chip tag-chip--badge badge badge--later">
-            {item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}`}
-          </span>
-        ))}
-        {item.unplanned && <small>{item.restock ? 'Not used this week.' : 'Not in the plan. Skip if you have one.'}</small>}
+        {item.name}
+        <Tags tags={itemTags(item)} />
+        {item.topper && <small>Not in the plan. Skip if you have one.</small>}
       </span>
       <span className="qty">{withPounds(item.qty.buy)}{item.qty.need && <small>{item.qty.need}</small>}</span>
     </>
@@ -221,7 +227,7 @@ export default function Shopping() {
         <div className="card-body">
           <ul className="rows">
             {list.restock.map((r) => (
-              <li key={r.id}><span>{r.name} <Tag text={r.topper} /><small>{STORES[r.store]?.[0]}</small></span></li>
+              <li key={r.id}><span>{r.name}<Tags tags={[{ kind: 'topper', text: r.topper }]} /><small>{STORES[r.store]?.[0]}</small></span></li>
             ))}
           </ul>
         </div>

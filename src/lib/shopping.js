@@ -82,7 +82,7 @@ export function buildShopping(file, standing, grocery, start = null) {
 // `topper`. Other monthly items no meal uses are under restock.
 function unplannedItems(catalog, planned) {
   return Object.entries(catalog.items)
-    .filter(([id, c]) => !c.on_hand && !planned.has(id) && (c.main_list || (c.topper && c.cadence !== 'monthly')))
+    .filter(([id, c]) => !neverListed(c) && !planned.has(id) && (c.main_list || (c.topper && c.cadence !== 'monthly')))
     .map(([id, c]) => {
       const qty = { buy: c.pack?.unit ? `1 × ${c.pack.unit}` : '1', need: null }
       const tags = c.main_list ? { restock: true } : { restock: false, topper: c.topper }
@@ -94,6 +94,9 @@ function unplannedItems(catalog, planned) {
 const counts = (start, m, date) =>
   isFrom(start, date, m.slot) || (m.kind === 'batch_leftover' && date === start?.date)
 
+// Pantry seasonings are always on hand, and supplements are bought separately.
+const neverListed = (c) => Boolean(c.on_hand) || c.category === 'supplement'
+
 // ---- what: every ingredient to buy, tagged with the meal that uses it ----------
 
 function collectUses(file, recipes, catalog, start) {
@@ -101,7 +104,7 @@ function collectUses(file, recipes, catalog, start) {
   const add = (ing, date, slot, extra = {}) => {
     const ids = catalog.resolve(ing.item)
     for (const id of ids) {
-      if (catalog.items[id].on_hand) continue
+      if (neverListed(catalog.items[id])) continue
       uses.push({
         id,
         date,
@@ -301,7 +304,7 @@ function haveList(catalog, uses) {
 // Monthly staples no meal uses this week.
 function restockList(catalog, planned) {
   return Object.entries(catalog.items)
-    .filter(([id, c]) => c.cadence === 'monthly' && !c.on_hand && !c.main_list && !planned.has(id))
+    .filter(([id, c]) => c.cadence === 'monthly' && !neverListed(c) && !c.main_list && !planned.has(id))
     .map(([id, c]) => ({ id, name: c.name, store: c.store, topper: c.topper ?? null }))
     .sort((a, b) => STORES.indexOf(a.store) - STORES.indexOf(b.store) || a.name.localeCompare(b.name))
 }

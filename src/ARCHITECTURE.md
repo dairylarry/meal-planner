@@ -55,7 +55,7 @@ Layout:
 - Supermarket and Chinatown are tabs, one shown at a time, with item counts. They keep their place when switching between Full week and From today. Online and the Japanese market sit under More.
 - Within a store, grouped by class: meat and fish, dairy, other protein (from the catalog's `protein_group`), carbs, veg, fruit, aromatics, other.
 - Each line has the product name and quantity. Meat sold by weight shows ounces and pounds. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
-- A monthly staple that a meal uses is on the main list with the amount needed, tagged "Restock if low" and "For this week". The ones marked `main_list: true` in the catalog (both rices, salmon, shrimp, frozen berries, Fairlife) are there every week: when no meal uses one, it shows one pack and "Not used this week." Other unused staples sit in their own "restock if low" section.
+- A monthly staple that a meal uses is on the main list with the amount needed, tagged "Restock if low" and "For this week". The ones marked `main_list: true` in the catalog (brown rice, salmon, shrimp, frozen berries, Fairlife) are there every week: when no meal uses one, it shows one pack without the "For this week" tag. Other unused staples sit in their own "restock if low" section.
 - Freeze and thaw reminders follow the list, collapsed.
 - **Ingredients by meal**, at the bottom: each meal with its macros (soup and sides included, as on its card) and the ingredients being bought for it. A batch's ingredients appear once, under the cook.
 
@@ -67,7 +67,7 @@ Rules:
 - **Shake toppers are always listed** (`topper` in the catalog, which is also the tag's text), so a shake is always possible. One the meals use is an ordinary item. If no meal uses it, the list adds one pack, tagged "Shake topper" and marked "Not in the plan. Skip if you have one." Monthly toppers stay under "Restock if low", with the tag only when no meal uses them.
 - **Food marked `on_hand: true` on its line in the week file isn't bought.** It's listed under "Already Have", with the meals it's for, so it can be checked before shopping. Meat and fish are assumed to be in the freezer, so they still get a thaw reminder. This is separate from `on_hand` in the catalog, which hides an item completely.
 - **Open slots are never shopped.** Their food is assumed to be in the pantry.
-- **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
+- **Seasonings are assumed on hand** (`on_hand: true`) and never listed. Neither are supplements (`category: supplement`), which are bought separately.
 - **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
 
 ### Daily Macro Targets

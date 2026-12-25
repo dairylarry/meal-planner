@@ -17,7 +17,7 @@
 #   - add_ons (soup) pull their ingredients from standing.recipes, per occurrence.
 #   - on_hand pantry is never bought. A cadence:monthly staple the week USES is
 #     on the main trip like any item, tagged [restock if low] [for this week]. One
-#     it doesn't use is under STANDING STAPLES, except a `main_list` staple (rice,
+#     it doesn't use is under "Restock if low", except a `main_list` staple (brown rice,
 #     salmon, shrimp, frozen berries, Fairlife): that one is ALWAYS on the main
 #     trip, as one pack tagged [restock if low], "not used this week". Only on hand
 #     (ingredient-level on_hand), a staple is under ALREADY HAVE alone.
@@ -25,7 +25,9 @@
 #     ALWAYS listed. If the week uses it, it is an ordinary line. If not, it is
 #     tagged [topper]: one pack on the main trip, skipped if one is already on
 #     hand, so a shake always has its topper. Monthly toppers stay under
-#     STANDING STAPLES, tagged only when the week does not use them.
+#     "Restock if low", tagged only when the week does not use them.
+#   - Supplements (catalog category: supplement: fish oil, Metamucil) are never
+#     listed; he buys them separately.
 #   - open_slot meals (eaten out / options) are not shopped.
 #   - An ingredient line marked `on_hand: true` (already in the freezer or
 #     pantry, for this plan only) is not bought: it is listed under ALREADY HAVE
@@ -84,7 +86,7 @@ HAVE = Hash.new { |h, k| h[k] = [] } # same, for ingredient lines marked on_hand
 def add_ingredient(ing, mult, date, where)
   ids = CAT.resolve(ing["item"])
   ids.each do |id|
-    next if CAT[id]["on_hand"]
+    next if CAT[id]["on_hand"] || CAT[id]["category"] == "supplement" # supplements are bought separately
     u = { date: date, grams: 0.0, count: 0.0, where: where }
     u[:grams] = ing["grams"].to_f * mult if ing["grams"] && ids.size == 1
     u[:count] = ing["amount"].to_f * mult if ing["amount"].is_a?(Numeric) && COUNT_UNITS.include?(ing["unit"].to_s)
@@ -358,7 +360,7 @@ unless HAVE.empty?
   end
 end
 
-restock = CAT.items.select { |id, c| c["cadence"] == "monthly" && !c["on_hand"] && !c["main_list"] && !USES.key?(id) && !HAVE.key?(id) }
+restock = CAT.items.select { |id, c| c["cadence"] == "monthly" && !c["on_hand"] && c["category"] != "supplement" && !c["main_list"] && !USES.key?(id) && !HAVE.key?(id) }
 unless restock.empty?
   puts
   puts "Restock if low (bulk & monthly)"
@@ -370,7 +372,7 @@ unless restock.empty?
 end
 
 # Completeness against the master list: catalog items this week doesn't buy.
-unused = CAT.items.reject { |id, c| c["on_hand"] || c["cadence"] == "monthly" || c["topper"] || USES.key?(id) || HAVE.key?(id) }.map { |_, c| c["name"] }.sort
+unused = CAT.items.reject { |id, c| c["on_hand"] || c["category"] == "supplement" || c["cadence"] == "monthly" || c["topper"] || USES.key?(id) || HAVE.key?(id) }.map { |_, c| c["name"] }.sort
 unless unused.empty?
   puts
   puts "NOT USED THIS WEEK (#{unused.size}): #{unused.join(', ')}"
