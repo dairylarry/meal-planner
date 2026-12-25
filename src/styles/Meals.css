@@ -5,7 +5,7 @@
 
 .page h2 small { display: block; font-size: 0.8rem; font-weight: 400; color: #555; text-transform: none; letter-spacing: 0; }
 .page h5 { margin: 0.75rem 0 0.25rem; font-size: 0.8rem; font-weight: 600; color: #555; }
-.week-label { color: #555; }
+.page .week-label { margin: -1rem 0 1.25rem; color: #555; font-size: 0.9rem; }
 .warning { color: #dc2626; }
 
 /* Day strip and view toggle */
@@ -78,8 +78,7 @@ summary::-webkit-details-marker { display: none; }
 .card .slot { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: #555; }
 .card .title { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0.1rem 0 0.25rem; }
 .card--static { padding: 0.7rem 0.8rem; }
-.card--static .badge { margin-left: 0.4rem; }
-.card--static .note { margin-top: 0.5rem; }
+.card .title .badge { margin-left: 0.4rem; }
 .card--static p { margin: 0.35rem 0 0; }
 .card-body { padding: 0.7rem 0.8rem; overflow-wrap: anywhere; }
 .card-body section + section, .card-body p + section { margin-top: 1rem; }

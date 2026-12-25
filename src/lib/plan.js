@@ -11,8 +11,9 @@ const picked = pickWeek(weeks, today)
 
 export const when = picked?.when ?? null // 'current' | 'upcoming' | 'past' | null
 export const week = picked && resolveWeek(picked.week, standing)
-export const eyeballGuide = standing.eyeball_guide
-  ? { note: standing.eyeball_guide.note_md, rows: standing.eyeball_guide.rows ?? [] }
+const guide = standing.eating_out?.eyeball_guide
+export const eyeballGuide = guide
+  ? { note: guide.note_md, rows: guide.rows ?? [] }
   : null
 
 export const shoppingFrom = (start) => buildShopping(picked.week, standing, catalog, start)

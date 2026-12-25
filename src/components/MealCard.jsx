@@ -1,3 +1,4 @@
+import EyeballGuide from './EyeballGuide'
 import Macros from './Macros'
 import Markdown from './Markdown'
 import Steps from './Steps'
@@ -102,10 +103,7 @@ export default function MealCard({ meal, office }) {
         {meal.kind === 'open_slot' && office && eyeballGuide && (
           <section>
             <h4>Judging a Catered Plate</h4>
-            <Markdown>{eyeballGuide.note}</Markdown>
-            <ul className="rows stacked">
-              {eyeballGuide.rows.map((r) => <li key={r.item}><span>{r.item}</span><span className="qty">{r.estimate}</span></li>)}
-            </ul>
+            <EyeballGuide />
           </section>
         )}
         {meal.noSwapNote && <Markdown>{meal.noSwapNote}</Markdown>}

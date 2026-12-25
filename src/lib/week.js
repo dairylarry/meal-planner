@@ -36,7 +36,7 @@ const toDish = (d) => ({
 })
 
 function resolveOption(opt, standing) {
-  const base = opt.ref ? { ...standing.office_backups?.[opt.ref], id: opt.ref } : opt
+  const base = opt.ref ? { ...standing.eating_out?.places?.[opt.ref], id: opt.ref } : opt
   return {
     id: base.id,
     label: base.label ?? base.id,

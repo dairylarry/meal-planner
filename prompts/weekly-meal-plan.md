@@ -231,7 +231,7 @@ Options with known numbers carry all five `macros` and the exact order in `spec_
 
 ### Standing office backups
 
-**Include both on every office-day open slot as `{ ref: chipotle }` and `{ ref: sweetgreen }`.** Their orders and macros live in `data/standing.yml` (`office_backups`); don't restate them in the week file. The orders below are for reference. They're the fallback when the catering doesn't look clean. Chains near his office: Chipotle, Sweetgreen, CAVA, Naya, Dos Toros, Pura Vida Miami.
+**Include both on every office-day open slot as `{ ref: chipotle }` and `{ ref: sweetgreen }`.** Their orders and macros live in `data/standing.yml` (`eating_out.places`, which also holds the other office and Chinatown spots on the app's Eating Out page); don't restate them in the week file. The orders below are for reference. They're the fallback when the catering doesn't look clean. Chains near his office: Chipotle, Sweetgreen, CAVA, Naya, Dos Toros, Pura Vida Miami.
 
 **Chipotle — the default order**
 > Burrito bowl · **double chicken** · brown rice · black beans · fajita veggies · fresh tomato salsa · romaine
@@ -252,7 +252,7 @@ Two traps to name every time: **Sweetgreen's dressing** is up to 210 kcal of mos
 
 Pura Vida's bowls are pre-composed at 690–950 kcal for 22–52 g protein, roughly 6.5 g per 100 kcal. Fine occasionally, wrong as a default. Dos Toros and Naya publish little ingredient-level data.
 
-**Eyeball guide for catered food.** It is standing content in `data/standing.yml` (`eyeball_guide`), and the app shows it on office-fillable slots, so don't repeat it in the week file. For reference:
+**Eyeball guide for catered food.** It is standing content in `data/standing.yml` (`eating_out.eyeball_guide`), and the app shows it on office-fillable slots, so don't repeat it in the week file. For reference:
 
 | | Estimate |
 |---|---|

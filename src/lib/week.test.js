@@ -85,7 +85,7 @@ describe('resolved meals', () => {
   it('titles a snack from its ingredients and fills in office orders', () => {
     expect(meal('2026-12-27 snack').title).toBe('tuna pouch, apple, baby carrots')
     expect(meal('2026-12-30 lunch').options.map((o) => o.label)).toEqual(['Office catering', 'Chipotle', 'Sweetgreen'])
-    expect(meal('2026-12-30 lunch').options[1].macros).toEqual(standing.office_backups.chipotle.macros)
+    expect(meal('2026-12-30 lunch').options[1].macros).toEqual(standing.eating_out.places.chipotle.macros)
   })
 
   it('handles a week with no days', () => {

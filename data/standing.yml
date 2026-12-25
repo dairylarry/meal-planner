@@ -194,31 +194,117 @@ standing:
         macros: { calories: 70, protein_g: 17, fat_g: 0.5, carbs_g: 0, fiber_g: 0 }
         source: "prompt snack table (StarKist label)"
 
-  # Eyeball guide for catered / office food. Standing: the app shows it on any
-  # office-fillable open slot, so week files never repeat it.
-  eyeball_guide:
-    note_md: "Office meals log 20–30% higher than they look: catered food carries oil you can't see. Log generously."
-    rows:
-      - { item: "Chicken breast, palm-sized",    estimate: "~6 oz · 280 kcal · 52 g protein" }
-      - { item: "Rice, 1 cup cooked",            estimate: "~200 kcal · 45 g carbs" }
-      - { item: "Sweet potato, fist-sized",      estimate: "~180 kcal · 42 g carbs" }
-      - { item: "Dressed salad, 2 cups",         estimate: "~150 kcal, mostly oil" }
-      - { item: "Add for invisible cooking oil", estimate: "+20–30%" }
+  # Eating out: the app's Eating Out page, and the standing orders an office
+  # open slot references by id (`- { ref: chipotle }`). Places are listed in
+  # display order. `source` says where the macros come from: published (the
+  # chain's own figures), partly published, or estimate. Notes hold facts about
+  # the place only; planning logic (no soup on a chain-bowl day) lives in the prompt.
+  eating_out:
+    rules:
+      - "Double the protein"
+      - "Dressing and sauce on the side, or none"
+      - "Roasted, not blackened"
+      - "Skip the cheese, sour cream, queso and guac"
+      - "Half the rice, plus a side of greens"
+      - "Log restaurant food 20–30% higher for hidden oil"
 
-  # Standing office-day orders. An open-slot option references one by id
-  # (`- { ref: chipotle }`) instead of restating it each week.
-  office_backups:
-    chipotle:
-      label: "Chipotle"
-      macros: { calories: 750, protein_g: 77, fat_g: 22, carbs_g: 69, fiber_g: 11 }
-      spec_md: "Burrito bowl · **double chicken** · brown rice · black beans · fajita veggies · fresh tomato salsa · romaine. **No cheese, sour cream, guac or queso.**"
-      notes_md: "Skip the soup today: the bowl is the whole lunch."
-    sweetgreen:
-      label: "Sweetgreen"
-      tags: [approx]
-      macros: { calories: 670, protein_g: 61, fat_g: 18, carbs_g: 66, fiber_g: 12 }   # carbs derived: (670 - 61x4 - 18x9) / 4
-      spec_md: "Warm bowl · **double roasted chicken** (not blackened) · wild rice · roasted sweet potato · chickpeas · cucumber, carrot, shredded cabbage · **lemon squeeze, no dressing.**"
-      notes_md: "Skip the soup today. Say roasted, not blackened. The dressing is up to 210 kcal of oil."
+    # Shown on office-fillable open slots and on the Eating Out page.
+    eyeball_guide:
+      note_md: "Restaurant and catered food logs 20–30% higher than it looks: it carries oil you can't see. Log generously."
+      rows:
+        - { item: "Chicken breast, palm-sized",    estimate: "~6 oz · 280 kcal · 52 g protein" }
+        - { item: "Rice, 1 cup cooked",            estimate: "~200 kcal · 45 g carbs" }
+        - { item: "Sweet potato, fist-sized",      estimate: "~180 kcal · 42 g carbs" }
+        - { item: "Dressed salad, 2 cups",         estimate: "~150 kcal, mostly oil" }
+        - { item: "Add for invisible cooking oil", estimate: "+20–30%" }
+
+    places:
+      chipotle:
+        label: "Chipotle"
+        area: office
+        source: published
+        macros: { calories: 750, protein_g: 77, fat_g: 22, carbs_g: 69, fiber_g: 11 }
+        spec_md: "Burrito bowl · **double chicken** · brown rice · black beans · fajita veggies · fresh tomato salsa · romaine."
+        notes_md: "Scoops vary by server; the double chicken is the reliable protein."
+      sweetgreen:
+        label: "Sweetgreen"
+        area: office
+        tags: [approx]
+        source: published   # carbs derived: (670 - 61x4 - 18x9) / 4
+        macros: { calories: 670, protein_g: 61, fat_g: 18, carbs_g: 66, fiber_g: 12 }
+        spec_md: "Warm bowl · **double roasted chicken** (not blackened) · wild rice · roasted sweet potato · chickpeas · cucumber, carrot, shredded cabbage · **lemon squeeze.**"
+        notes_md: "Say roasted, not blackened. The dressing is up to 210 kcal of oil."
+      dos-toros:
+        label: "Dos Toros"
+        area: office
+        tags: [estimate]
+        source: estimate   # single-chicken bowl ~460 cal / 36 g per a third-party calculator; extra chicken ~110 cal
+        macros: { calories: 570, protein_g: 54, fat_g: 18, carbs_g: 50, fiber_g: 10 }
+        spec_md: "Bowl · **double grilled pollo asado** · half rice · pinto beans · lettuce · pico · salsa."
+        notes_md: "Dos Toros publishes little; check its app for your exact build."
+      naya:
+        label: "Naya"
+        area: office
+        tags: [estimate]
+        source: estimate
+        macros: { calories: 650, protein_g: 45, fat_g: 25, carbs_g: 55, fiber_g: 8 }
+        spec_md: "**Chicken shawarma** bowl · salad base · half rice · hummus or baba ghanoush · pickles · **garlic sauce on the side, sparingly.**"
+        notes_md: "Naya publishes little nutrition data; the garlic sauce is the big variable."
+      poke:
+        label: "Poke bowl"
+        area: anywhere
+        tags: [estimate]
+        source: estimate   # 3 scoops of ~75 g raw fish (2 tuna, 1 salmon) + marinade oil, ~3/4 cup sushi rice, greens, edamame, cucumber, ponzu
+        macros: { calories: 640, protein_g: 58, fat_g: 19, carbs_g: 50, fiber_g: 4 }
+        spec_md: "Large bowl · **three scoops of fish: tuna, tuna, salmon** · half rice, half greens · cucumber · edamame · scallion · sesame · **ponzu on the side.**"
+        notes_md: "Works at any poke shop. Tuna is the leanest fish; salmon is usually farmed and the fattiest, so keep it to one scoop. Mayo sauces and crunchy toppings add 100–200 kcal each."
+      soy-sauce-chicken-half:
+        label: "半只酱油鸡 Half soy sauce chicken"
+        area: chinatown
+        tags: [estimate]
+        source: estimate   # ~400 g meat and skin from half a ~1.3 kg bird (USDA roasted chicken, with skin) + soy-sugar glaze
+        macros: { calories: 950, protein_g: 105, fat_g: 54, carbs_g: 10, fiber_g: 0 }
+        spec_md: "Half a soy sauce chicken · sauce on the side."
+        notes_md: "Rice not included. Macros are as served, skin on. Skin off is about 650 kcal / 95 g protein / 24 g fat. Half a bird is about two meals' protein: peel the skin, or save a quarter for the next day."
+      scallion-oil-chicken-half:
+        label: "半只葱油鸡 / 海南鸡 Half scallion-oil or Hainan chicken"
+        area: chinatown
+        tags: [estimate]
+        source: estimate   # ~400 g poached meat and skin (USDA stewed chicken, with skin) + ~2 tbsp scallion-ginger oil or the Hainan sauces
+        macros: { calories: 1050, protein_g: 98, fat_g: 70, carbs_g: 2, fiber_g: 0 }
+        spec_md: "Half a scallion-oil chicken or Hainan chicken · **oil and sauces on the side.**"
+        notes_md: "Rice not included. Macros are as served, skin on, with its oil. Skin off with a teaspoon of the oil is about 620 kcal / 94 g protein / 25 g fat: the oil and skin are most of the gap, so dip, don't pour. Half a bird is about two meals' protein."
+      roast-chicken-rice:
+        label: "Roast or soy sauce chicken over rice"
+        area: chinatown
+        tags: [estimate]
+        source: estimate
+        macros: { calories: 650, protein_g: 45, fat_g: 20, carbs_g: 70, fiber_g: 4 }
+        spec_md: "Roast or soy sauce chicken over rice · **skin off** · half the rice · a side of blanched greens with oyster sauce."
+        notes_md: "The cleanest takeout plate nearby. Char siu and roast pork are fattier and sugary."
+      pho:
+        label: "Pho, extra lean beef"
+        area: chinatown
+        tags: [estimate]
+        source: estimate
+        macros: { calories: 550, protein_g: 40, fat_g: 10, carbs_g: 70, fiber_g: 3 }
+        spec_md: "Pho with **extra eye round** (rare steak) · light on the noodles."
+        notes_md: "Very salty: expect water weight on the scale the next morning."
+      pho-no-noodles:
+        label: "Pho, extra lean beef, no noodles"
+        area: chinatown
+        tags: [estimate]
+        source: estimate   # the light-noodle pho minus its noodles (~270 kcal, ~60 g carbs): broth, extra eye round, sprouts, herbs
+        macros: { calories: 280, protein_g: 40, fat_g: 10, carbs_g: 10, fiber_g: 2 }
+        spec_md: "Pho with **extra eye round** (rare steak) · extra bean sprouts and herbs, in place of the noodles."
+        notes_md: "A light meal: about 40 g protein for under 300 kcal, so it suits a calorie-tight day. Very salty: expect water weight on the scale the next morning."
+      steamed-fish-chicken:
+        label: "Steamed fish or chicken, ginger and scallion"
+        area: chinatown
+        tags: [estimate]
+        source: estimate   # sit-down portions vary too much for one figure: use the eyeball guide
+        spec_md: "Steamed fish or chicken with ginger and scallion · a plate of blanched greens · rice on the side, a half bowl at most."
+        notes_md: "The best ratio at a sit-down Cantonese meal. Portions vary, so eyeball it."
 
   supplements:
     macros: { calories: 20, protein_g: 0, fat_g: 2 }

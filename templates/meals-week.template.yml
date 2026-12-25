@@ -164,7 +164,7 @@ days:
             macros: { calories: 0, protein_g: 0, fat_g: 0, carbs_g: 0, fiber_g: 0 }
             spec_md: "<exact order / build>"
             notes_md: "<optional>"
-          - { ref: chipotle }   # office days: standing orders by id (standing.yml office_backups)
+          - { ref: chipotle }   # office days: standing orders by id (standing.yml eating_out.places)
           - { ref: sweetgreen }
           # optional: the app always offers Huel; list it only to name a topper
           - id: huel

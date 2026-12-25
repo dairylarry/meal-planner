@@ -59,7 +59,7 @@ end
 LIVE    = wk.dig('week', 'status') == 'live'
 hard    = ->(msg) { (LIVE ? fails : notes) << msg }
 RECIPES = standing['recipes'] || {}
-OFFICE  = standing['office_backups'] || {}
+OFFICE  = standing.dig('eating_out', 'places') || {}   # open-slot `ref`s resolve here
 CAT     = Catalog.new(File.join(ROOT, 'data/grocery.yml'))
 DAIRY   = targets['dairy_g'] || {}
 SUPP    = (standing['supplements'] || {})['macros'] || {}
@@ -194,7 +194,7 @@ days.each do |day|
       fails << "#{where}: alt huel topper '#{alt['topper']}' not in huel.yml" unless topper_ok.(alt['topper'])
     end
     (m['options'] || []).each do |opt|
-      fails << "#{where}: option ref '#{opt['ref']}' not in standing.office_backups" if opt['ref'] && !OFFICE.key?(opt['ref'])
+      fails << "#{where}: option ref '#{opt['ref']}' not in standing.eating_out.places" if opt['ref'] && !OFFICE.key?(opt['ref'])
       next unless opt['source'] == 'huel'
       fails << "#{where}: option '#{opt['id']}' huel topper '#{opt['topper']}' not in huel.yml" unless topper_ok.(opt['topper'])
     end

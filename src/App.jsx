@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import EatingOut from './views/EatingOut'
+import Historical from './views/Historical'
 import Home from './views/Home'
 import Huel from './views/Huel'
 import MasterList from './views/MasterList'
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/meals/:date?" element={<Meals />} />
         <Route path="/shopping" element={<Shopping />} />
+        <Route path="/historical" element={<Historical />} />
         <Route path="/targets" element={<Targets />} />
         <Route path="/huel" element={<Huel />} />
         <Route path="/eating-out" element={<EatingOut />} />

@@ -1,12 +1,9 @@
 import { formatDay } from '../lib/dates'
 import { week, when } from '../lib/plan'
 
-// Says so when the week on screen isn't the one containing today.
+const PREFIX = { upcoming: 'Next plan: ', past: 'Last plan: ' }
+
+// The dates the plan covers, as a subtitle. Says so when it isn't the current week.
 export default function WeekLabel() {
-  if (when === 'current') return null
-  return (
-    <p className="week-label">
-      {when === 'upcoming' ? 'Next plan' : 'Last plan'}: {formatDay(week.start)} – {formatDay(week.end)}
-    </p>
-  )
+  return <p className="week-label">{PREFIX[when]}{formatDay(week.start)} – {formatDay(week.end)}</p>
 }

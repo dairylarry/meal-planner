@@ -24,7 +24,7 @@ function Item({ item }) {
         {item.name}
         {item.later.map((l) => (
           <span key={l.date} className="tag-chip tag-chip--badge badge badge--later">
-            {item.now ? `${l.qty.buy} on ${formatDay(l.date)}` : `Buy ${formatDay(l.date)}`}
+            {item.now ? `${l.qty.buy} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}`}
           </span>
         ))}
       </span>

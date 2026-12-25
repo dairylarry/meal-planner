@@ -12,9 +12,10 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 
 | Route | View | Source |
 |---|---|---|
-| `#/` | Home: links to the six views | none |
+| `#/` | Home: links to the seven views | none |
 | `#/meals/:date?` | Meals | week file, `standing.yml`, `huel.yml`, `targets.yml` |
 | `#/shopping` | Shopping list | week file, `grocery.yml`, `standing.yml` |
+| `#/historical` | Historical: a placeholder for recipes and ingredient lists from past weeks | none yet |
 | `#/targets` | Daily Macro Targets | `targets.yml` |
 | `#/master-list` | Master Shopping List | `docs/grocery-list.md`, rendered as is |
 | `#/huel` | Huel | `huel.yml` |
@@ -29,7 +30,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 - Instructions show as one step per line. The app uses a dish's `steps` list when there is one, and otherwise splits its notes by sentence.
 - A leftover is tagged "Prepped". It takes its macros and ingredients from its cook meal, and shows its own reheat steps.
 - A snack has no title in the data, so its title is built from its ingredients.
-- An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eyeball_guide` in `standing.yml`).
+- An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eating_out.eyeball_guide` in `standing.yml`).
 - A day's header shows any office or holiday flag.
 - The "Week" view opens with the week's banner and ends with its appendix notes.
 - Freeze and thaw reminders appear on the day they're due, assuming a Sunday shop. They're collapsed, with separate Freeze and Thaw lists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder is never collapsed.
@@ -44,7 +45,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 
 Two modes:
 
-- **Full week:** everything for all seven days, as if bought on Sunday. An item that won't keep until it's eaten stays on the list, tagged with the day to buy it.
+- **Full week:** everything for all seven days, as if bought on Sunday. An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
 - **From today:** only what the remaining meals need. A day and meal picker sets the starting meal, so "from lunch" and "from dinner" work. It starts at today's breakfast.
 
 Layout:
@@ -73,7 +74,7 @@ Plain Huel with water, the base (which includes a cup of frozen fruit), then eac
 
 ### Eating Out
 
-The standing restaurant orders (`office_backups` in `standing.yml`), in file order: name, macros, what to order, notes. A new entry there shows up without a code change.
+From `eating_out` in `standing.yml`: general rules, then the places grouped by area, then the eyeball guide. A place shows its name, where its macros come from, and the macros; tapping it shows what to order and notes. A new place there shows up without a code change. One with no macros shows none.
 
 ## Today's date
 
@@ -82,7 +83,7 @@ One function, `getToday()`, supplies the date to every view. Nothing else reads 
 1. A `?today=YYYY-MM-DD` override in the URL wins, for testing any day. It goes before the `#`: `/meal-planner/?today=2026-12-29#/shopping`.
 2. Otherwise it returns the phone's local date, but never earlier than `2026-12-27`. This is the beta rule. It stops having any effect on that date and can then be deleted.
 
-The current week is the one containing today. If there is none, show the nearest upcoming week, then the latest past week, clearly labeled. If there are no week files, show an empty state. The test fixture is never shown on the live site.
+The current week is the one containing today. If there is none, show the nearest upcoming week, then the latest past week, clearly labeled. Meals and Shopping List show the week's dates under the title, whatever day is picked. If there are no week files, show an empty state. The test fixture is never shown on the live site.
 
 ## Code layout
 

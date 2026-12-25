@@ -73,3 +73,11 @@ it('formats amounts', () => {
   expect(formatAmount({ amount: 1, unit: 'ea', grams: 182 })).toBe('1 (182 g)')
   expect(formatAmount({ amount: '1/2 cup', unit: 'ml', grams: 120 })).toBe('1/2 cup (120 g)')
 })
+
+it('has a name, area and order for every eating-out place', () => {
+  const places = Object.entries(standing.eating_out.places)
+  expect(places.length).toBeGreaterThan(0)
+  for (const [id, p] of places) {
+    expect(p, id).toMatchObject({ label: expect.any(String), area: expect.any(String), spec_md: expect.any(String) })
+  }
+})
