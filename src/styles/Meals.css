@@ -1,6 +1,7 @@
 /* This app's own pieces: meal cards, shopping rows, the day strip. Base styles
    (typography, tables, buttons) come from Page.css and Home.css. */
 
+.page-nav { display: flex; justify-content: space-between; }
 .back { min-height: 44px; margin: -0.75rem 0 0; -webkit-tap-highlight-color: transparent; color: #111; }
 
 .page h2 small { display: block; font-size: 0.8rem; font-weight: 400; color: #555; text-transform: none; letter-spacing: 0; }

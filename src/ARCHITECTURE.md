@@ -21,6 +21,8 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 | `#/swaps` | Swaps | `huel.yml`, `swaps.yml` |
 | `#/eating-out` | Eating Out | `standing.yml` |
 
+Meals and Shopping List link to each other from the top right corner.
+
 ### Meals
 
 - Opens on today, with all four meals shown at once.

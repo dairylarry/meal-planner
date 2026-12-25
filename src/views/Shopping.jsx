@@ -153,7 +153,7 @@ export default function Shopping() {
   const itemCount = (id) => classesOf(id).reduce((n, c) => n + c.items.length, 0)
 
   return (
-    <Page title="Shopping List">
+    <Page title="Shopping List" shortcut={{ label: 'Meals', to: '/meals' }}>
       <WeekLabel />
       <div className="toggle">
         <button aria-pressed={!fromToday} onClick={() => setFromToday(false)}>Full week</button>

@@ -53,7 +53,7 @@ export default function Meals() {
   const go = (to) => navigate(`/meals/${to}`, { replace: true })
 
   return (
-    <Page title="Meals">
+    <Page title="Meals" shortcut={{ label: 'Shopping List', to: '/shopping' }}>
       <WeekLabel />
       <nav className="day-strip" aria-label="Choose a day">
         {week.days.map((d) => {
