@@ -1,0 +1,25 @@
+# Huel topper table — STANDING reference. Huel is the standing swap-in / the
+# zero-effort floor. A meal's `alt` or an open-slot Huel option references a
+# topper here by id instead of inlining macros:
+#     alt: { source: huel, topper: fairlife, notes_md: "..." }
+#
+# (The ribeye swap is deliberately NOT modeled — request it ad-hoc at /gen-meals.)
+
+huel:
+  base:
+    name: "Huel Black"
+    spec_md: "2 scoops Huel Black + 1 cup frozen fruit, blended. ~2 min."
+    macros: { calories: 470, protein_g: 41 }
+
+  # Each topper's `total` is the FULL meal (base + topper), used as stated.
+  toppers:
+    fairlife:         { add: "1 cup Fairlife fat-free",                total: { calories: 550, protein_g: 54 } }
+    cottage:          { add: "200 g cottage cheese",                   total: { calories: 634, protein_g: 66 } }
+    orgain:           { add: "1 scoop Orgain",                         total: { calories: 620, protein_g: 62 } }
+    cottage-fairlife: { add: "200 g cottage cheese + 1 cup Fairlife",  total: { calories: 714, protein_g: 79 } }
+
+  rules_md: |
+    Offered on fresh-cooked dinners and the uncovered (open-slot) lunches only.
+    NEVER on a batch portion or a batch-cook night — it strands the batch. One
+    swap a day maximum; never paired with the overnight-oats breakfast (two
+    powders in one day).

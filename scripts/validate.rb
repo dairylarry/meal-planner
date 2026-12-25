@@ -1,0 +1,355 @@
+#!/usr/bin/env ruby
+# validate.rb — the correctness GATE for a leaf-only week file.
+# Derives every total the generator no longer writes (day totals, week average,
+# batch accounting, AND each leftover's macros), checks the target bands, and
+# verifies structure, references and the ingredient contract. Exit 1 on any
+# hard failure.
+#
+# Usage: ruby scripts/validate.rb data/weeks/<sunday>.yml
+#
+# Strictness follows week.status:
+#   live -> structural gaps (missing day or slot, unknown macro, batch feeds !=
+#           portions, carb servings off, missing alt) are FAILs.
+#   beta -> the same findings are NOTICES, so a partial sample still reads.
+# Always FAIL regardless of status: bad references, a non-Sunday week, a day
+# outside the week, two snacks, a batch eaten past its 3-day window, a
+# breakfast that isn't a standing breakfast, missing grams.
+#
+# Dairy (catalog items with dairy: true): the same dairy twice in a day and a
+# week more than 10% over targets.dairy_g.week follow status; a week over the
+# cap, or one meal over meal_max, is a notice.
+#
+# How macros compose for a meal:
+#   own macros  +  Σ add_ons (resolved from standing.recipes)  +  (day: supplements)
+# where "own macros" is:
+#   open_slot        -> the slot `target`
+#   batch_leftover   -> the batch per-portion = its cook meal's `macros`
+#   otherwise        -> the meal's own `macros`
+#
+# Spare batch rice: a meal with `carb_from: <batch id>` eats one of that batch's
+# carb servings (its own macros already include the rice). Carb servings used =
+# the batch's eaters + its carb_from meals, and must equal `carb_servings`.
+
+require 'yaml'
+require 'date'
+require_relative 'lib/catalog'
+
+ROOT = File.expand_path('..', __dir__)
+WEEK = ARGV[0] or abort 'usage: ruby scripts/validate.rb data/weeks/<sunday>.yml'
+
+load = ->(f) { YAML.safe_load(File.read(f), permitted_classes: [Date, Symbol], aliases: true) }
+
+fails = []   # hard failures -> exit 1
+notes = []   # soft flags -> reported, exit 0
+
+begin
+  targets  = load.(File.join(ROOT, 'data/targets.yml'))['targets']
+  standing = load.(File.join(ROOT, 'data/standing.yml'))['standing']
+  huel     = load.(File.join(ROOT, 'data/huel.yml'))['huel']
+  wk       = load.(WEEK)
+rescue => e
+  puts "PARSE FAIL: #{e.message}"
+  exit 1
+end
+
+LIVE    = wk.dig('week', 'status') == 'live'
+hard    = ->(msg) { (LIVE ? fails : notes) << msg }
+RECIPES = standing['recipes'] || {}
+OFFICE  = standing['office_backups'] || {}
+CAT     = Catalog.new(File.join(ROOT, 'data/grocery.yml'))
+DAIRY   = targets['dairy_g'] || {}
+SUPP    = (standing['supplements'] || {})['macros'] || {}
+HUEL    = (huel && huel['toppers']) || {}
+MK      = %w[calories protein_g fat_g carbs_g fiber_g]
+SLOTS   = %w[breakfast lunch snack dinner]
+KINDS   = %w[standard snack batch_cook batch_leftover open_slot]
+BREAKFASTS = RECIPES.select { |_, r| r['type'] == 'breakfast' }.keys
+topper_ok = ->(t) { t.nil? || t == 'none' || HUEL.key?(t) } # nil / 'none' = Huel base alone
+
+# add a macro hash into an accumulator; nil in a MEAL means "unknown" and poisons
+# that macro's completeness so a band check won't run on a half-known number.
+def add(acc, known, m, meal_source: true)
+  return unless m
+  MK.each do |k|
+    v = m[k]
+    if v.nil?
+      known[k] = false if meal_source
+    else
+      acc[k] = (acc[k] || 0) + v
+    end
+  end
+end
+
+days = wk['days'] || []
+
+# ---- week structure ---------------------------------------------------------
+wid   = wk.dig('week', 'id')
+start = (Date.parse(wid.to_s) rescue nil)
+dates = days.map { |d| d['date'] }
+if start.nil?
+  fails << "week.id #{wid.inspect} is not a date"
+else
+  fails << "week.id #{start} is a #{start.strftime('%A')}, not a Sunday" unless start.sunday?
+  expected = (0..6).map { |i| start + i }
+  (expected - dates).each { |d| hard.("#{d}: day missing (a week is Sunday–Saturday, all 7 days)") }
+  (dates - expected).each { |d| fails << "#{d}: outside the week #{start}–#{start + 6}" }
+end
+dups = dates.tally.select { |_, n| n > 1 }.keys
+fails << "duplicate day(s): #{dups.join(', ')}" unless dups.empty?
+notes << 'days are not in date order' unless dates.all? { |d| d.is_a?(Date) } && dates == dates.sort
+
+# ---- pass 1: collect batch declarations + their per-portion macros ----------
+batch_decl = {}       # id -> {cook_date, portions, carb_servings, dish}
+batch_portion = {}    # id -> per-portion macro hash (the cook meal's macros)
+batch_ings = {}       # id -> one portion's ingredients (for leftovers' dairy)
+days.each do |day|
+  (day['meals'] || []).each do |m|
+    next unless (b = m['batch'])
+    fails << "batch #{b['id']} declared twice" if batch_decl.key?(b['id'])
+    batch_decl[b['id']] = { cook_date: day['date'], portions: b['portions'],
+                            carb_servings: b['carb_servings'],
+                            dish: (m['dishes']&.first || {})['id'] }
+    batch_portion[b['id']] = m['macros']
+    batch_ings[b['id']] = (m['dishes'] || []).flat_map { |d| d['ingredients'] || [] }
+  end
+end
+
+# a meal's own (pre-add-on) macros
+own_macros = lambda do |m|
+  return m['target']                   if m['kind'] == 'open_slot'
+  return m['macros']                   if m['macros']
+  return batch_portion[m['batch_ref']] if m['batch_ref']
+  nil
+end
+
+# ---- pass 2: integrity + derived day totals + band checks -------------------
+puts "WEEK #{wid}  (status: #{wk.dig('week', 'status')}#{LIVE ? '' : ' — structural gaps reported as notices'})"
+puts "target: #{targets['calories']} kcal · protein #{targets.dig('protein_g', 'min')}–#{targets.dig('protein_g', 'max')} · fat floor #{targets.dig('fat_g', 'floor')} · fiber #{targets.dig('fiber_g', 'min')}–#{targets.dig('fiber_g', 'max')}"
+puts
+
+batch_eats  = Hash.new { |h, k| h[k] = [] }
+batch_carbs = Hash.new { |h, k| h[k] = [] }
+day_totals  = []
+dairy_days  = {}   # date -> grams
+
+# dairy grams in one meal, by catalog id (leftovers follow their batch's portion)
+meal_dairy = lambda do |m|
+  ings = m['batch_ref'] ? (batch_ings[m['batch_ref']] || []) :
+         (m['dishes'] || []).flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])
+  ings.each_with_object(Hash.new(0)) do |ing, acc|
+    CAT.resolve(ing['item'], track: false).each { |id| acc[id] += ing['grams'].to_f if (CAT[id] || {})['dairy'] }
+  end
+end
+
+days.each do |day|
+  date = day['date']; meals = day['meals'] || []
+  slots = meals.map { |m| m['slot'] }
+
+  (slots - SLOTS).uniq.each { |s| fails << "#{date}: unknown slot '#{s}'" }
+  missing = SLOTS - slots
+  hard.("#{date}: missing slot(s) #{missing.join(', ')}") unless missing.empty?
+  slots.tally.each { |s, n| fails << "#{date}: #{n} #{s} meals (one of each a day)" if n > 1 && SLOTS.include?(s) }
+  # dairy: never the same one twice in a day; no meal over meal_max
+  seen = Hash.new { |h, k| h[k] = [] }
+  day_dairy = 0
+  meals.each do |m|
+    next if m['kind'] == 'open_slot'
+    md = meal_dairy.(m)
+    md.each_key { |id| seen[id] << m['slot'] }
+    day_dairy += md.values.sum
+    if DAIRY['meal_max'] && md.values.sum > DAIRY['meal_max']
+      notes << "#{date} #{m['slot']}: #{md.values.sum.round} g dairy in one meal (over #{DAIRY['meal_max']}); fix the main instead"
+    end
+  end
+  seen.each { |id, s| hard.("#{date}: #{CAT[id]['name']} at #{s.join(' and ')}; never the same dairy twice in a day") if s.size > 1 }
+  dairy_days[date] = day_dairy
+
+  ordered = slots.select { |s| SLOTS.include?(s) }
+  notes << "#{date}: slots out of order (#{ordered.join(' → ')}); write breakfast, lunch, snack, dinner" unless ordered == ordered.sort_by { |s| SLOTS.index(s) }
+
+  meals.each do |m|
+    where = "#{date} #{m['slot']}"
+    fails << "#{where}: unknown kind '#{m['kind']}'" unless KINDS.include?(m['kind'])
+
+    batch_eats[m['batch']['id']] << { 'date' => date, 'slot' => m['slot'] } if m['batch']
+    batch_eats[m['batch_ref']]   << { 'date' => date, 'slot' => m['slot'] } if m['batch_ref']
+    if (cf = m['carb_from'])
+      fails << "#{where}: carb_from on a batch meal (its rice is already counted)" if m['batch'] || m['batch_ref']
+      batch_carbs[cf] << { 'date' => date, 'slot' => m['slot'] }
+    end
+
+    (m['add_ons'] || []).each do |a|
+      fails << "#{where}: add_on '#{a}' not in standing.recipes" unless RECIPES.key?(a)
+    end
+
+    if (alt = m['alt']).is_a?(Hash) && alt['source'] == 'huel'
+      fails << "#{where}: alt huel topper '#{alt['topper']}' not in huel.yml" unless topper_ok.(alt['topper'])
+    end
+    (m['options'] || []).each do |opt|
+      fails << "#{where}: option ref '#{opt['ref']}' not in standing.office_backups" if opt['ref'] && !OFFICE.key?(opt['ref'])
+      next unless opt['source'] == 'huel'
+      fails << "#{where}: option '#{opt['id']}' huel topper '#{opt['topper']}' not in huel.yml" unless topper_ok.(opt['topper'])
+    end
+
+    if (fr = m['from'])
+      hit = days.any? { |d| d['date'] == fr['date'] && (d['meals'] || []).any? { |x| x['slot'] == fr['slot'] } }
+      fails << "#{where}: from #{fr.inspect} has no matching meal" unless hit
+    end
+
+    if m['batch_ref'] && batch_portion[m['batch_ref']].nil?
+      fails << "#{where}: batch_ref #{m['batch_ref']} has no declared cook meal / per-portion macros"
+    end
+
+    # macros: non-batch, non-open meals and batch cooks must carry their own
+    if %w[standard snack batch_cook].include?(m['kind']) && m['macros'].nil?
+      fails << "#{where}: kind #{m['kind']} has no macros"
+    end
+
+    # breakfasts come only from the standing breakfasts
+    if m['slot'] == 'breakfast'
+      (m['dishes'] || []).each do |d|
+        fails << "#{where}: breakfast dish '#{d['id']}' is not a standing breakfast (#{BREAKFASTS.join(', ')})" unless BREAKFASTS.include?(d['id'])
+      end
+    end
+
+    # swaps: open slots need a target + a Huel floor; fresh lunch/dinner needs an alt;
+    # a batch cook with no alt must say why
+    case m['kind']
+    when 'open_slot'
+      fails << "#{where}: open_slot has no target" if m['target'].nil?
+      hard.("#{where}: open_slot has no Huel option (it is the mandatory floor)") unless (m['options'] || []).any? { |o| o['source'] == 'huel' }
+    when 'standard'
+      hard.("#{where}: fresh-cooked #{m['slot']} has no alt (Huel swap)") if %w[lunch dinner].include?(m['slot']) && !m.key?('alt')
+    when 'batch_cook'
+      hard.("#{where}: batch cook with alt: null needs no_alt_md") if m['alt'].nil? && m['no_alt_md'].to_s.strip.empty?
+    end
+
+    dishes = m['dishes'] || []
+    ings = dishes.flat_map { |d| (d['ingredients'] || []) + ((d['cook'] || {})['cook_ingredients'] || []) } + (m['ingredients'] || [])
+    ings.each do |ing|
+      if %w[protein carb fat].include?(ing['role']) && ing['grams'].nil?
+        fails << "#{where}: '#{ing['item']}' (role #{ing['role']}) has no grams"
+      end
+    end
+  end
+
+  next unless missing.empty?
+
+  acc = {}; known = Hash.new(true)
+  meals.each do |m|
+    add(acc, known, own_macros.(m), meal_source: true)
+    (m['add_ons'] || []).each { |a| add(acc, known, (RECIPES[a] || {})['macros'], meal_source: false) }
+  end
+  add(acc, known, SUPP, meal_source: false)
+
+  unknown = MK.reject { |k| known[k] }
+  hard.("#{date}: incomplete macros (#{unknown.join(', ')} unknown); every meal carries all five") unless unknown.empty?
+
+  line = []
+  cal = acc['calories']
+  if known['calories']
+    off = ((cal - targets['calories']).to_f / targets['calories'] * 100).round(1)
+    if off.abs > 10 then fails << "#{date}: calories #{cal} is #{off}% off target (>±10%)"
+    elsif off.abs > 2.5 then notes << "#{date}: calories #{cal} is #{off}% off target" end
+    line << "cal #{cal} (#{'%+.1f' % off}%)"
+  else
+    line << "cal #{cal}+? (incomplete)"
+  end
+
+  if known['protein_g']
+    p = acc['protein_g']; pmin = targets.dig('protein_g', 'min'); pmax = targets.dig('protein_g', 'max')
+    fails << "#{date}: protein #{p} under floor #{pmin}" if p < pmin
+    notes << "#{date}: protein #{p} over #{pmax}" if p > pmax
+    line << "P #{p}"
+  else
+    line << "P #{acc['protein_g']}+?"
+  end
+
+  if known['fat_g']
+    line << "F #{acc['fat_g']}"
+    fails << "#{date}: fat #{acc['fat_g']} under floor #{targets.dig('fat_g', 'floor')}" if acc['fat_g'] < targets.dig('fat_g', 'floor')
+  else
+    line << "F #{acc['fat_g'] || 0}+?"
+  end
+
+  [['carbs_g', 'C'], ['fiber_g', 'fib']].each do |k, lbl|
+    line << (known[k] ? "#{lbl} #{acc[k]}" : "#{lbl} #{acc[k] || 0}+?")
+  end
+  if known['fiber_g']
+    fmin = targets.dig('fiber_g', 'min'); fmax = targets.dig('fiber_g', 'max')
+    notes << "#{date}: fiber #{acc['fiber_g']} outside #{fmin}–#{fmax}" if acc['fiber_g'] < fmin || acc['fiber_g'] > fmax
+  end
+
+  day_totals << { acc: acc, known: known }
+  puts "#{date}  #{line.join('  ·  ')}"
+end
+
+# ---- week average (full days only) ------------------------------------------
+unless day_totals.empty?
+  n = day_totals.size
+  avg = MK.map do |k|
+    vals = day_totals.map { |t| t[:acc][k] || 0 }
+    complete = day_totals.all? { |t| t[:known][k] }
+    [k, (vals.sum.to_f / n).round(1), complete]
+  end.to_h { |k, v, c| [k, [v, c]] }
+  fmt = ->(k, lbl) { v, c = avg[k]; "#{lbl} #{v}#{c ? '' : '+?'}" }
+  puts
+  puts "WEEK AVG (#{n} full day#{n == 1 ? '' : 's'}): #{fmt.('calories', 'cal')}  ·  #{fmt.('protein_g', 'P')}  ·  #{fmt.('fat_g', 'F')}  ·  #{fmt.('carbs_g', 'C')}  ·  #{fmt.('fiber_g', 'fib')}"
+  cal_avg, cal_ok = avg['calories']
+  if cal_ok
+    off = ((cal_avg - targets['calories']) / targets['calories'] * 100).round(1)
+    notes << "week average #{cal_avg} kcal is #{off}% under target: the deficit is steeper than intended" if off < -2.5
+  end
+end
+
+# ---- dairy (week) ---------------------------------------------------------------
+unless dairy_days.empty?
+  wk_dairy = dairy_days.values.sum
+  cap = DAIRY['week']
+  puts "DAIRY: #{wk_dairy.round} g over #{dairy_days.size} day(s)#{cap ? " (cap ~#{cap})" : ''}  ·  " +
+       dairy_days.map { |d, g| "#{d.strftime('%a')} #{g.round}" }.join('  ')
+  if cap && wk_dairy > cap * 1.1
+    hard.("week dairy #{wk_dairy.round} g is more than 10% over the ~#{cap} g cap")
+  elsif cap && wk_dairy > cap
+    notes << "week dairy #{wk_dairy.round} g is over the ~#{cap} g cap"
+  end
+end
+
+# ---- batches ----------------------------------------------------------------
+puts
+puts 'BATCHES (derived):'
+batch_decl.each do |id, b|
+  eats  = batch_eats[id].sort_by { |e| e['date'].to_s }
+  carbs = batch_carbs[id].sort_by { |e| e['date'].to_s }
+  all   = eats + carbs
+  last  = all.map { |e| e['date'] }.max
+  span  = last && b[:cook_date] ? (last - b[:cook_date]).to_i : nil
+
+  hard.("batch #{id}: #{b[:portions]} portions is outside 3–4") unless (3..4).cover?(b[:portions].to_i)
+  hard.("batch #{id}: feeds #{eats.size} meal(s) but declares #{b[:portions]} portions") if eats.size != b[:portions]
+  if b[:carb_servings]
+    used = eats.size + carbs.size
+    hard.("batch #{id}: #{used} carb serving(s) used of #{b[:carb_servings]} cooked") if used != b[:carb_servings]
+  end
+  if span && span > 3
+    fails << "batch #{id}: last eaten day #{span} after the cook (#{last}); past the 3-day window"
+  elsif span == 3
+    notes << "batch #{id}: last portion lands on day 3 (#{last}), zero slack; name it as the thing to eat first"
+  end
+
+  used_c = b[:carb_servings] ? "  ·  carb servings #{eats.size + carbs.size}/#{b[:carb_servings]}" : ''
+  feeds  = (eats.map { |e| "#{e['date']} #{e['slot']}" } + carbs.map { |e| "#{e['date']} #{e['slot']} (rice)" }).join(', ')
+  puts "  batch #{id} (#{b[:dish]}): cook #{b[:cook_date]}, feeds #{eats.size}/#{b[:portions]}#{used_c}, day span #{span} -> #{feeds}"
+end
+undeclared = (batch_eats.keys + batch_carbs.keys).uniq - batch_decl.keys
+fails << "batch_ref/carb_from #{undeclared.inspect} used but never declared on a cook meal" unless undeclared.empty?
+
+puts
+unless notes.empty?
+  puts "NOTICES (#{notes.size}):"; notes.each { |x| puts "  - #{x}" }; puts
+end
+if fails.empty?
+  puts 'GATE: PASS'; exit 0
+else
+  puts "GATE: FAIL (#{fails.size})"; fails.each { |f| puts "  - #{f}" }; exit 1
+end

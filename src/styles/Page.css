@@ -1,0 +1,131 @@
+/* Reading page: typography, lists, tables. Copied from workout-tracker Plan.css
+   (.plan renamed .page) — suits a day view, a recipe, a shopping list. */
+
+.page {
+  padding: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.page h1 {
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+
+.page h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.page h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.page h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.page p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.page p em {
+  font-size: 0.8rem;
+  color: #555;
+  font-style: italic;
+}
+
+.page ul,
+.page ol {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0.75rem;
+}
+
+.page li {
+  position: relative;
+  padding-left: 1.3rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+
+.page ul > li::before {
+  content: "•";
+  position: absolute;
+  left: 0.3rem;
+  top: 0;
+}
+
+.page ol {
+  counter-reset: page-ol;
+}
+
+.page ol > li {
+  counter-increment: page-ol;
+}
+
+.page ol > li::before {
+  content: counter(page-ol) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.page hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 1.5rem 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 0.75rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 340px;
+}
+
+th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+}
+
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}

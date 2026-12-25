@@ -1,0 +1,188 @@
+# Standing items — stable across weeks, referenced by the week files.
+# The yml files are the SOURCE OF TRUTH (docs/*.md become the prose views,
+# regenerated from here once the generator is wired up). The per-week schedule
+# (which meal carries soup, each day's snack/breakfast) lives in the week file,
+# via each meal's `add_ons` list, `snack`, and breakfast dish ids.
+#
+# Recipe macros are kept as STATED in their source and are NOT recomputed from
+# the ingredients (per CLAUDE.md). docs/breakfasts.md states no macros, so each
+# breakfast and snack block carries a `source` saying where its figure came
+# from: a verified past plan (docs/archive/meals-2027-01-03.md), the tables in
+# prompts/weekly-meal-plan.md, or a component sum from lab values.
+# Count/scoop/can -> gram weights are approximate reference values.
+
+standing:
+
+  # Typed recipe library, keyed by recipe_id. `type` (soup | breakfast | ...)
+  # classifies each; a meal or add_on references it by id.
+  recipes:
+
+    miso-soup:
+      type: soup
+      name: "Miso soup"
+      default_days: [sun, mon, tue, wed, fri, sat]   # typical; the week file's add_ons is authoritative
+      macros: { calories: 386, protein_g: 43, fat_g: 21, carbs_g: 15, fiber_g: 3 }   # source of truth (was docs/recipes.md)
+      ingredients:
+        - { item: "firm tofu", amount: 8, unit: oz, grams: 227, role: protein, prep: "cubed — half a 16 oz block" }
+        - { item: "mushrooms", amount: 50, unit: g, grams: 50, role: veg, prep: "shiitake or oyster, sliced" }
+        - { item: "miso", amount: 1, unit: tbsp, grams: 17, role: sauce }
+        - { item: "wakame", amount: 5, unit: g, grams: 5, role: veg, prep: "dried, rehydrated" }
+        - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic, prep: sliced }
+      notes_md: |
+        Bring water to a bare simmer. Mushrooms in first for 2 min, then tofu and
+        wakame 2 more. Kill the heat, whisk the miso into a ladle of broth, stir
+        it back in. Scallion on top. **Don't boil after the miso goes in** — it
+        flattens the flavour and kills the live cultures.
+      variations:
+        - { name: "Seaweed egg drop", change_md: "Drop the miso; 1 egg beaten in a stream + 1 tsp cornstarch slurry", macros: { calories: 474, protein_g: 49 } }
+        - { name: "Medium-firm tofu", change_md: "Instead of firm", approx: true, macros: { calories: 309, protein_g: 31, fat_g: 14 } }
+        - { name: "Add edamame", change_md: "100 g frozen shelled, in with the mushrooms", delta: true, macros: { calories: 120, protein_g: 11, fiber_g: 5 } }
+        - { name: "Add spinach", change_md: "A handful at the end (per 100 g)", delta: true, macros: { calories: 23, fiber_g: 2.2 } }
+
+    savory-oatmeal:
+      type: breakfast
+      name: "Savory oatmeal porridge"
+      macros: { calories: 294, protein_g: 20, fat_g: 6, carbs_g: 37, fiber_g: 7.4 }   # base, no dairy side
+      ingredients:
+        - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
+        - { item: "liquid egg whites", amount: "6–8 tbsp", grams: 105, role: protein }
+        - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
+        - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
+      notes_md: |
+        Cook the oats in water, peas in with them. Nearly done, stir the egg
+        whites in OFF the heat and keep stirring so they thicken into the porridge
+        rather than scrambling. Bamboo shoots on top.
+      pairings:
+        note_md: |
+          Only 20 g protein alone — always pair with a dairy side, whichever dairy
+          you don't want at the snack. Never the same dairy twice in a day.
+        options:
+          - { side: "150 g skyr", total: { calories: 394, protein_g: 37, fat_g: 6, carbs_g: 43, fiber_g: 7.4 } }
+          - { side: "200 g Good Culture cottage cheese", total: { calories: 458, protein_g: 45, fat_g: 11, carbs_g: 44, fiber_g: 7.4 } }
+          - { side: "170 g Fage 1%", total: { calories: 413, protein_g: 38, fat_g: 9 } }
+      variations:
+        - { name: "No peas", change_md: "—", macros: { calories: 240, protein_g: 16.5, fiber_g: 4 } }
+        - { name: "1/4 cup peas (35 g)", change_md: "Fewer peas", macros: { calories: 268, protein_g: 18, fiber_g: 5.8 } }
+        - { name: "1 cup peas (134 g)", change_md: "A lot of peas", macros: { calories: 349, protein_g: 24, fiber_g: 11 } }
+        - { name: "Leaner", change_md: "Drop the bamboo shoots", delta: true, macros: { calories: -35, fat_g: -3.5 } }
+
+    # --- Breakfasts from docs/breakfasts.md (ingredients only; no macros stated
+    #     in the source — the week plan carries each instance's figure). ---
+
+    skyr-honey:
+      type: breakfast
+      name: "Yogurt / skyr"
+      macros: { calories: 121, protein_g: 17, fat_g: 0, carbs_g: 12, fiber_g: 0 }
+      source: "verified plan 2027-01-03 (121 · 17 · 0); 150 g skyr 100 kcal per the prompt's snack table + 7 g honey (USDA) 21 kcal / 6 g carbs"
+      ingredients:
+        - { item: "yogurt or skyr", amount: 1, unit: container, grams: 150, role: protein }
+        - { item: "honey", amount: 1, unit: tsp, grams: 7, role: other, optional: true }
+
+    sunny-side-eggs:
+      type: breakfast
+      name: "Sunny-side up eggs"
+      macros: { calories: 360, protein_g: 16, fat_g: 16, carbs_g: 34, fiber_g: 8 }
+      source: "verified plan 2027-01-03 (360 · 16 · 16); carbs and fiber from 1 slice Mestemacher (8 g fiber = 24% of its carbs, per the prompt)"
+      ingredients:
+        - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein, note: "1–2 eggs" }
+        - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat, note: "for cooking" }
+        - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
+      notes_md: "Always have the eggs with a bit of bread."
+
+    sardines-on-rye:
+      type: breakfast
+      name: "Bread with sardines"
+      macros: { calories: 390, protein_g: 23, fat_g: 17, carbs_g: 36, fiber_g: 9 }
+      source: "verified plan 2027-01-03 (390 · 23 · 17), as made by default: the egg is written in per the prompt"
+      ingredients:
+        - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
+        - { item: "MW Polar Smoked Brisling in Spring Water", amount: 1, unit: can, size: "3.52 oz", grams: 100, role: protein }
+        - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein, note: "default per the prompt; docs/breakfasts.md lists bread + sardines only" }
+        - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat, note: "to fry the egg" }
+        - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
+        - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
+      variations:
+        - { name: "No egg", change_md: "Bread and one can only", macros: { calories: 280, protein_g: 17 } }
+
+    overnight-oats:
+      type: breakfast
+      name: "Overnight oats"
+      macros: { calories: 548, protein_g: 55, fat_g: 14, carbs_g: 67, fiber_g: 16 }
+      source: "component sum: oats 30 g (USDA) 114, Fairlife 1/2 cup 40, Orgain 2 scoops 300, chia 12 g (USDA) 58, raspberries 70 g (USDA) 36. Without chia it is 490 · 53 · 10, the verified 2027-01-03 figure"
+      variations:
+        - { name: "No chia", change_md: "As in past plans", macros: { calories: 490, protein_g: 53, fat_g: 10 } }
+      ingredients:
+        - { item: "old-fashioned oats", amount: "1/3 cup", grams: 30, role: carb }
+        - { item: "Fairlife fat-free milk", amount: "1/2 cup", unit: ml, grams: 120, role: protein }
+        - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
+        - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
+        - { item: "raspberries or strawberries", amount: "1/2 cup", grams: 70, role: other, optional: true }
+
+    huel-smoothie:
+      type: breakfast
+      name: "Huel fruit smoothie"
+      macros: { calories: 470, protein_g: 41, fat_g: 17.5, carbs_g: 44, fiber_g: 14.5 }
+      source: "data/huel.yml base (470 · 41); Huel Black 2 scoops 17 g fat / 28 g carbs / 11 g fiber per the prompt, + 1 cup frozen fruit ~16 g carbs / 3.5 g fiber"
+      ingredients:
+        - { item: "Huel Black powder", amount: 2, unit: scoop, grams: 90, role: protein }
+        - { item: "water", role: other, note: "to blend" }
+        - { item: "frozen fruit", amount: "1 cup", grams: 140, role: other }
+
+  # Snack: the rotation RULE plus its building blocks. Kept under its own parent.
+  snack:
+    rule_md: |
+      Protein plus produce, eaten between lunch and dinner. Rotates across
+      cottage cheese, skyr, tuna and fruit. Dairy averages ~185 g/day. Never the
+      same dairy twice in a day.
+    # Protein building blocks, macros from the prompt's snack tables. Week snacks
+    # list their own ingredients (portions vary); these are the reference.
+    # Produce (apple, orange, baby carrots) is added per day in the week file.
+    recipes:
+      cottage-cheese:
+        type: snack
+        name: "Good Culture cottage cheese 2%"
+        serving: { amount: 200, unit: g, grams: 200, role: protein }
+        macros: { calories: 164, protein_g: 25, fat_g: 5, carbs_g: 7, fiber_g: 0 }
+        source: "prompt snack table (200 g + apple = 259 · 25.5 · 5 · 32 · 4.5, less the apple)"
+      skyr:
+        type: snack
+        name: "Skyr 1%"
+        serving: { amount: 150, unit: g, grams: 150, role: protein }
+        macros: { calories: 100, protein_g: 17, fat_g: 0, carbs_g: 6, fiber_g: 0 }
+        source: "prompt snack table (150 g + apple = 195 · 17.5 · 0 · 31 · 4.5, less the apple)"
+      tuna-pouch:
+        type: snack
+        name: "StarKist chunk light tuna pouch"
+        serving: { amount: 1, unit: pouch, grams: 74, role: protein, note: "2.6 oz" }
+        macros: { calories: 70, protein_g: 17, fat_g: 0.5, carbs_g: 0, fiber_g: 0 }
+        source: "prompt snack table (StarKist label)"
+
+  # Eyeball guide for catered / office food. Standing: the app shows it on any
+  # office-fillable open slot, so week files never repeat it.
+  eyeball_guide:
+    note_md: "Office meals log 20–30% higher than they look: catered food carries oil you can't see. Log generously."
+    rows:
+      - { item: "Chicken breast, palm-sized",    estimate: "~6 oz · 280 kcal · 52 g protein" }
+      - { item: "Rice, 1 cup cooked",            estimate: "~200 kcal · 45 g carbs" }
+      - { item: "Sweet potato, fist-sized",      estimate: "~180 kcal · 42 g carbs" }
+      - { item: "Dressed salad, 2 cups",         estimate: "~150 kcal, mostly oil" }
+      - { item: "Add for invisible cooking oil", estimate: "+20–30%" }
+
+  # Standing office-day orders. An open-slot option references one by id
+  # (`- { ref: chipotle }`) instead of restating it each week.
+  office_backups:
+    chipotle:
+      label: "Chipotle"
+      macros: { calories: 750, protein_g: 77, fat_g: 22, carbs_g: 69, fiber_g: 11 }
+      spec_md: "Burrito bowl · **double chicken** · brown rice · black beans · fajita veggies · fresh tomato salsa · romaine. **No cheese, sour cream, guac or queso.**"
+      notes_md: "Skip the soup today: the bowl is the whole lunch."
+    sweetgreen:
+      label: "Sweetgreen"
+      tags: [approx]
+      macros: { calories: 670, protein_g: 61, fat_g: 18, carbs_g: null, fiber_g: 12 }
+      spec_md: "Warm bowl · **double roasted chicken** (not blackened) · wild rice · roasted sweet potato · chickpeas · cucumber, carrot, shredded cabbage · **lemon squeeze, no dressing.**"
+      notes_md: "Skip the soup today. Say roasted, not blackened. The dressing is up to 210 kcal of oil."
+
+  supplements:
+    macros: { calories: 20, protein_g: 0, fat_g: 2 }
+    note_md: "2 softgels Nordic Naturals ProOmega 2000 + daily creatine. Folded into every day's derived total."

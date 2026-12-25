@@ -23,14 +23,16 @@ Currently in **Cut 1: Jan 4 – Mar 28, 2027.** Targets live in [../workout-trac
 |---|---|
 | [prompts/weekly-meal-plan.md](prompts/weekly-meal-plan.md) | **The authority on meal planning.** Every rule, target and output requirement. Read it before touching a plan. If anything contradicts it, it wins. |
 | [prompts/meal-decision-agent.md](prompts/meal-decision-agent.md) | Standalone prompt for the Claude UI. Answers in-the-moment questions; does not generate plans. |
-| [.claude/agents/meal-planner.md](.claude/agents/meal-planner.md) | Subagent that builds a week and writes both output files. |
-| [.claude/commands/gen-meals.md](.claude/commands/gen-meals.md) | The `/gen-meals` command. Picks the week, asks what he's cooking, then triggers the subagent. |
-| [docs/grocery-list.md](docs/grocery-list.md) | Master ingredient list with store-specific products. |
-| [docs/breakfasts.md](docs/breakfasts.md) | The only approved breakfasts. |
-| [docs/recipes.md](docs/recipes.md) | Standing recipes. |
+| [.claude/agents/meal-planner.md](.claude/agents/meal-planner.md) | Subagent that writes one week file to `data/weeks/` and loops on the scripts until both pass. |
+| [.claude/commands/gen-meals.md](.claude/commands/gen-meals.md) | The `/gen-meals` command. Picks the week, asks what he's cooking, triggers the subagent, then reruns the scripts itself. |
+| [data/](data/) | The structured data: `weeks/<sunday>.yml` (one leaf-only file per week), `targets.yml`, `standing.yml` (soups, breakfasts, supplements), `huel.yml`, `grocery.yml` (the catalog). The shopping list is derived, never stored. |
+| [scripts/](scripts/) | `validate.rb` (the gate: derives totals, checks targets and structure) and `shopping.rb` (derives the shopping list). |
+| [docs/grocery-list.md](docs/grocery-list.md) | Human master ingredient list. `data/grocery.yml` mirrors it, synced by hand. |
+| [docs/breakfasts.md](docs/breakfasts.md) | The approved breakfasts, human copy. `data/standing.yml` holds them as the ids the plan uses. |
+| [docs/recipes.md](docs/recipes.md) | Standing recipes, human copy of `data/standing.yml`. |
 | [../workout-tracker/markdown/](../workout-tracker/markdown/) | Training blocks, in the separate workout-tracker repo. winter-2027 supersedes fall-2026. |
-| [data/](data/) | Generated plans and shopping lists. Meals and lists ship as a pair. |
-| [templates/](templates/) | Output structures. |
+| [templates/](templates/) | The week-file template. |
+| [src/](src/) | The static web app (Vite + React), deployed to GitHub Pages by `.github/workflows/deploy.yml`. UI rules in [STYLE.md](STYLE.md). |
 
 ## Hard rules
 
@@ -38,11 +40,11 @@ These are the ones that have actually been broken before. The full set is in the
 
 **Macros come from lab-analyzed sources** — USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB, CFCD — because that's what he logs against in Cronometer. Not label data (CRDB, UPC, Nutritionix). Compute from **raw** weights.
 
-**`docs/recipes.md` macros are the source of truth.** Use the stated numbers. Do not recompute them from the ingredient list and do not "correct" them.
+**Standing recipe macros in `data/standing.yml` are the source of truth** (`docs/recipes.md` is the human copy; if the two disagree, flag it). Use the stated numbers. Do not recompute them from the ingredient list and do not "correct" them.
 
-**Every breakfast comes from `docs/breakfasts.md`.** Don't invent one, and don't scale one up to close a protein gap.
+**Every breakfast is a standing breakfast in `data/standing.yml`** (from `docs/breakfasts.md`). Don't invent one, and don't scale one up to close a protein gap. The gate fails any other breakfast id.
 
-**Re-verify every total after every edit, not just the first draft.** Changing one meal changes its day total and that day's row in the week summary. Stale totals have slipped through repeatedly.
+**Never write a total; run the gate after every edit, not just the first draft.** Week files are leaf-only. `scripts/validate.rb` derives day totals and the week average; `scripts/shopping.rb` derives the shopping list. Stale totals slipped through repeatedly when they were written by hand. The gate doesn't check a meal's macros against its own ingredients, so re-read any meal you change.
 
 **Every action in a Notes block must have its ingredient listed and counted.** "Fry the egg" with no oil in Ingredients means the macros are wrong.
 
