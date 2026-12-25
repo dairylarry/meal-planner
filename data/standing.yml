@@ -266,13 +266,13 @@ standing:
         spec_md: "**Chicken shawarma** bowl · salad base · half rice · hummus or baba ghanoush · pickles · **garlic sauce on the side, sparingly.**"
         notes_md: "The garlic sauce is the big variable."
       whole-foods-bar:
-        label: "Whole Foods hot bar"
+        label: "Whole Foods hot or salad bar"
         area: office
         tags: [estimate]
-        source: estimate   # ~7 oz cooked chicken breast (USDA) 330 / 62 / 7, 1 cup cooked brown rice 215 / 5 / 2 / 45, 1.5 cups roasted veg with oil ~150 / 5 / 8 / 15, greens, +1 tsp oil on the chicken. White fish alt: ~255 g cooked cod (USDA ~105 kcal / 23 g per 100 g) = ~270 / 59 / 2
-        macros: { calories: 740, protein_g: 73, fat_g: 21, carbs_g: 62, fiber_g: 10 }
-        spec_md: "Hot bar, by weight · **about 7 oz rosemary grilled chicken breast**, or **about 9 oz plain baked white fish** (cod, haddock) if that is what is out · 1 cup brown rice · 1–2 cups roasted vegetables · salad-bar greens and cucumber · **lemon or vinegar to dress.**"
-        notes_md: "Whole Foods publishes no hot-bar nutrition, so this is built from USDA. Database entries for its rosemary grilled chicken (~130 kcal per 3 oz) agree. Fish is not always out; the bigger portion matches the chicken protein for ~60 kcal less."
+        source: estimate   # a target, built from USDA: ~7 oz cooked chicken breast + 1 tsp oil ~370 / 62 / 11.5; 1 cup cooked brown rice 215 / 5 / 2 / 45; 1.5 cups roasted veg ~150 / 5 / 8 / 15. Fish: ~255 g cooked cod ~270 / 59 / 2. Rounded
+        macros: { calories: 750, protein_g: 70, fat_g: 20, carbs_g: 65, fiber_g: 10 }
+        spec_md: "By weight, whatever's out · **Protein:** about 7 oz plain grilled or roasted chicken, or about 9 oz white fish · **Carb:** 1 cup brown rice, quinoa or roasted sweet potato · **Veg:** 1–2 cups, roasted or from the salad bar · lemon or vinegar to dress."
+        notes_md: "A target to aim for, not a set dish. Whole Foods publishes no hot-bar nutrition, so this is built from USDA."
       poke:
         label: "Poke bowl"
         area: anywhere
