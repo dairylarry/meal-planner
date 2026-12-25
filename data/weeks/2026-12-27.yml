@@ -15,8 +15,6 @@ days:
   # ---------------------------------------------------------------- SUN 12/27 ----
   - date: 2026-12-27
     lifting: false
-    workout: null
-    activity: "rest or yoga"
     office: false
     holiday: null
     meals:
@@ -35,7 +33,12 @@ days:
               - { item: "liquid egg whites", amount: 7, unit: tbsp, grams: 105, role: protein }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: fat }
               - { item: "skyr", amount: 150, unit: g, grams: 150, role: protein }
-            notes_md: "40 g oats and 67 g frozen peas into 1 cup water, simmer 4 min. Off the heat, 105 g egg whites in, keep stirring 1 min so they thicken into the porridge rather than scramble. 1 tbsp bamboo shoots on top. 150 g skyr on the side. **6 min.**"
+            time: "6 min"
+            steps:
+              - "40 g oats and 67 g frozen peas into 1 cup water, simmer 4 min."
+              - "Off the heat, 105 g egg whites in; keep stirring 1 min so they thicken into the porridge rather than scramble."
+              - "1 tbsp bamboo shoots on top."
+              - "150 g skyr on the side."
 
       - slot: lunch
         kind: standard
@@ -54,7 +57,14 @@ days:
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
               - { item: "frozen kabocha squash", amount: 200, unit: g, grams: 200, role: carb }
-            notes_md: "Quick-thaw the 227 g salmon sealed in cold water, 30 min (runs itself). Pat bone dry. Pan medium-high, 1 tsp oil, salmon skin-side down 4 min, flip, 3 min, out. Another 1 tsp oil, 200 g zucchini in half-moons, 1 bell pepper sliced, 2 cloves garlic sliced, 5 min, keep it moving. Squeeze 1/2 lemon over the lot. 200 g frozen kabocha from the bag, covered, microwave 4 min. Western plate, no soup; the soup goes with tonight's batch. **15 min active.**"
+            time: "15 min active"
+            steps:
+              - "Thaw the 227 g salmon sealed in cold water, about 10 min; pat bone dry."
+              - "Pan medium-high, 1 tsp oil, salmon skin-side down 4 min, flip, 3 min, out."
+              - "Another 1 tsp oil: 200 g zucchini in half-moons, 1 bell pepper sliced, 2 cloves garlic sliced, 5 min, keep it moving."
+              - "Squeeze 1/2 lemon over the lot."
+              - "200 g frozen kabocha from the bag, covered, microwave 4 min."
+            notes_md: "Western plate, no soup; the soup goes with tonight's batch."
 
       - slot: snack
         kind: snack
@@ -103,15 +113,25 @@ days:
               - { item: "cornstarch", amount: 1, unit: tsp, grams: 3, role: sauce }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.7, role: fat }
               - { item: "brown rice", amount: 0.375, unit: cup, grams: 75, role: carb, basis: dry }
-            notes_md: "**Batch cook. ~15 min active.** Rice cooker on first: 300 g brown rice, 4 servings. Cut 765 g chicken into 3 cm cubes. Slice 150 g shiitake. Napa 750 g: stems in 2 cm strips, leaves torn, kept apart. Wide pot, high, 1 tbsp oil, 6 cloves garlic and 20 g ginger, 30 sec. Chicken in, 3 min, turn once. 2 tbsp Shaoxing, 3 tbsp light soy, 2 tbsp oyster sauce, the shiitake, the napa stems, 1 cup water. Lid on, simmer 10 min (runs itself). Napa leaves in, 3 min. 1 tbsp cornstarch in 2 tbsp water, stir in, 1 min to thicken. 3 scallions sliced over. Split into 3 containers with 1 serving rice each; 4th rice serving in its own box. Tonight: one container. Miso soup in a small pot alongside."
+            time: "15 min active"
+            steps:
+              - "Rice cooker on first: 300 g brown rice, 4 servings."
+              - "Cut 765 g chicken into 3 cm cubes. Slice 150 g shiitake. Napa 750 g: stems in 2 cm strips, leaves torn, kept apart."
+              - "Wide pot, high, 1 tbsp oil, 6 cloves garlic and 20 g ginger, 30 sec."
+              - "Chicken in, 3 min, turn once."
+              - "2 tbsp Shaoxing, 3 tbsp light soy, 2 tbsp oyster sauce, the shiitake, the napa stems, 1 cup water."
+              - "Lid on, simmer 10 min (runs itself)."
+              - "Napa leaves in, 3 min."
+              - "1 tbsp cornstarch in 2 tbsp water, stir in, 1 min to thicken."
+              - "3 scallions sliced over."
+              - "Split into 3 containers with 1 serving rice each; the 4th rice serving goes in its own box."
+              - "Tonight: one container, with miso soup made in a small pot alongside."
         alt: null
         no_alt_md: "Feeds 3 meals (tonight, Mon lunch, Tue lunch) plus Monday dinner's rice. If the evening blows up, cook it at lunch and eat the salmon tonight; don't skip it."
 
   # ---------------------------------------------------------------- MON 12/28 ----
   - date: 2026-12-28
     lifting: true
-    workout: "Lower A"
-    activity: null
     office: false
     holiday: null
     meals:
@@ -128,7 +148,10 @@ days:
               - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
-            notes_md: "1 tsp olive oil in a cold pan, 2 eggs in, low heat, lid on, 3 min. Toast 1 slice rye. **5 min.**"
+            time: "5 min"
+            steps:
+              - "1 tsp olive oil in a cold pan, 2 eggs in, low heat, lid on, 3 min."
+              - "Toast 1 slice rye."
 
       - slot: lunch
         kind: batch_leftover
@@ -139,7 +162,10 @@ days:
         dishes:
           - id: chicken-napa-braise
             name: "Chicken and napa braise with shiitake, brown rice"
-            notes_md: "**Reheat, 3 min.** Container lid ajar, microwave 2 min, stir, 1 min more. The napa and shiitake are braised into the dish, so it reheats whole, rice and all. Travels if lunch is out."
+            time: "3 min (reheat)"
+            steps:
+              - "Container lid ajar, microwave 2 min, stir, 1 min more."
+            notes_md: "The napa and shiitake are braised into the dish, so it reheats whole, rice and all. Travels if lunch is out."
 
       - slot: snack
         kind: snack
@@ -170,13 +196,22 @@ days:
               - { item: "oyster sauce", amount: 2, unit: tsp, grams: 12, role: sauce }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "brown rice", amount: 0.375, unit: cup, grams: 75, role: carb, basis: dry, note: "batch 1's 4th serving, cooked Sunday" }
-            notes_md: "**Fresh, one wok, 12 min active.** 280 g shrimp moved freezer to fridge last night; pat dry. Toss with 1 tsp cornstarch and 1 tbsp Shaoxing. Cut 250 g gai lan into 5 cm lengths, stems apart from leaves. Wok screaming hot, 1 tsp oil, shrimp in one layer, 1 min a side, out. 4 cloves garlic and 5 g ginger, 30 sec. Gai lan stems and 2 tbsp water, 2 min. Leaves, 1 min. Shrimp back in, 1 tbsp light soy, 2 tsp oyster sauce, toss. Batch 1's spare rice serving, microwave 90 sec. Miso soup in a small pot alongside. Post-lift: the carbs are weighted here. Gai lan is the most perishable green in the Sunday load, so it goes first. **12 min.**"
+            time: "12 min active"
+            steps:
+              - "Thaw 280 g shrimp in cold water, about 10 min; pat dry."
+              - "Toss with 1 tsp cornstarch and 1 tbsp Shaoxing."
+              - "Cut 250 g gai lan into 5 cm lengths, stems apart from leaves."
+              - "Wok screaming hot, 1 tsp oil, shrimp in one layer, 1 min a side, out."
+              - "4 cloves garlic and 5 g ginger, 30 sec."
+              - "Gai lan stems and 2 tbsp water, 2 min. Leaves, 1 min."
+              - "Shrimp back in, 1 tbsp light soy, 2 tsp oyster sauce, toss."
+              - "Batch 1's spare rice serving, microwave 90 sec."
+              - "Miso soup in a small pot alongside."
+            notes_md: "Post-lift: the carbs are weighted here. Gai lan is the most perishable green in the Sunday load, so it goes first."
 
   # ---------------------------------------------------------------- TUE 12/29 ----
   - date: 2026-12-29
     lifting: true
-    workout: "Upper A"
-    activity: null
     office: true
     holiday: null
     meals:
@@ -196,7 +231,11 @@ days:
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
               - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
-            notes_md: "Toast 1 slice rye. 1 tsp oil in a cold pan, 1 egg in, low heat, lid on, 3 min. 1 can MW Polar on the toast, egg on top, squeeze of 1/2 lemon, 1 tsp chili crisp. **4 min.**"
+            time: "4 min"
+            steps:
+              - "Toast 1 slice rye."
+              - "1 tsp oil in a cold pan, 1 egg in, low heat, lid on, 3 min."
+              - "1 can MW Polar on the toast, egg on top, squeeze of 1/2 lemon, 1 tsp chili crisp."
 
       - slot: lunch
         kind: batch_leftover
@@ -207,7 +246,10 @@ days:
         dishes:
           - id: chicken-napa-braise
             name: "Chicken and napa braise with shiitake, brown rice"
-            notes_md: "**Reheat, 3 min.** Last container of batch 1; it travels, so take it to the office if the catering doesn't look clean. Office microwave, lid ajar, 2 min, stir, 1 min more; it reheats whole."
+            time: "3 min (reheat)"
+            steps:
+              - "Office microwave, lid ajar, 2 min, stir, 1 min more; it reheats whole."
+            notes_md: "Last container of batch 1. It travels: take it to the office if the catering doesn't look clean."
 
       - slot: snack
         kind: snack
@@ -238,14 +280,21 @@ days:
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "sweet potato", amount: 200, unit: g, grams: 200, role: carb, note: "frozen diced orange, not Japanese" }
-            notes_md: "**Fresh, one wok, 12 min active.** Slice 227 g flank thin across the grain. Velvet with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min (runs itself). 200 g frozen diced sweet potato, covered, microwave 5 min. Wok screaming hot, 1 tsp oil, beef in one layer, 90 sec, out. 2 cloves garlic and 6 g ginger, 30 sec. 250 g pepper & onion blend from frozen, high heat, 4 min, keep it moving or it steams. Beef back in, 1 tbsp oyster sauce, toss. Miso soup in a small pot alongside. **12 min.**"
+            time: "12 min active"
+            steps:
+              - "Slice 227 g flank thin across the grain."
+              - "Velvet with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min (runs itself)."
+              - "200 g frozen diced sweet potato, covered, microwave 5 min."
+              - "Wok screaming hot, 1 tsp oil, beef in one layer, 90 sec, out."
+              - "2 cloves garlic and 6 g ginger, 30 sec."
+              - "250 g pepper & onion blend from frozen, high heat, 4 min, keep it moving or it steams."
+              - "Beef back in, 1 tbsp oyster sauce, toss."
+              - "Miso soup in a small pot alongside."
         alt: { source: huel, topper: fairlife, notes_md: "If the Chinatown flank pickup misses the 7pm close after the office: 610 · 64 g against the flank and sweet potato at 689 · 56 g. Keep the soup." }
 
   # ---------------------------------------------------------------- WED 12/30 ----
   - date: 2026-12-30
     lifting: false
-    workout: null
-    activity: "yoga"
     office: true
     holiday: null
     meals:
@@ -264,7 +313,13 @@ days:
               - { item: "liquid egg whites", amount: 7, unit: tbsp, grams: 105, role: protein }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: fat }
               - { item: "skyr", amount: 150, unit: g, grams: 150, role: protein }
-            notes_md: "40 g oats and 67 g frozen peas into 1 cup water, simmer 4 min. Off the heat, 105 g egg whites in, keep stirring 1 min so they thicken rather than scramble. 1 tbsp bamboo shoots on top. 150 g skyr on the side; the snack is cottage cheese today. **6 min.**"
+            time: "6 min"
+            steps:
+              - "40 g oats and 67 g frozen peas into 1 cup water, simmer 4 min."
+              - "Off the heat, 105 g egg whites in; keep stirring 1 min so they thicken rather than scramble."
+              - "1 tbsp bamboo shoots on top."
+              - "150 g skyr on the side."
+            notes_md: "The snack is cottage cheese today."
 
       - slot: lunch
         kind: open_slot
@@ -322,15 +377,22 @@ days:
               - { item: "sugar", amount: 0.5, unit: tsp, grams: 2, role: sauce }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.7, role: fat }
               - { item: "brown rice", amount: 0.375, unit: cup, grams: 75, role: carb, basis: dry }
-            notes_md: "**Batch cook. ~20 min active.** Rice cooker on first: 300 g brown rice, 4 servings. Wide pan, high, 1 tbsp oil, 454 g ground beef and 454 g ground turkey in, break it up, 7 min until no pink and the water has cooked off. Push to the side, 9 cloves garlic and 18 g ginger minced, 30 sec. 3 tbsp doubanjiang in the oil, 1 min until it runs red. 1 tbsp Shaoxing, 2 tbsp light soy, 1.5 tsp sugar, 1/2 cup water, simmer 3 min. Split into 3 containers with 1 serving rice each; 4th rice serving in its own box. Tonight: 200 g frozen green beans, covered, microwave 4 min, toss into one portion. Miso soup in a small pot alongside."
+            time: "20 min active"
+            steps:
+              - "Rice cooker on first: 300 g brown rice, 4 servings."
+              - "Wide pan, high, 1 tbsp oil, 454 g ground beef and 454 g ground turkey in; break it up, 7 min until no pink and the water has cooked off."
+              - "Push to the side, 9 cloves garlic and 18 g ginger minced, 30 sec."
+              - "3 tbsp doubanjiang in the oil, 1 min until it runs red."
+              - "1 tbsp Shaoxing, 2 tbsp light soy, 1.5 tsp sugar, 1/2 cup water, simmer 3 min."
+              - "Split into 3 containers with 1 serving rice each; the 4th rice serving goes in its own box."
+              - "Tonight: 200 g frozen green beans, covered, microwave 4 min, toss into one portion."
+              - "Miso soup in a small pot alongside."
         alt: null
         no_alt_md: "Feeds 3 meals (tonight, Thu lunch, Fri lunch) plus Friday dinner's rice. If the office evening runs late, cook it first thing Thursday morning rather than skip it."
 
   # ---------------------------------------------------------------- THU 12/31 ----
   - date: 2026-12-31
     lifting: true
-    workout: "Lower B"
-    activity: null
     office: false
     holiday: "New Year's Eve"
     meals:
@@ -347,7 +409,11 @@ days:
               - { item: "whole egg", amount: 3, unit: egg, grams: 150, role: protein }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
-            notes_md: "Scaled up with the third-egg variation (+72 kcal, +6.3 g protein): the day is a lifting day without soup and needs the protein. 1 tsp olive oil in a cold pan, 3 eggs in, low heat, lid on, 3–4 min. Toast 1 slice rye. **5 min.**"
+            time: "5 min"
+            steps:
+              - "1 tsp olive oil in a cold pan, 3 eggs in, low heat, lid on, 3–4 min."
+              - "Toast 1 slice rye."
+            notes_md: "Scaled up with the third-egg variation (+72 kcal, +6.3 g protein): a lifting day without soup that needs the protein."
 
       - slot: lunch
         kind: batch_leftover
@@ -358,7 +424,11 @@ days:
         dishes:
           - id: ground-meat-green-beans
             name: "Ground beef and turkey in chili bean sauce, green beans, brown rice"
-            notes_md: "**Reheat, 6 min.** Meat sauce and rice in the microwave together, lid ajar, 2 min, stir, 1 min more. 200 g frozen green beans separately, covered, 4 min, then toss them through. Travels if lunch is out."
+            time: "6 min (reheat)"
+            steps:
+              - "Meat sauce and rice in the microwave together, lid ajar, 2 min, stir, 1 min more."
+              - "200 g frozen green beans separately, covered, 4 min, then toss them through."
+            notes_md: "Travels if lunch is out."
 
       - slot: snack
         kind: snack
@@ -387,13 +457,20 @@ days:
               - { item: "spinach", amount: 100, unit: g, grams: 100, role: veg }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "chickpea pasta", amount: 70, unit: g, grams: 70, role: carb, basis: dry }
-            notes_md: "**Fresh, one pan + a pot, 18 min active.** 255 g chicken moved freezer to fridge last night. Pot of water on for the pasta. Cut the chicken into 2 cm pieces. Pan medium-high, 2 tsp oil, chicken in one layer, 5 min, turning once. 60 g onion diced and 3 cloves garlic sliced, 2 min. 150 g crushed tomatoes, simmer 4 min. 70 g Banza into the boiling water; pull it a minute before the box time, it goes mushy fast. Drain, into the pan with 100 g spinach, toss 1 min until it wilts. Western plate, no soup. Post-lift. **18 min.**"
+            time: "18 min active"
+            steps:
+              - "Pot of water on for the pasta."
+              - "Cut the 255 g chicken into 2 cm pieces."
+              - "Pan medium-high, 2 tsp oil, chicken in one layer, 5 min, turning once."
+              - "60 g onion diced and 3 cloves garlic sliced, 2 min."
+              - "150 g crushed tomatoes, simmer 4 min."
+              - "70 g Banza into the boiling water; pull it a minute before the box time, it goes mushy fast."
+              - "Drain, into the pan with 100 g spinach, toss 1 min until it wilts."
+            notes_md: "The chicken was moved from the freezer to the fridge last night. Western plate, no soup. Post-lift."
 
   # ---------------------------------------------------------------- FRI 1/1 ----
   - date: 2027-01-01
     lifting: true
-    workout: "Upper B"
-    activity: null
     office: false
     holiday: "New Year's Day"
     meals:
@@ -412,7 +489,12 @@ days:
               - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
               - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other, note: "frozen in place of fresh: fresh berries don't last to Friday" }
-            notes_md: "Assembled Thursday night with Saturday's jar. Per jar: 30 g oats, 120 ml Fairlife, 2 scoops Orgain, 1 tbsp chia, 70 g frozen berries, stir, lid, fridge. Eat cold. **2 min** (Thursday night, both jars)."
+            time: "2 min (Thursday night, both jars)"
+            steps:
+              - "Per jar: 30 g oats, 120 ml Fairlife, 2 scoops Orgain, 1 tbsp chia, 70 g frozen berries."
+              - "Stir, lid on, into the fridge."
+              - "Eat cold."
+            notes_md: "Assembled Thursday night with Saturday's jar."
 
       - slot: lunch
         kind: batch_leftover
@@ -423,7 +505,11 @@ days:
         dishes:
           - id: ground-meat-green-beans
             name: "Ground beef and turkey in chili bean sauce, green beans, brown rice"
-            notes_md: "**Reheat, 6 min.** Last container of batch 2. Meat sauce and rice together, lid ajar, 2 min, stir, 1 min more. 200 g frozen green beans separately, covered, 4 min, toss through."
+            time: "6 min (reheat)"
+            steps:
+              - "Meat sauce and rice together, lid ajar, 2 min, stir, 1 min more."
+              - "200 g frozen green beans separately, covered, 4 min, toss through."
+            notes_md: "Last container of batch 2."
 
       - slot: snack
         kind: snack
@@ -435,7 +521,12 @@ days:
           - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
           - { item: "scallion", amount: 1, unit: ea, grams: 10, role: aromatic }
           - { item: "orange", amount: 1, unit: ea, grams: 140, role: other }
-        notes_md: "Egg-white omelette, the week's one hot snack and a non-dairy day for the snack. Whisk 1 egg with 150 g egg whites. Nonstick medium, 1 tsp oil, eggs in, 1 scallion sliced over, 2 min, fold, 1 min. Orange on the side. **5 min.**"
+        time: "5 min"
+        steps:
+          - "Whisk 1 egg with 150 g egg whites."
+          - "Nonstick medium, 1 tsp oil, eggs in, 1 scallion sliced over, 2 min, fold, 1 min."
+          - "Orange on the side."
+        notes_md: "Egg-white omelette, the week's one hot snack and a non-dairy day for the snack."
 
       - slot: dinner
         kind: standard
@@ -453,7 +544,13 @@ days:
               - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
               - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
               - { item: "brown rice", amount: 0.375, unit: cup, grams: 75, role: carb, basis: dry, note: "batch 2's 4th serving, cooked Wednesday" }
-            notes_md: "**Fresh, one pan, 10 min active.** 227 g salmon moved freezer to fridge last night; pat bone dry. Pan medium-high, 1 tsp oil, skin-side down 4 min, flip, 3 min. Off the heat, 1 tbsp light soy with 5 g ginger grated and 1 scallion sliced, spooned over. Batch 2's spare rice serving, microwave 90 sec, salmon on top. Post-lift. **10 min.**"
+            time: "10 min active"
+            steps:
+              - "Thaw the 227 g salmon sealed in cold water, about 10 min; pat bone dry."
+              - "Pan medium-high, 1 tsp oil, skin-side down 4 min, flip, 3 min."
+              - "Off the heat, 1 tbsp light soy with 5 g ginger grated and 1 scallion sliced, spooned over."
+              - "Batch 2's spare rice serving, microwave 90 sec, salmon on top."
+            notes_md: "Post-lift."
           - id: blanched-napa
             name: "Blanched napa"
             ingredients:
@@ -461,13 +558,16 @@ days:
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "oyster sauce", amount: 1, unit: tsp, grams: 6, role: sauce }
               - { item: "sesame oil", amount: 0.25, unit: tsp, grams: 1, role: fat }
-            notes_md: "Water to a rolling boil. 300 g napa, torn, 2 min. Drain hard. 1 tbsp light soy, 1 tsp oyster sauce, a drop of sesame oil. Napa on Friday because it keeps two weeks from the Sunday load. **4 min.**"
+            time: "4 min"
+            steps:
+              - "Water to a rolling boil."
+              - "300 g napa, torn, 2 min. Drain hard."
+              - "1 tbsp light soy, 1 tsp oyster sauce, a drop of sesame oil."
+            notes_md: "Napa on Friday because it keeps two weeks from the Sunday load."
 
   # ---------------------------------------------------------------- SAT 1/2 ----
   - date: 2027-01-02
     lifting: false
-    workout: null
-    activity: "pickleball or easy run"
     office: false
     holiday: null
     meals:
@@ -486,7 +586,10 @@ days:
               - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
               - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
-            notes_md: "The second jar from Thursday night. Eat cold before pickleball. **0 min.**"
+            time: "0 min"
+            steps:
+              - "Eat the second jar from Thursday night, cold."
+            notes_md: "Before pickleball."
 
       - slot: lunch
         kind: standard
@@ -505,7 +608,13 @@ days:
               - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
               - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
               - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
-            notes_md: "No-cook. Toast 1 slice rye. Drain 1 can Season sardines and 1 tuna pouch, mash together with the juice of 1/2 lemon and 1 scallion sliced. Pile on the toast, 1 tsp chili crisp over. 1 cucumber (200 g) in spears on the side. Tuna pouch 2 of 2 this week. **5 min.**"
+            time: "5 min"
+            steps:
+              - "Toast 1 slice rye."
+              - "Drain 1 can Season sardines and 1 tuna pouch; mash together with the juice of 1/2 lemon and 1 scallion sliced."
+              - "Pile on the toast, 1 tsp chili crisp over."
+              - "1 cucumber (200 g) in spears on the side."
+            notes_md: "No-cook. Tuna pouch 2 of 2 this week."
 
       - slot: snack
         kind: snack
@@ -535,7 +644,17 @@ days:
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "japanese sweet potato", amount: 200, unit: g, grams: 200, role: carb, note: "fresh, raw weight" }
-            notes_md: "**Fresh, one wok, 15 min active.** 255 g chicken moved freezer to fridge last night. Slice thin, toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min (runs itself). 200 g Japanese sweet potato, pierced, wrapped in a damp paper towel, microwave 7 min. Tear 300 g Taiwan cabbage into palm-size pieces. Wok screaming hot, 1 tsp oil, chicken in one layer, 2 min a side, out. Another 1 tsp oil, 3 cloves garlic sliced, 30 sec. Cabbage in, 3 min on high, keep it moving. Chicken back in, 1 tbsp oyster sauce, toss. Miso soup in a small pot alongside. Taiwan cabbage on Saturday because it keeps two weeks from the Sunday load. **15 min.**"
+            time: "15 min active"
+            steps:
+              - "Slice the 255 g chicken thin; toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min (runs itself)."
+              - "200 g Japanese sweet potato, pierced, wrapped in a damp paper towel, microwave 7 min."
+              - "Tear 300 g Taiwan cabbage into palm-size pieces."
+              - "Wok screaming hot, 1 tsp oil, chicken in one layer, 2 min a side, out."
+              - "Another 1 tsp oil, 3 cloves garlic sliced, 30 sec."
+              - "Cabbage in, 3 min on high, keep it moving."
+              - "Chicken back in, 1 tbsp oyster sauce, toss."
+              - "Miso soup in a small pot alongside."
+            notes_md: "The chicken was moved from the freezer to the fridge last night. Taiwan cabbage on Saturday because it keeps two weeks from the Sunday load."
 
 appendix:
   - tag: holidays

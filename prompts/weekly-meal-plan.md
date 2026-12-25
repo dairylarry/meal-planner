@@ -584,7 +584,7 @@ Psyllium replaces fiber only. It brings none of the protein or micronutrients th
 
 **Do not sum days or the week yourself.** Run the gate: `ruby scripts/validate.rb data/weeks/<sunday>.yml` derives every total from the meals as they now stand, and `ruby scripts/shopping.rb data/weeks/<sunday>.yml` derives the list. Both must exit 0.
 
-**Run both after the first draft, and again after every single edit.** Not just the first draft — *every revision*. The scripts replace re-adding totals by hand. They do not check a meal's macros against its own ingredients, or its notes against its ingredients; re-read the meal you edited for that.
+**Run both after the first draft, and again after every single edit.** Not just the first draft — *every revision*. The scripts replace re-adding totals by hand. They do not check a meal's macros against its own ingredients, or its steps against its ingredients; re-read the meal you edited for that.
 
 ### Failure modes that have actually happened here
 
@@ -593,11 +593,11 @@ Each of these shipped to the user at least once. Guard against them explicitly.
 | Failure | Guard |
 |---|---|
 | **Stale totals.** A meal changed; the daily total and week-summary row still showed the old number. | Never write a total. The gate derives them, so there is nothing to go stale. |
-| **Copy-pasted Notes landing on the wrong dish.** A global replace put "reheat the frozen veg" on a skillet dish whose vegetables were already cooked in. | **Never global-replace Notes text across a plan.** Identical wording means different things on different dishes. Edit each occurrence deliberately. |
-| **Content silently dropped.** An edit replacing a Notes line removed the cooking method that had been in it. | Read the full block after editing it, not just the line you changed. |
+| **Copy-pasted steps landing on the wrong dish.** A global replace put "reheat the frozen veg" on a skillet dish whose vegetables were already cooked in. | **Never global-replace step or note text across a plan.** Identical wording means different things on different dishes. Edit each occurrence deliberately. |
+| **Content silently dropped.** An edit replacing a step removed the cooking method that had been in it. | Read the dish's full `steps` after editing, not just the line you changed. |
 | **Reporting an edit that was never made.** | Confirm the tool reported success and the text is present before telling the user it's done. |
 | **Arithmetic drift.** Meal components changed, header macros didn't. | Re-sum the meal from its own ingredient list, then rerun the gate. The gate can't see this one; it's yours. |
-| **Notes describing an ingredient that isn't listed.** "Fry the egg" with no oil in the ingredients and none in the macros. | Read the Notes against the Ingredients line by line. Every action in the Notes must have its ingredient listed and counted. |
+| **Steps describing an ingredient that isn't listed.** "Fry the egg" with no oil in the ingredients and none in the macros. | Read the steps against the ingredients line by line. Every action in the steps must have its ingredient listed and counted. |
 
 **The pattern behind all of them is editing in place without re-reading.** A plan is a dependency graph: meal → daily total → week average → shopping list. You own only the first node now; the scripts derive everything downstream. Touching a meal means re-reading that meal and rerunning both scripts.
 
@@ -619,7 +619,7 @@ After an edit, state what was re-verified, not just what was changed.
 - Never the same dairy twice in a day; week dairy within ~1,400 g. *(gate)*
 - Office backups are `{ ref: chipotle }` / `{ ref: sweetgreen }` and resolve in `standing.yml`. *(gate)*
 - One cooking session per day; the second meal comes from a batch.
-- A meal's macros match its own ingredients, and every action in its notes has its ingredient listed.
+- A meal's macros match its own ingredients, and every action in its steps has its ingredient listed.
 
 The gate prints the week average. Cite its figures, never your own. If a figure is later found wrong, correct the meal and rerun rather than leaving the number and noting the error.
 
@@ -629,7 +629,7 @@ The gate prints the week average. Cite its figures, never your own. If a figure 
 
 **Twenty minutes active, one pan.** This is a hard constraint, not a preference. The model is dump-and-stir: everything into a skillet or wok and move it around, or boil pasta, drain, combine. A microwave steam bag counts as zero effort and does not break the one-pan rule.
 
-- **State the active time on every dinner**, and say whether it's a reheat or cooked fresh.
+- **State the active time on every dinner** in its `time`, and say whether it's a reheat (`"3 min (reheat)"`) or cooked fresh.
 - A dinner needing three components across two pans is wrong. Redesign it or move it to lunch.
 - Reheated batch portions are the easiest wins. Lean on them for weeknights.
 - Lunches get more latitude. They are often reheated at work or displaced by office food.
@@ -686,7 +686,7 @@ If a half-week wants fewer rice meals, resize the serving so one batch divides i
 
 **The week file follows `templates/meals-week.template.yml`.** Its header comment is the contract; the points below matter most.
 
-Each day carries `date`, `lifting`, `workout`, `activity`, `office` (true on office days) and `holiday` (its name, or null). Batch-cook days come from the `batch` declarations, and shopping trips are derived, so neither is written as a day fact.
+Each day carries `date`, `lifting` (true on lifting days; which session it is comes from the training week above, not the file), `office` (true on office days) and `holiday` (its name, or null). Batch-cook days come from the `batch` declarations, and shopping trips are derived, so neither is written as a day fact.
 
 **Slot order is fixed: breakfast, lunch, snack, dinner.** The snack goes between lunch and dinner because that's when it's eaten. Write the meals in that order. The app shows the derived day total above the meals; you don't write it.
 
@@ -700,17 +700,20 @@ Each meal carries `slot`, `kind` (standard, snack, batch_cook, batch_leftover, o
 - **Second dish** — optional leafy green or side. One vegetable, one technique, under six minutes.
 - **Soup** — never a dish. It's an add-on: `add_ons: [miso-soup]`.
 - **`ingredients`** — what goes in the pan for that dish.
-- **`notes_md`** — the actual cooking instructions, per dish, ending with the active time in bold.
+- **`time`** — the active time as one short phrase, no markdown: `"12 min active"`, `"3 min (reheat)"`. Only here, not repeated in the steps or notes.
+- **`steps`** — the cooking instructions as a list, in order, one action or tight group per item, with quantities. For a batch cook, the last step is tonight's plate (`storage_md` stays as it is).
+- **`notes_md`** — asides only: reasons, storage, travel, swaps. Optional.
+- The same `time` / `steps` / `notes_md` go on `sides`, on a snack that needs cooking (at the meal level), and on standing soups and breakfasts.
 - **Spare batch starch** — a meal that eats a batch's spare rice serving, or sweet potato cooked with the batch, says `carb_from: <batch id>` and still lists it in its ingredients and macros. The batch already bought it, so `shopping.rb` doesn't buy it twice, and the gate counts it against the batch's `carb_servings`.
 - **Sides on batch meals** — a `batch_cook` or `batch_leftover` meal lists a fresh side under `sides` (same shape as `dishes`) with `sides_macros` (all five). The gate adds `sides_macros` to the day, and `shopping.rb` buys the side for that day.
 
-**Write the Notes stupid-simple.** Terse imperatives, comma-separated, no prose, no "gently" or "until fragrant". Give the step, the time, and the cue. Assume nothing is obvious. The register to match:
+**Write the steps stupid-simple.** Terse imperatives, comma-separated, no prose, no "gently" or "until fragrant". Give the action, the time, and the cue. Assume nothing is obvious. The register to match, one step each:
 
 > Chicken into cold water, bring to a bare simmer, 15 min, kill the heat, leave it in the liquid 10 min, shred with two forks.
 
 > Pan screaming hot, oil in, beef in one layer, 90 sec, out. Aromatics 30 sec. Veg 3 min. Beef back in, oyster sauce, toss.
 
-**Name the ingredient and its quantity in the Notes.** "Veg from frozen, 3 min" is useless — he'd have to scroll back to find out which vegetable and how much. Write "200 g frozen stir-fry blend, covered, 3 min". The Notes should be followable without reading anything above them.
+**Name the ingredient and its quantity in the step.** "Veg from frozen, 3 min" is useless — he'd have to scroll back to find out which vegetable and how much. Write "200 g frozen stir-fry blend, covered, 3 min". The steps should be followable without reading anything above them.
 
 **Reheat instructions differ by dish and must not be copy-pasted.** A chicken bowl reheats in parts (rice and chicken together, vegetables separately from frozen). A skillet dish reheats whole because its vegetables are already cooked in. Writing the same note on both is wrong.
 
@@ -735,13 +738,13 @@ Name the meal after the main dish, not the dish plus its parts: "Ground Beef Ski
 
 **There is no Extras block.** A shake or snack is the day's one `snack` meal.
 
-**Don't write a week summary, a batch-check table or a cook-session list.** The gate derives the summary and the batch check. The cook sessions are the `batch_cook` meals, with active time in their `notes_md`. Produce sequencing (which green for which day, and why) goes in each green's `notes_md`.
+**Don't write a week summary, a batch-check table or a cook-session list.** The gate derives the summary and the batch check. The cook sessions are the `batch_cook` meals, with active time in their `time`. Produce sequencing (which green for which day, and why) goes in each green's `notes_md`.
 
 ### Shopping list (derived, never written)
 
 `scripts/shopping.rb` builds it from the week file and `data/grocery.yml`: grouped by store and section, each line in the unit it's sold in with the grams needed alongside, on-hand pantry left out, a standing-staples block listing every monthly item as a restock-if-low reminder, and a closing line of what the week doesn't use. `--from <date>` prorates for a late start; `--supermarket-only` reroutes Chinatown items to their supermarket swap.
 
-It derives the trips too: the main trip on the shop day; dated PICKUPS for anything eaten past its `perishable_days` (Chinatown meat and short-lived greens, plus non-freezable supermarket produce); and FREEZE & THAW reminders for supermarket meat eaten past its fridge life and for anything sold frozen. You don't write trip events. Recommended windows for the main trip:
+It derives the trips too: the main trip on the shop day; dated PICKUPS for anything eaten past its `perishable_days` (Chinatown meat and short-lived greens, plus non-freezable supermarket produce); and FREEZE & THAW reminders for supermarket meat eaten past its fridge life and for anything sold frozen, except salmon and shrimp (`thaw_reminder: false`), which thaw in about 10 minutes in cold water. You don't write trip events. Recommended windows for the main trip:
 
 | Trip | Window |
 |---|---|
@@ -801,7 +804,7 @@ Preferred brands, where he has one:
 
 Plans slip — office days, late nights, a batch cook that moves. What tolerates that is standing knowledge, kept in the catalog (`freezable`, `perishable_days`) so the app can show it every week. The week-specific part goes in an appendix entry tagged `fragile`: which meal the fragile items are for and what to swap if it slips.
 
-**Freezes raw:** chicken breast, ground beef, flank steak, 3–4 months. Salmon is bought frozen and stays frozen. He can buy the full list and freeze what he doesn't cook.
+**Freezes raw:** chicken breast, ground beef, flank steak, 3–4 months. Salmon is bought frozen and stays frozen; salmon and frozen shrimp thaw in about 10 minutes sealed in cold water, so they get a thaw step in the recipe, not a reminder the night before. He can buy the full list and freeze what he doesn't cook.
 
 **Does not freeze:**
 - **Tofu** turns spongy and chewy. It becomes a different ingredient and ruins the soup.

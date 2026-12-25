@@ -26,7 +26,8 @@
 #     the next day's meal on the same trip).
 #   - FREEZE & THAW: a freezable supermarket item eaten past its fridge life is
 #     bought on the main trip, frozen on arrival, and moved to the fridge the
-#     night before. Items sold frozen (sold_frozen) always get a thaw reminder.
+#     night before. Items sold frozen (sold_frozen) get a thaw reminder, unless
+#     the catalog says thaw_reminder: false (salmon, shrimp: ~10 min in cold water).
 # Shelf detail: under any item whose catalog entry has products (per-store brand),
 # spec_match or a substitute, one indented line says what to look for and what
 # to grab if it's out. Items without any print nothing extra.
@@ -155,7 +156,7 @@ USES.each do |id, uses|
   life = c["perishable_days"]
   if c["sold_frozen"]
     main[id].concat(uses)
-    uses.each { |u| thaw << { id: id, use: u, freeze: false } }
+    uses.each { |u| thaw << { id: id, use: u, freeze: false } } unless c["thaw_reminder"] == false
     next
   end
   late, fresh = uses.partition { |u| life && (u[:date] - SHOP_DAY).to_i > life }
@@ -163,7 +164,7 @@ USES.each do |id, uses|
   next if late.empty?
   if c["freezable"] && c["store"] != "chinatown"
     main[id].concat(late)
-    late.each { |u| thaw << { id: id, use: u, freeze: true } }
+    late.each { |u| thaw << { id: id, use: u, freeze: true } } unless c["thaw_reminder"] == false
   else
     until late.empty?
       day = late.first[:date]

@@ -9,7 +9,8 @@
 # Fields: category, store, products (per-store brand), pack (rounding; whole: true
 # = sold only in fixed packs, so a week must buy whole packs; each_grams = the weight
 # of one, so an item sold by the each but written in grams becomes a count), freezable,
-# sold_frozen (bought frozen; always gets a thaw reminder), perishable_days (days
+# sold_frozen (bought frozen; gets a thaw reminder unless thaw_reminder: false, as
+# for salmon and shrimp, which thaw in ~10 min in cold water), perishable_days (days
 # it keeps after purchase — eaten later than that, a Chinatown or non-freezable
 # item becomes a dated pickup, a freezable supermarket item gets freeze & thaw),
 # protein_group (meat | dairy | other, required on every category: protein entry; the
@@ -73,6 +74,7 @@ catalog:
     pack: { unit: "1 lb (2 fillets)", grams: 454 }
     freezable: true
     sold_frozen: true
+    thaw_reminder: false   # stays frozen; thaws in ~10 min in cold water
     spec_match: "sockeye or coho; not farmed Atlantic (adds ~160 kcal / 19 g fat per fillet)"
   shrimp:
     name: "Frozen shrimp"
@@ -83,6 +85,7 @@ catalog:
     pack: { unit: "bag", grams: 340 }
     freezable: true
     sold_frozen: true
+    thaw_reminder: false   # thaws in ~10 min in cold water
   ribeye:
     name: "Ribeye"
     category: protein

@@ -15,6 +15,8 @@
 # References resolved by the app/gate: add_ons [<id>] + supplements -> standing.yml;
 # recipe dish ids -> standing.yml; targets -> targets.yml; alt source huel -> huel.yml.
 #
+# Dish contract: `time` (one phrase), `steps` (a list, in order, with quantities),
+# `notes_md` (asides only). Same on sides, cooked snacks, standing recipes.
 # Ingredient contract: one list per dish; role (protein|carb|veg|aromatic|sauce|
 # fat|other); grams REQUIRED on anything macro-bearing (optional on negligible
 # aromatics); amount+unit for display. Each `item` must resolve in data/grocery.yml
@@ -46,9 +48,7 @@ days:
 
   # ---------------------------------------------------------------- DAY 1 ----
   - date: <YYYY-MM-DD>
-    lifting: false              # true on lifting days
-    workout: null               # e.g. "Lower A"; null on rest/yoga
-    activity: "<rest or yoga>"  # null if none
+    lifting: false              # true on lifting days (the split itself lives in the prompt)
     office: false               # true on office days
     holiday: null               # e.g. "New Year's Eve"; null on ordinary days
                                 # Batch-cook days come from `batch`; trips, pickups and thaws are derived.
@@ -64,7 +64,10 @@ days:
             name: "<Dish name>"
             ingredients:
               - { item: "<item>", amount: 0, unit: <unit>, grams: 0, role: protein }
-            notes_md: "<terse steps, then **active time**>"
+            time: "<N min active>"
+            steps:              # in order, one action or tight group each, quantities included
+              - "<step>"
+            notes_md: "<optional asides: reasons, travel, swaps; never the time>"
 
       - slot: lunch
         kind: standard
@@ -80,7 +83,10 @@ days:
               - { item: "<protein>", amount: 0, unit: oz, grams: 0, role: protein }
               - { item: "<carb>",    amount: 0, unit: g,  grams: 0, role: carb }
               - { item: "<veg>",     amount: 0, unit: g,  grams: 0, role: veg }
-            notes_md: "<terse steps, then **active time**>"
+            time: "<N min active>"
+            steps:              # in order, one action or tight group each, quantities included
+              - "<step>"
+            notes_md: "<optional asides: reasons, travel, swaps; never the time>"
         alt: null               # optional: the app offers Huel on every meal. Set
                                 # { source: huel, topper: <id>, notes_md } only to name a specific
                                 # topper; topper: none = Huel base alone
@@ -112,7 +118,10 @@ days:
               - { item: "<protein>", amount: 0, unit: oz,  grams: 0, role: protein }
               - { item: "<veg>",     amount: 0, unit: g,   grams: 0, role: veg }
               - { item: "<carb>",    amount: 0, unit: cup, grams: 0, role: carb, basis: dry }
-            notes_md: "<**Batch cook. ~N min.** cook steps, then tonight's plate-up>"
+            time: "<N min active>"
+            steps:              # the cook in order; the last step is tonight's plate
+              - "<step>"
+            notes_md: "<optional asides>"
         sides: []               # optional fresh side (e.g. a blanched green), same shape as dishes;
         sides_macros: null      #   all five for the sides, required when sides is non-empty
         alt: null
@@ -122,8 +131,6 @@ days:
   # Shows only the two remaining kinds. A real day has all four slots.
   - date: <YYYY-MM-DD>
     lifting: true
-    workout: "<e.g. Lower A>"
-    activity: null
     office: false
     holiday: null
     meals:
@@ -139,7 +146,10 @@ days:
         dishes:
           - id: <dish-id>
             name: "<Dish name>"
-            notes_md: "<**Reheat, N min.** reheat steps specific to THIS dish>"
+            time: "<N min (reheat)>"
+            steps:              # reheat steps specific to THIS dish
+              - "<step>"
+            notes_md: "<optional: travels, eat first>"
 
       # An eaten-out / choose-at-eat-time slot. The day total counts `target`.
       - slot: dinner

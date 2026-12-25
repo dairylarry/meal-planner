@@ -116,6 +116,6 @@ ruby scripts/shopping.rb data/weeks/<sunday>.yml
 Both must exit 0. The gate covers totals, targets, batches, rice servings and structure, so what's left to check by eye is:
 
 1. **The dish lineup differs from the previous week.** At least half new, and not both batch dishes carried over.
-2. **A meal's macros match its own ingredients**, and every action in its notes has its ingredient listed. The gate can't see either.
+2. **A meal's macros match its own ingredients**, and every action in its steps has its ingredient listed. The gate can't see either.
 
 If the agent doesn't fire by name, it wasn't registered — restart Claude Code.

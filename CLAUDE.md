@@ -46,11 +46,15 @@ These are the ones that have actually been broken before. The full set is in the
 
 **Never write a total; run the gate after every edit, not just the first draft.** Week files are leaf-only. `scripts/validate.rb` derives day totals and the week average; `scripts/shopping.rb` derives the shopping list. Stale totals slipped through repeatedly when they were written by hand. The gate doesn't check a meal's macros against its own ingredients, so re-read any meal you change.
 
-**Every action in a Notes block must have its ingredient listed and counted.** "Fry the egg" with no oil in Ingredients means the macros are wrong.
+**Every action in a dish's steps must have its ingredient listed and counted.** "Fry the egg" with no oil in Ingredients means the macros are wrong.
 
-**Never global-replace Notes text across a plan.** Reheat instructions differ by dish — a skillet reheats whole, a rice bowl reheats in parts. Applying one note to both is wrong.
+**Never global-replace step or note text across a plan.** Reheat instructions differ by dish — a skillet reheats whole, a rice bowl reheats in parts. Applying one note to both is wrong.
 
 **Flag arithmetic that drifts past ±10%** rather than restating the disclaimer.
+
+## App version
+
+**Bump `src/constants/version.js` with every meaningful set of app changes**, in the same commit. It shows on the home page, so Barry can tell which release his phone has. Minor by default (1.0.0 → 1.1.0), patch for a small fix, major only when he says so. One bump per set of changes, not per edit. New week files and changes to plan data, prompts or docs don't need one.
 
 ## Writing
 

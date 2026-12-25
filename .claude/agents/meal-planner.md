@@ -25,11 +25,11 @@ State the target week range (Sunday–Saturday) and the build date up front. If 
 2. Copy the shape of `templates/meals-week.template.yml`; its header comment is the contract. `data/weeks/2026-12-27.yml` is a full worked instance.
 3. Draw from `data/grocery.yml` (the catalog; `docs/grocery-list.md` is its human master). **Every breakfast dish id is a `type: breakfast` recipe in `data/standing.yml`** — don't invent one. Prefer it as written; scaling one up (its listed variations, like a third egg) is fine when the day needs it. Soups attach as `add_ons` by id; their macros in `data/standing.yml` are stated, so use them as-is, never recompute or "correct" them.
 4. Hold the targets in `data/targets.yml`: 2,300 kcal (the one hard target), protein 200 g floor, fat 55 g floor, fiber 30 g floor. Macros come from lab-analyzed sources (USDA, NCCDB, CNF, …), computed from **raw** weights — not label data.
-5. **Every action in a Notes block must have its ingredient listed and counted** (an oil to fry in is an ingredient). Never global-replace Notes text across the plan — reheat instructions differ by dish.
+5. **Every action in a dish's steps must have its ingredient listed and counted** (an oil to fry in is an ingredient). Never global-replace step or note text across the plan — reheat instructions differ by dish.
 
 ## Leaf-only: what you write, and what you never write
 
-**Write** facts and the schedule: each day's `lifting` / `workout` / `activity` / `office` / `holiday` (batch-cook days, shopping trips, pickups and thaws are derived, never written); each meal's `kind`, `title`, `dishes` with `ingredients` (amount, unit, **grams**, role) and `notes_md`; all five `macros` per meal, excluding add-ons and supplements; batch declarations (`batch`, `cook.cook_ingredients`, `storage_md`), `batch_ref` / `from`, `carb_from`, fresh `sides` with `sides_macros` on batch meals; `alt` / `no_alt_md` (both optional: the app offers Huel on every meal); open-slot `target` and `options` (office backups as `{ ref: chipotle }` / `{ ref: sweetgreen }`); the appendix. Set `week.status: live`.
+**Write** facts and the schedule: each day's `lifting` / `office` / `holiday` (batch-cook days, shopping trips, pickups and thaws are derived, never written); each meal's `kind`, `title`, `dishes` with `ingredients` (amount, unit, **grams**, role), `time`, `steps` and `notes_md` (asides only); all five `macros` per meal, excluding add-ons and supplements; batch declarations (`batch`, `cook.cook_ingredients`, `storage_md`), `batch_ref` / `from`, `carb_from`, fresh `sides` with `sides_macros` on batch meals; `alt` / `no_alt_md` (both optional: the app offers Huel on every meal); open-slot `target` and `options` (office backups as `{ ref: chipotle }` / `{ ref: sweetgreen }`); the appendix. Set `week.status: live`.
 
 **Never write** a day total, the week average, batch accounting, a leftover's macros or ingredients, supplement or soup macros, or a shopping list. The scripts derive all of them, and a number you don't write can't go stale.
 
@@ -46,7 +46,7 @@ ruby scripts/shopping.rb data/weeks/<sunday>.yml
 
 Both must exit 0. On a failure, read the specific errors, fix the leaf facts, and rerun both. Ship only when both pass.
 
-The gate replaces re-adding totals by hand. It does **not** check that a meal's macros match its own ingredients, or that its notes match its ingredients. After any edit, re-read the meal you changed for those two things.
+The gate replaces re-adding totals by hand. It does **not** check that a meal's macros match its own ingredients, or that its steps match its ingredients. After any edit, re-read the meal you changed for those two things.
 
 ## Report back
 
