@@ -8,7 +8,7 @@ Standing recipes as actually made. Macros here are the source of truth for the m
 
 **386 kcal · 43 g protein · 21 g fat · 15 g carbs · 3 g fiber**
 
-Small pot alongside whatever else is cooking. Six days a week, usually with dinner.
+Small pot alongside whatever else is cooking. The alternative to the egg drop tofu soup, which is now the default.
 
 - 8 oz (227 g) firm tofu, cubed — half a 16 oz block
 - 50 g mushrooms, shiitake or oyster, sliced
@@ -19,6 +19,22 @@ Small pot alongside whatever else is cooking. Six days a week, usually with dinn
 **Method.** Bring water to a bare simmer. Mushrooms in first for 2 minutes, then tofu and wakame for 2 more. Kill the heat, whisk the miso into a ladle of the broth, stir it back in. Scallion on top.
 
 **Don't boil after the miso goes in** — it flattens the flavour and kills the live cultures.
+
+## Egg Drop Tofu Soup with 紫菜
+
+**424 kcal · 49 g protein · 25 g fat · 9 g carbs · 7 g fiber**
+
+**The default soup.** Interchangeable with the miso soup.
+
+- 8 oz (227 g) firm tofu, cubed — half a 16 oz block
+- 1 egg, beaten
+- 紫菜 (dried laver), a small handful (~5 g), torn
+- 5 small dried shrimp (虾米, ~3 g)
+- A pinch of chicken bouillon and a pinch of salt
+
+**Method.** Water to a simmer with the dried shrimp, bouillon and salt, 3 minutes. Tofu in for 2, then the 紫菜. Pour the beaten egg in a thin stream while stirring; heat off once it sets.
+
+**Keep the salt and bouillon to a pinch.** About 425 mg sodium a bowl, less than the miso soup (~630). A teaspoon of salt alone would be 2.3 g.
 
 ### Variations
 

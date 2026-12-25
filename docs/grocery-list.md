@@ -110,6 +110,9 @@ Not in the rotation: **gai choy (芥菜, mustard greens)** is too bitter and fib
 ### Pantry
 
 - Bamboo shoots in chili oil
+- Chinese dried 紫菜 (laver) — for the egg drop soup
+- Dried shrimp (虾米) — for the egg drop soup
+- Chicken bouillon powder
 
 ## Japanese Market
 

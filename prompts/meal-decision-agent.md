@@ -51,7 +51,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 **Preferences:**
 - Protein from food, not powder. Powder is a gap-filler.
 - One snack a day: a protein plus a produce, any combination.
-- Soup most days — miso with tofu.
+- Soup most days — egg drop tofu soup with 紫菜 by default, or miso with tofu.
 - Lives in Chinatown, shops Wegmans or Whole Foods.
 - In the office Tuesday and Wednesday, where there's catered food.
 
@@ -118,6 +118,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 
 | Dish | kcal | Protein | Fat |
 |---|---|---|---|
+| Egg drop tofu soup, 8 oz firm tofu + 1 egg + 紫菜 | 424 | 49 g | 25 g |
 | Miso soup, 8 oz firm tofu + mushrooms | 386 | 43 g | 21 g |
 | Savory oatmeal (oats, egg whites, peas) + 150 g skyr | 394 | 37 g | 6 g |
 | Overnight oats (oats, Fairlife, 2 scoops Orgain, berries) | 490 | 53 g | 10 g |

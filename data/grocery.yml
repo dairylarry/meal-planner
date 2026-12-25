@@ -427,6 +427,30 @@ catalog:
     store: chinatown
     cadence: monthly
     supermarket_alt: { item: "dried shiitake", note: "or fresh cremini", free: true }
+  dried-shrimp:
+    name: "Dried shrimp"
+    aka: ["dried shrimp", "虾米", "xiami"]
+    category: pantry
+    store: chinatown
+    cadence: monthly
+    pack: { unit: "bag" }
+    note: "for the egg drop tofu soup; salty, so it seasons the broth"
+  laver:
+    name: "Chinese dried 紫菜 (laver)"
+    aka: ["laver", "zicai", "紫菜", "dried laver"]
+    category: pantry
+    store: chinatown
+    cadence: monthly
+    pack: { unit: "bag" }
+    supermarket_alt: { item: "nori sheets", note: "torn up, same idea", free: true }
+  chicken-bouillon:
+    name: "Chicken bouillon powder"
+    aka: ["chicken bouillon", "bouillon", "chicken powder"]
+    category: pantry
+    store: chinatown
+    cadence: monthly
+    pack: { unit: "jar" }
+    supermarket_alt: { item: "chicken bouillon", note: "any brand", free: true }
   frozen-peas:
     name: "Frozen peas"
     aka: ["frozen peas"]
@@ -599,6 +623,7 @@ catalog:
   oyster-sauce:  { name: "Oyster sauce",       category: pantry, on_hand: true }
   sesame-oil:    { name: "Toasted sesame oil", category: pantry, on_hand: true, aka: ["sesame oil"] }
   shaoxing:      { name: "Shaoxing wine",      category: pantry, on_hand: true, aka: ["shaoxing"] }
+  salt:          { name: "Salt",               category: pantry, on_hand: true }
   cornstarch:    { name: "Cornstarch",         category: pantry, on_hand: true }
   black-vinegar: { name: "Black vinegar",      category: pantry, on_hand: true }
   doubanjiang:   { name: "Doubanjiang",        category: pantry, on_hand: true, aka: ["doubanjiang", "chili bean paste"] }

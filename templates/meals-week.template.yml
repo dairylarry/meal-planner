@@ -58,7 +58,7 @@ days:
       - slot: breakfast
         kind: standard
         title: "<Meal title>"
-        add_ons: []             # e.g. [miso-soup] to attach a standing soup
+        add_ons: []             # e.g. [egg-drop-tofu-soup] (default) or [miso-soup] to attach a standing soup
         macros: { calories: 0, protein_g: 0, fat_g: 0, carbs_g: 0, fiber_g: 0 }
         dishes:
           - id: <breakfast-id>  # must be a breakfast in standing.yml

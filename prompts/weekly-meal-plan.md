@@ -62,7 +62,7 @@ If a file for that week already exists, **overwrite it.** Do not create a second
 
 Ask what he plans to cook that week, or wait for him to say. He will name anything out of the ordinary — a spare rib soup, a whole chicken soup, a ribeye, a week with more eating out. Build around what he tells you and check it against the macro targets rather than proposing a week cold.
 
-Default when he says nothing: the standing rotation, miso as the soup on days that use one, no ribeye, shrimp only occasionally.
+Default when he says nothing: the standing rotation, the egg drop tofu soup as the soup on days that use one (miso is the alternative), no ribeye, shrimp only occasionally.
 
 ### Inputs
 
@@ -147,7 +147,7 @@ These are hard. A plan that violates them is wrong.
 - **The batch cook meal shows two ingredient lists: what you cook and what you eat.** A meal listing only the single portion is wrong — he'd have no idea he's meant to buy and cook three times that. Full batch quantities go in the dish's `cook.cook_ingredients`; the single portion as plated goes in the dish's `ingredients`; the meal's `macros` are that one portion. Declare the batch on the meal as `batch: { id, portions, carb_servings }` and say in `cook.storage_md` which meals the other portions feed. Sauces added fresh at eating time belong in the portion, not the batch. `shopping.rb` buys `cook_ingredients` once plus any per-portion extras times the portions, so getting the two lists right is what makes the shopping list right. A batch meal (the cook or a leftover) can also carry a fresh side, like a blanched green next to a reheated portion: put it under `sides` with its own `sides_macros`. The batch's `macros` stay the portion alone, so leftovers don't inherit the side.
 - **Carrots come two ways and are interchangeable:** baby carrots from the supermarket for snacks, regular carrots from Chinatown for cooking. Write whichever the meal needs, or use one for both to buy less.
 - **Reuse ingredients across the week** so a batch uses a large quantity of one or two items and the single-meal cooks draw from the same basket.
-- **Soup is never batched.** Miso is made fresh, one bowl, when wanted.
+- **Soup is never batched.** It's made fresh, one bowl, when wanted.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
 
 ### Shopping pattern
@@ -417,12 +417,12 @@ Consequence: the lightest breakfast, yogurt or skyr at ~120 kcal, leaves a lot f
 
 **Soup is optional.** He likes it, and it's a cheap 43 g of protein when a day needs one, but there is no rule to have it every day. Use it when it helps land the macros; leave it out when it doesn't. When it's in, count it like any other component.
 
-**Standing options, all using 8 oz (227 g) of tofu, half a 16 oz block.** A soup attaches to a meal as an add-on by recipe id (`add_ons: [miso-soup]`). Its macros come from `data/standing.yml` and the gate adds them to the day; the meal's own `macros` exclude the soup. Only `miso-soup` is in `standing.yml` today. Before using any other soup (egg drop, whole chicken, spare rib), add it to `standing.recipes` as `type: soup` with the stated macros below, then reference it.
+**Standing options, all using 8 oz (227 g) of tofu, half a 16 oz block.** A soup attaches to a meal as an add-on by recipe id (`add_ons: [egg-drop-tofu-soup]`). Its macros come from `data/standing.yml` and the gate adds them to the day; the meal's own `macros` exclude the soup. **The default soup is `egg-drop-tofu-soup`; `miso-soup` is the alternative**, and the two swap freely (~40 kcal and 6 g protein apart). Before using any other soup (whole chicken, spare rib), add it to `standing.recipes` as `type: soup` with the stated macros below, then reference it.
 
 | Soup | kcal | Protein | g/100 kcal |
 |---|---|---|---|
+| **Egg drop tofu with 紫菜, dried shrimp, a pinch of salt and bouillon (1 egg), the default** | 424 | 49 g | 11.6 |
 | Miso with tofu, mushrooms, wakame, scallion | 386 | 43 g | 11.1 |
-| Chinese seaweed egg drop with tofu (1 egg) | 474 | 49 g | 10.3 |
 | **Chinese whole chicken soup, skinned and skimmed** | 530 | 69 g | **13.0** |
 
 **Whole chicken soup is the best ratio of the three.** He quarters the bird and eats it in the soup; do not propose shredding it out for rice bowls. Skin-on and unskimmed it is 650 kcal / 64 g, so pulling the skin and lifting the chilled fat cap is the difference between the best and the worst soup on the list. It is a whole meal rather than a side — when it appears, the main shrinks or drops.
@@ -703,7 +703,7 @@ Each meal carries `slot`, `kind` (standard, snack, batch_cook, batch_leftover, o
 
 - **First dish** — the main. Protein plus whatever cooks with it, plus the starch as a `role: carb` ingredient. Its `id` is the recipe identity: the same dish keeps the same id across weeks. The meal `title` is display only.
 - **Second dish** — optional leafy green or side. One vegetable, one technique, under six minutes.
-- **Soup** — never a dish. It's an add-on: `add_ons: [miso-soup]`.
+- **Soup** — never a dish. It's an add-on: `add_ons: [egg-drop-tofu-soup]` (or `miso-soup`).
 - **`ingredients`** — what goes in the pan for that dish.
 - **`steps`** — the cooking instructions as a pithy list, in order, one action or tight group per item, with quantities. For a batch cook, the last step is tonight's plate (`storage_md` stays as it is).
 - **`notes_md`** — asides only: reasons, storage, travel, swaps. Optional.

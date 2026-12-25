@@ -39,6 +39,23 @@ standing:
         - { name: "Add edamame", change_md: "100 g frozen shelled, in with the mushrooms", delta: true, macros: { calories: 120, protein_g: 11, fiber_g: 5 } }
         - { name: "Add spinach", change_md: "A handful at the end (per 100 g)", delta: true, macros: { calories: 23, fiber_g: 2.2 } }
 
+    egg-drop-tofu-soup:
+      type: soup
+      name: "Egg drop tofu soup with 紫菜"
+      macros: { calories: 424, protein_g: 49, fat_g: 25, carbs_g: 9, fiber_g: 7 }   # tofu, egg: USDA; laver, dried shrimp: estimates
+      ingredients:
+        - { item: "firm tofu", amount: 8, unit: oz, grams: 227, role: protein, prep: "cubed — half a 16 oz block" }
+        - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein, prep: beaten }
+        - { item: "dried laver", amount: 5, unit: g, grams: 5, role: veg, prep: "a small handful, torn" }
+        - { item: "dried shrimp", amount: "5 small", grams: 3, role: sauce }
+        - { item: "chicken bouillon", amount: "a pinch", grams: 0.5, role: sauce }
+        - { item: "salt", amount: "a pinch", grams: 0.3, role: sauce }
+      steps:
+        - "Water to a simmer with 5 small dried shrimp and a pinch each of chicken bouillon and salt, 3 min."
+        - "Tofu in, 2 min. 紫菜 in."
+        - "1 beaten egg in a thin stream while stirring, heat off once it sets."
+      notes_md: "Interchangeable with the miso soup: ~40 kcal and ~6 g protein more, and less sodium (~425 mg a bowl vs ~630). Keep the salt and bouillon to a pinch: a teaspoon of salt alone is ~2.3 g sodium, the whole day's guideline."
+
     savory-oatmeal:
       type: breakfast
       name: "Savory oatmeal porridge"
