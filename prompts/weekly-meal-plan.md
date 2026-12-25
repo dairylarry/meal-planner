@@ -399,7 +399,7 @@ Protein plus produce keeps it a one-decision snack, and the produce adds 3–4.5
 
 **One snack a day, maximum.** A snack is one eating occasion between meals, closer to a mini-meal than to a nibble. Fruit, cucumber salad, kimchi, miso soup and natto eaten alongside a meal are part of that meal and do not count.
 
-A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with a 14 oz Fairlife bottle: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
+A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with a 14 oz Fairlife bottle: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). Orgain is the same kind of product and works the same way: 1 scoop with the Fairlife bottle is ~290 kcal / 44 g (`orgain-fairlife-shake`). It has no caffeine, so use it in the evening, and as the default once the Boba is gone. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
 
 This is the constraint most likely to break a plan. Four eating events a day: breakfast, lunch, dinner, one snack. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs.
 

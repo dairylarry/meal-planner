@@ -22,12 +22,22 @@ huel:
     spec_md: "2 scoops Huel Black + 1 cup frozen fruit, blended. ~2 min."
     macros: { calories: 470, protein_g: 41, fat_g: 16.5, carbs_g: 44, fiber_g: 12.5 }
 
-  boba_shake:
-    name: "Boba Tea Protein, water"
-    spec_md: "1 scoop Boba Tea Protein (milk tea) shaken with about 12 oz cold water."
-    macros: { calories: 150, protein_g: 25, fat_g: 3.5, carbs_g: 5, fiber_g: 0 }   # per scoop: brand label (kcal, protein) + database (fat, carbs)
-    notes_md: "Snack-sized, not a meal like Huel. About 100–120 mg caffeine a scoop, so not in the evening. With a Fairlife bottle it's the default snack shake."
-    toppers: [fairlife, kefir, greek-yogurt]   # app adds each topper's `add`; cottage cheese doesn't shake well
+  # One scoop of protein powder, shaken: snack-sized, not a meal like Huel.
+  # Same shape for each; listed in the order to use them. The app adds each
+  # topper's `add` to the scoop. Cottage cheese doesn't shake well.
+  protein_shakes:
+    boba:
+      name: "Boba Tea Protein, water"
+      spec_md: "1 scoop Boba Tea Protein (milk tea) shaken with about 12 oz cold water."
+      macros: { calories: 150, protein_g: 25, fat_g: 3.5, carbs_g: 5, fiber_g: 0 }   # per scoop: brand label (kcal, protein) + database (fat, carbs)
+      notes_md: "Snack-sized, not a meal like Huel. About 100–120 mg caffeine a scoop, so not in the evening. With a Fairlife bottle it's the default snack shake while the stock lasts."
+      toppers: [fairlife, kefir, greek-yogurt]
+    orgain:
+      name: "Orgain, water"
+      spec_md: "1 scoop Orgain shaken with about 12 oz cold water."
+      macros: { calories: 150, protein_g: 21, fat_g: 4, carbs_g: 15, fiber_g: 2 }   # per scoop, as the orgain topper
+      notes_md: "Snack-sized, not a meal like Huel. No caffeine, so fine in the evening. With a Fairlife bottle it's the snack shake once the Boba is gone."
+      toppers: [fairlife, kefir, greek-yogurt]
 
   toppers:
     fairlife:
