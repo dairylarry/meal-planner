@@ -72,7 +72,7 @@ Rules:
 
 ### Daily Macro Targets
 
-Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+". Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once. The plan's assumptions (`targets.assumptions`), such as daily steps and lifting days, are listed below the table.
+Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+", and carbs show the most that fits once protein and fat hit their minimums ("≤250 g"), worked out from the other targets. They sit in the same box as a day's total on Meals. The weekly dairy cap isn't shown; the plan check enforces it. Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once. The plan's assumptions (`targets.assumptions`), such as daily steps and lifting days, are listed below the box.
 
 ### Swaps
 

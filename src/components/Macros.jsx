@@ -2,7 +2,9 @@ import { targets } from '../lib/data'
 import { targetRows } from '../lib/targets'
 
 const PARTS = [['protein_g', 'Protein'], ['fat_g', 'Fat'], ['carbs_g', 'Carbs'], ['fiber_g', 'Fiber']]
-const goals = Object.fromEntries(targetRows(targets).map((r) => [r.key, r.goal]))
+const rows = targetRows(targets)
+const goals = Object.fromEntries(rows.map((r) => [r.key, r.goal]))
+const values = Object.fromEntries(rows.map((r) => [r.key, r.value]))
 
 // Whole numbers. A "+" marks a total that's missing something.
 const show = (macros, k, unit = '') => {
@@ -27,24 +29,36 @@ export default function Macros({ macros, proteinFirst = false, label }) {
   )
 }
 
-// The day's total against target: calories large, macros in labeled columns.
-export function MacroTotal({ macros, label }) {
+// Calories large, the rest in labeled columns. `parts` are [key, name, value, note].
+function MacroBox({ label, calories, note, parts }) {
   return (
     <div className="total">
       {label && <small>{label}</small>}
       <p className="total-calories">
-        <strong>{show(macros, 'calories')} <span>kcal</span></strong>
-        <small>{goals.calories}</small>
+        <strong>{calories} <span>kcal</span></strong>
+        {note && <small>{note}</small>}
       </p>
       <div className="total-parts">
-        {PARTS.map(([k, name]) => (
+        {parts.map(([k, name, value, under]) => (
           <span key={k}>
             <small>{name}</small>
-            <strong>{show(macros, k, ' g')}</strong>
-            <small>{goals[k]}</small>
+            <strong>{value}</strong>
+            {under !== undefined && <small>{under}</small>}
           </span>
         ))}
       </div>
     </div>
   )
 }
+
+// The day's total against target.
+export const MacroTotal = ({ macros, label }) => (
+  <MacroBox label={label} calories={show(macros, 'calories')} note={goals.calories}
+    parts={PARTS.map(([k, name]) => [k, name, show(macros, k, ' g'), goals[k] ?? null])} />
+)
+
+// The targets themselves, in the same box.
+export const MacroTargets = () => (
+  <MacroBox calories={values.calories.replace(' kcal', '')}
+    parts={PARTS.map(([k, name]) => [k, name, values[k] ?? '—'])} />
+)

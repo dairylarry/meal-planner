@@ -63,7 +63,7 @@ it('adds each topper a protein powder lists to its shake', () => {
 
 it('shows minimums, ranges and flat targets', () => {
   const rows = targetRows(parseYaml('{ calories: 2300, protein_g: { min: 200 }, fat_g: { floor: 55 }, carbs_g: remainder, fiber_g: { min: 30, max: 35 } }'))
-  expect(rows.map((r) => r.value)).toEqual(['2,300 kcal', '200 g+', '55 g+', "What's left", '30–35 g'])
+  expect(rows.map((r) => r.value)).toEqual(['2,300 kcal', '200 g+', '55 g+', '≤250 g', '30–35 g'])
 })
 
 describe('instructions', () => {
