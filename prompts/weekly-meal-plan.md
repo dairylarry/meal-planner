@@ -642,7 +642,7 @@ If a dish genuinely cannot be done in 20 minutes, it belongs in a cook session, 
 
 **Brown rice is the default.** White is the fallback for days he wants it faster or simpler. Plan brown unless there's a reason not to, and note white as the swap rather than the baseline. Brown takes roughly 45–50 min in the cooker against ~30 for white, which is the whole tradeoff.
 
-A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (sweet potato, Banza, Barilla Protein+, oats, quinoa, a 2:1 white rice and quinoa mix) are in `data/swaps.yml`.
+A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (sweet potato, Banza, Barilla Protein+, oats, quinoa, and quinoa mixed 2:1 with white rice or 1:1 with brown rice) are in `data/swaps.yml`.
 
 **Always say dry or cooked for rice.** Ingredients carry the dry weight with `basis: dry`, since that's what the macros use; an ingredient weighed cooked says `basis: cooked`. Steps and notes give both where it helps: "75 g dry (≈230 g cooked) brown rice". When splitting a batch into containers, give the cooked weight per container so he can portion by scale. Convert with the catalog's `cooked_yield` (brown 3.1, white 2.8) rather than recalculating. The gate fails a live week if a rice ingredient has no `basis`.
 
@@ -652,7 +652,7 @@ A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (
 | Brown, 0.75 cup (1 scoop) | 150 g | 2 servings | 275 kcal, 58 g carb, 2.5 g fiber |
 | White, 2.25 cups | 450 g | 6 servings | 270 kcal, 59 g carb |
 
-**A 2-scoop brown batch yields 4 servings at 75 g dry, or 3 bigger ones** (see the resize table below); a 1-scoop batch yields 2. Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber. **No beans as the starch**; he doesn't like them as a carb.
+**A 2-scoop brown batch yields 4 servings at 75 g dry, or 3 bigger ones** (see the resize table below); a 1-scoop batch yields 2. Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber. **No beans as the starch**; he doesn't like them as a carb. **Never plan quinoa as a meal's carb**, alone or in either rice mix: it's a swap he picks himself from `data/swaps.yml`, never the default. The gate fails a week that uses it (catalog `swap_only`).
 
 **He does not freeze rice.** Do not propose it. Every batch has to be eaten from the fridge in the meals that follow that cook session.
 

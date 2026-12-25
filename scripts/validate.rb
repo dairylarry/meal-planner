@@ -15,6 +15,9 @@
 # outside the week, two snacks, a batch eaten past its 3-day window, a
 # breakfast that isn't a standing breakfast, missing grams.
 #
+# Swap-only items (catalog swap_only: true, e.g. quinoa) FAIL anywhere in a day's
+# meals: they're carb swaps he picks himself, never planned.
+#
 # Extras (fallback only): a top-level `extras:` list of standalone meals not on a
 # day. Checked like a meal (slot, kind standard or snack, macros, steps, grams,
 # catalog items, unique title per slot), never counted in day totals.
@@ -139,6 +142,7 @@ Array(extras).each_with_index do |m, i|
   ings.each do |ing|
     ids = CAT.resolve(ing['item'], track: false)
     fails << "#{where}: '#{ing['item']}' is not in data/grocery.yml" if ids.empty?
+    ids.select { |id| (CAT[id] || {})['swap_only'] }.each { |id| fails << "#{where}: '#{ing['item']}' is swap-only (#{CAT[id]['name']}); he picks it himself, never plan it" }
     if ids.any? { |id| (CAT[id] || {})['cooked_yield'] } && !%w[dry cooked].include?(ing['basis'])
       fails << "#{where}: '#{ing['item']}' needs basis: dry or cooked (rice weighs ~3x more cooked)"
     end
@@ -287,6 +291,9 @@ days.each do |day|
       end
     end
     ings.each do |ing|
+      CAT.resolve(ing['item'], track: false).select { |id| (CAT[id] || {})['swap_only'] }.each do |id|
+        fails << "#{where}: '#{ing['item']}' is swap-only (#{CAT[id]['name']}); he picks it himself, never plan it"
+      end
       if CAT.resolve(ing['item'], track: false).any? { |id| (CAT[id] || {})['cooked_yield'] } && !%w[dry cooked].include?(ing['basis'])
         hard.("#{where}: '#{ing['item']}' needs basis: dry or cooked (rice weighs ~3x more cooked)")
       end

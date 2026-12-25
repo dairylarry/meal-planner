@@ -55,3 +55,9 @@ swaps:
         macros: { calories: 276, protein_g: 10.6, fat_g: 4.6, carbs_g: 48.1, fiber_g: 5.3 }
         notes_md: "Rinse it, then 1 part quinoa to 2 parts water, simmer 15 min, rest 5. Nearly twice the protein of rice and about twice the fiber."
         source: "USDA, quinoa, uncooked (368 kcal / 14.12 P / 6.07 F / 64.16 C / 7.0 fiber per 100 g)"
+      - item: "Brown rice and quinoa (1:1)"
+        dry_g: 75
+        measure: "3/8 cup dry: about 3 tbsp each"
+        macros: { calories: 276, protein_g: 8.3, fat_g: 3.4, carbs_g: 53, fiber_g: 3.9 }
+        notes_md: "37.5 g brown rice + 37.5 g quinoa. In the rice cooker on the brown rice setting, fill to the usual water line for the rice, then take out 2–3 spoonfuls of water. More protein and fiber than brown rice alone."
+        source: "USDA, brown rice, long-grain, raw (367 kcal / 7.9 P / 2.9 F / 77.2 C / 3.5 fiber per 100 g) and quinoa, uncooked (368 / 14.1 / 6.1 / 64.2 / 7.0), mixed 1:1 by weight"

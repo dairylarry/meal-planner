@@ -409,6 +409,7 @@ catalog:
     pack: { unit: "bag" }
     cadence: monthly
     note: "a carb swap, alone or 2:1 with white rice"
+    swap_only: true   # never a planned meal's carb; the gate fails a week that uses it
   white-rice:
     name: "White rice"
     cooked_yield: 2.8   # g cooked per g dry. USDA: raw ~355–365 kcal/100 g, cooked ~130.
