@@ -20,8 +20,8 @@ describe('fixed menu', () => {
   })
   it('groups lunches and dinners by meat or fish', () => {
     const group = (slot, title) => menu.find((e) => e.slot === slot && title.test(e.meal.title)).protein
-    expect([/Beef/, /Flank/, /Lo Mein/, /Salmon/, /Natto/].map((t) => group('dinner', t))).toEqual(['beef', 'beef', 'chicken', 'seafood', 'seafood'])
-    expect([/Chicken/, /Tuna/, /Scramble/].map((t) => group('lunch', t))).toEqual(['chicken', 'seafood', 'other'])
+    expect([/Beef/, /Flank/, /Lo Mein/, /Turkey/, /Salmon/, /Natto/].map((t) => group('dinner', t))).toEqual(['beef', 'beef', 'poultry', 'poultry', 'seafood', 'seafood'])
+    expect([/Chicken/, /Tuna/, /Scramble/].map((t) => group('lunch', t))).toEqual(['poultry', 'seafood', 'other'])
     expect(menu.filter((e) => ['breakfast', 'snack'].includes(e.slot)).map((e) => e.protein)).toEqual(menu.filter((e) => ['breakfast', 'snack'].includes(e.slot)).map(() => null))
   })
   it('adds extras: on the menu, bought when picked, not part of a full week', () => {

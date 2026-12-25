@@ -9,12 +9,13 @@ const slug = (s) => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$
 
 // Lunches and dinners are grouped by their meat or fish. By catalog id, because the
 // catalog only says "meat".
-export const PROTEINS = ['beef', 'chicken', 'seafood', 'other']
+export const PROTEINS = ['beef', 'poultry', 'seafood', 'other']
 const PROTEIN_OF = {
   'ground-beef': 'beef',
   'flank-steak': 'beef',
   ribeye: 'beef',
-  'chicken-breast': 'chicken',
+  'chicken-breast': 'poultry',
+  'ground-turkey': 'poultry',
   salmon: 'seafood',
   shrimp: 'seafood',
   'tuna-pouch': 'seafood',
