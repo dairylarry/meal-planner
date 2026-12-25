@@ -20,7 +20,6 @@ standing:
     miso-soup:
       type: soup
       name: "Miso soup"
-      default_days: [sun, mon, tue, wed, fri, sat]   # typical; the week file's add_ons is authoritative
       macros: { calories: 386, protein_g: 43, fat_g: 21, carbs_g: 15, fiber_g: 3 }   # source of truth (was docs/recipes.md)
       ingredients:
         - { item: "firm tofu", amount: 8, unit: oz, grams: 227, role: protein, prep: "cubed — half a 16 oz block" }
@@ -65,6 +64,7 @@ standing:
         - { name: "1/4 cup peas (35 g)", change_md: "Fewer peas", macros: { calories: 268, protein_g: 18, fiber_g: 5.8 } }
         - { name: "1 cup peas (134 g)", change_md: "A lot of peas", macros: { calories: 349, protein_g: 24, fiber_g: 11 } }
         - { name: "Leaner", change_md: "Drop the bamboo shoots", delta: true, macros: { calories: -35, fat_g: -3.5 } }
+        - { name: "More egg whites", change_md: "+100 g liquid egg whites stirred in off the heat", delta: true, macros: { calories: 52, protein_g: 10.9, fat_g: 0.2, carbs_g: 0.7, fiber_g: 0 } }
 
     # --- Breakfasts from docs/breakfasts.md (ingredients only; no macros stated
     #     in the source — the week plan carries each instance's figure). ---
@@ -77,6 +77,20 @@ standing:
       ingredients:
         - { item: "yogurt or skyr", amount: 1, unit: container, grams: 150, role: protein }
         - { item: "honey", amount: 1, unit: tsp, grams: 7, role: other, optional: true }
+      variations:   # skyr has no set bowl size: scale it up or down freely, per 100 g
+        - { name: "Any amount of skyr", change_md: "Size the bowl to the day, up or down (counts toward the dairy cap)", per: "100 g skyr", delta: true, macros: { calories: 67, protein_g: 11.3, fat_g: 0, carbs_g: 4, fiber_g: 0 } }
+        - { name: "With sweet potato", change_md: "150 g Japanese sweet potato cooked with a batch (carb_from), alongside", delta: true, macros: { calories: 195, protein_g: 2.4, fat_g: 0.3, carbs_g: 46, fiber_g: 4.5 } }
+
+    cottage-cheese-bowl:
+      type: breakfast
+      name: "Cottage cheese"
+      macros: { calories: 164, protein_g: 25, fat_g: 5, carbs_g: 7, fiber_g: 0 }
+      source: "200 g Good Culture 2% per the prompt's snack table (same figure as the snack block)"
+      ingredients:
+        - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
+      variations:   # no set bowl size: scale it up or down freely, per 100 g
+        - { name: "Any amount of cottage cheese", change_md: "Size the bowl to the day, up or down (counts toward the dairy cap)", per: "100 g cottage cheese", delta: true, macros: { calories: 82, protein_g: 12.5, fat_g: 2.5, carbs_g: 3.5, fiber_g: 0 } }
+        - { name: "With sweet potato", change_md: "150 g Japanese sweet potato cooked with a batch (carb_from), alongside", delta: true, macros: { calories: 195, protein_g: 2.4, fat_g: 0.3, carbs_g: 46, fiber_g: 4.5 } }
 
     sunny-side-eggs:
       type: breakfast
@@ -88,6 +102,10 @@ standing:
         - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat, note: "for cooking" }
         - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
       notes_md: "Always have the eggs with a bit of bread."
+      variations:   # scale-ups: `delta` macros are ADDED to the recipe's
+        - { name: "Third egg", change_md: "3 eggs instead of 2", delta: true, macros: { calories: 72, protein_g: 6.3, fat_g: 4.8, carbs_g: 0.4, fiber_g: 0 } }
+        - { name: "Plus egg whites", change_md: "100 g liquid egg whites cooked alongside", delta: true, macros: { calories: 52, protein_g: 10.9, fat_g: 0.2, carbs_g: 0.7, fiber_g: 0 } }
+        - { name: "Sweet potato instead of rye", change_md: "150 g Japanese sweet potato cooked with a batch (carb_from) in place of the slice of rye", delta: true, macros: { calories: 18, protein_g: -2, fat_g: -1.7, carbs_g: 13, fiber_g: -3.5 } }
 
     sardines-on-rye:
       type: breakfast
@@ -103,6 +121,7 @@ standing:
         - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
       variations:
         - { name: "No egg", change_md: "Bread and one can only", macros: { calories: 280, protein_g: 17 } }
+        - { name: "Second egg", change_md: "Two eggs on the toast, same oil", delta: true, macros: { calories: 72, protein_g: 6.3, fat_g: 4.8, carbs_g: 0.4, fiber_g: 0 } }
 
     overnight-oats:
       type: breakfast
@@ -116,7 +135,7 @@ standing:
         - { item: "Fairlife fat-free milk", amount: "1/2 cup", unit: ml, grams: 120, role: protein }
         - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
         - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
-        - { item: "raspberries or strawberries", amount: "1/2 cup", grams: 70, role: other, optional: true }
+        - { item: "frozen berry mix", amount: "1/2 cup", grams: 70, role: other, optional: true, note: "or fresh raspberries/strawberries if the jar is eaten within 3 days" }
 
     huel-smoothie:
       type: breakfast
@@ -179,7 +198,7 @@ standing:
     sweetgreen:
       label: "Sweetgreen"
       tags: [approx]
-      macros: { calories: 670, protein_g: 61, fat_g: 18, carbs_g: null, fiber_g: 12 }
+      macros: { calories: 670, protein_g: 61, fat_g: 18, carbs_g: 66, fiber_g: 12 }   # carbs derived: (670 - 61x4 - 18x9) / 4
       spec_md: "Warm bowl · **double roasted chicken** (not blackened) · wild rice · roasted sweet potato · chickpeas · cucumber, carrot, shredded cabbage · **lemon squeeze, no dressing.**"
       notes_md: "Skip the soup today. Say roasted, not blackened. The dressing is up to 210 kcal of oil."
 

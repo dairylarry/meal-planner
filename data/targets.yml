@@ -4,19 +4,20 @@
 # Priority order for the generator and for judging a day:
 #   1. calories  — the cap (flat)
 #   2. protein_g — the floor (never under min)
-#   3. carbs_g   — the remainder, weighted toward lifting days
-#   4. fiber_g   — band
+#   3. carbs_g   — the remainder; carb-aware, no cycling or loading
+#   4. fiber_g   — floor
 # Fat is a FLOOR only. It is not periodized (no high/low-fat days); it floats
 # above the floor and carbs take whatever calories are left.
 targets:
   calories: 2300
-  protein_g: { min: 200, max: 210 }   # 200 is the hard floor
+  protein_g: { min: 200 }   # floor only, no ceiling; calories are the hard target
   fat_g: { floor: 55 }
   carbs_g: remainder
-  fiber_g: { min: 30, max: 35 }
+  fiber_g: { min: 30 }      # floor only, no ceiling
   # Dairy (catalog items with dairy: true — cottage cheese, yogurt/skyr, kefir).
   # ~200 g/day is an AVERAGE, so there's no per-day cap (skyr breakfast + cottage
   # snack is a standard day). Checked: week total, any one meal, and never the
-  # same dairy twice in a day.
+  # same dairy twice in a day. Milk (Fairlife) isn't counted: the cap is about the
+  # solid, salty dairy.
   dairy_g: { week: 1400, meal_max: 250 }
   household: { people: 1, servings_per_meal: 1 }

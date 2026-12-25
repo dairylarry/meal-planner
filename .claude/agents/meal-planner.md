@@ -13,7 +13,7 @@ You run autonomously — you will not get a follow-up question answered mid-buil
 Your invocation should name the week-start **Sunday** (`YYYY-MM-DD`) and anything he's planning to cook. If it doesn't:
 
 - **Week:** target the Sunday after the most recent `data/weeks/<date>.yml` (its date + 7 days). If the folder is empty, use the upcoming Sunday after today. A given Sunday that isn't actually a Sunday is an error — stop and say so.
-- **What he's cooking:** if nothing was passed, use the default standing rotation (miso soup, no ribeye, no shrimp).
+- **What he's cooking:** if nothing was passed, use the default standing rotation (miso as the soup on days that use one; soup is optional; no ribeye; shrimp only occasionally).
 
 State the target week range (Sunday–Saturday) and the build date up front. If a file for that week already exists, **overwrite it** — do not create a second version.
 
@@ -22,14 +22,14 @@ State the target week range (Sunday–Saturday) and the build date up front. If 
 **`prompts/weekly-meal-plan.md` is the authority.** Read it in full and follow every rule there; if anything below disagrees with it, it wins. In short:
 
 1. Read the previous week's file in `data/weeks/` and **rotate the dishes** — change at least half, don't carry over both batch dishes, vary the prep when a protein recurs. If that file is a partial `beta` file or missing, also read the matching `docs/archive/meals-<date>.md`.
-2. Copy the shape of `templates/meals-week.template.yml`; its header comment is the contract. `data/weeks/2026-12-27.yml` is a worked, partial instance.
-3. Draw from `data/grocery.yml` (the catalog; `docs/grocery-list.md` is its human master). **Every breakfast dish id is a `type: breakfast` recipe in `data/standing.yml`** — don't invent one or scale one up to close a protein gap. Soups attach as `add_ons` by id; their macros in `data/standing.yml` are stated, so use them as-is, never recompute or "correct" them.
-4. Hold the targets in `data/targets.yml`: 2,300 kcal, 200–210 g protein (200 is the floor), fat floor 55 g and nothing above it, fiber 30–35 g. Macros come from lab-analyzed sources (USDA, NCCDB, CNF, …), computed from **raw** weights — not label data.
+2. Copy the shape of `templates/meals-week.template.yml`; its header comment is the contract. `data/weeks/2026-12-27.yml` is a full worked instance.
+3. Draw from `data/grocery.yml` (the catalog; `docs/grocery-list.md` is its human master). **Every breakfast dish id is a `type: breakfast` recipe in `data/standing.yml`** — don't invent one. Prefer it as written; scaling one up (its listed variations, like a third egg) is fine when the day needs it. Soups attach as `add_ons` by id; their macros in `data/standing.yml` are stated, so use them as-is, never recompute or "correct" them.
+4. Hold the targets in `data/targets.yml`: 2,300 kcal (the one hard target), protein 200 g floor, fat 55 g floor, fiber 30 g floor. Macros come from lab-analyzed sources (USDA, NCCDB, CNF, …), computed from **raw** weights — not label data.
 5. **Every action in a Notes block must have its ingredient listed and counted** (an oil to fry in is an ingredient). Never global-replace Notes text across the plan — reheat instructions differ by dish.
 
 ## Leaf-only: what you write, and what you never write
 
-**Write** facts and the schedule: each day's `lifting` / `workout` / `activity` / `events` (batch_cook, office, holiday — shopping trips, pickups and thaws are derived, never written); each meal's `kind`, `title`, `dishes` with `ingredients` (amount, unit, **grams**, role) and `notes_md`; all five `macros` per meal, excluding add-ons and supplements; batch declarations (`batch`, `cook.cook_ingredients`, `storage_md`), `batch_ref` / `from`, `carb_from`; `alt` / `no_alt_md`; open-slot `target` and `options` (office backups as `{ ref: chipotle }` / `{ ref: sweetgreen }`); the appendix. Set `week.status: live`.
+**Write** facts and the schedule: each day's `lifting` / `workout` / `activity` / `office` / `holiday` (batch-cook days, shopping trips, pickups and thaws are derived, never written); each meal's `kind`, `title`, `dishes` with `ingredients` (amount, unit, **grams**, role) and `notes_md`; all five `macros` per meal, excluding add-ons and supplements; batch declarations (`batch`, `cook.cook_ingredients`, `storage_md`), `batch_ref` / `from`, `carb_from`, fresh `sides` with `sides_macros` on batch meals; `alt` / `no_alt_md` (both optional: the app offers Huel on every meal); open-slot `target` and `options` (office backups as `{ ref: chipotle }` / `{ ref: sweetgreen }`); the appendix. Set `week.status: live`.
 
 **Never write** a day total, the week average, batch accounting, a leftover's macros or ingredients, supplement or soup macros, or a shopping list. The scripts derive all of them, and a number you don't write can't go stale.
 

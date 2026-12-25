@@ -6,20 +6,59 @@
 # (The ribeye swap is deliberately NOT modeled — request it ad-hoc at /gen-meals.)
 
 huel:
+  # All five macros everywhere, so any combination can be summed.
+  #   plain  = 2 scoops Huel Black + water (no fruit)
+  #   base   = plain + 1 cup frozen fruit (the usual blend)
+  #   toppers: `add` = the topper alone; `total` = base + topper (the full meal)
+  # Sources: Huel Black 2 scoops 400 kcal / 40 g / 17 g fat / 28 g carbs / 11 g
+  # fiber (label, as stated in prompts/weekly-meal-plan.md); 1 cup frozen fruit
+  # ~70 kcal / 1 g / 0.5 g / 16 g / 3.5 g; toppers from standing.yml / labels.
+  plain:
+    name: "Huel Black, water"
+    spec_md: "2 scoops Huel Black + water, shaken. ~1 min."
+    macros: { calories: 400, protein_g: 40, fat_g: 17, carbs_g: 28, fiber_g: 11 }
   base:
     name: "Huel Black"
     spec_md: "2 scoops Huel Black + 1 cup frozen fruit, blended. ~2 min."
-    macros: { calories: 470, protein_g: 41 }
+    macros: { calories: 470, protein_g: 41, fat_g: 17.5, carbs_g: 44, fiber_g: 14.5 }
 
-  # Each topper's `total` is the FULL meal (base + topper), used as stated.
   toppers:
-    fairlife:         { add: "1 cup Fairlife fat-free",                total: { calories: 550, protein_g: 54 } }
-    cottage:          { add: "200 g cottage cheese",                   total: { calories: 634, protein_g: 66 } }
-    orgain:           { add: "1 scoop Orgain",                         total: { calories: 620, protein_g: 62 } }
-    cottage-fairlife: { add: "200 g cottage cheese + 1 cup Fairlife",  total: { calories: 714, protein_g: 79 } }
+    fairlife:
+      name: "1 bottle (14 oz) Fairlife fat-free"
+      add:   { calories: 140, protein_g: 23, fat_g: 0,   carbs_g: 10.5, fiber_g: 0 }   # per-cup label x 1.75
+      total: { calories: 610, protein_g: 64, fat_g: 17.5, carbs_g: 54.5, fiber_g: 14.5 }
+    cottage:
+      name: "200 g cottage cheese"
+      add:   { calories: 164, protein_g: 25, fat_g: 5,   carbs_g: 7,    fiber_g: 0 }   # standing.yml snack block
+      total: { calories: 634, protein_g: 66, fat_g: 22.5, carbs_g: 51,   fiber_g: 14.5 }
+    orgain:
+      name: "1 scoop Orgain"
+      add:   { calories: 150, protein_g: 21, fat_g: 4,   carbs_g: 15,   fiber_g: 2 }   # label serving
+      total: { calories: 620, protein_g: 62, fat_g: 21.5, carbs_g: 59,   fiber_g: 16.5 }
+    cottage-fairlife:
+      name: "200 g cottage cheese + 1 bottle (14 oz) Fairlife"
+      add:   { calories: 304, protein_g: 48, fat_g: 5,   carbs_g: 17.5, fiber_g: 0 }
+      total: { calories: 774, protein_g: 89, fat_g: 22.5, carbs_g: 61.5, fiber_g: 14.5 }
+    greek-yogurt:
+      name: "250 g Greek yogurt or skyr, 1%"
+      add:   { calories: 175, protein_g: 26, fat_g: 2.5, carbs_g: 10,   fiber_g: 0 }   # prompt: Fage 1% 70 kcal / 10.6 g per 100 g
+      total: { calories: 645, protein_g: 67, fat_g: 20,   carbs_g: 54,   fiber_g: 14.5 }
+    kefir:
+      name: "1 cup kefir, Lifeway low fat 1%"
+      add:   { calories: 110, protein_g: 10, fat_g: 2,   carbs_g: 9,    fiber_g: 0 }   # label
+      total: { calories: 580, protein_g: 51, fat_g: 19.5, carbs_g: 53,   fiber_g: 14.5 }
+    huel-scoop:
+      name: "1 extra scoop Huel Black"
+      add:   { calories: 200, protein_g: 20, fat_g: 8.5, carbs_g: 14,   fiber_g: 5.5 }   # half of plain
+      total: { calories: 670, protein_g: 61, fat_g: 26,   carbs_g: 58,   fiber_g: 20 }
 
   rules_md: |
-    Offered on fresh-cooked dinners and the uncovered (open-slot) lunches only.
-    NEVER on a batch portion or a batch-cook night — it strands the batch. One
-    swap a day maximum; never paired with the overnight-oats breakfast (two
-    powders in one day).
+    The anytime fallback: any meal, with or without a topper, when he's lazy,
+    out of ingredients, or didn't shop. The app offers it on fresh meals,
+    breakfasts and open slots with the topper closest to that meal's protein. On
+    batch meals it shows the cost first: a skipped leftover slides to the next day
+    if it's inside its 3-day window, otherwise it's binned; on a batch-cook night,
+    cook earlier and have Huel at the other meal. Guidance, not rules: a dairy topper
+    beats extra powder; more than one a day is a lot of liquid; skipping a batch
+    leftover strands that portion unless it's eaten the next day. Fairlife is a
+    whole 14 oz bottle (~140 kcal / 23 g, from the per-cup label x 1.75).

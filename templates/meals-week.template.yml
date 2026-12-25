@@ -8,7 +8,6 @@
 #   - day totals and the week average   (Σ meal macros + add_ons + supplements)
 #   - the batches[] accounting + feeds   (from each batch's meals)
 #   - weekly_limits (dairy g, tuna count) (from the ingredients)
-#   - the cross-week compare table        (from the two week files)
 #   - the SHOPPING LIST                   (scripts/shopping.rb joins ingredients
 #                                          against data/grocery.yml — never
 #                                          author a shopping file)
@@ -39,7 +38,6 @@ week:
   id: "<YYYY-MM-DD>"            # start Sunday; end = +6 (derived)
   built_date: <YYYY-MM-DD>
   status: live                 # beta | live
-  compare_to: "<YYYY-MM-DD>"   # prior week to diff against (rows derived); null if none
   source_ref: "../../workout-tracker/markdown/<block>.md"
   banner_md: |
     <optional week note — holidays, travel, a moved cook. Omit if nothing.>
@@ -51,8 +49,9 @@ days:
     lifting: false              # true on lifting days
     workout: null               # e.g. "Lower A"; null on rest/yoga
     activity: "<rest or yoga>"  # null if none
-    events: []                  # e.g. [ { type: batch_cook, batch: 1 }, { type: office }, { type: holiday } ]
-                                # Shopping trips, pickups and thaws are derived by shopping.rb; don't write them.
+    office: false               # true on office days
+    holiday: null               # e.g. "New Year's Eve"; null on ordinary days
+                                # Batch-cook days come from `batch`; trips, pickups and thaws are derived.
     meals:
 
       - slot: breakfast
@@ -72,7 +71,7 @@ days:
         title: "<Meal title>"
         add_ons: []
         carb_from: null         # or a batch id when this meal eats that batch's spare rice
-                                # serving; still list the rice below and count it in macros
+                                # or sweet potato; still list it below and count it in macros
         macros: { calories: 0, protein_g: 0, fat_g: 0, carbs_g: 0, fiber_g: 0 }
         dishes:
           - id: <dish-id>
@@ -82,8 +81,9 @@ days:
               - { item: "<carb>",    amount: 0, unit: g,  grams: 0, role: carb }
               - { item: "<veg>",     amount: 0, unit: g,  grams: 0, role: veg }
             notes_md: "<terse steps, then **active time**>"
-        alt: { source: huel, topper: <id>, notes_md: "against <kcal> · <P> g" }
-                                # required on fresh lunch/dinner; topper: none = Huel base alone
+        alt: null               # optional: the app offers Huel on every meal. Set
+                                # { source: huel, topper: <id>, notes_md } only to name a specific
+                                # topper; topper: none = Huel base alone
 
       - slot: snack
         kind: snack
@@ -92,11 +92,12 @@ days:
         ingredients:            # all items AND, all counted; description derived from this
           - { item: "<protein source>", amount: 0, unit: g, grams: 0, role: protein }
           - { item: "<produce>",        amount: 1, unit: ea, grams: 0, role: other }
+        notes_md: "<optional: e.g. why it's smaller than usual>"
 
       - slot: dinner
         kind: batch_cook
         title: "<Meal title>"
-        batch: { id: 1, portions: 3, carb_servings: 4 }   # DECLARES the batch
+        batch: { id: 1, portions: 3, carb_servings: 4 }   # DECLARES the batch; carb_servings = rice + any sweet potato cooked with it
         add_ons: []
         macros: { calories: 0, protein_g: 0, fat_g: 0, carbs_g: 0, fiber_g: 0 }  # ONE portion, dishes only
         dishes:
@@ -112,8 +113,10 @@ days:
               - { item: "<veg>",     amount: 0, unit: g,   grams: 0, role: veg }
               - { item: "<carb>",    amount: 0, unit: cup, grams: 0, role: carb, basis: dry }
             notes_md: "<**Batch cook. ~N min.** cook steps, then tonight's plate-up>"
+        sides: []               # optional fresh side (e.g. a blanched green), same shape as dishes;
+        sides_macros: null      #   all five for the sides, required when sides is non-empty
         alt: null
-        no_alt_md: "**NO ALT.** Feeds <n> meals. <fallback if the evening blows up>"
+        no_alt_md: "<optional: move the cook rather than skip it; it feeds <n> meals>"
 
   # ---------------------------------------------------------------- DAY 2 ----
   # Shows only the two remaining kinds. A real day has all four slots.
@@ -121,7 +124,8 @@ days:
     lifting: true
     workout: "<e.g. Lower A>"
     activity: null
-    events: []
+    office: false
+    holiday: null
     meals:
 
       - slot: lunch
@@ -130,6 +134,8 @@ days:
         from: { date: <cook date>, slot: dinner }
         batch_ref: 1            # macros + ingredients DERIVE from batch 1 — store none
         add_ons: []             # soup etc. still listed here if eaten with it
+        sides: []               # optional fresh side, e.g. a blanched green next to the reheat
+        sides_macros: null      #   all five, required when sides is non-empty
         dishes:
           - id: <dish-id>
             name: "<Dish name>"
@@ -139,7 +145,7 @@ days:
       - slot: dinner
         kind: open_slot
         title: "<e.g. Office food or no-cook>"
-        target: { calories: 0, protein_g: 0, fat_g: 0 }
+        target: { calories: 0, protein_g: 0, fat_g: 0, carbs_g: 0, fiber_g: 0 }   # all five; the day total counts it
         notes_md: "<why this slot is open; the spec to hold to>"
         options:
           - id: <option-id>
@@ -150,6 +156,7 @@ days:
             notes_md: "<optional>"
           - { ref: chipotle }   # office days: standing orders by id (standing.yml office_backups)
           - { ref: sweetgreen }
+          # optional: the app always offers Huel; list it only to name a topper
           - id: huel
             label: "Huel"
             tags: [floor]

@@ -27,10 +27,10 @@ He gives you a target — either explicit ("this meal should be ~750 kcal and 70
 | Daily target | |
 |---|---|
 | Calories | 2,300 flat |
-| Protein | 200–210 g, 200 is the floor |
+| Protein | 200 g floor |
 | Fat | 55–90 g, floor 55 |
 | Carbs | the remainder, ~210 g |
-| Fiber | 30–35 g |
+| Fiber | 30 g floor |
 
 **Fat splits by day:**
 - **Mon, Tue, Thu, Fri** (lifting) — fat low, 55–65 g, carbs high around training
@@ -50,7 +50,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 
 **Preferences:**
 - Protein from food, not powder. Powder is a gap-filler.
-- One snack a day, dairy plus produce.
+- One snack a day: a protein plus a produce, any combination.
 - Soup most days — miso with tofu.
 - Lives in Chinatown, shops Wegmans or Whole Foods.
 - In the office Tuesday and Wednesday, where there's catered food.
@@ -81,7 +81,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Good Culture cottage cheese 2% | 82 | 12.5 g |
 | Fage Total 1% / skyr | 67 | 11 g |
 | Fairlife fat-free milk (per 100 ml) | 33 | 5.4 g |
-| Lifeway kefir | 46 | 4.6 g |
+| Lifeway kefir, low fat 1% | 46 | 4.2 g |
 
 **Carbs**
 
@@ -103,7 +103,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Orgain, 1 scoop | 150 | 21 g |
 | Huel Black, 2 scoops | 400 | 40 g |
 | Huel + 1 cup frozen fruit | 470 | 41 g |
-| Huel + fruit + 1 cup Fairlife | 550 | 54 g |
+| Huel + fruit + 1 bottle (14 oz) Fairlife | 610 | 64 g |
 | Huel + fruit + 200 g cottage cheese | 634 | 66 g |
 | Fairlife Core Power Elite, 1 bottle | 230 | 42 g |
 | Season sardines in water, 1 can | 170 | 22 g |

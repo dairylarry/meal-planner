@@ -12,7 +12,8 @@
 # WHAT to buy:
 #   - A batch cook buys its cook_ingredients ONCE plus per-portion fresh extras
 #     x portions. --from scales both by the portions still eaten.
-#   - Leftovers add nothing. A carb_from meal's rice was bought with its batch.
+#   - Leftovers add nothing but their own fresh `sides`. A carb_from meal's rice
+#     was bought with its batch.
 #   - add_ons (soup) pull their ingredients from standing.recipes, per occurrence.
 #   - on_hand pantry is never bought. Every cadence:monthly item is ALWAYS listed
 #     under STANDING STAPLES as a restock-if-low reminder.
@@ -26,8 +27,12 @@
 #   - FREEZE & THAW: a freezable supermarket item eaten past its fridge life is
 #     bought on the main trip, frozen on arrival, and moved to the fridge the
 #     night before. Items sold frozen (sold_frozen) always get a thaw reminder.
+# Shelf detail: under any item whose catalog entry has products (per-store brand),
+# spec_match or a substitute, one indented line says what to look for and what
+# to grab if it's out. Items without any print nothing extra.
 # Units: meat sold by weight -> oz; aromatics -> grams only; other by-weight
-# produce -> grams; packaged items -> pack count with the grams needed.
+# produce -> grams; packaged items -> pack count with the grams needed; items sold
+# by the each but written in grams -> a count, via the catalog's pack.each_grams.
 # Exit 1 on: an ingredient not in the catalog. For a live week also: a
 # whole-pack item (pack.whole) bought in a fraction of packs, or a weekly_cap
 # exceeded.
@@ -128,6 +133,9 @@ week["days"].each do |day|
           add_ingredient(ing, 1, day["date"], where)
         end
       end
+    when "batch_cook", "batch_leftover"
+      # the batch itself is bought in pass 2a; a fresh side is bought for this day
+      Array(meal["sides"]).each { |d| Array(d["ingredients"]).each { |ing| add_ingredient(ing, 1, day["date"], "#{where} (side)") } }
     when "snack"
       Array(meal["ingredients"]).each { |ing| add_ingredient(ing, 1, day["date"], where) }
       # batch_cook / batch_leftover: bought via the batch; open_slot: eaten out
@@ -179,6 +187,7 @@ def render_qty(id, rec)
   elsif pack["grams"] && g > 0 then "#{(g / pack['grams']).ceil} × #{pack['unit']}  (#{g.round} g needed)"
   elsif pack["count"] && n > 0 then "#{(n / pack['count'].to_f).ceil} × #{pack['unit']}  (#{n.ceil} needed)"
   elsif pack["unit"] == "ea" && n > 0 then n.ceil.to_s
+  elsif pack["unit"] == "ea" && g > 0 && pack["each_grams"] then "#{(g / pack['each_grams']).ceil}  (#{g.round} g needed)"
   elsif %w[head bunch].include?(pack["unit"]) then "1 × #{pack['unit']}"
   elsif g > 0 then "#{g.round} g"
   elsif n > 0 then "#{n.to_i} × #{pack['unit'] || 'ea'}"
@@ -189,6 +198,19 @@ end
 def weight(g) = "#{(g / OZ).round} oz (#{g.round} g)"
 
 # store after --supermarket-only, plus a note when rerouted
+# One line of shelf detail from the catalog: per-store brand, the spec to match,
+# and the substitute if the brand is out. nil when the entry has none of these.
+STORE_NAMES = { "wegmans" => "Wegmans", "whole_foods" => "Whole Foods", "any" => nil }.freeze
+def detail_line(id)
+  c = CAT[id]; parts = []
+  if (pr = c["products"]).is_a?(Hash)
+    parts << pr.map { |k, v| (lbl = STORE_NAMES.fetch(k) { k.tr("_", " ").capitalize }) ? "#{lbl}: #{v}" : v }.join(" · ")
+  end
+  parts << c["spec_match"] if c["spec_match"]
+  parts << "if out: #{c.dig('substitute', 'item')}" if c.dig("substitute", "item")
+  parts.empty? ? nil : parts.join(" · ")
+end
+
 def placement(id)
   c = CAT[id]
   return [c["store"], nil] unless SUPERMARKET_ONLY && c["store"] == "chinatown"
@@ -227,7 +249,7 @@ buy = Hash.new { |h, k| h[k] = [] }
 main.each do |id, uses|
   next if uses.empty?
   store, note = placement(id)
-  buy[store] << { cat: CAT[id]["category"], name: CAT[id]["name"], qty: render_qty(id, rec_of(uses)), note: note }
+  buy[store] << { cat: CAT[id]["category"], name: CAT[id]["name"], qty: render_qty(id, rec_of(uses)), note: note, detail: detail_line(id) }
 end
 
 puts
@@ -243,6 +265,7 @@ STORE_ORDER.each do |store|
     line = "    [ ] #{i[:name].ljust(34)} #{i[:qty]}"
     line += "   — #{i[:note]}" if i[:note]
     puts line
+    puts "          #{i[:detail]}" if i[:detail]
   end
 end
 
@@ -257,6 +280,7 @@ unless pickups.empty?
         line = "    [ ] #{c['name'].ljust(34)} #{render_qty(p[:id], rec_of(p[:uses]))}   — for #{p[:uses].map { |u| u[:where] }.uniq.join(', ')}"
         line += "; or swap to a longer-keeping green (napa, Taiwan cabbage) and buy it on the main trip" if c["category"] == "veg" && c["store"] == "chinatown"
         puts line
+        puts "          #{detail_line(p[:id])}" if detail_line(p[:id])
       end
     end
   end
@@ -271,7 +295,7 @@ unless thaw.empty?
     if offset.zero?
       puts "    [ ] #{fmt(u[:date])}: quick-thaw #{c['name']} #{weight(u[:grams])} sealed in cold water, ~30 min — for #{u[:where]}"
     else
-      freeze = t[:freeze] ? " (freeze it on arrival #{fmt(SHOP_DAY)})" : ""
+      freeze = t[:freeze] ? " (set this #{weight(u[:grams])} aside and freeze it on arrival #{fmt(SHOP_DAY)})" : ""
       puts "    [ ] #{fmt(u[:date] - 1)} night: move #{c['name']} #{weight(u[:grams])} freezer → fridge#{freeze} — for #{u[:where]}"
     end
   end

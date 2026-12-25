@@ -6,6 +6,7 @@
 
 - Mestemacher whole rye bread
 - Sweet potatoes (frozen or fresh)
+- Japanese sweet potato, fresh (log separately from the frozen orange: ~1.5x the calories by weight)
 - Chickpea pasta
 - Barilla protein pasta
 - Oats
@@ -17,7 +18,7 @@
 - Frozen broccoli
 - Frozen green beans
 - Frozen shelled edamame
-- Baby carrots
+- Baby carrots — for snacks; interchangeable with Chinatown carrots
 - Pre-washed spinach
 - Frozen berry mix
 - Tomatoes (canned or fresh)
@@ -25,7 +26,6 @@
 - Zucchini
 - Peppers
 - Onions
-- Carrots
 - Celery
 - Cucumber
 - Lemons
@@ -44,11 +44,11 @@
 - Flank steak
 - Eggs
 - Egg whites
-- Kefir
-- Cottage cheese
+- Kefir — *Lifeway Low Fat (1%) Plain Unsweetened, 32 fl oz*
+- Cottage cheese — *Good Culture 2%; if out, any 2% (log the generic entry)*
 - Greek yogurt / skyr
 - Fairlife Core Power Elite
-- Fairlife fat-free ultra-filtered milk
+- Fairlife fat-free ultra-filtered milk, 14 oz bottles (monthly: keep a couple for the Huel fallback and overnight oats)
 
 ### Misc
 
@@ -74,6 +74,9 @@
 - Garlic
 - Ginger
 - Scallions
+- Chinese garlic chives (韭菜) — a flavor veg: quick stir-fry with eggs, tofu or meat; wilts in 3–4 days
+- Carrots — for cooking; interchangeable with baby carrots
+- White radish (daikon) — soups, braises, quick pickles; keeps two weeks
 
 ### Greens
 
@@ -90,12 +93,12 @@ Note: Most Chinese greens are cool-season crops — best from fall through sprin
 | Yu choy, choy sum | 菜心 | Fall–spring |
 | Gai lan, Chinese broccoli | 芥蘭 | Fall–spring |
 | A-choy, Taiwanese lettuce | A菜 | Fall–spring |
-| Gai choy, Chinese mustard greens | 芥菜 | Fall–spring |
 | Watercress | 西洋菜 | Fall–spring |
 | Dou miao, pea shoots | 豆苗 | Spring, second run in fall |
-| Chinese chives | 韭菜 | Spring |
 | Kong xin cai, water spinach | 空心菜 | **Summer**, ~Jun–Sep |
 | Xian cai, amaranth greens | 莧菜 | **Summer**, ~May–Sep, peaks in heat |
+
+Not in the rotation: **gai choy (芥菜, mustard greens)** is too bitter and fibrous for a quick blanch. Use it in soup or braises, or pickled.
 
 **In January:** everything except kong xin cai and amaranth. Tong hao is at its best.
 
@@ -119,7 +122,7 @@ Note: Most Chinese greens are cool-season crops — best from fall through sprin
 
 ## Online — Walmart+ preferred, Amazon fallback
 - Orgain protein powder
-- StarKist chunk light tuna pouches, 2.6 oz (never albacore)
+- StarKist chunk light tuna pouches, 2.6 oz (never albacore; if out, any chunk light tuna in water, pouch or can)
 - Season Wild Caught Sardines in Water, 4.37 oz
 - MW Polar Smoked Brisling in Spring Water, 3.52 oz
 - Huel Black

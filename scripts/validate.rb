@@ -9,7 +9,7 @@
 #
 # Strictness follows week.status:
 #   live -> structural gaps (missing day or slot, unknown macro, batch feeds !=
-#           portions, carb servings off, missing alt) are FAILs.
+#           portions, carb servings off) are FAILs.
 #   beta -> the same findings are NOTICES, so a partial sample still reads.
 # Always FAIL regardless of status: bad references, a non-Sunday week, a day
 # outside the week, two snacks, a batch eaten past its 3-day window, a
@@ -25,9 +25,10 @@
 #   open_slot        -> the slot `target`
 #   batch_leftover   -> the batch per-portion = its cook meal's `macros`
 #   otherwise        -> the meal's own `macros`
+# plus, on batch meals only, `sides_macros` for any fresh `sides`.
 #
-# Spare batch rice: a meal with `carb_from: <batch id>` eats one of that batch's
-# carb servings (its own macros already include the rice). Carb servings used =
+# Spare batch starch: a meal with `carb_from: <batch id>` eats one of that batch's
+# carb servings: rice, or sweet potato cooked with it (its own macros include it). Carb servings used =
 # the batch's eaters + its carb_from meals, and must equal `carb_servings`.
 
 require 'yaml'
@@ -124,7 +125,8 @@ end
 
 # ---- pass 2: integrity + derived day totals + band checks -------------------
 puts "WEEK #{wid}  (status: #{wk.dig('week', 'status')}#{LIVE ? '' : ' — structural gaps reported as notices'})"
-puts "target: #{targets['calories']} kcal · protein #{targets.dig('protein_g', 'min')}–#{targets.dig('protein_g', 'max')} · fat floor #{targets.dig('fat_g', 'floor')} · fiber #{targets.dig('fiber_g', 'min')}–#{targets.dig('fiber_g', 'max')}"
+band = ->(h) { h['max'] ? "#{h['min']}–#{h['max']}" : "#{h['min']}+" }
+puts "target: #{targets['calories']} kcal · protein #{band.(targets['protein_g'])} · fat floor #{targets.dig('fat_g', 'floor')} · fiber #{band.(targets['fiber_g'])}"
 puts
 
 batch_eats  = Hash.new { |h, k| h[k] = [] }
@@ -136,6 +138,7 @@ dairy_days  = {}   # date -> grams
 meal_dairy = lambda do |m|
   ings = m['batch_ref'] ? (batch_ings[m['batch_ref']] || []) :
          (m['dishes'] || []).flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])
+  ings += (m['sides'] || []).flat_map { |d| d['ingredients'] || [] }
   ings.each_with_object(Hash.new(0)) do |ing, acc|
     CAT.resolve(ing['item'], track: false).each { |id| acc[id] += ing['grams'].to_f if (CAT[id] || {})['dairy'] }
   end
@@ -205,6 +208,12 @@ days.each do |day|
       fails << "#{where}: kind #{m['kind']} has no macros"
     end
 
+    # sides: batch meals only, and they carry their own macros
+    unless (m['sides'] || []).empty?
+      fails << "#{where}: sides are only for batch meals; a #{m['kind']} meal lists every dish under dishes" unless %w[batch_cook batch_leftover].include?(m['kind'])
+      fails << "#{where}: sides without sides_macros" if m['sides_macros'].nil?
+    end
+
     # breakfasts come only from the standing breakfasts
     if m['slot'] == 'breakfast'
       (m['dishes'] || []).each do |d|
@@ -212,19 +221,11 @@ days.each do |day|
       end
     end
 
-    # swaps: open slots need a target + a Huel floor; fresh lunch/dinner needs an alt;
-    # a batch cook with no alt must say why
-    case m['kind']
-    when 'open_slot'
-      fails << "#{where}: open_slot has no target" if m['target'].nil?
-      hard.("#{where}: open_slot has no Huel option (it is the mandatory floor)") unless (m['options'] || []).any? { |o| o['source'] == 'huel' }
-    when 'standard'
-      hard.("#{where}: fresh-cooked #{m['slot']} has no alt (Huel swap)") if %w[lunch dinner].include?(m['slot']) && !m.key?('alt')
-    when 'batch_cook'
-      hard.("#{where}: batch cook with alt: null needs no_alt_md") if m['alt'].nil? && m['no_alt_md'].to_s.strip.empty?
-    end
+    # An open slot counts at its target, so it needs one. Huel is offered on every
+    # meal by the app, so no alt or Huel option is required anywhere.
+    fails << "#{where}: open_slot has no target" if m['kind'] == 'open_slot' && m['target'].nil?
 
-    dishes = m['dishes'] || []
+    dishes = (m['dishes'] || []) + (m['sides'] || [])
     ings = dishes.flat_map { |d| (d['ingredients'] || []) + ((d['cook'] || {})['cook_ingredients'] || []) } + (m['ingredients'] || [])
     ings.each do |ing|
       if %w[protein carb fat].include?(ing['role']) && ing['grams'].nil?
@@ -238,6 +239,7 @@ days.each do |day|
   acc = {}; known = Hash.new(true)
   meals.each do |m|
     add(acc, known, own_macros.(m), meal_source: true)
+    add(acc, known, m['sides_macros'], meal_source: true) unless (m['sides'] || []).empty?
     (m['add_ons'] || []).each { |a| add(acc, known, (RECIPES[a] || {})['macros'], meal_source: false) }
   end
   add(acc, known, SUPP, meal_source: false)
@@ -259,7 +261,7 @@ days.each do |day|
   if known['protein_g']
     p = acc['protein_g']; pmin = targets.dig('protein_g', 'min'); pmax = targets.dig('protein_g', 'max')
     fails << "#{date}: protein #{p} under floor #{pmin}" if p < pmin
-    notes << "#{date}: protein #{p} over #{pmax}" if p > pmax
+    notes << "#{date}: protein #{p} over #{pmax}" if pmax && p > pmax
     line << "P #{p}"
   else
     line << "P #{acc['protein_g']}+?"
@@ -273,11 +275,12 @@ days.each do |day|
   end
 
   [['carbs_g', 'C'], ['fiber_g', 'fib']].each do |k, lbl|
-    line << (known[k] ? "#{lbl} #{acc[k]}" : "#{lbl} #{acc[k] || 0}+?")
+    line << (known[k] ? "#{lbl} #{acc[k].round(1)}" : "#{lbl} #{(acc[k] || 0).round(1)}+?")
   end
   if known['fiber_g']
     fmin = targets.dig('fiber_g', 'min'); fmax = targets.dig('fiber_g', 'max')
-    notes << "#{date}: fiber #{acc['fiber_g']} outside #{fmin}–#{fmax}" if acc['fiber_g'] < fmin || acc['fiber_g'] > fmax
+    notes << "#{date}: fiber #{acc['fiber_g'].round(1)} under the #{fmin} g floor" if acc['fiber_g'] < fmin
+    notes << "#{date}: fiber #{acc['fiber_g'].round(1)} over #{fmax}" if fmax && acc['fiber_g'] > fmax
   end
 
   day_totals << { acc: acc, known: known }

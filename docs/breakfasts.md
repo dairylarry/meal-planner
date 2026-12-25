@@ -15,7 +15,7 @@
 
 ### 2. Yogurt / Skyr
 - **Ingredients:**
-  - 1 container (150g) yogurt or skyr
+  - Yogurt or skyr, any amount (150 g is a typical bowl; scale up or down)
   - (Optional) Drizzle (tsp?) of honey
 
 ### 3. Sunny-Side Up Eggs
@@ -35,9 +35,13 @@
   - 1/2 cup Fairlife fat-free milk
   - 2 scoops Orgain protein powder
   - 1 tbsp chia seeds
-  - *Optional:* [1/2 cup] fresh raspberries or strawberries
+  - *Optional:* [1/2 cup] frozen berry mix, or fresh raspberries/strawberries if eaten within 3 days
 
-### 6. Huel Fruit Smoothie
+### 6. Cottage Cheese
+- **Ingredients:**
+  - Good Culture cottage cheese 2%, any amount (200 g is a typical bowl; scale up or down)
+
+### 7. Huel Fruit Smoothie
 - **Ingredients:**
   - [2 scoops] Huel Black powder
   - Water (to blend)

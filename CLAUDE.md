@@ -38,11 +38,11 @@ Currently in **Cut 1: Jan 4 – Mar 28, 2027.** Targets live in [../workout-trac
 
 These are the ones that have actually been broken before. The full set is in the prompt.
 
-**Macros come from lab-analyzed sources** — USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB, CFCD — because that's what he logs against in Cronometer. Not label data (CRDB, UPC, Nutritionix). Compute from **raw** weights.
+**Macros come from lab-analyzed sources** — USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB, CFCD — because that's what he logs against in Cronometer. Not label data (CRDB, UPC, Nutritionix), except the specific brands he logs from the label, listed in the prompt (Good Culture cottage cheese, StarKist tuna, Lifeway kefir, Orgain, Huel, Banza, Mestemacher, Core Power). Compute from **raw** weights.
 
 **Standing recipe macros in `data/standing.yml` are the source of truth** (`docs/recipes.md` is the human copy; if the two disagree, flag it). Use the stated numbers. Do not recompute them from the ingredient list and do not "correct" them.
 
-**Every breakfast is a standing breakfast in `data/standing.yml`** (from `docs/breakfasts.md`). Don't invent one, and don't scale one up to close a protein gap. The gate fails any other breakfast id.
+**Every breakfast is a standing breakfast in `data/standing.yml`** (from `docs/breakfasts.md`). Don't invent one. Prefer it as written; scaling one up is fine when the day needs it (a third egg, more egg whites in the oatmeal, any amount of skyr; each recipe lists its scale-ups). The gate fails any other breakfast id.
 
 **Never write a total; run the gate after every edit, not just the first draft.** Week files are leaf-only. `scripts/validate.rb` derives day totals and the week average; `scripts/shopping.rb` derives the shopping list. Stale totals slipped through repeatedly when they were written by hand. The gate doesn't check a meal's macros against its own ingredients, so re-read any meal you change.
 

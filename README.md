@@ -34,8 +34,8 @@ Training blocks and nutrition targets live in the separate [`workout-tracker`](.
 
 | File | Role |
 |---|---|
-| `data/weeks/<sunday>.yml` | One file per week, leaf-only. `2026-12-27.yml` is a partial beta instance. |
-| `data/targets.yml` | Daily targets: 2,300 kcal, 200–210 g protein, 55 g fat floor, 30–35 g fiber. |
+| `data/weeks/<sunday>.yml` | One file per week, leaf-only. `2026-12-27.yml` is the pre-cut test week, a full worked instance. |
+| `data/targets.yml` | Daily targets: 2,300 kcal (the one hard target), 200 g protein floor, 55 g fat floor, 30 g fiber floor, dairy caps. |
 | `data/standing.yml` | Standing recipes by id (soups, breakfasts), the snack rule, supplements, the office eyeball guide. **Its recipe macros are the source of truth.** |
 | `data/huel.yml` | Huel base and topper table, referenced by id from meal swaps. |
 | `data/grocery.yml` | The grocery catalog: store, pack size, brand/spec, aliases, supermarket swaps, on-hand and monthly flags. |
@@ -48,10 +48,9 @@ Training blocks and nutrition targets live in the separate [`workout-tracker`](.
 | `docs/breakfasts.md` | The approved breakfasts. Mirrored as `type: breakfast` recipes in `data/standing.yml`. |
 | `docs/recipes.md` | Standing recipes. Mirrored in `data/standing.yml`, which is what the gate reads. |
 | `docs/bodyspec-summary-2026-12-17-0951.md` | DEXA baseline and the TDEE estimate the 2,300 target is derived from. |
-| `docs/open-items.md` | What's still undecided or unbuilt in the pipeline and the app. |
 | `docs/archive/` | The old markdown plans and shopping lists, from before the YAML flow. Read only for rotation when no full YAML week exists yet. |
 | `../workout-tracker/markdown/winter-2027.md` | Training split and the Cut 1 nutrition targets. Supersedes fall-2026. In the separate workout-tracker repo. |
-| `../workout-tracker/markdown/fall-2026.md` | Prior block. Kept only because the prompt flags drift against it. |
+| `../workout-tracker/markdown/fall-2026.md` | Prior block, superseded by winter-2027. Not read by the pipeline. |
 
 ### Scripts and templates
 

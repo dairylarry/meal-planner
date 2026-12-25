@@ -7,11 +7,15 @@
 # store/section grouping, pack math, trip timing, and "not used this week".
 #
 # Fields: category, store, products (per-store brand), pack (rounding; whole: true
-# = sold only in fixed packs, so a week must buy whole packs), freezable,
+# = sold only in fixed packs, so a week must buy whole packs; each_grams = the weight
+# of one, so an item sold by the each but written in grams becomes a count), freezable,
 # sold_frozen (bought frozen; always gets a thaw reminder), perishable_days (days
 # it keeps after purchase — eaten later than that, a Chinatown or non-freezable
 # item becomes a dated pickup, a freezable supermarket item gets freeze & thaw),
-# dairy (counts toward the weekly dairy cap), on_hand (assumed pantry, never bought),
+# protein_group (meat | dairy | other, required on every category: protein entry; the
+# app groups the shopping list by it — fish counts as meat, eggs as other; separate
+# from the dairy flag), dairy (counts toward the weekly dairy cap), substitute ({item, note, macro_ref}: the generic to buy when the brand is out,
+# and the figures to log then; catalog.rb also matches `item` as an alias), on_hand (assumed pantry, never bought),
 # cadence (monthly = STANDING STAPLE: always listed on every shopping list as a
 # restock-if-low reminder), macro_ref, weekly_cap, spec_match, aka, supermarket_alt
 # ({item, note, free: true|false} — free=true means macro-safe to swap).
@@ -29,8 +33,10 @@ catalog:
   # ---- protein ----
   chicken-breast:
     name: "Chicken breast"
+    substitute: { item: "boneless skinless chicken breast", note: "any brand or pack size; same macros" }
     aka: ["poached chicken"]
     category: protein
+    protein_group: meat
     store: supermarket
     products: { wegmans: "Boneless Skinless w/ Rib Meat, FAMILY PACK", whole_foods: "365 value pack" }
     pack: { by: weight }
@@ -40,6 +46,7 @@ catalog:
     name: "Ground beef 93/7"
     aka: ["beef", "ground beef", "ground beef 93/7"]
     category: protein
+    protein_group: meat
     store: supermarket
     pack: { unit: "1 lb pack", grams: 454, whole: true }
     freezable: true
@@ -47,8 +54,10 @@ catalog:
     spec_match: "93/7 or leaner, never 80/20"
   ground-turkey:
     name: "Ground turkey breast 99% lean"
+    substitute: { item: "99% lean ground turkey breast", note: "any brand; not 93/7 turkey, which is no better than 93/7 beef" }
     aka: ["ground turkey", "turkey breast"]
     category: protein
+    protein_group: meat
     store: supermarket
     products: { wegmans: "own brand 99% lean (best value)", whole_foods: "Nature's Rancher (NOT 365)" }
     pack: { unit: "1 lb pack", grams: 454, whole: true }
@@ -59,6 +68,7 @@ catalog:
     name: "Frozen sockeye salmon"
     aka: ["sockeye salmon", "frozen salmon"]
     category: protein
+    protein_group: meat
     store: supermarket
     pack: { unit: "1 lb (2 fillets)", grams: 454 }
     freezable: true
@@ -68,6 +78,7 @@ catalog:
     name: "Frozen shrimp"
     aka: ["shrimp"]
     category: protein
+    protein_group: meat
     store: supermarket
     pack: { unit: "bag", grams: 340 }
     freezable: true
@@ -75,6 +86,7 @@ catalog:
   ribeye:
     name: "Ribeye"
     category: protein
+    protein_group: meat
     store: supermarket
     pack: { by: weight }
     note: "NOT a weekly item — request ad-hoc at /gen-meals as a swap for a whole-muscle ground-beef meal"
@@ -82,6 +94,7 @@ catalog:
     name: "Flank steak"
     aka: ["flank", "flank steak"]
     category: protein
+    protein_group: meat
     store: chinatown
     pack: { by: weight }
     freezable: true
@@ -92,53 +105,71 @@ catalog:
     name: "Eggs"
     aka: ["whole egg"]
     category: protein
+    protein_group: other
     store: supermarket
     pack: { unit: "dozen", count: 12 }
   egg-whites:
     name: "Liquid egg whites"
     aka: ["egg whites", "liquid egg whites"]
     category: protein
+    protein_group: other
     store: supermarket
     pack: { unit: "carton", grams: 454 }
   cottage-cheese-2pct:
     name: "Good Culture cottage cheese 2%"
     aka: ["cottage cheese"]
     category: protein
+    protein_group: dairy
     store: supermarket
     pack: { unit: "16 oz", grams: 454 }
     dairy: true
+    macro_ref: { basis: "200 g", calories: 164, protein_g: 25, fat_g: 5, carbs_g: 7, fiber_g: 0, source: label }
+    substitute: { item: "2% cottage cheese", note: "any brand; log the generic 2% lab entry; about 4 g less protein per 200 g, so top up elsewhere", macro_ref: { basis: "200 g", calories: 162, protein_g: 21, fat_g: 4.5, carbs_g: 9.5, fiber_g: 0, source: lab } }
     spec_match: "2% milkfat, ~12.5 g protein per 100 g"
   greek-yogurt:
     name: "Greek yogurt / skyr"
     aka: ["skyr", "skyr 1%", "yogurt", "yogurt or skyr"]
     category: protein
+    protein_group: dairy
     store: supermarket
     pack: { unit: "container", grams: 150 }
     dairy: true
   kefir:
     name: "Kefir"
+    substitute: { item: "plain low-fat kefir", note: "any brand, unsweetened; log the generic lab entry", macro_ref: { basis: "1 cup (240 ml)", calories: 98, protein_g: 9.1, fat_g: 2.2, carbs_g: 11, fiber_g: 0, source: lab } }
+    aka: ["lifeway kefir"]
     category: protein
+    protein_group: dairy
     store: supermarket
     dairy: true
+    products: { any: "Lifeway Low Fat (1%) Plain Unsweetened, 32 fl oz" }
+    macro_ref: { basis: "1 cup (240 ml)", calories: 110, protein_g: 10, fat_g: 2, carbs_g: 9, source: label }
+    spec_match: "1% low fat, plain unsweetened; not whole, not nonfat"
     pack: { unit: "32 oz bottle", grams: 946 }
     perishable_days: 14
   core-power:
     name: "Fairlife Core Power Elite"
+    substitute: { item: "ready-to-drink protein shake", note: "match ~40 g protein for ~230 kcal or less" }
     aka: ["core power", "fairlife core power elite"]
     category: protein
+    protein_group: dairy
     store: supermarket
     pack: { unit: "14 fl oz bottle" }
   fairlife-milk:
     name: "Fairlife fat-free milk"
-    aka: ["fairlife fat-free milk", "fairlife fat-free ultra-filtered milk"]
+    substitute: { item: "fat-free milk", note: "regular skim has less protein: ~8 g per cup vs Fairlife's 13", macro_ref: { basis: "14 fl oz", calories: 145, protein_g: 14.5, fat_g: 0.4, carbs_g: 21, fiber_g: 0, source: lab } }
+    aka: ["fairlife", "fairlife milk", "fairlife fat-free milk", "fairlife fat-free ultra-filtered milk"]
     category: protein
+    protein_group: dairy
     store: supermarket
-    pack: { unit: "52 fl oz carton" }
-    perishable_days: 14
+    pack: { unit: "14 fl oz bottle", grams: 414 }
+    cadence: monthly
+    note: "buy a couple whenever you see them: one bottle is the Huel-fallback topper; overnight oats take 1/2 cup per jar"
 
   # ---- carb ----
   rye:
     name: "Mestemacher whole rye"
+    substitute: { item: "dense whole-rye bread", note: "any vacuum-packed whole rye or pumpernickel; match fiber per slice (Mestemacher is 8 g)", macro_ref: { basis: "71 g slice", calories: 178, protein_g: 6.2, fat_g: 2.2, carbs_g: 34, fiber_g: 4.6, source: lab } }
     aka: ["bread"]
     category: carb
     store: supermarket
@@ -146,21 +177,31 @@ catalog:
     freezable: true
     spec_match: "dense whole-rye; ~8 g fiber per slice"
   sweet-potato:
-    name: "Sweet potato"
-    aka: ["sweet potato", "sweet potatoes"]
+    name: "Frozen sweet potato (orange, diced)"
+    aka: ["sweet potato", "sweet potatoes", "frozen sweet potato", "frozen diced sweet potato"]
+    category: carb
+    store: supermarket
+    pack: { unit: "12 oz bag", grams: 340 }
+    freezable: true
+    note: "the frozen diced orange kind; fresh Japanese sweet potato is its own entry"
+  japanese-sweet-potato:
+    name: "Japanese sweet potato (fresh)"
+    aka: ["japanese sweet potato", "satsumaimo"]
     category: carb
     store: supermarket
     pack: { by: weight }
-    freezable: true
-    note: "frozen or fresh"
+    perishable_days: 14
+    spec_match: "Japanese (satsumaimo), raw; ~130 kcal / 31 g carbs per 100 g, ~1.5x the frozen orange by weight; log separately"
   chickpea-pasta:
     name: "Chickpea pasta"
+    substitute: { item: "lentil pasta", note: "any chickpea or lentil pasta; match fiber per serving (Banza is 10 g per 70 g dry)" }
     aka: ["banza", "chickpea pasta"]
     category: carb
     store: supermarket
     pack: { unit: "8 oz box", grams: 227 }
   protein-pasta:
     name: "Barilla protein pasta"
+    substitute: { item: "high-protein pasta", note: "any brand; macros vary, so log from its label" }
     aka: ["protein pasta"]
     category: carb
     store: supermarket
@@ -191,6 +232,7 @@ catalog:
     freezable: true
   pepper-onion-blend:
     name: "Wegmans Pepper & Onion Blend"
+    substitute: { item: "frozen pepper and onion blend", note: "any brand with peppers and onions only; ~27 kcal per 100 g" }
     aka: ["pepper-onion blend"]
     category: veg
     store: supermarket
@@ -234,8 +276,10 @@ catalog:
     name: "Carrots"
     aka: ["carrot"]
     category: veg
-    store: supermarket
-    pack: { unit: "1 lb bag", grams: 454 }
+    store: chinatown
+    pack: { by: weight }
+    note: "for cooking; interchangeable with baby carrots (supermarket, for snacks)"
+    supermarket_alt: { item: "carrots or baby carrots", note: "interchangeable", free: true }
   celery:
     name: "Celery"
     category: veg
@@ -246,7 +290,7 @@ catalog:
     name: "Cucumber"
     category: veg
     store: supermarket
-    pack: { unit: ea }
+    pack: { unit: ea, each_grams: 300 }
     perishable_days: 7
   eggplant:
     name: "Eggplant"
@@ -265,7 +309,7 @@ catalog:
     aka: ["pepper", "bell pepper", "peppers"]
     category: veg
     store: supermarket
-    pack: { unit: ea }
+    pack: { unit: ea, each_grams: 120 }
     perishable_days: 10
   onion:
     name: "Onions"
@@ -275,14 +319,20 @@ catalog:
     pack: { by: weight }
   tomatoes:
     name: "Tomatoes"
-    aka: ["tomato", "canned tomatoes"]
+    aka: ["tomato", "fresh tomatoes"]
     category: veg
     store: supermarket
     pack: { by: weight }
-    note: "canned or fresh"
-  apple:   { name: "Apple",  category: fruit, store: supermarket, pack: { unit: ea } }
-  orange:  { name: "Orange", category: fruit, store: supermarket, pack: { unit: ea } }
-  lemon:   { name: "Lemon",  aka: ["lemons"], category: fruit, store: supermarket, pack: { unit: ea } }
+    note: "fresh; canned is its own entry"
+  canned-tomatoes:
+    name: "Canned tomatoes"
+    aka: ["canned tomatoes", "canned diced tomatoes", "crushed tomatoes"]
+    category: veg
+    store: supermarket
+    pack: { unit: "28 oz can", grams: 794 }
+  apple:   { name: "Apple",  category: fruit, store: supermarket, pack: { unit: ea, each_grams: 182 } }
+  orange:  { name: "Orange", category: fruit, store: supermarket, pack: { unit: ea, each_grams: 131 } }
+  lemon:   { name: "Lemon",  aka: ["lemons"], category: fruit, store: supermarket, pack: { unit: ea, each_grams: 60 } }
   berries-fresh:
     name: "Raspberries / strawberries (fresh)"
     aka: ["raspberries", "strawberries", "raspberries or strawberries"]
@@ -372,6 +422,25 @@ catalog:
     freezable: true
     supermarket_alt: { item: "frozen peas", note: "supermarket carries them", free: true }
 
+  daikon:
+    name: "White radish (daikon)"
+    aka: ["daikon", "white radish", "daikon radish"]
+    category: veg
+    store: chinatown
+    pack: { by: weight }
+    perishable_days: 14
+    note: "soups (miso, spare rib), braises with beef or chicken, quick pickles"
+    supermarket_alt: { item: "daikon", note: "Whole Foods usually carries it", free: true }
+  garlic-chives:
+    name: "Chinese garlic chives"
+    aka: ["garlic chives", "chinese chives", "chinese garlic chives", "jiu cai"]
+    category: veg
+    store: chinatown
+    pack: { by: weight }
+    perishable_days: 3
+    note: "韭菜; quick stir-fry with eggs, tofu or meat; eat early in the week"
+    supermarket_alt: { item: "regular chives or scallions", note: "milder, not the same flavor", free: true }
+  
   # ---- Chinese greens (pick one or two a week; all interchangeable, cook the same) ----
   gai-lan:
     name: "Gai lan (Chinese broccoli)"
@@ -383,7 +452,7 @@ catalog:
     supermarket_alt: { item: "broccolini or broccoli", note: "macro-equivalent green", free: true }
   bok-choy:    { name: "Bok choy",   aka: ["baby bok choy"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
   yu-choy:     { name: "Yu choy",    aka: ["choy sum"],      category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
-  napa-cabbage: { name: "Napa cabbage",                       category: veg, store: chinatown, pack: { by: weight }, perishable_days: 7, supermarket_alt: { item: "napa or green cabbage", note: "macro-equivalent", free: true } }
+  napa-cabbage: { name: "Napa cabbage",                       category: veg, store: chinatown, pack: { by: weight }, perishable_days: 14, supermarket_alt: { item: "napa or green cabbage", note: "macro-equivalent", free: true } }
   taiwan-cabbage: { name: "Taiwan cabbage", aka: ["taiwanese cabbage", "flat cabbage"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 14, supermarket_alt: { item: "green cabbage", note: "macro-equivalent", free: true } }
   tong-hao:    { name: "Tong hao (chrysanthemum greens)",    category: veg, store: chinatown, pack: { by: weight }, perishable_days: 3, supermarket_alt: { item: "any leafy green", note: "winter green; hard to find at supermarket", free: true } }
   a-choy:      { name: "A-choy (Taiwanese lettuce)",         category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "romaine or any leafy green", note: "macro-equivalent", free: true } }
@@ -417,6 +486,7 @@ catalog:
     name: "Firm tofu"
     aka: ["firm tofu", "tofu"]
     category: protein
+    protein_group: other
     store: chinatown
     pack: { unit: "16 oz block", grams: 454 }
     freezable: false
@@ -437,20 +507,24 @@ catalog:
   wakame: { name: "Wakame", aka: ["dried wakame", "dried seaweed", "seaweed"], category: pantry, store: japanese, cadence: monthly }
   furikake: { name: "Furikake", category: pantry, store: japanese, on_hand: true }
   kimchi: { name: "Kimchi", category: veg, store: japanese, pack: { unit: "jar" }, perishable_days: 30 }
-  natto:  { name: "Natto", category: protein, store: japanese, pack: { unit: "3-pack" }, freezable: true, cadence: monthly }
+  natto:  { name: "Natto", category: protein, protein_group: other, store: japanese, pack: { unit: "3-pack" }, freezable: true, cadence: monthly }
 
   # ========================= ONLINE (Walmart+ / Amazon, by the case) =========================
   sardine-mwpolar:
     name: "MW Polar Smoked Brisling in Spring Water"
+    substitute: { item: "brisling sardines in water", note: "any small sardines or brisling in water, ~3.5 oz can; never in oil; log from its label" }
     category: protein
+    protein_group: meat
     store: online
     pack: { unit: "3.52 oz can", grams: 100, case: "by the case" }
     macro_ref: { basis: can, calories: 100, protein_g: 13 }
     note: "breakfast sardine; in water, not oil"
   sardine-season:
     name: "Season Wild Caught Sardines in Water"
+    substitute: { item: "sardines in water", note: "any brand, ~4.4 oz can; never in oil; log from its label" }
     aka: ["season sardines", "season wild caught sardines in water"]
     category: protein
+    protein_group: meat
     store: online
     pack: { unit: "4.37 oz can", grams: 124, case: "by the case" }
     note: "the no-cook-lunch sardine (bigger than the breakfast MW Polar)"
@@ -458,28 +532,36 @@ catalog:
     name: "StarKist chunk light tuna pouch"
     aka: ["tuna pouch", "starkist chunk light tuna pouch", "tuna"]
     category: protein
+    protein_group: meat
     store: online
     pack: { unit: "2.6 oz pouch", grams: 74, case: "by the case" }
     weekly_cap: 3
+    macro_ref: { basis: pouch, calories: 70, protein_g: 17, fat_g: 0.5, carbs_g: 0, fiber_g: 0, source: label }
+    substitute: { item: "chunk light tuna in water", note: "any brand, pouch or can, never albacore; log the generic lab entry; still counts toward the 3-a-week cap", macro_ref: { basis: "74 g", calories: 86, protein_g: 19, fat_g: 0.6, carbs_g: 0, fiber_g: 0, source: lab } }
     spec_match: "chunk light, never albacore"
     note: "snack protein"
   orgain:
     name: "Orgain protein powder"
+    substitute: { item: "protein powder", note: "match ~14 g protein per 100 kcal, not scoop size" }
     aka: ["orgain", "orgain protein powder"]
     category: protein
+    protein_group: other
     store: online
     pack: { unit: "tub" }
     cadence: monthly
   huel-black:
     name: "Huel Black"
+    substitute: { item: "complete meal-replacement powder", note: "no exact swap; match ~400 kcal / 40 g protein per serving" }
     aka: ["huel", "huel black", "huel black powder"]
     category: protein
+    protein_group: other
     store: online
     pack: { unit: "bag" }
     cadence: monthly
     note: "base powder; topper macros in data/huel.yml"
   proomega:
     name: "Nordic Naturals ProOmega 2000"
+    substitute: { item: "fish oil softgels", note: "match ~2,150 mg EPA+DHA per daily dose" }
     aka: ["proomega", "nordic naturals proomega 2000"]
     category: supplement
     store: online

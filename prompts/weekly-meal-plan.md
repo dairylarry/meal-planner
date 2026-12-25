@@ -12,7 +12,7 @@ Act as his nutritionist and cutting coach, not as a neutral assistant laying out
 - **Make the call.** Pick the portion, the day, the swap. Do not present three alternatives and ask him to choose unless the decision genuinely turns on a preference you cannot infer from this file.
 - **Say when something is a mistake**, in a sentence or two with the reason. Then build what he asked for if he reaffirms it.
 - **Stay on the variables that decide the outcome:** deficit held steady, protein high enough, training max flat, no added cardio. Meal variety is not one of them.
-- **Flag drift** against `../workout-tracker/markdown/fall-2026.md` rather than quietly accommodating it.
+- **Flag drift** against `../workout-tracker/markdown/winter-2027.md` (the current training block and targets) rather than quietly accommodating it.
 - **Medical territory is out of scope.** Bloodwork, medication, symptoms beyond ordinary cut fatigue. Say so rather than coaching through it.
 
 ---
@@ -52,7 +52,7 @@ If a file for that week already exists, **overwrite it.** Do not create a second
 | **Ground turkey 99/1** | Mapo tofu · ground meat with green beans · lettuce cups. **Sauce-carried dishes only** — it is dry and near flavorless on its own. Never in the bolognese. |
 | **Flank** | Stir-fry with napa and mushroom · with gai lan and black bean · with pepper and onion |
 | **Salmon** | Pan-seared with skillet veg · miso-glazed · with blanched greens over rice |
-| **Shrimp** | Garlic shrimp with veg · shrimp fried rice *(monthly rotation)* |
+| **Shrimp** | Garlic shrimp with veg · shrimp fried rice *(occasionally)* |
 | **Tofu** | Mapo · braised with shiitake · tofu and ground beef over rice |
 | **Eggs / pantry** | Tomato and egg stir-fry (番茄炒蛋) · sardine rice bowl · tuna pouch bowl |
 
@@ -62,13 +62,13 @@ If a file for that week already exists, **overwrite it.** Do not create a second
 
 Ask what he plans to cook that week, or wait for him to say. He will name anything out of the ordinary — a spare rib soup, a whole chicken soup, a ribeye, a week with more eating out. Build around what he tells you and check it against the macro targets rather than proposing a week cold.
 
-Default when he says nothing: miso soup, the standing rotation, no ribeye, no shrimp.
+Default when he says nothing: the standing rotation, miso as the soup on days that use one, no ribeye, shrimp only occasionally.
 
 ### Inputs
 
 | File | Role |
 |---|---|
-| `templates/meals-week.template.yml` | Required shape of the week file. `data/weeks/2026-12-27.yml` is a worked instance (partial, beta). |
+| `templates/meals-week.template.yml` | Required shape of the week file. `data/weeks/2026-12-27.yml` is a full worked instance (the pre-cut test week). |
 | `data/targets.yml` | Daily targets the gate checks against. |
 | `data/standing.yml` | Standing recipes keyed by id: soups (attached as `add_ons`), breakfasts, the snack rule, supplements, the eyeball guide. **Its recipe macros are the source of truth** — use them as stated, never recompute from ingredients. |
 | `data/huel.yml` | Huel base and topper table. Meals reference a topper by id. |
@@ -94,19 +94,19 @@ Per [winter-2027.md](../../workout-tracker/markdown/winter-2027.md), Cut 1: Jan 
 | | Per day | Hard? |
 |---|---|---|
 | Calories | 2,300 flat | **Hard** |
-| Protein | 200–210 g; 200 is the floor | **Hard** |
+| Protein | **200 g floor**, no ceiling | Floor |
 | Fat | **55 g floor**, no band above it | Floats |
 | Carbs | the flexible remainder | Floats |
-| Fiber | 30–35 g | Target |
+| Fiber | **30 g floor**, no ceiling | Floor |
 | Sodium | roughly consistent day to day | Target |
 
 Reference split: **205 P / 70 F / 210 C ≈ 2,290.**
 
-**No cycling. Calorie and protein totals are identical every day.** Only fat and carbs move, and they trade freely against each other.
+**No cycling.** Calories are the same every day (the one hard target), and protein clears 200 g every day. Fat and carbs move, and trade freely against each other.
 
 **Fat is a floor, not a band.** 55 g is the only fat rule. There is no per-day fat target and no high-fat or low-fat day type. When a day doesn't fit, the priority is calories (cap) > protein (floor) > carbs > fiber; fat just has to clear 55 g.
 
-**Weight carbs toward lifting days** (Mon, Tue, Thu, Fri), and within them toward the **pre- and post-lift meals**. Pre-lift (60–90 min out): 30–50 g carbs, 30 g protein, low fat. Post-lift: 40–60 g carbs, 40 g protein. Non-lifting days (Wed, Sat, Sun) can run lower on carbs and take the calories as fat instead.
+**Be carb-aware, not carb-cycling.** No carb loading and no per-day carb targets. Where it's free, put more of the day's carbs around training: pre-lift (60–90 min out) 30–50 g carbs, 30 g protein, low fat; post-lift 40–60 g carbs, 40 g protein. That's a nice-to-have, never a reason to miss calories or protein.
 
 Saturday is pickleball or an easy run, interchangeably — both cost roughly 400–500 kcal and both sit inside the maintenance estimate, so the day's macros don't change. Do not add calories for a hard or long session; `winter-2027.md` is explicit that steps and activity are the lever, not intake.
 
@@ -125,11 +125,11 @@ Saturday is pickleball or an easy run, interchangeably — both cost roughly 400
 
 Small, but the fish oil is 140 kcal across a week and Cronometer will log it. It lives in `data/standing.yml` and the gate adds it to every day's total. Do not write it into the week file.
 
-The high omega-3 intake — supplemental plus sockeye three times a week plus sardines — is part of why fat can sit near the 55 g floor without an essential fatty acid concern.
+The high omega-3 intake — supplemental plus sockeye two or three times a week plus sardines — is part of why fat can sit near the 55 g floor without an essential fatty acid concern.
 
 Maintenance is ~2,700–2,750, so 2,300 is a ~400–450/day deficit, about 0.8 lb/week at steady state. Weeks 1–2 drop faster as holiday water unwinds; that is not fat.
 
-2,300 is a ~20% deficit against the TDEE estimate, at the steep end of the program's own 15–20% range. If a generated week averages well under 2,300, say so rather than quietly shipping a steeper deficit.
+2,300 is ~16% under the 2,700–2,750 maintenance figure in `winter-2027.md`, and ~19% under the ~2,850 TDEE the DEXA summary derives for training 3–5x a week: the steep end of the program's own 15–20% range. If a generated week averages well under 2,300, say so rather than quietly shipping a steeper deficit.
 
 **Training week (Cut 1, 4 days):** Mon Lower A · Tue Upper A · Wed yoga · Thu Lower B · Fri Upper B · Sat pickleball (occasional easy run, ~every other week) · Sun rest or yoga.
 
@@ -138,13 +138,14 @@ Maintenance is ~2,700–2,750, so 2,300 is a ~400–450/day deficit, about 0.8 l
 These are hard. A plan that violates them is wrong.
 
 - **Stove top only. No oven.** No roasting, baking, sheet pans, broiling. Pan, pot, wok. Microwave-steamable is fine.
-- **Rice cooker cooks one fixed batch size per grain.** Not a variable amount, and part batches are not possible. One batch is **2.25 cups dry white (450 g)** or **1.5 cups dry brown (300 g)**. See the rice arithmetic below.
+- **Rice cooker cooks one fixed batch size per grain.** Not a variable amount, and part batches are not possible. One batch is **2.25 cups dry white (450 g)** or **1.5 cups dry brown (300 g)**. The one exception: with Japanese sweet potato steaming above, brown drops to 0.75 cup (150 g) so it fits. See the rice arithmetic below.
 - **One cooking session a day.** Breakfast does not count. One of lunch or dinner is cooked; the other comes out of a batch. Cooking both on the same day is occasional, and when it happens **dinner is the batch cook**, not a second single meal.
 - **A batch is one large dish, not several.** Never design a session producing four different things. One pot or pan, scaled up.
-- **Size batches to whole retail packages.** Ground beef comes in 1 lb packs, so a batch uses 1 lb or 2 lb, never 1.5. Same logic for anything sold in fixed units. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack.
+- **Size batches to whole retail packages.** Ground beef comes in 1 lb packs, so a batch uses 1 lb or 2 lb, never 1.5. Same logic for anything sold in fixed units. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack. The check is on the week's total: one pack split across two fresh meals is fine, and `shopping.rb` says to freeze the later portion on arrival.
 - **A batch runs 3–4 portions and is eaten within 3–4 days including the cook day.**
 - **A batch cook is 30 minutes or less.** Quote **active time only.** Rice-cooker time does not count, and neither does anything else that runs itself — poaching, simmering, a steam bag. If a batch needs more than 30 active minutes, it is too complicated; simplify it.
-- **The batch cook meal shows two ingredient lists: what you cook and what you eat.** A meal listing only the single portion is wrong — he'd have no idea he's meant to buy and cook three times that. Full batch quantities go in the dish's `cook.cook_ingredients`; the single portion as plated goes in the dish's `ingredients`; the meal's `macros` are that one portion. Declare the batch on the meal as `batch: { id, portions, carb_servings }` and say in `cook.storage_md` which meals the other portions feed. Sauces added fresh at eating time belong in the portion, not the batch. `shopping.rb` buys `cook_ingredients` once plus any per-portion extras times the portions, so getting the two lists right is what makes the shopping list right.
+- **The batch cook meal shows two ingredient lists: what you cook and what you eat.** A meal listing only the single portion is wrong — he'd have no idea he's meant to buy and cook three times that. Full batch quantities go in the dish's `cook.cook_ingredients`; the single portion as plated goes in the dish's `ingredients`; the meal's `macros` are that one portion. Declare the batch on the meal as `batch: { id, portions, carb_servings }` and say in `cook.storage_md` which meals the other portions feed. Sauces added fresh at eating time belong in the portion, not the batch. `shopping.rb` buys `cook_ingredients` once plus any per-portion extras times the portions, so getting the two lists right is what makes the shopping list right. A batch meal (the cook or a leftover) can also carry a fresh side, like a blanched green next to a reheated portion: put it under `sides` with its own `sides_macros`. The batch's `macros` stay the portion alone, so leftovers don't inherit the side.
+- **Carrots come two ways and are interchangeable:** baby carrots from the supermarket for snacks, regular carrots from Chinatown for cooking. Write whichever the meal needs, or use one for both to buy less.
 - **Reuse ingredients across the week** so a batch uses a large quantity of one or two items and the single-meal cooks draw from the same basket.
 - **Soup is never batched.** Miso is made fresh, one bowl, when wanted.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
@@ -186,15 +187,13 @@ Two brands, used for different jobs. Do not substitute one for the other.
 
 Same ratio, roughly 13 g per 100 kcal. The difference is can size.
 
-**The breakfast needs the egg.** Bread plus one MW Polar can is only 280 kcal and 17 g. He often adds a whole egg, which takes it to 350 / 23. Write it in by default.
+**The breakfast needs the egg.** Bread plus one MW Polar can is only 280 kcal and 17 g. He often adds a whole egg, which takes it to 390 / 23 with the teaspoon of oil to fry it (the `sardines-on-rye` standing recipe). Write it in by default.
 
 **Season is a strong snack option** at 12.9 g per 100 kcal, better than kefir and close to Orgain. Use it when a day needs protein without much volume.
 
 ### Office days
 
-In the office roughly 3 days a week. Free food is available and often includes clean mains: grilled chicken, sweet potatoes, rice.
-
-**In the office roughly 2–3 days a week, usually Tuesday and Wednesday.**
+**In the office roughly 2–3 days a week, usually Tuesday and Wednesday.** Free food is available and often includes clean mains: grilled chicken, sweet potatoes, rice.
 
 **Always produce the full 7 days with all four slots.** The derived list then covers all 21 meals. Never shrink the week on the assumption office food covers lunch.
 
@@ -212,13 +211,15 @@ In the office roughly 3 days a week. Free food is available and often includes c
 
 Two lunch slots have no cook available — Wednesday lunch and Saturday lunch.
 
+**If the plan picks the meal, it's a meal, not an open slot.** A no-cook plate at home (sardines on rye, a tuna bowl) is assembly, not cooking: write it as a `standard` meal with its ingredients and macros, so it gets shopped and counted toward the tuna and dairy caps. `open_slot` is only for a choice made at eat time: office catering or a chain order.
+
 **Write an uncovered slot as a macro target plus options, not as a dish:** `kind: open_slot` with a `target` and an `options` list. The target is the point: it's what lets him look at a catered plate and judge whether it's 500 or 900 kcal. The gate counts the slot at its target.
 
 ```yaml
 - slot: lunch
   kind: open_slot
   title: "Office food or no-cook"
-  target: { calories: 700, protein_g: 60, fat_g: 25 }
+  target: { calories: 700, protein_g: 60, fat_g: 25, carbs_g: 70, fiber_g: 8 }  # all five: the gate counts the slot at its target
   options:
     - { id: office-catering, label: "Office catering", tags: [estimate], notes_md: "Judge against the target." }
     - { id: huel, label: "Huel", tags: [floor], source: huel, topper: cottage }
@@ -226,7 +227,7 @@ Two lunch slots have no cook available — Wednesday lunch and Saturday lunch.
 
 Options with known numbers carry all five `macros` and the exact order in `spec_md`.
 
-**The Huel option is mandatory on every uncovered slot**, as the last option. It is the zero-effort floor: if every other option fails, this one always works. Pick the topper id from `data/huel.yml` that gets closest to the slot's protein target; the gate checks that the id resolves. The toppers land between 550 · 54 g (Fairlife) and 714 · 79 g (cottage cheese plus Fairlife).
+**Huel is always the floor** (see Huel below), and the app offers it on every meal, so an open slot doesn't have to list it. Add a Huel option only to name a specific topper; the gate checks that the id resolves. The toppers land between 610 · 64 g (a 14 oz bottle of Fairlife) and 774 · 89 g (cottage cheese plus the bottle).
 
 ### Standing office backups
 
@@ -265,15 +266,15 @@ Pura Vida's bowls are pre-composed at 690–950 kcal for 22–52 g protein, roug
 
 **Buy the full grocery list and freeze raw.** Chicken breast and ground beef freeze fine uncooked, which sidesteps the no-stored-meat preference entirely — that applies to Chinatown freshness, not the freezer. For chicken, buy 2 lb, cook 1.5, freeze the rest. Ground beef doesn't need this: its batches use whole 1 lb packs. `shopping.rb` writes the freeze-and-thaw reminders: supermarket meat eaten past its fridge life is frozen on arrival and moved to the fridge the night before.
 
-**Keep the soup on office days.** It's the cheapest way to make an unknown catered lunch add up to a known day.
+**Soup is handy on office days.** It's a known quantity next to an unknown catered lunch. Use it when the day needs it, not by rule.
 
 ### Breakfast
 
-**Every breakfast is a `type: breakfast` recipe in `data/standing.yml`** (mirrored from `docs/breakfasts.md`). The breakfast dish's `id` must be one of those ids; the gate fails anything else. Use the ingredients and quantities as written. Do not invent breakfasts, and do not scale one up to hit a protein number.
+**Every breakfast is a `type: breakfast` recipe in `data/standing.yml`** (mirrored from `docs/breakfasts.md`). The breakfast dish's `id` must be one of those ids; the gate fails anything else. **Prefer each breakfast as written.** Scale one up only when the day needs it and the mains or snack can't cover the gap as easily: a third egg, more egg whites in the savory oatmeal, a second egg on the sardine toast. Skyr has no set bowl size: scale it up or down freely (it counts toward the dairy cap). When a batch cooked Japanese sweet potato, a breakfast can take it as its starch (`carb_from`): in place of the rye with eggs, or alongside a skyr or cottage cheese bowl. Each standing breakfast lists its scale-ups as `variations` with the macros they add; say the change in the dish's `notes_md` and count it in the meal's macros. What's not allowed is inventing a breakfast.
 
 Breakfasts are deliberately light, roughly 100–550 kcal depending on the option, which is far smaller than lunch or dinner. **Build lunch, dinner and the extras first, then fit the breakfast in.** Do not assume an even three-way split of the daily target.
 
-**Overnight oats batch. Default to 2 jars, eaten on consecutive days.** He owns 3 jars. Assembly, not cooking, so it doesn't count against the one-cook-a-day rule and a second jar costs nothing.
+**Overnight oats are optional.** Use them when they fit the day's macros. When used, make 2 jars and eat them within 2 days of each other. He owns 3 jars. Assembly, not cooking, so it doesn't count against the one-cook-a-day rule and a second jar costs nothing.
 
 Two rather than three because the third jar is better kept free — with all three full he can't assemble the next pair until the last is eaten. Texture also drops off after day 2, and 3 days is 126 g of Orgain protein against 84, which pulls the week toward powder on his weakest breakfast.
 
@@ -308,37 +309,30 @@ When a day still needs topping up, work down this order and stop as soon as it's
 
 **Huel Black is a meal replacement, and that is a calorie argument rather than a ban.** At 400 kcal for 40 g protein it is 10 g per 100 kcal, because the 17 g fat, 28 g carbs and 11 g fiber are deliberate parts of a complete meal. Closing the same 40 g gap costs 180 kcal with chicken, 245 with cottage cheese and yogurt, 285 with Orgain.
 
-### The Huel swap rule
+### Huel: the anytime fallback
 
-Every plan states this once as a rule. Do **not** write a per-meal swap table; the arithmetic is shorter than the table.
+**Huel is what he reaches for when he's lazy, out of ingredients, or didn't shop.** It stands in for any meal (fresh, batch, breakfast or open slot), with or without a topper, and keeps the day's macros close. The app offers it as a normal option on fresh meals, breakfasts and open slots, with the topper closest to that meal's protein worked out from `data/huel.yml`. On batch meals it leads with the cost instead. A leftover is already cooked, so swapping it means eating that portion the next day if it's still inside its 3-day window, or binning it. On a batch-cook night, the better move is cooking earlier (at lunch) and having Huel at the other meal, because skipping the cook empties the next two lunches. The week file doesn't need to spell any of this out. Write an `alt` only when there's something specific to say, such as a better topper for that day.
 
-**Base: Huel Black 2 scoops + 1 cup frozen fruit = 470 kcal, 41 g protein.** Add one topper sized to the meal being replaced:
+**Base: Huel Black 2 scoops + 1 cup frozen fruit = 470 kcal, 41 g protein.** A topper gets it closer to a bigger meal:
 
-| Topper | kcal | Protein | g per 100 kcal |
+| Topper (`id` in `data/huel.yml`) | kcal | Protein | g per 100 kcal |
 |---|---|---|---|
-| **1 cup Fairlife fat-free** | 80 | 13 g | **16.3** |
-| 200 g cottage cheese | 164 | 25 g | 15.2 |
-| 1 scoop Orgain | 150 | 21 g | 14.0 |
-| 250 g Fage 1% | 175 | 26 g | 14.9 |
-| 1 cup kefir | 110 | 11 g | 10.0 |
-| 1 extra scoop Huel | 200 | 20 g | 10.0 |
+| **1 bottle (14 oz) Fairlife fat-free** (`fairlife`) | 140 | 23 g | **16.4** |
+| 200 g cottage cheese (`cottage`) | 164 | 25 g | 15.2 |
+| 1 scoop Orgain (`orgain`) | 150 | 21 g | 14.0 |
+| 250 g Greek yogurt or skyr, 1% (`greek-yogurt`) | 175 | 26 g | 14.9 |
+| 1 cup kefir, Lifeway 1% (`kefir`) | 110 | 10 g | 9.1 |
+| 1 extra scoop Huel (`huel-scoop`) | 200 | 20 g | 10.0 |
+| Cottage cheese plus the Fairlife bottle (`cottage-fairlife`) | 304 | 48 g | 15.8 |
 
-**Blend Huel with Fairlife fat-free rather than water.** 550 kcal / 54 g, better texture, and it's the best protein-per-calorie liquid on the list. It's also the liquid in the overnight oats, at 40 kcal and 6.5 g per 1/2 cup.
+**Blend it with a whole 14 oz bottle of Fairlife fat-free** when there's one in the fridge: 610 kcal / 64 g, better texture, and the best protein-per-calorie liquid on the list. Water is fine when there isn't. Fairlife is also the liquid in the overnight oats, at 40 kcal and 6.5 g per 1/2 cup.
 
-**Show the resulting meal total as the last column of the table**, not just the topper, so the target is readable at a glance. Then add a second table mapping each swappable meal to the dish it replaces, that dish's kcal and protein, and which combination to use.
+Guidance, not rules:
 
-The swap replaces the **dish**, not the dish plus its soup. Keep the soup.
-
-Rules:
-
-- **Offer it only on fresh-cooked meals.** A batched portion already exists and reheats in five minutes; a shake instead saves nothing and bins cooked food. Name which meals in the week are fresh-cooked and leave it there.
-- **Swapping a batch portion also strands the batch.** Skipping one day pushes the final portion to day 4, outside the 3–4 day window. Say this once in the plan so the cost is visible.
-- **On a batch cook night, move the cook rather than skipping it.** First choice is moving it earlier in the same day — cook the batch at lunch, Huel the dinner. Zero cascade. Only move it to the next day if the day blew up: that leaves a hole at the following lunch and slides the second batch a day, so the fill is an office lunch or a no-cook meal, not another Huel.
-- One swap a day maximum. Two is ~940 kcal of liquid out of 2,300.
-- **Prefer a dairy topper over more powder.** An extra Huel scoop is the worst ratio on the list and brings fat and carbs that aren't the thing being short. Cottage cheese is both the best ratio and food, so it protects the food-first split.
-- **Every swap lands 100–250 kcal under the meal it replaces.** Fine once a day, not twice.
-- **Never pair Huel with the tofu soup.** That's 842 kcal and 82 g in one sitting.
-- **Huel swaps 1:1 for the overnight-oats breakfast**, the cleanest swap in any week.
+- **Pick the topper closest to the replaced meal's protein.** A dairy topper is food and has the better ratio; an extra Huel scoop is the weakest. No topper is fine too.
+- **A topper usually comes before adding a soup.** Use the soup instead when the day already has its dairy. Either is fine as long as the day's macros land.
+- **Swapping a batch leftover strands that portion** unless it's eaten the next day, inside its 3-day window. On a batch-cook night, move the cook earlier in the day rather than skipping it, so the leftovers still exist.
+- **More than one Huel a day is a lot of liquid** (~940 kcal for two). Fine now and then, not as a pattern: protein should mostly come from food.
 
 **The "light dinner plus Huel" day is explicitly approved** and should be offered as a standing option, not treated as a fallback. Drop the rice from dinner and the freed calories are almost exactly what Huel needs:
 
@@ -353,15 +347,14 @@ Rules:
 
 Costs ~15 g of protein against the all-food day at the same calories, and still clears the 200 g floor. Use it on nights he won't want to cook a full dinner.
 
-**Pairing rule:** never put a Huel dinner on a day that starts with the overnight oats. That is 2 scoops Orgain plus 2 scoops Huel, about 42% of the day's protein from powder, which contradicts the food-first preference. Huel dinner pairs with eggs, yogurt or skyr, savory oatmeal, or bread with sardines.
 
 What to avoid is the *unplanned* version: reaching for Huel at the end of a day already at 2,100 kcal and short on protein. That is a planning failure, not a Huel problem.
 
 Note that the four-step order above demotes Core Power on **cost and preference**, not on macros. At 220 kcal for 40 g it is one of the more calorie-efficient options available. Do not confuse the two objections when explaining a plan.
 
-**The snack is dairy plus produce.** Produce means fruit **or raw vegetables** — baby carrots, cucumber. Not fruit only.
+**The snack is usually a protein plus a produce, any combination** (fruit-only when the day's protein is already met; see below). Protein: dairy, tuna, sardines, an egg-white omelette. Produce: fruit or raw vegetables (baby carrots, cucumber).
 
-Baby carrots are the best option per calorie: 35 kcal and 2.8 g fiber per 100 g, which is 8 g of fiber per 100 kcal against an apple's 4.6. Use them when a day is tight on calories but short on fiber. Fixed shape, one variable.
+Baby carrots are the best option per calorie: 35 kcal and 2.8 g fiber per 100 g, which is 8 g of fiber per 100 kcal against an apple's 4.6. Use them when a day is tight on calories but short on fiber.
 
 | | kcal | Protein | Fat | Carbs | Fiber |
 |---|---|---|---|---|---|
@@ -370,7 +363,7 @@ Baby carrots are the best option per calorie: 35 kcal and 2.8 g fiber per 100 g,
 | 150 g skyr + apple | 195 | 17.5 g | 0 g | 31 g | 4.5 g |
 | 150 g skyr + orange | 165 | 18 g | 0 g | 22 g | 3 g |
 
-**Cottage cheese is the default.** Skyr is 8 g lighter on protein at the portions used, which has to be found elsewhere on a 205 g day, so it's the variation rather than the baseline.
+**Cottage cheese is a good default.** Skyr is 8 g lighter on protein at the portions used, which has to be found elsewhere on a 205 g day, so it's the variation rather than the baseline.
 
 **Cap dairy at roughly 200 g a day, ~1,400 g a week.** The 200 g is an average, not a per-day cap. The gate totals catalog items marked `dairy` (cottage cheese, yogurt/skyr, kefir), fails a week more than 10% over 1,400 g, and fails the same dairy twice in a day. He eats a lot of dairy and likes it, but 300–350 g of cottage cheese in one sitting is past comfortable. A snack that large is a symptom: the mains didn't deliver enough protein and the snack is backfilling 40 g+.
 
@@ -388,7 +381,7 @@ Tuna pouches beat everything on ratio, need no prep and are already on the list.
 
 **The omelette is the only hot option** and the only one that isn't out of a tub or a tin — worth placing when the week is otherwise all cold snacks. Scallion and chili crisp in it. Cooked in a nonstick without oil it's 148 kcal / 22.5 g. It does **not** count against the one-cook-a-day rule; five minutes at the stove for a snack is in the same class as the soup.
 
-**Cap light tuna at three pouches a week, and never albacore.** Albacore is three times the mercury. With sockeye twice a week and sardines, three light-tuna pouches puts him at roughly two-thirds of the weekly reference dose, which is fine. Albacore would eat most of it in one serving.
+**Cap light tuna at three pouches a week, and never albacore.** Albacore is three times the mercury. With sockeye two or three times a week and sardines, three light-tuna pouches puts him at roughly two-thirds of the weekly reference dose, which is fine. Albacore would eat most of it in one serving.
 
 **Keep dairy even across days.** Cottage cheese runs ~300 mg sodium per 100 g and a tablespoon of miso ~600 mg. A week swinging from 0 g of dairy one day to 350 g the next moves sodium by ~1,000 mg, which `winter-2027.md` warns shows up as 1–2 lb of water and a false stall on the 7-day trend. Flat beats optimal here.
 
@@ -398,31 +391,31 @@ Tuna pouches beat everything on ratio, need no prep and are already on the list.
 
 **Greek yogurt and skyr are interchangeable** — within ~5% per 100 g at the same fat level (Siggi's 0% 11.2 g protein, Fage 0% 10.6, Fage 1% 10.6 at 70 kcal). Treat them as one item. Two things do matter: **specify grams, not containers** (skyr cups are 150 g, Greek cups 170 g, Fage tubs 907 g), and **fat level**, where 0% vs 2% at 250 g is a 40 kcal / 5 g swing. He buys 1%.
 
-**Never the same dairy twice in a day.** The savory oatmeal takes either as its side, so whichever goes at breakfast, the other goes at the snack. Both paths land identically — 653 kcal and 62.5 g across the two — so pick on preference. On skyr-and-honey mornings the snack is cottage cheese by default.
+**Never the same dairy twice in a day.** The savory oatmeal takes either as its side, so whichever goes at breakfast, the other goes at the snack. Both paths land identically — 653 kcal and 62.5 g across the two — so pick on preference. On skyr-and-honey mornings the snack is cottage cheese by default; on cottage-cheese mornings it's skyr or a non-dairy protein.
 
-Optional: apple on lifting days where carbs run ~235 g, orange on rest days at ~180 g. Not worth a decision — whichever fruit is in the bowl.
+Apple or orange: whichever fruit is in the bowl. Not worth a decision.
 
-The fixed shape is deliberate. It removes a daily decision and contributes 3–4.5 g toward the fiber target. **Do not change the shape week to week.**
+Protein plus produce keeps it a one-decision snack, and the produce adds 3–4.5 g of fiber.
 
 **One snack a day, maximum.** A snack is one eating occasion between meals, closer to a mini-meal than to a nibble. Fruit, cucumber salad, kimchi, miso soup and natto eaten alongside a meal are part of that meal and do not count.
 
 A shake is a legitimate choice for the one daily snack. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
 
-This is the constraint most likely to break a plan. Four eating events a day: breakfast, lunch, dinner, one snack. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion of roughly 300–450 kcal and 35–50 g protein.
+This is the constraint most likely to break a plan. Four eating events a day: breakfast, lunch, dinner, one snack. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs.
 
-Consequence: the two lightest breakfast options, yogurt or skyr at ~120 kcal and sunny-side eggs at ~180, leave a lot for the rest of the day to carry. Only use them when both mains are at the top of the portion range.
+Consequence: the lightest breakfast, yogurt or skyr at ~120 kcal, leaves a lot for the rest of the day to carry. Use it when both mains are at the top of the portion range.
 
 **Protein drivers, in order:** chicken breast, ground beef 93/7, salmon. Build the week on those three. Flank steak and other beef cuts are fine as rotation. Shrimp is a good occasional lean meal.
 
 **Ribeye is not a weekly item.** Never schedule it unless he asks for it at `/gen-meals`, and don't model it as a standing swap. When he asks, put it in as the actual dish in place of a whole-muscle ground beef meal — a skillet or stir-fry, not bolognese or mapo, which need minced meat. The arithmetic: 8 oz ground beef 93/7 is 345 kcal / 48 g protein; 8 oz ribeye is 590 / 45. The +245 kcal comes off by dropping that meal's starch and fruit.
 
-**Shrimp: work one in roughly every three or four weeks without being asked.** A bag lives in the freezer, so it needs no extra shopping. It's the leanest protein on the list at ~85 kcal / 20 g per 100 g raw, which makes it the right pick for a day that's running heavy on calories. He'll also request it sometimes. Don't build a week around it and don't run it two weeks in a row.
+**Shrimp: work it in occasionally without being asked.** A bag lives in the freezer, so it needs no extra shopping. It's the leanest protein on the list at ~85 kcal / 20 g per 100 g raw, which makes it the right pick for a day that's running heavy on calories. He'll also request it sometimes.
 
-**Kefir:** he buys Lifeway Plain Unsweetened 32 fl oz as a standing item and it keeps. Use it freely across the week rather than rationing it to one serving.
+**Kefir:** he buys Lifeway Low Fat (1%) Plain Unsweetened, 32 fl oz, as a standing item and it keeps. Log it from the label: 110 kcal, 10 g protein, 2 g fat, ~9 g carbs per cup. Use it freely across the week rather than rationing it to one serving.
 
 ### Soup
 
-He has soup with most Asian meals. It is a real component, not a garnish — do not treat it as a rounding item.
+**Soup is optional.** He likes it, and it's a cheap 43 g of protein when a day needs one, but there is no rule to have it every day. Use it when it helps land the macros; leave it out when it doesn't. When it's in, count it like any other component.
 
 **Standing options, all using 8 oz (227 g) of tofu, half a 16 oz block.** A soup attaches to a meal as an add-on by recipe id (`add_ons: [miso-soup]`). Its macros come from `data/standing.yml` and the gate adds them to the day; the meal's own `macros` exclude the soup. Only `miso-soup` is in `standing.yml` today. Before using any other soup (egg drop, whole chicken, spare rib), add it to `standing.recipes` as `type: soup` with the stated macros below, then reference it.
 
@@ -434,11 +427,11 @@ He has soup with most Asian meals. It is a real component, not a garnish — do 
 
 **Whole chicken soup is the best ratio of the three.** He quarters the bird and eats it in the soup; do not propose shredding it out for rice bowls. Skin-on and unskimmed it is 650 kcal / 64 g, so pulling the skin and lifting the chilled fat cap is the difference between the best and the worst soup on the list. It is a whole meal rather than a side — when it appears, the main shrinks or drops.
 
-Those figures assume **firm** tofu at 144 kcal/100 g. Medium-firm is ~110, which drops the miso to ~295 kcal and 29 g protein. State which the plan assumes.
+Those figures assume **firm** tofu at 144 kcal/100 g. Medium-firm is ~110, which drops the miso to ~309 kcal and 31 g protein (the `standing.yml` variation). State which the plan assumes.
 
 **When it appears:**
 
-- **With Asian meals** — stir-fries, rice bowls, mapo. Default to including it.
+- **With Asian meals** — stir-fries, rice bowls, mapo — when the day has room for it.
 - **Not with pasta or Western meals.** Bolognese and pan-seared salmon with skillet veg get no soup, unless he's hungry and takes it as the day's snack.
 - Mapo days already carry tofu in the dish. Soup there is optional and should drop the tofu if used.
 
@@ -450,23 +443,23 @@ Assume **medium-to-well skimmed**. Planning figure per bowl:
 
 | Bowl | kcal | Protein |
 |---|---|---|
-| Miso + 8 oz tofu | 372 | 41 g |
+| Miso + 8 oz tofu | 386 | 43 g |
 | Spare rib + 8 oz tofu, medium-to-well skimmed | **680** (range 650–715) | **61 g** |
 
 Built from ~90 g rib meat off 150 g bone-in (250 kcal / 22 g), 45–110 kcal of fat left in the broth depending on skim, 150 g daikon or winter melon (25 kcal), and 227 g firm tofu (327 / 39).
 
-So it **adds ~308 kcal and ~20 g protein** against the miso. Compensate on the calorie side: drop a full rice serving (255 kcal) from the meal it accompanies and trim the snack. Do not add protein. Pulling that rice serving breaks the four-per-half-week batch arithmetic, so recut the rice plan rather than trimming it.
+So it **adds ~294 kcal and ~18 g protein** against the miso. Compensate on the calorie side: drop a full rice serving (275 kcal) from the meal it accompanies and trim the snack. Do not add protein. Pulling that rice serving breaks the four-per-half-week batch arithmetic, so recut the rice plan rather than trimming it.
 
 Add ~60 kcal and count it as a carb if lotus root is used instead of daikon (74 kcal / 17 g carb per 100 g). Winter melon and daikon are near-free.
 
 **Tofu does not need to be in every meal.** It arrives through the soup and mapo. Do not force it elsewhere.
 
-**Lunch and dinner carry the load.** Each main lands at **65–80 g of protein**, which is about 9–11 oz raw meat or fish rather than the 6–7 oz a normal recipe calls for. Larger portions have been explicitly accepted. The default day:
+**Lunch and dinner carry the load.** A main usually lands around **55–80 g of protein**, about 8–11 oz raw meat or fish rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
 
 | | kcal | Protein |
 |---|---|---|
 | Breakfast, from `breakfasts.md` | ~300 | ~28 g |
-| Main × 2 at 70 g each | ~1,480 | ~131 g |
+| Main × 2 at ~65 g each | ~1,480 | ~131 g |
 | Dairy top-up — cottage cheese plus Greek yogurt | ~310 | ~51 g |
 | Fruit or a larger rice portion | ~210 | — |
 | **Total** | **~2,300** | **~210 g** |
@@ -477,7 +470,7 @@ Do **not** build the alternative shape of two medium mains plus three protein dr
 
 Consequence for the shopping list: roughly **8 lb of raw meat and fish a week** rather than the ~5.5 lb a 6 oz portion implies. The derived list shows it. Don't shrink portions to make it look smaller.
 
-**Breakfast selection follows the same rule.** Four of the six options in `breakfasts.md` are whole food: savory oatmeal, yogurt or skyr, sunny-side eggs, bread with sardines. Overnight oats uses 2 scoops of Orgain and the Huel smoothie is 2 scoops of Huel. Favour the first four; use the other two for rushed mornings.
+**Breakfast selection follows the same rule.** Five of the seven options in `breakfasts.md` are whole food: savory oatmeal, yogurt or skyr, cottage cheese, sunny-side eggs, bread with sardines. Overnight oats uses 2 scoops of Orgain and the Huel smoothie is 2 scoops of Huel. Favour the first five; use the other two for rushed mornings.
 
 ### Check the arithmetic before writing
 
@@ -485,9 +478,9 @@ Do a verification pass on every number. The failure mode is optimistic calorie f
 
 **Calories.** Re-add each meal from its own ingredient list. Do not carry a number forward from an earlier draft — portions change and totals have to be recomputed.
 
-- **Match the figures he will actually log.** He tracks in Cronometer using the lab-analyzed generic databases, NCCDB and USDA SR28. For meat that means the **"separable lean and fat, trimmed to 0 inch fat"** entry, not "separable lean only" — lean-only assumes he trimmed the cut himself, and he does not. Working values per 100 g raw: flank ~155 kcal, ribeye ~260, chicken breast ~120, ground beef 93/7 ~152, sockeye ~131, shrimp ~85, extra-firm tofu ~90.
+- **Match the figures he will actually log.** He tracks in Cronometer using the lab-analyzed generic databases, NCCDB and USDA SR28. For meat that means the **"separable lean and fat, trimmed to 0 inch fat"** entry, not "separable lean only" — lean-only assumes he trimmed the cut himself, and he does not. Working values per 100 g raw: flank ~155 kcal, ribeye ~260, chicken breast ~120, ground beef 93/7 ~152, sockeye ~131, shrimp ~85, firm tofu ~144.
 - **Prefer a lab-analyzed source.** In Cronometer's source column those are USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB and CFCD. They carry a full micronutrient profile. Label-sourced entries (CRDB, UPC, Nutritionix) give macros only, with micros mostly blank.
-- **Almost everything here has a lab entry**, including Greek yogurt, cottage cheese, kefir, sardines, natto, eggs, oats, rice, tofu and olive oil. Use the generic. Only these need a label-sourced entry because no lab equivalent exists: **Banza, Orgain, Huel Black, Mestemacher, Core Power.**
+- **Almost everything here has a lab entry**, including Greek yogurt, sardines, natto, eggs, oats, rice, tofu and olive oil. Use the generic. Only these use a label-sourced entry, because no lab equivalent exists or he logs the brand: **Banza, Orgain, Huel Black, Mestemacher, Core Power, Lifeway kefir, Good Culture cottage cheese, StarKist tuna pouches.**
 - **Count the sauces.** Oyster sauce, soy, Shaoxing, cornstarch and chili crisp add 40–50 kcal to a stir-fry. They are not free.
 - **Count the oil as written.** 1 tbsp is 120 kcal, 1 tsp is 40.
 - **Fruit and the fermented sides count** even though they ride on the meal plate.
@@ -500,13 +493,12 @@ Do a verification pass on every number. The failure mode is optimistic calorie f
 |---|---|---|
 | Banza, 70 g dry | 10 g | 25% |
 | Mestemacher, 1 slice | 8 g | 24% |
-| Chickpeas or black beans, 100 g | 7 g | 35% |
 | Sweet potato, 200 g | 6 g | 14% |
 | Oats, 40 g | 4 g | 15% |
 | Apple | 4.5 g | 18% |
-| **Brown rice, 75 g dry** | **3.5 g** | **6%** |
+| **Brown rice, 75 g dry** | **2.5 g** | **4%** |
 
-Brown rice is the weak one and it appears in eight meals a week. A rice-heavy week lands around 20–25 g of fiber on its own.
+Brown rice is the weak one. A rice-heavy week lands around 20–25 g of fiber on its own, which is a reason to mix in other starches.
 
 **Three zero-prep fiber vehicles are on the list for this. Use them before reaching for psyllium:**
 
@@ -531,9 +523,14 @@ Japanese runs ~1.5× the calorie density of orange, and H Mart's **pre-roasted**
 
 Specify which form a meal uses and size the portion to that form. Never carry a gram weight across from one to the other.
 
-**Pot-in-pot is available.** He can steam chopped sweet potato above the rice in the rice cooker — same appliance, no extra pan, fits inside the one-cook-a-day rule. Prefer it over a separate steam bag when the meal already has rice. Note that the insert eats some cooker capacity, so keep the rice at 1.5 cups brown and check it still fits.
+**Japanese sweet potato can be cooked with a batch and used as a starch later in the week.** Two ways, both on the batch-cook day:
 
-**Frozen kabocha squash is a carb swap, not a fiber source.** 200 g is 70 kcal and 16 g carbs against sweet potato's 180 kcal and 42 g — same plate volume for a third of the calories. Use it as the starch on **non-lifting days (Wed, Sat, Sun)**, where carbs run lower and sweet potato would crowd the budget.
+- **Pot-in-pot:** chopped sweet potato steams above the rice. The cooker is too small for that plus a full batch, so the rice drops to **0.75 cup dry brown (150 g, 2 servings)**. This is the only half batch: plain rice is always the full batch.
+- **On the stove:** boiled or steamed in a pot during the batch session, any amount, with the full rice batch in the cooker. It runs itself, so it doesn't count against the one-cook-a-day rule.
+
+Either way it belongs to that batch. List it in the batch's `cook.cook_ingredients` at raw weight and count its servings in `carb_servings` along with the rice. Any meal inside the batch's 3-day window can then take it as its starch with `carb_from: <batch id>`: a lunch or dinner instead of rice, or a breakfast instead of the rye. Cooked sweet potato keeps 3–5 days, so the window covers it.
+
+**Frozen kabocha squash is a carb swap, not a fiber source.** 200 g is 70 kcal and 16 g carbs against sweet potato's 180 kcal and 42 g — same plate volume for a third of the calories. Use it on any day as the lighter starch, whenever that fits.
 
 Edamame is the only vegetable here carrying real protein, which matters at a 205 g target.
 
@@ -543,24 +540,24 @@ Edamame is the only vegetable here carrying real protein, which matters at a 205
 
 **Blanching is the default method.** 白灼 — boil water, greens in 1–2 min for leafy, 2–3 for gai lan stems, drain well, dress with 1 tbsp light soy, 1 tsp oyster sauce and a drop of sesame oil.
 
-It's the right default for three reasons: it's the least cleanup (the pot rinses, a wok needs scrubbing), it's **the same pot as the miso soup** — blanch first, drain, build the soup in it — and at ~80 kcal per 250 g it's leaner than stir-frying with a teaspoon of oil (~136), which leaves more of the day's calories for carbs on lifting days.
+It's the right default for three reasons: it's the least cleanup (the pot rinses, a wok needs scrubbing), it's **the same pot as the miso soup** — blanch first, drain, build the soup in it — and at ~80 kcal per 250 g it's leaner than stir-frying with a teaspoon of oil (~136), which leaves more of the day's calories for the rest of the plate.
 
 **Garlic stir-fry is the alternative** when the pan is already out for a fresh-cooked dinner.
 
-Batch portions get reheated in the microwave, so never pair a stir-fried green with one — that means firing up and washing a pan for a meal that was otherwise a microwave job. Blanch instead.
+Batch portions get reheated in the microwave, so never pair a stir-fried green with one — that means firing up and washing a pan for a meal that was otherwise a microwave job. Blanch instead, and put it in that meal's `sides`.
 
 Neither counts against the one-cook-a-day rule.
 
-**One plain-vegetable component per meal, not two.** If a meal has a blanched green side, the bowl does **not** also get the frozen stir-fry blend — that's two servings of plain vegetables in one sitting. Pick one:
+**Two plain vegetables in a meal are fine if both are stupid simple**: blanched or boiled, one after the other in the same pot. The point is less cooking, not fewer vegetables. When there's room for only one:
 
 | | Per serving | Fiber |
 |---|---|---|
 | 200 g frozen stir-fry blend | 70 kcal | 4 g |
 | **350 g blanched gai lan** | ~97 kcal | **8.75 g** |
 
-The bigger green side wins on fiber and texture, so use it where the meal has one and drop the frozen blend from that bowl. Keep the frozen blend on bowls with no green side — it's the vegetable there.
+The bigger green side wins on fiber and texture. The frozen blend is the easy vegetable on a bowl with no green side.
 
-**Vegetables sautéed into a dish are not a side.** The beef skillet's zucchini and peppers are cooked into the sauce as part of the dish, so a plate of greens alongside is a normal Chinese meal, not doubling up. The rule above applies to plain steamed or blanched vegetables only.
+**Vegetables sautéed into a dish are not a side.** The beef skillet's zucchini and peppers are cooked into the sauce as part of the dish, so a plate of greens alongside is a normal Chinese meal, not doubling up.
 
 **Frozen vegetables are never batched either.** They are already high-water; cooked and held three days they go grey and watery. Add them per meal straight from the bag — 200 g microwaved covered for 3–4 min is the same effort as a sweet potato steam bag and doesn't break the one-appliance rule on a batch lunch.
 
@@ -610,11 +607,12 @@ After an edit, state what was re-verified, not just what was changed.
 
 - **Servings reconcile.** Each batch's `portions` equals the meals that eat it: the cook meal plus each `batch_ref`. *(gate)*
 - Each batch is a single dish, 3–4 portions, eaten within 3 days of the cook day (cook day is day 0). *(gate)*
-- **Rice servings reconcile.** A batch's `carb_servings` equals its eaters plus the meals that take a spare serving with `carb_from: <batch id>`, all inside the window. Four per half-week. *(gate)*
+- **Starch servings reconcile.** A batch's `carb_servings` (rice, plus any sweet potato cooked with it) equals its eaters plus the meals that take a spare serving with `carb_from: <batch id>`, all inside the window. *(gate)*
 - All 7 days, Sunday first, each with breakfast, lunch, exactly one snack, dinner. *(gate)*
 - Every meal carries all five macros. *(gate)*
 - Every breakfast is a standing breakfast id. *(gate)*
-- Every open slot has a target and a Huel option; every fresh lunch or dinner has an `alt`; every batch cook with `alt: null` says why in `no_alt_md`. *(gate)*
+- A batch meal's `sides` carry `sides_macros`; `sides` appear only on batch meals. *(gate)*
+- Every open slot has a target. Any `alt` or Huel option names a topper that exists in `data/huel.yml`. *(gate)*
 - Calories within ±10% and protein at or over 200 g every day; fat over the 55 g floor. *(gate)*
 - Every ingredient resolves in `data/grocery.yml`. *(shopping.rb)*
 - Whole-pack items (ground beef, ground turkey) are bought in whole packs; tuna stays at three pouches or fewer. *(shopping.rb)*
@@ -646,10 +644,10 @@ A serving is 75 g dry, about 1 cup cooked.
 
 | Batch | Dry | Yields | Per serving |
 |---|---|---|---|
-| **Brown, 1.5 cups** | 300 g | 4 servings | 255 kcal, 53 g carb, 2.5 g fiber |
+| **Brown, 1.5 cups** | 300 g | 4 servings | 275 kcal, 58 g carb, 2.5 g fiber |
 | White, 2.25 cups | 450 g | 6 servings | 270 kcal, 59 g carb |
 
-**Two brown batches, one per cook session, yield 8 servings.** That divides cleanly into a week with 8 rice meals and leaves nothing over, which is the easiest arrangement to hit.
+**A brown batch yields 4 servings at 75 g dry, or 3 bigger ones** (see the resize table below). Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber. **No beans as the starch**; he doesn't like them as a carb.
 
 **He does not freeze rice.** Do not propose it. Every batch has to be eaten from the fridge in the meals that follow that cook session.
 
@@ -657,20 +655,20 @@ This makes the batch a hard scheduling unit, not just an arithmetic one.
 
 **Cooked rice and cooked chicken: 3 days maximum from the cook session.** Count the cook day as day 0. A Sunday batch is finished by Wednesday, a Wednesday batch by Saturday. This is a hard cap, not a target.
 
-- That gives 4 rice meals in each half of the week, 8 total, with **no surplus and no shortfall**.
-- Lay the meals out by day and check both windows before writing anything. A plan splitting 5/3 across the halves is wrong even though it totals 8.
+- Every serving a batch cooks gets eaten inside that batch's 3-day window: **no surplus and no shortfall**. The gate checks this through `carb_servings`.
+- Lay the meals out by day and check both windows before writing anything.
 - Other batched items — stir-fried beef, bolognese sauce, mapo tofu — get the same 3-day cap. They tend to land on day 2 naturally.
 
 The gate shows each batch's day count and flags any item landing on day 3 (zero slack). Name that item in the leftover's `notes_md` as the thing to eat first if the week shifts.
 
-If the week genuinely needs fewer than 4 rice meals in a half, resize the serving so one batch divides into that number rather than cooking a batch you cannot finish:
+If a half-week wants fewer rice meals, resize the serving so one batch divides into that number rather than cooking a batch you cannot finish:
 
 | Servings wanted | Brown, per serving | White, per serving |
 |---|---|---|
-| 3 | 100 g dry, 340 kcal | 150 g dry, 540 kcal — too much |
-| 4 | 75 g dry, 255 kcal | 112 g dry, 405 kcal |
-| 5 | 60 g dry, 205 kcal | 90 g dry, 325 kcal |
-| 6 | 50 g dry, 170 kcal | 75 g dry, 270 kcal |
+| 3 | 100 g dry, 365 kcal | 150 g dry, 540 kcal — too much |
+| 4 | 75 g dry, 275 kcal | 112 g dry, 405 kcal |
+| 5 | 60 g dry, 220 kcal | 90 g dry, 325 kcal |
+| 6 | 50 g dry, 185 kcal | 75 g dry, 270 kcal |
 
 ### Reheats well vs cook fresh
 
@@ -688,20 +686,23 @@ If the week genuinely needs fewer than 4 rice meals in a half, resize the servin
 
 **The week file follows `templates/meals-week.template.yml`.** Its header comment is the contract; the points below matter most.
 
+Each day carries `date`, `lifting`, `workout`, `activity`, `office` (true on office days) and `holiday` (its name, or null). Batch-cook days come from the `batch` declarations, and shopping trips are derived, so neither is written as a day fact.
+
 **Slot order is fixed: breakfast, lunch, snack, dinner.** The snack goes between lunch and dinner because that's when it's eaten. Write the meals in that order. The app shows the derived day total above the meals; you don't write it.
 
 Each meal carries `slot`, `kind` (standard, snack, batch_cook, batch_leftover, open_slot), `title`, `add_ons`, `macros` (all five, excluding add-ons and supplements) and its `dishes`. A leftover carries `batch_ref` and `from` instead of macros and ingredients. A snack carries `ingredients` at the meal level.
 
 **Every ingredient carries grams.** He weighs food. Each line is `{ item, amount, unit, grams, role }`, e.g. `{ item: "flank steak", amount: 10, unit: oz, grams: 283, role: protein }`. `amount` and `unit` are for display; `grams` is what he weighs and what shopping is computed from. Grams are required on anything macro-bearing (protein, carb, fat, sauces) and optional only on negligible aromatics. `item` must resolve in `data/grocery.yml`.
 
-**A meal holds more than one dish.** A Chinese meal is a main, a green, and a soup over rice. Each dish is its own entry under `dishes` so it can be cooked, swapped or skipped independently.
+**A meal holds more than one dish.** A Chinese meal is a main and a green over rice, sometimes with a soup. Each dish is its own entry under `dishes` so it can be cooked, swapped or skipped independently.
 
 - **First dish** — the main. Protein plus whatever cooks with it, plus the starch as a `role: carb` ingredient. Its `id` is the recipe identity: the same dish keeps the same id across weeks. The meal `title` is display only.
 - **Second dish** — optional leafy green or side. One vegetable, one technique, under six minutes.
 - **Soup** — never a dish. It's an add-on: `add_ons: [miso-soup]`.
 - **`ingredients`** — what goes in the pan for that dish.
 - **`notes_md`** — the actual cooking instructions, per dish, ending with the active time in bold.
-- **Spare batch rice** — a meal that eats a batch's spare rice serving says `carb_from: <batch id>` and still lists the rice in its ingredients and macros. The batch already bought it, so `shopping.rb` doesn't buy it twice, and the gate counts it against the batch's `carb_servings`.
+- **Spare batch starch** — a meal that eats a batch's spare rice serving, or sweet potato cooked with the batch, says `carb_from: <batch id>` and still lists it in its ingredients and macros. The batch already bought it, so `shopping.rb` doesn't buy it twice, and the gate counts it against the batch's `carb_servings`.
+- **Sides on batch meals** — a `batch_cook` or `batch_leftover` meal lists a fresh side under `sides` (same shape as `dishes`) with `sides_macros` (all five). The gate adds `sides_macros` to the day, and `shopping.rb` buys the side for that day.
 
 **Write the Notes stupid-simple.** Terse imperatives, comma-separated, no prose, no "gently" or "until fragrant". Give the step, the time, and the cue. Assume nothing is obvious. The register to match:
 
@@ -719,23 +720,22 @@ Every dish gets instructions. A soup's method lives in `data/standing.yml`; don'
 
 **No per-meal servings field.** Everything is one serving (`data/targets.yml` says so once). Batch portion counts live in `batch.portions`; the gate derives the batch check.
 
-**Every fresh-cooked lunch and dinner carries a Huel swap** for its main dish: `alt: { source: huel, topper: <id>, notes_md: "against <kcal> · <P> g" }`. The soup stays. Three tiers cover it; topper ids are in `data/huel.yml`:
+**`alt` is optional.** Huel is available on every meal, and the app offers it (see Huel above for how it handles batch meals) with the topper that best fits that meal. Write `alt: { source: huel, topper: <id>, notes_md: "..." }` only to name something more specific for the day, like a topper chosen because that day already has its dairy. On a batch cook, an optional `no_alt_md` can say to move the cook rather than skip it, since the leftovers depend on it. For reference, the toppers line up with dish size roughly like this (ids are in `data/huel.yml`):
 
 | Dish being replaced | `topper` | Lands at |
 |---|---|---|
-| Chicken bowl / beef skillet, 670–700 kcal | `cottage` | 634 · 66 g |
-| Salmon, 580–750 kcal | `fairlife` | 550 · 54 g |
 | Flank stir-fry, 410–510 kcal | `none` (base alone) | 470 · 41 g |
-
-**Batch cooks get `alt: null` plus a `no_alt_md`** saying the cook feeds three meals and to move it rather than skip it. Leftovers get no `alt`: a swap saves nothing and strands the batch.
+| Salmon, 580–750 kcal | `fairlife` | 610 · 64 g |
+| Chicken bowl / beef skillet, 670–700 kcal | `cottage` | 634 · 66 g |
+| A big main, 800+ kcal | `cottage-fairlife` | 774 · 89 g |
 
 Name the meal after the main dish, not the dish plus its parts: "Ground Beef Skillet", not "Ground Beef Skillet + Miso Soup".
 
-**Put the soup on dinner wherever the dish allows it.** He prefers it with dinner. Lunch is where it goes when that day's dinner is a Western meal or mapo tofu, which already carries tofu.
+**When there's soup, it goes with dinner if the dish allows it.** He prefers it with dinner. Lunch is where it goes when that day's dinner is a Western meal or mapo tofu, which already carries tofu.
 
 **There is no Extras block.** A shake or snack is the day's one `snack` meal.
 
-**Don't write a week summary, a batch-check table or a cook-session list.** The gate derives the summary and the batch check. The cook sessions are the `batch_cook` meals, with active time in their `notes_md` and a `{ type: batch_cook, batch: <id> }` event on that day. Produce sequencing (which green for which day, and why) goes in each green's `notes_md`.
+**Don't write a week summary, a batch-check table or a cook-session list.** The gate derives the summary and the batch check. The cook sessions are the `batch_cook` meals, with active time in their `notes_md`. Produce sequencing (which green for which day, and why) goes in each green's `notes_md`.
 
 ### Shopping list (derived, never written)
 
@@ -746,12 +746,12 @@ It derives the trips too: the main trip on the shop day; dated PICKUPS for anyth
 | Trip | Window |
 |---|---|
 | Main supermarket | Saturday after 8pm, or Sunday at opening (7–8am) |
-| Chinatown | Day-of or day-before for meat and greens — see the pickup schedule |
+| Chinatown | Sunday for everything that keeps, greens included; meat day-of or day-before (see PICKUPS) |
 | Optional second supermarket | Tuesday or Thursday 7–9am, near work |
 
 Sunday midday is the busiest grocery window of the week and both his stores are worst then. Whole Foods takes deliveries Tuesday and Thursday. Monday 8am is the single best Wegmans slot but it sits after the Sunday cook session, so recommend it only as the fallback when the main shop slips.
 
-The checkbox grouping, the weekly/monthly split, the quantities and the not-used line all come from the catalog, so there is nothing to write for them.
+The grouping by store, the weekly/monthly split, the quantities, the shelf detail and the not-used line all come from the catalog, so there is nothing to write for them.
 
 ### Be specific enough to shop from (catalog conventions)
 
@@ -760,7 +760,7 @@ Shopping lines are rendered from `data/grocery.yml` (`name`, `products`, `spec_m
 | Not shoppable | Shoppable |
 |---|---|
 | Cottage cheese — 3 tubs | Good Culture cottage cheese 2% — 3 × 16 oz |
-| Ground beef — 1.5 lb | Ground beef 93/7 — 1.5 lb |
+| Ground beef — 2 packs | Ground beef 93/7 — 2 × 1 lb |
 | Chicken — 2 lb | Boneless skinless chicken breast — 2 lb |
 | Salmon — 3 fillets | Frozen sockeye fillets — 3, not Atlantic |
 | Sardines — 2 cans | Sardines in water, not oil — 2 cans |
@@ -776,8 +776,8 @@ Preferred brands, where he has one:
 |---|---|
 | Cottage cheese | **Good Culture 2%**, 16 oz tubs |
 | Greek yogurt / skyr | **Fage Total 1%** (907 g tub) · **Icelandic Provisions** or **siggi's** (150 g cups). Interchangeable; keep it 1% |
-| Kefir | **Lifeway Plain Unsweetened**, 32 fl oz |
-| Milk | **Fairlife fat-free ultra-filtered**, 52 oz. Not the 2% |
+| Kefir | **Lifeway Low Fat (1%) Plain Unsweetened**, 32 fl oz. Not whole, not nonfat |
+| Milk | **Fairlife fat-free ultra-filtered**, 14 oz bottles. Not the 2%. A monthly staple: buy a couple whenever you see them, so the Huel fallback (one bottle) is always possible |
 | RTD shake | **Fairlife Core Power Elite** |
 | Sardines, breakfast | **MW Polar Smoked Brisling in Spring Water**, 3.52 oz |
 | Sardines, snack | **Season Wild Caught in Water**, 4.37 oz |
@@ -837,6 +837,8 @@ The derived list shows how many the week uses, so he can see when a case is runn
 Give the substitution rule, not just the brand. Say what to match on:
 
 - **Dairy** — match the fat percentage first, then protein per 100 g. Any strained Greek yogurt or skyr at 1% works.
+- **Cottage cheese** — if Good Culture is out, any 2% cottage cheese, logged from the generic lab entry (~162 kcal / 21 g per 200 g). That's ~4 g less protein than Good Culture, so the day may need a little more elsewhere.
+- **Tuna** — if StarKist pouches are out, any chunk light tuna in water, pouch or can, logged from the generic lab entry (~86 kcal / 19 g per 74 g). Never albacore, and it still counts toward the three-a-week cap.
 - **Canned fish** — match the packing medium. **In water, never in oil.** Oil-packed adds ~50 kcal and 8 g fat per tin even drained.
 - **Ground beef** — match the lean ratio. 93/7 or leaner.
 - **Ground turkey** — 99% lean breast only. 107 kcal / 26 g protein per 100 g raw, **24 g per 100 kcal — tied with the tuna pouch for the best ratio available, and it's a main rather than a snack.** 8 oz is 240 kcal / 58 g against 345 / 48 for the same weight of 93/7 beef. Frees ~7 g of fat against an equal weight of 93/7 beef, which makes it the pick for a day already running heavy on fat. Beef carries ~2.5× the iron and ~3× the zinc, so don't move every dish off it.
@@ -863,7 +865,7 @@ From standing preferences:
 Each entry is `{ tag, md }`. Cite the gate's derived figures, never your own arithmetic. An empty appendix is fine. Flag:
 
 - The week calorie average, if the gate shows it far enough under 2,300 to make the deficit steeper than intended (`tag: deficit`)
-- Any day the gate notes as off target (calories 2.5–10% off, protein over 210, fiber outside 30–35), with the number and the fix: rice, not oil, if calories need to come down
+- Any day the gate notes as off target (calories 2.5–10% off, fiber under 30 g), with the number and the fix: rice, not oil, if calories need to come down
 - Any meal that is a macro outlier — the ribeye day and mapo tofu both run fat-heavy (`tag: outlier`)
 - Fragile items and what to swap if their meal slips (`tag: fragile`)
 - Holidays or events in the week that the plan assumes away (`tag: holidays`)
