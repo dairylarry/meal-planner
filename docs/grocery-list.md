@@ -6,7 +6,7 @@
 
 - Mestemacher whole rye bread
 - Sweet potatoes (frozen or fresh)
-- Japanese sweet potato, fresh (log separately from the frozen orange: ~1.5x the calories by weight)
+- Japanese sweet potato, fresh (~1.5x the calories by weight vs orange variety)
 - Chickpea pasta
 - Barilla protein pasta
 - Oats
@@ -82,7 +82,7 @@
 
 Pick one or two a week. All cook the same way: stir-fry with garlic, or boil and dress with soy and oyster sauce. Under six minutes.
 
-Note: Most Chinese greens are cool-season crops — best from fall through spring. Only kong xin cai and amaranth are summer greens. Chinese supermarkets stock nearly everything year-round, so "in season" here means better quality and cheaper, not the only time you can buy it.
+**Note**: Most Chinese greens are cool-season crops — best from fall through spring. Only kong xin cai and amaranth are summer greens. Chinese supermarkets stock nearly everything year-round, so "in season" here means better quality and cheaper, not the only time you can buy it.
 
 | Green | Chinese | Peak season |
 |---|---|---|
@@ -120,7 +120,10 @@ Not in the rotation: **gai choy (芥菜, mustard greens)** is too bitter and fib
 - Natto
 - Furikake
 
-## Online — Walmart+ preferred, Amazon fallback
+## Online
+
+*Walmart+ preferred, Amazon fallback*
+
 - Orgain protein powder
 - StarKist chunk light tuna pouches, 2.6 oz (never albacore; if out, any chunk light tuna in water, pouch or can)
 - Season Wild Caught Sardines in Water, 4.37 oz
