@@ -17,7 +17,7 @@
 #   - add_ons (soup) pull their ingredients from standing.recipes, per occurrence.
 #   - on_hand pantry is never bought. Every cadence:monthly item is ALWAYS listed
 #     under STANDING STAPLES as a restock-if-low reminder.
-#   - A catalog `topper` item (shake toppers, for Huel or Boba, frozen fruit included) is
+#   - A catalog `topper` item (anything that goes in a shake, frozen fruit included) is
 #     ALWAYS listed. If the week uses it, it is an ordinary line. If not, it is
 #     tagged [topper]: one pack on the main trip, skipped if one is already on
 #     hand, so a shake always has its topper. Monthly toppers stay under

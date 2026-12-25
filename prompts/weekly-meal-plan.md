@@ -784,7 +784,7 @@ Preferred brands, where he has one:
 | Cottage cheese | **Good Culture 2%**, 16 oz tubs |
 | Greek yogurt / skyr | **Fage Total 1%** (907 g tub) · **Icelandic Provisions** or **siggi's** (150 g cups). Interchangeable; keep it 1% |
 | Kefir | **Lifeway Low Fat (1%) Plain Unsweetened**, 32 fl oz. Not whole, not nonfat |
-| Milk | **Fairlife fat-free ultra-filtered**, 14 oz bottles. Not the 2%. A monthly staple: buy a couple whenever you see them, so a shake topper (one bottle, for Huel or Boba) is always on hand |
+| Milk | **Fairlife fat-free ultra-filtered**, 14 oz bottles. Not the 2%. A monthly staple: buy a couple whenever you see them, so there is always a bottle for a shake |
 | Sardines, breakfast | **MW Polar Smoked Brisling in Spring Water**, 3.52 oz |
 | Sardines, snack | **Season Wild Caught in Water**, 4.37 oz |
 | Bread | **Mestemacher whole rye**, vacuum pack |
