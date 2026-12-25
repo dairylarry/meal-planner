@@ -135,7 +135,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 
 ## Eating out
 
-Chains near his office: **Chipotle, Sweetgreen, CAVA, Naya, Dos Toros, Pura Vida Miami, and a Whole Foods hot bar and salad bar.** At Whole Foods, build a plate from whatever's out: about 7 oz plain chicken (or 9 oz white fish), 1 cup brown rice, quinoa or sweet potato, and 1–2 cups of vegetables. Aim for about 750 kcal / 70 g protein (estimate).
+Chains near his office: **Chipotle, Sweetgreen, CAVA, Naya, Dos Toros, Pura Vida Miami, and a Whole Foods hot bar and salad bar.** At Whole Foods, build a plate from whatever's out: about 7 oz plain chicken, a little more than one palm-sized breast (or 9 oz white fish, one and a half palm-sized fillets), 1 cup brown rice, quinoa or sweet potato, and 1–2 cups of vegetables. Aim for about 750 kcal / 70 g protein (estimate).
 
 **Default order — Chipotle** → **750 kcal · 77 g protein · 22 g fat · 69 g carbs · 11 g fiber**
 > Burrito bowl · double chicken · brown rice · black beans · fajita veggies · fresh tomato salsa · romaine. No cheese, sour cream, guac or queso.

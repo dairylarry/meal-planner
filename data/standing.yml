@@ -271,7 +271,7 @@ standing:
         tags: [estimate]
         source: estimate   # a target, built from USDA: ~7 oz cooked chicken breast + 1 tsp oil ~370 / 62 / 11.5; 1 cup cooked brown rice 215 / 5 / 2 / 45; 1.5 cups roasted veg ~150 / 5 / 8 / 15. Fish: ~255 g cooked cod ~270 / 59 / 2. Rounded
         macros: { calories: 750, protein_g: 70, fat_g: 20, carbs_g: 65, fiber_g: 10 }
-        spec_md: "By weight, whatever's out · **Protein:** about 7 oz plain grilled or roasted chicken, or about 9 oz white fish · **Carb:** 1 cup brown rice, quinoa or roasted sweet potato · **Veg:** 1–2 cups, roasted or from the salad bar · lemon or vinegar to dress."
+        spec_md: "By weight, whatever's out · **Protein:** about 7 oz plain grilled or roasted chicken (a little more than one palm-sized breast), or about 9 oz white fish (one and a half palm-sized fillets) · **Carb:** 1 cup brown rice, quinoa or roasted sweet potato · **Veg:** 1–2 cups, roasted or from the salad bar · lemon or vinegar to dress."
         notes_md: "A target to aim for, not a set dish. Whole Foods publishes no hot-bar nutrition, so this is built from USDA."
       poke:
         label: "Poke bowl"
