@@ -3,10 +3,10 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import EatingOut from './views/EatingOut'
 import Historical from './views/Historical'
 import Home from './views/Home'
-import Huel from './views/Huel'
 import MasterList from './views/MasterList'
 import Meals from './views/Meals'
 import Shopping from './views/Shopping'
+import Swaps from './views/Swaps'
 import Targets from './views/Targets'
 import './styles/App.css'
 import './styles/Home.css'
@@ -33,7 +33,7 @@ export default function App() {
         <Route path="/shopping" element={<Shopping />} />
         <Route path="/historical" element={<Historical />} />
         <Route path="/targets" element={<Targets />} />
-        <Route path="/huel" element={<Huel />} />
+        <Route path="/swaps" element={<Swaps />} />
         <Route path="/eating-out" element={<EatingOut />} />
         <Route path="/master-list" element={<MasterList />} />
         <Route path="*" element={<Navigate to="/" replace />} />

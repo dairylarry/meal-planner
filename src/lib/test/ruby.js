@@ -13,6 +13,7 @@ export const FIXTURE = resolve(ROOT, 'src/lib/test/frozen-week.yml')
 export const loadWeek = (path) => parseYaml(read(path))
 export const standing = parseYaml(read('data/standing.yml')).standing
 export const huel = parseYaml(read('data/huel.yml')).huel
+export const swaps = parseYaml(read('data/swaps.yml')).swaps
 export const grocery = parseYaml(read('data/grocery.yml')).catalog
 
 // The frozen week, the shared fixture and any real weeks.

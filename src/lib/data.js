@@ -5,6 +5,7 @@ import targetsRaw from '../../data/targets.yml?raw'
 import standingRaw from '../../data/standing.yml?raw'
 import groceryRaw from '../../data/grocery.yml?raw'
 import huelRaw from '../../data/huel.yml?raw'
+import swapsRaw from '../../data/swaps.yml?raw'
 import masterListRaw from '../../docs/grocery-list.md?raw'
 
 const weekFiles = import.meta.glob('../../data/weeks/*.yml', {
@@ -17,6 +18,7 @@ export const targets = parseYaml(targetsRaw).targets
 export const standing = parseYaml(standingRaw).standing
 export const catalog = parseYaml(groceryRaw).catalog
 export const huel = parseYaml(huelRaw).huel
+export const swaps = parseYaml(swapsRaw).swaps
 export const masterList = masterListRaw // Markdown
 
 // Newest week first.

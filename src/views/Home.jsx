@@ -6,7 +6,7 @@ const LINKS = [
   ['/shopping', 'Shopping List'],
   ['/historical', 'Historical'],
   ['/targets', 'Daily Macro Targets'],
-  ['/huel', 'Huel'],
+  ['/swaps', 'Swaps'],
   ['/eating-out', 'Eating Out'],
   ['/master-list', 'Master Shopping List'],
 ]

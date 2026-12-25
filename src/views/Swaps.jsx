@@ -1,0 +1,70 @@
+import { useState } from 'react'
+import Macros from '../components/Macros'
+import Markdown from '../components/Markdown'
+import Page from '../components/Page'
+import { huel, swaps } from '../lib/data'
+import { titleCase } from '../lib/format'
+import { bobaMenu, huelMenu } from '../lib/huel'
+
+function Card({ title, amount, macros, spec, notes }) {
+  return (
+    <div className="card card--static">
+      <span className="title">{titleCase(title)}</span>
+      {amount && <span className="amount">{amount}</span>}
+      <Macros macros={macros} proteinFirst />
+      {spec && <Markdown>{spec}</Markdown>}
+      {notes && <div className="note"><Markdown>{notes}</Markdown></div>}
+    </div>
+  )
+}
+
+// A drink on its own, then with each add-on.
+function Drinks({ menu, note }) {
+  const card = (o) => <Card key={o.id} title={o.addOn ? `+ ${o.addOn}` : o.name} macros={o.macros} spec={o.spec} notes={o.notes} />
+  return (
+    <>
+      {menu.filter((o) => !o.addOn).map(card)}
+      <h2>With an Add-On</h2>
+      <p>{note}</p>
+      {menu.filter((o) => o.addOn).map(card)}
+    </>
+  )
+}
+
+// "3/8 cup dry, about 1 cup cooked · 75 g dry · 230 g cooked"
+const amountOf = (o) => [
+  o.measure,
+  o.dry_g && `${o.dry_g} g dry`,
+  o.raw_g && `${o.raw_g} g raw`,
+  o.cooked_g && `${o.cooked_g} g cooked`,
+].filter(Boolean).join(' · ')
+
+function Carbs({ base, options }) {
+  const card = (o) => <Card key={o.item} title={o.item} amount={amountOf(o)} macros={o.macros} notes={o.notes_md} />
+  return (
+    <>
+      <h2>Standard Portion</h2>
+      {card(base)}
+      <h2>Swap For</h2>
+      <p>Each amount has about the same kcal as the rice.</p>
+      {options.map(card)}
+    </>
+  )
+}
+
+export default function Swaps() {
+  const tabs = [
+    ['Huel', <Drinks menu={huelMenu(huel)} note="Totals for the whole meal: Huel, frozen fruit and the add-on." />],
+    ['Boba Protein', <Drinks menu={bobaMenu(huel)} note="Totals for the whole drink: one scoop and the add-on." />],
+    ['Carbs', <Carbs {...swaps.carbs} />],
+  ]
+  const [tab, setTab] = useState(0)
+  return (
+    <Page title="Swaps">
+      <div className="tabs">
+        {tabs.map(([name], n) => <button key={name} aria-pressed={n === tab} onClick={() => setTab(n)}>{name}</button>)}
+      </div>
+      <div className="tab-body">{tabs[tab][1]}</div>
+    </Page>
+  )
+}

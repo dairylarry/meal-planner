@@ -3,9 +3,11 @@ import FreezeThaw from '../components/FreezeThaw'
 import Macros from '../components/Macros'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
+import { swaps } from '../lib/data'
 import { SLOTS, formatDay } from '../lib/dates'
 import { cap, formatAmount, macrosCover, titleCase, withPounds } from '../lib/format'
 import { shoppingFrom, today, week, when } from '../lib/plan'
+import { bestCarbSwap } from '../lib/swaps'
 
 const STORES = {
   supermarket: ['Supermarket', 'Wegmans or Whole Foods'],
@@ -58,10 +60,54 @@ function Classes({ classes }) {
 
 const mealAt = (date, slot) => week.days.find((d) => d.date === date)?.meals.find((m) => m.slot === slot)
 
-// "Dinner (Batch)" is cooked that day; "Lunch (Prepped)" comes from an earlier cook.
-const KIND_LABELS = { batch_cook: ' (Batch)', batch_leftover: ' (Prepped)' }
+// "Dinner (Batch)" is cooked that day; "Lunch (Prepped, 2 left)" comes from an earlier
+// cook, with the servings of it left from that day on.
+const servingsLeft = (date, meal) =>
+  week.days.filter((d) => d.date >= date).flatMap((d) => d.meals).filter((m) => m.batchId === meal.batchId).length
+
 function slotLabel(date, slot) {
-  return cap(slot) + (KIND_LABELS[mealAt(date, slot)?.kind] ?? '')
+  const meal = mealAt(date, slot)
+  if (meal?.kind === 'batch_cook') return `${cap(slot)} (Batch)`
+  if (meal?.kind !== 'batch_leftover') return cap(slot)
+  return `${cap(slot)} (Prepped, ${servingsLeft(date, meal)} left)`
+}
+
+// Everything on, except food that's already made.
+const startOn = (date) => ({ date, slots: SLOTS.filter((s) => mealAt(date, s)?.kind !== 'batch_leftover') })
+
+const servings = (n) => `${n} ${n === 1 ? 'serving' : 'servings'}`
+
+function RiceNote({ rice }) {
+  const swap = rice.servings === 1 && bestCarbSwap(swaps, rice.name, rice.need)
+  const amount = rice.scoops ? `${rice.scoops} ${rice.scoops === 1 ? 'scoop' : 'scoops'} (${rice.cook} g dry)` : `${rice.cook} g dry`
+  const extra = rice.cook - rice.need
+  return (
+    <li>
+      <strong>{rice.name}:</strong>{' '}
+      {swap
+        ? `only 1 serving, so use ${swap.amount} ${swap.name} instead. It has the same kcal, but it isn't on this list.`
+        : `cook ${amount} for ${servings(rice.servings)}${extra > 0 ? `, ${extra} g extra` : ''}.`}
+    </li>
+  )
+}
+
+// Says what checking a prepped meal would do, while it's unchecked.
+function PreppedHints({ start }) {
+  return SLOTS.filter((s) => mealAt(start.date, s)?.kind === 'batch_leftover' && !start.slots.includes(s)).map((s) => (
+    <p key={s} className="hint">
+      {cap(s)} is already made. Don't have it? Check it to buy ingredients for {servings(servingsLeft(start.date, mealAt(start.date, s)))}.
+    </p>
+  ))
+}
+
+// What checking a prepped meal adds.
+function Remade({ batch }) {
+  return (
+    <ul className="reminders">
+      <li>Buying for <strong>{servings(batch.servings)}</strong> of {titleCase(batch.title ?? 'this batch')}, to cook fresh.</li>
+      {batch.rice.map((r) => <RiceNote key={r.id} rice={r} />)}
+    </ul>
+  )
 }
 
 const MealMacros = ({ meal }) => <Macros macros={meal.macros} label={macrosCover(meal)} proteinFirst />
@@ -101,7 +147,7 @@ function ByMeal({ meals }) {
 export default function Shopping() {
   const inWeek = when === 'current'
   const [fromToday, setFromToday] = useState(inWeek && today > week.start)
-  const [start, setStart] = useState({ date: inWeek ? today : week?.start, slots: SLOTS })
+  const [start, setStart] = useState(() => week && startOn(inWeek ? today : week.start))
   const [store, setStore] = useState(TABS[0])
   const toggleSlot = (s) => setStart({
     ...start,
@@ -124,7 +170,7 @@ export default function Shopping() {
       {fromToday && (
         <div className="start">
           <label>From
-            <select value={start.date} onChange={(e) => setStart({ date: e.target.value, slots: SLOTS })}>
+            <select value={start.date} onChange={(e) => setStart(startOn(e.target.value))}>
               {week.days.map((d) => <option key={d.date} value={d.date}>{formatDay(d.date)}{d.date === today ? ' (today)' : ''}</option>)}
             </select>
           </label>
@@ -134,6 +180,8 @@ export default function Shopping() {
               {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
             </div>
           </div>
+          <PreppedHints start={start} />
+          {list.remade.map((b) => <Remade key={b.id} batch={b} />)}
         </div>
       )}
 

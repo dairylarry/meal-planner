@@ -22,9 +22,11 @@ function classOf(c) {
 }
 
 // start: null for the full week, or { date, slots } for "from this day on" (see isFrom).
+// A leftover on the first day works differently: it's assumed made, and listing its
+// slot means it isn't, so every serving left of that batch is bought to cook fresh.
 export function buildShopping(file, standing, grocery, start = null) {
   const catalog = createCatalog(grocery)
-  const uses = collectUses(file, standing.recipes ?? {}, catalog, start)
+  const { uses, remade } = collectUses(file, standing.recipes ?? {}, catalog, start)
   const shopDay = start?.date ?? file.week.id
 
   const byItem = new Map()
@@ -58,9 +60,14 @@ export function buildShopping(file, standing, grocery, start = null) {
     thaw: thaw.sort((a, b) => a.doOn.localeCompare(b.doOn) || a.name.localeCompare(b.name)),
     restock: restockList(catalog, byItem),
     byMeal: groupByMeal(file, uses, catalog, start),
+    remade, // batches to cook again, with the rice they need
     unmatched: [...catalog.unmatched],
   }
 }
+
+// A first-day leftover always counts: its soup and fresh sides aren't in the batch.
+const counts = (start, m, date) =>
+  isFrom(start, date, m.slot) || (m.kind === 'batch_leftover' && date === start?.date)
 
 // ---- what: every ingredient to buy, tagged with the meal that uses it ----------
 
@@ -100,30 +107,42 @@ function collectUses(file, recipes, catalog, start) {
     })
   }
 
+  const remade = []
   for (const [id, b] of batches) {
     const made = !isFrom(start, b.cook.date, b.cook.slot)
     if (!made) for (const ing of b.cookIngredients) add(ing, b.cook.date, b.cook.slot, { batchCook: id })
 
     const { portions } = b.cook.batch
     const eaters = meals
-      .filter((m) => (m.batch?.id ?? m.batch_ref) === id && isFrom(start, m.date, m.slot))
+      .filter((m) => (m.batch?.id ?? m.batch_ref) === id && counts(start, m, m.date))
       .sort(byTime)
       .slice(0, portions)
     // A partial week can show fewer eaters than portions; the whole batch is still bought.
     while (!made && eaters.length < portions) eaters.push(b.cook)
     for (const m of eaters) for (const ing of b.extras) add(ing, m.date, m.slot)
+
+    const missing = made && eaters.some((m) => m.date === start.date && start.slots?.includes(m.slot))
+    if (!missing) continue
+    b.remade = true
+    // One plate's worth of what was in the pot, for each serving left.
+    const plate = (b.cook.dishes ?? []).find((d) => d.cook).ingredients ?? []
+    const fromPot = plate.filter((i) => catalog.resolve(i.item).some((c) => b.cookIds.has(c)))
+    for (const m of eaters) for (const ing of fromPot) add(ing, m.date, m.slot, { remade: id })
+    remade.push({ id, title: b.cook.title ?? null, servings: eaters.length })
   }
 
   for (const m of meals) {
-    if (!isFrom(start, m.date, m.slot)) continue
+    if (!counts(start, m, m.date)) continue
     for (const id of m.add_ons ?? []) {
       for (const ing of recipes[id]?.ingredients ?? []) add(ing, m.date, m.slot, { addOn: id })
     }
     if (m.kind === 'standard') {
-      const spare = batches.get(m.carb_from)?.cookIds ?? new Set() // spare rice or sweet potato came with the batch
+      const batch = batches.get(m.carb_from)
+      const spare = batch && !batch.remade ? batch.cookIds : new Set() // spare rice or sweet potato came with the batch
+      const extra = batch?.remade ? { remade: m.carb_from } : {}
       for (const ing of (m.dishes ?? []).flatMap((d) => d.ingredients ?? [])) {
         if (ing.role === 'carb' && catalog.resolve(ing.item).some((id) => spare.has(id))) continue
-        add(ing, m.date, m.slot)
+        add(ing, m.date, m.slot, ing.role === 'carb' ? extra : {})
       }
     } else if (m.kind === 'batch_cook' || m.kind === 'batch_leftover') {
       for (const ing of (m.sides ?? []).flatMap((d) => d.ingredients ?? [])) add(ing, m.date, m.slot)
@@ -132,7 +151,20 @@ function collectUses(file, recipes, catalog, start) {
     }
     // open_slot: eaten out, never shopped
   }
-  return uses
+  return { uses, remade: remade.map((r) => ({ ...r, rice: riceFor(uses.filter((u) => u.remade === r.id), catalog) })) }
+}
+
+// How much rice to cook for a batch being made again. Some rice is only cooked in set
+// amounts (`batch_g`, smallest first), so round up to one of those.
+function riceFor(uses, catalog) {
+  const ids = [...new Set(uses.map((u) => u.id))].filter((id) => catalog.items[id].cooked_yield)
+  return ids.map((id) => {
+    const list = uses.filter((u) => u.id === id)
+    const need = clean(list.reduce((n, u) => n + u.grams, 0))
+    const sizes = catalog.items[id].batch_g
+    const cook = sizes ? (sizes.find((g) => g >= need) ?? sizes.at(-1)) : need
+    return { id, name: catalog.items[id].name, servings: list.length, need, cook, scoops: sizes ? cook / sizes[0] : null }
+  })
 }
 
 const byTime = (a, b) => a.date.localeCompare(b.date) || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot)
@@ -245,7 +277,7 @@ function restockList(catalog, byItem) {
 function groupByMeal(file, uses, catalog, start) {
   return (file.days ?? []).flatMap((d) =>
     (d.meals ?? [])
-      .filter((m) => isFrom(start, d.date, m.slot))
+      .filter((m) => counts(start, m, d.date))
       .map((m) => ({
         key: `${d.date} ${m.slot}`,
         day: formatDay(d.date),

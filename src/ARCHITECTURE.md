@@ -18,7 +18,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 | `#/historical` | Historical: a placeholder for recipes and ingredient lists from past weeks | none yet |
 | `#/targets` | Daily Macro Targets | `targets.yml` |
 | `#/master-list` | Master Shopping List | `docs/grocery-list.md`, rendered as is |
-| `#/huel` | Huel | `huel.yml` |
+| `#/swaps` | Swaps | `huel.yml`, `swaps.yml` |
 | `#/eating-out` | Eating Out | `standing.yml` |
 
 ### Meals
@@ -46,7 +46,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 Two modes:
 
 - **Full week:** everything for all seven days, as if bought on Sunday. A line under the buttons says "From Sun 12/27". An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
-- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns each of that day's meals on or off; all are on by default, and changing the day turns them all back on. Later days are always included in full. A meal cooked as a batch that day is marked "(Batch)", and a leftover "(Prepped)".
+- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns that day's meals on or off, and changing the day resets it. Everything starts on except prepped meals. Later days are always included in full. A meal cooked as a batch that day is marked "(Batch)", and a leftover "(Prepped, 2 left)", with the servings left from that day on. While a prepped meal is off, a line below says that turning it on buys its ingredients.
 
 Layout:
 
@@ -60,6 +60,8 @@ Layout:
 Rules:
 
 - **Batches count as made.** If a batch's cook is before the first day, or is turned off under "Include", nothing in `cook_ingredients` is bought, including spare rice or sweet potato for another meal. Fresh extras and sides for the remaining portions are still bought. Otherwise the whole batch is bought.
+- **A prepped meal that's off is already made.** Only its soup and fresh sides are bought, since they aren't in the batch. Turning it on means it isn't made: the list buys every serving left of that batch, plus the rice or sweet potato other meals would have taken from it.
+- **Rice for a batch made again** is rounded up to an amount the cooker does (`batch_g`; one scoop is the smallest). A note under Include says how much to cook. For a single serving it suggests the highest-protein carb swap instead.
 - **Open slots are never shopped.** Their food is assumed to be in the pantry.
 - **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
 - **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
@@ -68,9 +70,13 @@ Rules:
 
 Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+". Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once. The plan's assumptions (`targets.assumptions`), such as daily steps and lifting days, are listed below the table.
 
-### Huel
+### Swaps
 
-Plain Huel with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
+Three tabs:
+
+- **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
+- **Boba Protein:** one scoop, then each topper listed in `boba_shake.toppers`. The app adds the topper's `add` to the scoop.
+- **Carbs:** the standard brown rice portion, then the amount of each other carb with about the same kcal, from `swaps.yml`.
 
 ### Eating Out
 
@@ -97,6 +103,7 @@ src/lib/week.js       resolved meals, day totals, week average (from validate.rb
 src/lib/shopping.js   shopping list, buy-later tags, freeze and thaw (from shopping.rb)
 src/lib/huel.js       Huel menu and the suggestion for a meal
 src/lib/instructions.js  cooking steps from a dish
+src/lib/swaps.js      the carb swap to suggest for one serving of rice
 src/lib/targets.js    targets as display rows
 src/lib/format.js     display text
 src/lib/plan.js       the week on screen, resolved once for the views

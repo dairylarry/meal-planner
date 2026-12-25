@@ -1,5 +1,6 @@
 // Huel as a page of options and as a stand-in for a meal. Pure.
 import { SLOTS, addDays, daysBetween } from './dates.js'
+import { sumMacros } from './week.js'
 
 const byTime = (a, b) => {
   const [da, sa] = a.split(' ')
@@ -7,19 +8,34 @@ const byTime = (a, b) => {
   return da.localeCompare(db) || SLOTS.indexOf(sa) - SLOTS.indexOf(sb)
 }
 
+// Protein, then calories, low to high.
+const byProtein = (a, b) => a.macros.protein_g - b.macros.protein_g || a.macros.calories - b.macros.calories
+
 const KEEP_DAYS = 3 // a cooked batch portion is good through day 3
 
 const baseOption = (h) => ({ id: 'none', name: 'Huel + frozen fruit', spec: h.base.spec_md, macros: h.base.macros })
 const topperOptions = (h) =>
   Object.entries(h.toppers ?? {}).map(([id, t]) => ({ id, name: `Huel + fruit + ${t.name}`, addOn: t.name, macros: t.total }))
 
-// Everything on the Huel page: plain, base, then add-ons by protein, then calories, low to high.
+// Everything on the Huel page: plain, base, then the add-ons.
 export function huelMenu(h) {
   return [
     ...(h.plain ? [{ id: 'plain', name: 'Huel + water', spec: h.plain.spec_md, macros: h.plain.macros }] : []),
     baseOption(h),
-    ...topperOptions(h).sort((a, b) => a.macros.protein_g - b.macros.protein_g || a.macros.calories - b.macros.calories),
+    ...topperOptions(h).sort(byProtein),
   ]
+}
+
+// Boba Tea Protein on its own, then with each topper it lists. Same order as Huel's.
+export function bobaMenu(h) {
+  const b = h.boba_shake
+  if (!b) return []
+  const withTopper = (b.toppers ?? []).filter((id) => h.toppers?.[id]).map((id) => ({
+    id,
+    addOn: h.toppers[id].name,
+    macros: sumMacros([{ macros: b.macros }, { macros: h.toppers[id].add }]),
+  }))
+  return [{ id: 'plain', name: b.name, spec: b.spec_md, notes: b.notes_md, macros: b.macros }, ...withTopper.sort(byProtein)]
 }
 
 // The Huel to offer in place of a meal: the add-on the plan names, else the one

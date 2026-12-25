@@ -33,7 +33,8 @@
 .start select { display: block; width: 100%; min-height: 44px; margin-top: 0.2rem; padding: 0 0.5rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #111; }
 
 /* Meals to include: light tiles with a check, in each meal's color when on */
-.include { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.35rem; }
+/* The right column is wider for "Lunch (Prepped, 2 left)" */
+.include { display: grid; grid-template-columns: 3fr 4fr; gap: 0.5rem; margin-top: 0.35rem; }
 .include button { position: relative; display: flex; align-items: center; gap: 0.45rem; height: 36px; padding: 0 0.6rem; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #555; font-size: 0.8rem; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .include button::before { content: ''; flex-shrink: 0; width: 16px; height: 16px; border: 1.5px solid #999; border-radius: 50%; background: #fff; color: #fff; font-size: 0.65rem; font-weight: 700; line-height: 13px; text-align: center; }
 /* Extends the tap area to 44px, filling the gap between rows */
@@ -42,7 +43,7 @@
 .include button[aria-pressed='true']::before { content: '✓'; border-color: #111; background: #111; }
 
 /* Store tabs: underlined, so they read as one level below the week toggle */
-.tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; border-bottom: 1px solid #ccc; }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 1.25rem; border-bottom: 1px solid #ccc; }
 .tabs button { min-height: 44px; border: none; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: #555; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tabs button[aria-pressed='true'] { border-bottom-color: #111; color: #111; font-weight: 600; }
 .tabs small { color: #555; font-weight: 400; }
@@ -77,6 +78,8 @@
 .badge { background: #e5e5e5; color: #333; }
 .badge--later { background: #111; color: #fff; margin-left: 0.4rem; }
 
+.page .start .hint { margin: -0.25rem 0 0; color: #555; font-size: 0.8rem; line-height: 1.4; }
+.start .reminders { margin: 0; color: #111; font-size: 0.85rem; }
 .page .reminders { background: #fff; border: 1px solid #111; border-radius: 4px; padding: 0.6rem 0.75rem 0.35rem 0.4rem; }
 
 /* Expandable card */
@@ -127,6 +130,10 @@ summary::-webkit-details-marker { display: none; }
 .part > summary small { color: #555; font-size: 0.75rem; }
 .page .part + :not(.part) { margin-top: 0.8rem; }
 .page .part + .huel { margin-top: 0; border-top: none; }
+
+.card .amount { display: block; color: #555; font-size: 0.85rem; }
+.tab-body { margin-top: 1.25rem; }
+.page .tab-body > h2:first-child { margin-top: 0; }
 
 /* Cooking steps */
 .page .steps { margin-top: 0.8rem; }

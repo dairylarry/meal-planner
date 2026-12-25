@@ -144,7 +144,9 @@ describe('from a given meal', () => {
     const all = build(FIXTURE, { date: '2026-12-29' })
     const some = build(FIXTURE, { date: '2026-12-29', slots: ['breakfast', 'dinner'] })
     const keys = (list) => list.byMeal.map((m) => m.key)
-    expect(keys(some)).toEqual(keys(all).filter((k) => !['2026-12-29 lunch', '2026-12-29 snack'].includes(k)))
+    // Lunch is a leftover, so it stays, with only what isn't in the batch.
+    expect(keys(some)).toEqual(keys(all).filter((k) => k !== '2026-12-29 snack'))
+    expect(mealFoods(some, '2026-12-29 lunch')).toEqual([])
     expect(mealFoods(some, '2026-12-29 breakfast')).toEqual(mealFoods(all, '2026-12-29 breakfast'))
   })
 
@@ -154,9 +156,34 @@ describe('from a given meal', () => {
     expect(need(list, 'salmon')).toBe('454 g needed') // Sunday lunch's is still bought
   })
 
-  it('with nothing selected, buys only for later days', () => {
+  it('with nothing selected, buys nothing for that day', () => {
     const list = build(FIXTURE, { date: '2026-12-29', slots: [] })
-    expect(list.byMeal[0].key).toBe('2026-12-30 breakfast')
+    expect(list.byMeal.filter((m) => m.key.startsWith('2026-12-29')).flatMap((m) => m.ingredients)).toEqual([])
+  })
+
+  it('selecting a leftover buys every serving left of its batch, with the rice', () => {
+    const slots = ['breakfast', 'lunch', 'snack', 'dinner']
+    const mon = build(FIXTURE, { date: '2026-12-28', slots })
+    expect(need(mon, 'chicken-breast')).toBe('1020 g') // 510 without it, plus 255 for Mon and Tue lunch
+    expect(mealFoods(mon, '2026-12-28 dinner')).toContain('brown-rice') // the batch's spare rice
+    expect(mon.remade).toEqual([{
+      id: 1, title: 'Chicken and Napa Braise with Shiitake', servings: 2,
+      rice: [{ id: 'brown-rice', name: 'Brown rice', servings: 3, need: 225, cook: 300, scoops: 2 }],
+    }])
+    const tue = build(FIXTURE, { date: '2026-12-29', slots })
+    expect(need(tue, 'chicken-breast')).toBe('765 g')
+    expect(tue.remade[0]).toMatchObject({ servings: 1, rice: [{ servings: 1, need: 75 }] })
+  })
+
+  it('buys fresh extras once when a batch is made again', () => {
+    const list = build(FIXTURE, { date: '2026-12-31', slots: ['lunch'] })
+    expect(need(list, 'ground-beef')).toBe('302 g needed')
+    expect(allItems(list).find((i) => i.name === 'Frozen green beans').qty.need).toBe('400 g needed') // same as when it's made
+  })
+
+  it('assumes leftovers are made unless they are selected', () => {
+    expect(build(FIXTURE, { date: '2026-12-28' }).remade).toEqual([])
+    expect(full.remade).toEqual([])
   })
 
   it('never shops an open slot', () => {

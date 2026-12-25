@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
-import { huelMenu, suggestHuel } from './huel.js'
+import { bobaMenu, huelMenu, suggestHuel } from './huel.js'
 import { instructions } from './instructions.js'
 import { parseYaml } from './parse.js'
+import { bestCarbSwap } from './swaps.js'
 import { targetRows } from './targets.js'
-import { FIXTURE, huel, loadWeek, standing } from './test/ruby.js'
+import { FIXTURE, grocery, huel, loadWeek, standing, swaps } from './test/ruby.js'
 import { resolveWeek } from './week.js'
 
 const week = resolveWeek(loadWeek(FIXTURE), standing)
@@ -40,6 +41,16 @@ it('orders Huel add-ons by protein, then calories', () => {
   const total = (protein_g, calories) => ({ name: 'x', total: { protein_g, calories } })
   const menu = huelMenu({ base: huel.base, toppers: { a: total(60, 700), b: total(50, 900), c: total(60, 600) } })
   expect(menu.map((o) => o.id)).toEqual(['none', 'b', 'c', 'a'])
+})
+
+it('adds each topper it lists to the boba protein', () => {
+  const m = (calories, protein_g) => ({ calories, protein_g, fat_g: 1, carbs_g: 1, fiber_g: 0 })
+  const menu = bobaMenu({
+    boba_shake: { name: 'Boba', macros: m(150, 25), toppers: ['a', 'b', 'gone'] },
+    toppers: { a: { name: 'A', add: m(140, 23) }, b: { name: 'B', add: m(110, 10) }, c: { name: 'C', add: m(1, 1) } },
+  })
+  expect(menu.map((o) => [o.id, o.macros.calories, o.macros.protein_g])).toEqual([['plain', 150, 25], ['b', 260, 35], ['a', 290, 48]])
+  expect(bobaMenu({ toppers: {} })).toEqual([])
 })
 
 it('shows minimums, ranges and flat targets', () => {
@@ -93,4 +104,31 @@ it('has a name, area and order for every eating-out place', () => {
   for (const [id, p] of places) {
     expect(p, id).toMatchObject({ label: expect.any(String), area: expect.any(String), spec_md: expect.any(String) })
   }
+})
+
+it('has swaps that match the rice in kcal, and add up', () => {
+  const { base, options } = swaps.carbs
+  expect(options.length).toBeGreaterThan(0)
+  for (const o of [base, ...options]) {
+    const m = o.macros
+    expect(o.dry_g ?? o.raw_g, o.item).toBeGreaterThan(0)
+    expect(Math.abs(m.calories - base.macros.calories), o.item).toBeLessThanOrEqual(10)
+    const fromMacros = 4 * m.protein_g + 9 * m.fat_g + 4 * m.carbs_g
+    expect(Math.abs(fromMacros - m.calories) / m.calories, o.item).toBeLessThan(0.15)
+  }
+})
+
+it('scales the highest-protein carb swap to a serving of rice', () => {
+  const data = { carbs: {
+    base: { item: 'Brown rice', dry_g: 75 },
+    options: [{ item: 'Potato', raw_g: 200, macros: { protein_g: 3 } }, { item: 'Pasta', dry_g: 80, macros: { protein_g: 19 } }],
+  } }
+  expect(bestCarbSwap(data, 'Brown rice', 60)).toEqual({ name: 'Pasta', amount: '64 g dry' })
+  expect(bestCarbSwap(data, 'White rice', 75)).toBeNull()
+  expect(bestCarbSwap(swaps, grocery['brown-rice'].name, 75)).not.toBeNull() // the real names line up
+})
+
+it('has a boba drink whose toppers all exist', () => {
+  expect(huel.boba_shake.toppers.filter((id) => !huel.toppers[id])).toEqual([])
+  expect(bobaMenu(huel).length).toBe(1 + huel.boba_shake.toppers.length)
 })
