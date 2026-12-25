@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, titleCase, withPounds } from './format.js'
+import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
 import { huelMenu, suggestHuel } from './huel.js'
 import { instructions } from './instructions.js'
 import { parseYaml } from './parse.js'
@@ -61,6 +61,15 @@ describe('instructions', () => {
 
 it('adds pounds to a weight in ounces, not to a pack size', () => {
   expect(['32 oz', '27 oz', '8 oz', '1 × 16 oz', '500 g'].map(withPounds)).toEqual(['32 oz / 2 lb', '27 oz / 1.7 lb', '8 oz / 0.5 lb', '1 × 16 oz', '500 g'])
+})
+
+it('says what a meal\'s macros cover', () => {
+  const meal = (kind, dishes, addOns = 0) => ({ kind, dishes: Array(dishes).fill({}), sides: [], addOns: Array(addOns).fill({}) })
+  expect(macrosCover(meal('standard', 1))).toBeNull()
+  expect(macrosCover(meal('snack', 0))).toBeNull()
+  expect(macrosCover(meal('standard', 2))).toBe('Whole meal')
+  expect(macrosCover(meal('batch_cook', 1, 1))).toBe('Whole meal, one plate')
+  expect(macrosCover(meal('batch_cook', 1))).toBe('One plate')
 })
 
 it('puts titles in Title Case', () => {

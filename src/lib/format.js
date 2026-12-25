@@ -16,6 +16,14 @@ export const formatMeal = (key) => {
   return `${formatDay(date)} ${slot}`
 }
 
+// What a meal's macros cover, when that isn't obvious: several dishes, or a batch
+// whose ingredients are listed for every portion. Null for a plain single dish.
+export function macrosCover(meal) {
+  const parts = meal.dishes.length + meal.sides.length + meal.addOns.length
+  const cover = [parts > 1 && 'whole meal', meal.kind === 'batch_cook' && 'one plate'].filter(Boolean)
+  return cover.length ? cap(cover.join(', ')) : null
+}
+
 // "32 oz" -> "32 oz / 2 lb", for meat sold by weight. Pack sizes pass through.
 export const withPounds = (buy) => {
   const oz = Number(buy.match(/^(\d+) oz$/)?.[1])

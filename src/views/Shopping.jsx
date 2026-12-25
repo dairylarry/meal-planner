@@ -4,7 +4,7 @@ import Macros from '../components/Macros'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { SLOTS, formatDay } from '../lib/dates'
-import { cap, formatAmount, titleCase, withPounds } from '../lib/format'
+import { cap, formatAmount, macrosCover, titleCase, withPounds } from '../lib/format'
 import { shoppingFrom, today, week, when } from '../lib/plan'
 
 const STORES = {
@@ -64,6 +64,8 @@ function slotLabel(date, slot) {
   return cap(slot) + (KIND_LABELS[mealAt(date, slot)?.kind] ?? '')
 }
 
+const MealMacros = ({ meal }) => <Macros macros={meal.macros} label={macrosCover(meal)} proteinFirst />
+
 function mealStatus(meal) {
   if (meal.kind === 'open_slot') return 'Eating out, nothing to buy. The macros above are the target.'
   if (meal.kind === 'batch_leftover') return 'Already prepped, nothing extra to buy.'
@@ -78,7 +80,7 @@ function ByMeal({ meals }) {
         {meals.map((m) => (
           <section key={m.key}>
             <h4>{m.day} {cap(m.slot)}{m.title && ` · ${titleCase(m.title)}`}</h4>
-            <Macros macros={mealAt(...m.key.split(' ')).macros} proteinFirst />
+            <MealMacros meal={mealAt(...m.key.split(' '))} />
             {m.ingredients.length === 0 ? <p>{mealStatus(m)}</p> : (
               <ul className="rows">
                 {m.ingredients.map((i, n) => (

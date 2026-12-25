@@ -25,7 +25,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 
 - Opens on today, with all four meals shown at once.
 - A Sun–Sat strip switches days. A "Week" button shows all seven days.
-- A meal card shows the slot, title and macros. Tapping it shows ingredients, steps and the Huel option.
+- A meal card shows the slot, title and macros. Tapping it shows ingredients, steps and the Huel option. A meal with more than one dish (a side or soup) has an expandable section for each, with the first open. Macros then say what they cover: "Whole meal", "This dish only", or that a dish is counted in the whole meal, when the data has no numbers for it alone. A batch cook's say "one plate".
 - Card macros include soup and sides. The day total sits in its own box, calories large and against target. A line below says what supplements add, so the cards add up to it. Macros are rounded to whole numbers on screen only.
 - Instructions show as one step per line. The app uses a dish's `steps` list when there is one, and otherwise splits its notes by sentence.
 - A leftover is tagged "Prepped". It takes its macros and ingredients from its cook meal, and shows its own reheat steps.

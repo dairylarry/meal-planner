@@ -3,7 +3,7 @@ import Macros from './Macros'
 import Markdown from './Markdown'
 import Steps from './Steps'
 import { formatDay } from '../lib/dates'
-import { cap, formatAmount, formatMeal, titleCase } from '../lib/format'
+import { cap, formatAmount, formatMeal, macrosCover, titleCase } from '../lib/format'
 import { eyeballGuide, huelFor } from '../lib/plan'
 
 function Ingredients({ items }) {
@@ -20,10 +20,9 @@ function Ingredients({ items }) {
   )
 }
 
-function Dish({ dish, showName }) {
+function Dish({ dish }) {
   return (
-    <section>
-      {showName && <h4>{titleCase(dish.name)}</h4>}
+    <>
       {dish.cook && (
         <>
           <h5>Whole Batch</h5>
@@ -34,8 +33,29 @@ function Dish({ dish, showName }) {
       <Ingredients items={dish.ingredients} />
       <Steps how={dish.how} />
       {dish.cook?.storage && <><h5>Storage</h5><Markdown>{dish.cook.storage}</Markdown></>}
-    </section>
+    </>
   )
+}
+
+// Each dish on the plate: the mains, fresh sides, then soup. With more than one,
+// each gets its own expandable section, and the first starts open.
+function Dishes({ meal }) {
+  const parts = [
+    // Macros are per meal, so a main has its own only when it's the only one.
+    ...meal.dishes.map((d) => ({ ...d, macros: meal.dishes.length === 1 ? meal.ownMacros : null })),
+    ...meal.sides,
+    ...meal.addOns,
+  ]
+  if (parts.length === 1) return <section><Dish dish={parts[0]} /></section>
+  return parts.map((d, n) => (
+    <details key={d.id ?? n} className="part" open={n === 0}>
+      <summary>
+        <span className="title">{titleCase(d.name)}</span>
+        {d.macros ? <Macros macros={d.macros} label="This dish only" /> : <small>Macros are counted in the whole meal</small>}
+      </summary>
+      <Dish dish={d} />
+    </details>
+  ))
 }
 
 function Option({ option }) {
@@ -61,19 +81,19 @@ function costText(cost) {
 function Huel({ meal }) {
   const h = huelFor(meal)
   if (!h) return null
+  const extras = [...meal.sides, ...meal.addOns].map((d) => d.name.toLowerCase())
   return (
     <section className="huel">
       <h4>Swap for Huel</h4>
       {h.batchCost && <p>{costText(h.batchCost)}</p>}
       <p>{h.name}</p>
-      <Macros macros={h.macros} />
+      <Macros macros={h.macros} label={extras.length > 0 && `Huel only, without the ${extras.join(' or ')}`} />
       <Markdown>{h.notes}</Markdown>
     </section>
   )
 }
 
 export default function MealCard({ meal, office }) {
-  const several = meal.dishes.length + meal.sides.length > 1
   return (
     <details className={`card meal--${meal.slot}`}>
       <summary>
@@ -83,22 +103,14 @@ export default function MealCard({ meal, office }) {
           {meal.kind === 'batch_leftover' && <span className="tag-chip tag-chip--badge badge">Prepped</span>}
         </span>
         <span className="title">{titleCase(meal.title)}{meal.addOns.map((a) => ` + ${titleCase(a.name)}`)}</span>
-        <Macros macros={meal.macros} />
+        <Macros macros={meal.macros} label={macrosCover(meal)} />
       </summary>
       <div className="card-body">
         {meal.kind === 'open_slot' && <p>The macros above are the target for this meal.</p>}
         <Ingredients items={meal.ingredients} />
         {meal.how && <Steps how={meal.how} />}
         <Markdown>{meal.notes}</Markdown>
-        {[...meal.dishes, ...meal.sides].map((d, n) => <Dish key={d.id ?? n} dish={d} showName={several} />)}
-        {meal.addOns.map((a) => (
-          <section key={a.id}>
-            <h4>{titleCase(a.name)}</h4>
-            {a.macros && <Macros macros={a.macros} />}
-            <Ingredients items={a.ingredients} />
-            <Steps how={a.how} />
-          </section>
-        ))}
+        <Dishes meal={meal} />
         {meal.options.map((o) => <Option key={o.id} option={o} />)}
         {meal.kind === 'open_slot' && office && eyeballGuide && (
           <section>

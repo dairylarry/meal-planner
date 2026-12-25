@@ -63,6 +63,10 @@
 .total-parts small { display: block; min-height: 1.1em; }
 .page .supplements { color: #555; font-size: 0.8rem; }
 
+/* What the macros below it cover */
+.macros-label { display: block; margin-top: 0.4rem; font-size: 0.75rem; font-style: italic; color: #555; }
+.macros-label + .macros { margin-top: 0.15rem; }
+
 /* Number over label, one row */
 .macros { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; margin-top: 0.4rem; font-variant-numeric: tabular-nums; }
 .macros strong { display: block; font-size: 0.9rem; font-weight: 600; }
@@ -85,7 +89,8 @@ summary::-webkit-details-marker { display: none; }
 .card[open] > summary::after { content: '−'; }
 .card[open] > summary { border-bottom: 1px solid #e5e5e5; }
 .card .slot { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: #555; }
-.card .title { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0.1rem 0 0.25rem; }
+.card .title,
+.part .title { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0.1rem 0 0.25rem; }
 .card--static { padding: 0.7rem 0.8rem; }
 .card .title .badge { margin-left: 0.4rem; }
 .card--static p { margin: 0.35rem 0 0; }
@@ -110,6 +115,18 @@ summary::-webkit-details-marker { display: none; }
 .card--freeze > summary { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.4rem; padding-bottom: 0.4rem; background: #e4e4e4; }
 .card--freeze > summary .title { margin: 0; font-size: 0.85rem; }
 .card--freeze[open] > summary { border-bottom: none; }
+
+/* A dish inside a meal with more than one */
+.part { border-bottom: 1px solid #e5e5e5; }
+.part:first-child { margin-top: -0.7rem; }
+.part > summary { position: relative; display: block; min-height: 44px; padding: 0.7rem 1.6rem 0.6rem 0; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.part > summary::after { content: '+'; position: absolute; right: 0; top: 0.6rem; font-size: 1.1rem; color: #555; }
+.part[open] > summary::after { content: '−'; }
+.part[open] { padding-bottom: 0.7rem; }
+.part .macros { margin-bottom: 0; }
+.part > summary small { color: #555; font-size: 0.75rem; }
+.page .part + :not(.part) { margin-top: 0.8rem; }
+.page .part + .huel { margin-top: 0; border-top: none; }
 
 /* Cooking steps */
 .page .steps { margin-top: 0.8rem; }
