@@ -546,6 +546,15 @@ catalog:
     substitute: { item: "chunk light tuna in water", note: "any brand, pouch or can, never albacore; log the generic lab entry; still counts toward the 3-a-week cap", macro_ref: { basis: "74 g", calories: 86, protein_g: 19, fat_g: 0.6, carbs_g: 0, fiber_g: 0, source: lab } }
     spec_match: "chunk light, never albacore"
     note: "snack protein"
+  boba-protein:
+    name: "Boba Tea Protein (milk tea flavors)"
+    aka: ["boba tea protein", "boba protein", "milk tea protein"]
+    category: protein
+    protein_group: other
+    store: online
+    on_hand: true   # a stock of milk-tea flavors to use up; flip to false to rebuy
+    macro_ref: { basis: "1 scoop (~39 g)", calories: 150, protein_g: 25, fat_g: 3.5, carbs_g: 5, fiber_g: 0, source: "brand label (kcal, protein) + database (fat, carbs)" }
+    note: "grass-fed whey; milk-tea flavors are interchangeable; ~100–120 mg caffeine per scoop. Use before Orgain while it lasts."
   orgain:
     name: "Orgain protein powder"
     substitute: { item: "protein powder", note: "match ~14 g protein per 100 kcal, not scoop size" }

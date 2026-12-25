@@ -47,6 +47,10 @@ huel:
       name: "1 cup kefir, Lifeway low fat 1%"
       add:   { calories: 110, protein_g: 10, fat_g: 2,   carbs_g: 9,    fiber_g: 0 }   # label
       total: { calories: 580, protein_g: 51, fat_g: 19.5, carbs_g: 53,   fiber_g: 14.5 }
+    boba:
+      name: "1 scoop Boba Tea Protein (milk tea)"
+      add:   { calories: 150, protein_g: 25, fat_g: 3.5, carbs_g: 5, fiber_g: 0 }   # brand label + database; ~100–120 mg caffeine
+      total: { calories: 620, protein_g: 66, fat_g: 21,   carbs_g: 49,   fiber_g: 14.5 }
     huel-scoop:
       name: "1 extra scoop Huel Black"
       add:   { calories: 200, protein_g: 20, fat_g: 8.5, carbs_g: 14,   fiber_g: 5.5 }   # half of plain

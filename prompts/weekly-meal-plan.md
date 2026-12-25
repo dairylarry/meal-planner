@@ -304,7 +304,7 @@ When a day still needs topping up, work down this order and stop as soon as it's
 
 1. **A bigger portion of the main.** Another 2 oz of chicken is 13 g for 60 kcal and costs about 30 cents.
 2. **Dairy.** Cottage cheese, Greek yogurt, kefir. 16–18 g per 100 kcal, cheap, and it's food.
-3. **Orgain powder.** Fine as a fallback. Cap total supplement protein around **40 g/day**; the overnight oats' 2 scoops (~42 g) are that day's allowance.
+3. **Protein powder.** Fine as a fallback. **Use up the Boba Tea Protein (milk tea flavors) first, then Orgain**: ~150 kcal / 25 g a scoop, about 100–120 mg caffeine, so not in the evening. Cap total supplement protein around **40 g/day**; the overnight oats' 2 scoops (~42 g) are that day's allowance.
 4. **Core Power.** Last resort and portable use only. He does not want to be drinking or buying these regularly — a 4-pack should last a couple of weeks, not a few days. Never build a plan that leans on one daily.
 
 **Huel Black is a meal replacement, and that is a calorie argument rather than a ban.** At 400 kcal for 40 g protein it is 10 g per 100 kcal, because the 17 g fat, 28 g carbs and 11 g fiber are deliberate parts of a complete meal. Closing the same 40 g gap costs 180 kcal with chicken, 245 with cottage cheese and yogurt, 285 with Orgain.
@@ -322,6 +322,7 @@ When a day still needs topping up, work down this order and stop as soon as it's
 | 1 scoop Orgain (`orgain`) | 150 | 21 g | 14.0 |
 | 250 g Greek yogurt or skyr, 1% (`greek-yogurt`) | 175 | 26 g | 14.9 |
 | 1 cup kefir, Lifeway 1% (`kefir`) | 110 | 10 g | 9.1 |
+| 1 scoop Boba Tea Protein (`boba`) | 150 | 25 g | 16.7 |
 | 1 extra scoop Huel (`huel-scoop`) | 200 | 20 g | 10.0 |
 | Cottage cheese plus the Fairlife bottle (`cottage-fairlife`) | 304 | 48 g | 15.8 |
 
@@ -399,7 +400,7 @@ Protein plus produce keeps it a one-decision snack, and the produce adds 3–4.5
 
 **One snack a day, maximum.** A snack is one eating occasion between meals, closer to a mini-meal than to a nibble. Fruit, cucumber salad, kimchi, miso soup and natto eaten alongside a meal are part of that meal and do not count.
 
-A shake is a legitimate choice for the one daily snack. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
+A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with a 14 oz Fairlife bottle: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
 
 This is the constraint most likely to break a plan. Four eating events a day: breakfast, lunch, dinner, one snack. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs.
 

@@ -142,6 +142,7 @@ standing:
       source: "component sum: oats 30 g (USDA) 114, Fairlife 1/2 cup 40, Orgain 2 scoops 300, chia 12 g (USDA) 58, raspberries 70 g (USDA) 36. Without chia it is 490 · 53 · 10, the verified 2027-01-03 figure"
       variations:
         - { name: "No chia", change_md: "As in past plans", macros: { calories: 490, protein_g: 53, fat_g: 10 } }
+        - { name: "Boba Tea Protein instead of Orgain", change_md: "2 scoops Boba Tea Protein (milk tea) in place of the 2 scoops Orgain; ~50 g powder protein, so no other powder that day", delta: true, macros: { calories: 0, protein_g: 8, fat_g: -1, carbs_g: -20, fiber_g: -4 } }
       ingredients:
         - { item: "old-fashioned oats", amount: "1/3 cup", grams: 30, role: carb }
         - { item: "Fairlife fat-free milk", amount: "1/2 cup", unit: ml, grams: 120, role: protein }
@@ -193,6 +194,13 @@ standing:
         serving: { amount: 1, unit: pouch, grams: 74, role: protein, note: "2.6 oz" }
         macros: { calories: 70, protein_g: 17, fat_g: 0.5, carbs_g: 0, fiber_g: 0 }
         source: "prompt snack table (StarKist label)"
+      boba-fairlife-shake:
+        type: snack
+        name: "Boba Tea Protein shake with Fairlife"
+        serving: { amount: 1, unit: shake, note: "1 scoop Boba Tea Protein (milk tea) shaken with one 14 oz Fairlife fat-free bottle" }
+        macros: { calories: 290, protein_g: 48, fat_g: 3.5, carbs_g: 15.5, fiber_g: 0 }
+        source: "Boba Tea Protein scoop 150 / 25 / 3.5 / 5 + Fairlife 14 oz 140 / 23 / 0 / 10.5"
+        note: "Counts as the day's one snack. ~100–120 mg caffeine: not in the evening."
 
   # Eating out: the app's Eating Out page, and the standing orders an office
   # open slot references by id (`- { ref: chipotle }`). Places are listed in

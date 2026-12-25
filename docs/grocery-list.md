@@ -130,3 +130,4 @@ Not in the rotation: **gai choy (芥菜, mustard greens)** is too bitter and fib
 - MW Polar Smoked Brisling in Spring Water, 3.52 oz
 - Huel Black
 - Nordic Naturals ProOmega 2000 (2 softgels daily)
+- Boba Tea Protein, milk tea flavors — whey; on hand, using it up before Orgain (~100–120 mg caffeine a scoop)
