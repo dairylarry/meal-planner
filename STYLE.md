@@ -14,7 +14,7 @@ Copied from `../workout-tracker/STYLE.md` so the two apps look and behave alike.
 - Primary actions: filled dark (`background: #111; color: #fff; border: 2px solid #111`)
 - Secondary/outline actions: white with dark border (`background: #fff; color: #111; border: 2px solid #111`)
 - Destructive actions: red border/text (`color: #dc2626; border: 1px solid #dc2626`)
-- All tappable elements: `min-height: 44px` for iOS tap targets; `-webkit-tap-highlight-color: transparent`
+- All tappable elements: `min-height: 44px` for iOS tap targets (a control may look smaller if an invisible `::after` extends its tap area to 44px, as the Include buttons do); `-webkit-tap-highlight-color: transparent`
 
 ## Edit & Save Flows
 
@@ -50,6 +50,7 @@ The app is read-only, with no checkboxes or saved state; these apply only if it 
 ## Color Fills (this app only)
 
 - Each meal has one fill everywhere it appears: breakfast `#fff3d1`, lunch `#e3f1df`, snack `#fbe6e4`, dinner `#e8e4f5`.
+- The Shopping List's Include buttons use the same fills when on, with a check. Off is white with an empty circle, so state never depends on color alone.
 - Fill the card's header only. Ingredients and steps stay on white, and so does the day's macro total.
 - Freeze and thaw is a slim, borderless `#e4e4e4` bar, so it doesn't read as a meal.
 - Text on a fill stays `#111` or `#555`.

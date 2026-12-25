@@ -32,10 +32,14 @@
 .start { display: grid; gap: 0.75rem; margin-top: 0.75rem; font-size: 0.8rem; color: #555; }
 .start select { display: block; width: 100%; min-height: 44px; margin-top: 0.2rem; padding: 0 0.5rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #111; }
 
-/* Pills, since any number can be on; the square toggle above is either/or */
-.include { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.2rem; }
-.include button { min-height: 44px; border: 1px solid #ccc; border-radius: 22px; background: #fff; color: #555; font-size: 0.9rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.include button[aria-pressed='true'] { background: #111; border-color: #111; color: #fff; }
+/* Meals to include: light tiles with a check, in each meal's color when on */
+.include { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.35rem; }
+.include button { position: relative; display: flex; align-items: center; gap: 0.45rem; height: 36px; padding: 0 0.6rem; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #555; font-size: 0.8rem; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.include button::before { content: ''; flex-shrink: 0; width: 16px; height: 16px; border: 1.5px solid #999; border-radius: 50%; background: #fff; color: #fff; font-size: 0.65rem; font-weight: 700; line-height: 13px; text-align: center; }
+/* Extends the tap area to 44px, filling the gap between rows */
+.include button::after { content: ''; position: absolute; inset: -5px; }
+.include button[aria-pressed='true'] { border-color: rgba(0, 0, 0, 0.12); background: var(--fill); color: #111; font-weight: 500; }
+.include button[aria-pressed='true']::before { content: '✓'; border-color: #111; background: #111; }
 
 /* Store tabs: underlined, so they read as one level below the week toggle */
 .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; border-bottom: 1px solid #ccc; }
@@ -93,10 +97,11 @@ summary::-webkit-details-marker { display: none; }
 .card > summary small { color: #555; font-size: 0.75rem; }
 
 /* Fill on the header only, so ingredients and steps stay on white */
-.card--breakfast > summary { background: #fff3d1; }
-.card--lunch > summary { background: #e3f1df; }
-.card--snack > summary { background: #fbe6e4; }
-.card--dinner > summary { background: #e8e4f5; }
+.meal--breakfast { --fill: #fff3d1; }
+.meal--lunch { --fill: #e3f1df; }
+.meal--snack { --fill: #fbe6e4; }
+.meal--dinner { --fill: #e8e4f5; }
+.card[class*='meal--'] > summary { background: var(--fill); }
 .card > summary { border-radius: 3px; }
 .card[open] > summary { border-radius: 3px 3px 0 0; }
 

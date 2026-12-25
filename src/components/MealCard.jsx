@@ -75,7 +75,7 @@ function Huel({ meal }) {
 export default function MealCard({ meal, office }) {
   const several = meal.dishes.length + meal.sides.length > 1
   return (
-    <details className={`card card--${meal.slot}`}>
+    <details className={`card meal--${meal.slot}`}>
       <summary>
         <span className="slot">
           {cap(meal.slot)}

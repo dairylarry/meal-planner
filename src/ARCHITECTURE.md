@@ -45,7 +45,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 
 Two modes:
 
-- **Full week:** everything for all seven days, as if bought on Sunday. An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
+- **Full week:** everything for all seven days, as if bought on Sunday. A line under the buttons says "From Sun 12/27". An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
 - **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns each of that day's meals on or off; all are on by default, and changing the day turns them all back on. Later days are always included in full. A meal cooked as a batch that day is marked "(Batch)", and a leftover "(Prepped)".
 
 Layout:

@@ -118,6 +118,7 @@ export default function Shopping() {
         <button aria-pressed={!fromToday} onClick={() => setFromToday(false)}>Full week</button>
         <button aria-pressed={fromToday} onClick={() => setFromToday(true)}>From today</button>
       </div>
+      {!fromToday && <p className="store-hint">From {formatDay(week.start)}</p>}
       {fromToday && (
         <div className="start">
           <label>From
@@ -126,9 +127,9 @@ export default function Shopping() {
             </select>
           </label>
           <div role="group" aria-label="Include">
-            Include ({formatDay(start.date)} only)
+            Include (For {formatDay(start.date)} only)
             <div className="include">
-              {SLOTS.map((s) => <button key={s} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
+              {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
             </div>
           </div>
         </div>
