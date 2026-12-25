@@ -24,7 +24,7 @@ Small pot alongside whatever else is cooking. The alternative to the egg drop to
 
 **424 kcal · 49 g protein · 25 g fat · 9 g carbs · 7 g fiber**
 
-**The default soup.** Interchangeable with the miso soup.
+**The default soup.**
 
 - 8 oz (227 g) firm tofu, cubed — half a 16 oz block
 - 1 egg, beaten
