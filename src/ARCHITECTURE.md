@@ -12,12 +12,13 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 
 | Route | View | Source |
 |---|---|---|
-| `#/` | Home: links to the five views | none |
+| `#/` | Home: links to the six views | none |
 | `#/meals/:date?` | Meals | week file, `standing.yml`, `huel.yml`, `targets.yml` |
 | `#/shopping` | Shopping list | week file, `grocery.yml`, `standing.yml` |
 | `#/targets` | Daily Macro Targets | `targets.yml` |
-| `#/master-list` | Master shopping list | `docs/grocery-list.md`, rendered as is |
+| `#/master-list` | Master Shopping List | `docs/grocery-list.md`, rendered as is |
 | `#/huel` | Huel | `huel.yml` |
+| `#/eating-out` | Eating Out | `standing.yml` |
 
 ### Meals
 
@@ -69,6 +70,10 @@ Calories are the one hard target. Protein, fat and fiber are minimums, shown as 
 ### Huel
 
 Plain Huel with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
+
+### Eating Out
+
+The standing restaurant orders (`office_backups` in `standing.yml`), in file order: name, macros, what to order, notes. A new entry there shows up without a code change.
 
 ## Today's date
 

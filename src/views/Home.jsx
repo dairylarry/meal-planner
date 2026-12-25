@@ -3,10 +3,11 @@ import { VERSION } from '../constants/version'
 
 const LINKS = [
   ['/meals', 'Meals'],
-  ['/shopping', 'Shopping list'],
+  ['/shopping', 'Shopping List'],
   ['/targets', 'Daily Macro Targets'],
   ['/huel', 'Huel'],
-  ['/master-list', 'Master shopping list'],
+  ['/eating-out', 'Eating Out'],
+  ['/master-list', 'Master Shopping List'],
 ]
 
 export default function Home() {

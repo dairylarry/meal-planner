@@ -17,21 +17,21 @@ export default function FreezeThaw({ freeze, thaw, dates = false }) {
   if (!freeze.length && !thaw.length) return null
   const counts = [freeze.length && `${freeze.length} to freeze`, thaw.length && `${thaw.length} to thaw`].filter(Boolean)
   return (
-    <details className="card">
+    <details className="card card--freeze">
       <summary>
-        <span className="title">Freeze and thaw</span>
+        <span className="title">Freeze and Thaw</span>
         <small>{counts.join(' · ')}</small>
       </summary>
       <div className="card-body">
         {freeze.length > 0 && (
           <section>
-            <h4>Freeze when you get home</h4>
+            <h4>Freeze When You Get Home</h4>
             <ul>{[...freeze].sort(byDate('for')).map((t) => <li key={t.id + t.for}>{food(t)}, for <strong>{formatMeal(t.for)}</strong></li>)}</ul>
           </section>
         )}
         {thaw.length > 0 && (
           <section>
-            <h4>Thaw in the fridge</h4>
+            <h4>Thaw in the Fridge</h4>
             <ul>{[...thaw].sort(byDate('doOn')).map((t) => <li key={t.id + t.for}><strong>{thawWhen(t, dates)}:</strong> {food(t)}, for {formatMeal(t.for)}</li>)}</ul>
           </section>
         )}

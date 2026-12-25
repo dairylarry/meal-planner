@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount } from './format.js'
+import { formatAmount, titleCase } from './format.js'
 import { huelMenu, suggestHuel } from './huel.js'
 import { instructions } from './instructions.js'
 import { parseYaml } from './parse.js'
@@ -57,6 +57,12 @@ describe('instructions', () => {
     })
     expect(instructions({}).steps).toEqual([])
   })
+})
+
+it('puts titles in Title Case', () => {
+  expect(titleCase('Good Culture cottage cheese 2%, apple')).toBe('Good Culture Cottage Cheese 2%, Apple')
+  expect(titleCase('flank stir-fry with pepper and onion')).toBe('Flank Stir-Fry with Pepper and Onion')
+  expect(titleCase("+ 200 g cottage cheese + 1 bottle (14 oz) StarKist")).toBe('+ 200 g Cottage Cheese + 1 Bottle (14 oz) StarKist')
 })
 
 it('formats amounts', () => {

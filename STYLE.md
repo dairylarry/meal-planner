@@ -35,6 +35,18 @@ The app is read-only, with no checkboxes or saved state; these apply only if it 
 - System controls styled as pills: use dark fill when active to distinguish from user tags
 - Display-only badges use `border-radius: 3px` (square corners) to differentiate from interactive pills
 
+## Titles (this app only)
+
+- Page titles, menu items, section headings and meal names use Title Case. Names from the data go through `titleCase()` in `src/lib/format.js`.
+- Buttons, labels and body text stay in sentence case.
+
+## Color Fills (this app only)
+
+- Each meal has one fill everywhere it appears: breakfast `#fff3d1`, lunch `#e3f1df`, snack `#fbe6e4`, dinner `#e8e4f5`.
+- Fill the card's header only. Ingredients and steps stay on white, and so does the day's macro total.
+- Freeze and thaw is a slim, borderless `#e4e4e4` bar, so it doesn't read as a meal.
+- Text on a fill stays `#111` or `#555`.
+
 ## Spacing
 
 - Section separation: `margin-bottom: 1.5rem` between major blocks

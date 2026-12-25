@@ -3,18 +3,18 @@ import FreezeThaw from '../components/FreezeThaw'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { SLOTS, formatDay } from '../lib/dates'
-import { cap, formatAmount } from '../lib/format'
+import { cap, formatAmount, titleCase } from '../lib/format'
 import { shoppingFrom, today, week, when } from '../lib/plan'
 
 const STORES = {
   supermarket: ['Supermarket', 'Wegmans or Whole Foods'],
   chinatown: ['Chinatown', 'Closes around 7pm'],
-  japanese: ['Japanese market'],
+  japanese: ['Japanese Market'],
   online: ['Online'],
 }
 // The two stores you walk around in; the rest go under More.
 const TABS = ['supermarket', 'chinatown']
-const CLASSES = { meat: 'Meat and fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
+const CLASSES = { meat: 'Meat and Fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other Protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
 
 function Item({ item }) {
   const { shelf } = item
@@ -64,11 +64,11 @@ function mealStatus(meal) {
 function ByMeal({ meals }) {
   return (
     <details className="card">
-      <summary><span className="title">Ingredients by meal</span></summary>
+      <summary><span className="title">Ingredients by Meal</span></summary>
       <div className="card-body">
         {meals.map((m) => (
           <section key={m.key}>
-            <h4>{m.day} {m.slot}{m.title && ` · ${m.title}`}</h4>
+            <h4>{m.day} {cap(m.slot)}{m.title && ` · ${titleCase(m.title)}`}</h4>
             {m.ingredients.length === 0 ? <p>{mealStatus(m)}</p> : (
               <ul className="rows">
                 {m.ingredients.map((i, n) => (
@@ -92,13 +92,13 @@ export default function Shopping() {
   const [start, setStart] = useState({ date: inWeek ? today : week?.start, slot: 'breakfast' })
   const [store, setStore] = useState(TABS[0])
   const list = useMemo(() => week && shoppingFrom(fromToday ? start : null), [fromToday, start])
-  if (!week?.days.length) return <Page title="Shopping list"><NoWeek /></Page>
+  if (!week?.days.length) return <Page title="Shopping List"><NoWeek /></Page>
 
   const classesOf = (id) => list.stores.find((s) => s.store === id)?.classes ?? []
   const itemCount = (id) => classesOf(id).reduce((n, c) => n + c.items.length, 0)
 
   return (
-    <Page title="Shopping list">
+    <Page title="Shopping List">
       <WeekLabel />
       <div className="toggle">
         <button aria-pressed={!fromToday} onClick={() => setFromToday(false)}>Full week</button>
@@ -139,7 +139,7 @@ export default function Shopping() {
         </details>
       ))}
       <details className="card">
-        <summary><span className="title">Restock if low</span></summary>
+        <summary><span className="title">Restock if Low</span></summary>
         <div className="card-body">
           <ul className="rows">
             {list.restock.map((r) => (

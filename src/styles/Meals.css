@@ -78,6 +78,8 @@ summary::-webkit-details-marker { display: none; }
 .card .slot { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: #555; }
 .card .title { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0.1rem 0 0.25rem; }
 .card--static { padding: 0.7rem 0.8rem; }
+.card--static .badge { margin-left: 0.4rem; }
+.card--static .note { margin-top: 0.5rem; }
 .card--static p { margin: 0.35rem 0 0; }
 .card-body { padding: 0.7rem 0.8rem; overflow-wrap: anywhere; }
 .card-body section + section, .card-body p + section { margin-top: 1rem; }
@@ -85,6 +87,20 @@ summary::-webkit-details-marker { display: none; }
 .card-body h4 .badge { margin-left: 0.4rem; }
 .card-body .macros { margin-bottom: 0.6rem; }
 .card > summary small { color: #555; font-size: 0.75rem; }
+
+/* Fill on the header only, so ingredients and steps stay on white */
+.card--breakfast > summary { background: #fff3d1; }
+.card--lunch > summary { background: #e3f1df; }
+.card--snack > summary { background: #fbe6e4; }
+.card--dinner > summary { background: #e8e4f5; }
+.card > summary { border-radius: 3px; }
+.card[open] > summary { border-radius: 3px 3px 0 0; }
+
+/* A slim bar rather than a card: a task for the day, not a meal */
+.card--freeze { border: none; }
+.card--freeze > summary { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.4rem; padding-bottom: 0.4rem; background: #e4e4e4; }
+.card--freeze > summary .title { margin: 0; font-size: 0.85rem; }
+.card--freeze[open] > summary { border-bottom: none; }
 
 /* Cooking steps */
 .page .steps { margin-top: 0.8rem; }

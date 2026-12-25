@@ -2,7 +2,7 @@ import Macros from './Macros'
 import Markdown from './Markdown'
 import Steps from './Steps'
 import { formatDay } from '../lib/dates'
-import { cap, formatAmount, formatMeal } from '../lib/format'
+import { cap, formatAmount, formatMeal, titleCase } from '../lib/format'
 import { eyeballGuide, huelFor } from '../lib/plan'
 
 function Ingredients({ items }) {
@@ -22,12 +22,12 @@ function Ingredients({ items }) {
 function Dish({ dish, showName }) {
   return (
     <section>
-      {showName && <h4>{dish.name}</h4>}
+      {showName && <h4>{titleCase(dish.name)}</h4>}
       {dish.cook && (
         <>
-          <h5>Whole batch</h5>
+          <h5>Whole Batch</h5>
           <Ingredients items={dish.cook.ingredients} />
-          <h5>Your plate</h5>
+          <h5>Your Plate</h5>
         </>
       )}
       <Ingredients items={dish.ingredients} />
@@ -41,7 +41,7 @@ function Option({ option }) {
   return (
     <section className="option">
       <h4>
-        {option.label}
+        {titleCase(option.label)}
         {option.tags.map((t) => <span key={t} className="tag-chip tag-chip--badge badge">{t}</span>)}
       </h4>
       {option.macros && <Macros macros={option.macros} />}
@@ -74,14 +74,14 @@ function Huel({ meal }) {
 export default function MealCard({ meal, office }) {
   const several = meal.dishes.length + meal.sides.length > 1
   return (
-    <details className="card">
+    <details className={`card card--${meal.slot}`}>
       <summary>
         <span className="slot">
           {cap(meal.slot)}
           {meal.kind === 'batch_cook' && <span className="tag-chip tag-chip--badge badge">Batch cook</span>}
           {meal.kind === 'batch_leftover' && <span className="tag-chip tag-chip--badge badge">Prepped</span>}
         </span>
-        <span className="title">{cap(meal.title)}{meal.addOns.map((a) => ` + ${a.name.toLowerCase()}`)}</span>
+        <span className="title">{titleCase(meal.title)}{meal.addOns.map((a) => ` + ${titleCase(a.name)}`)}</span>
         <Macros macros={meal.macros} />
       </summary>
       <div className="card-body">
@@ -92,7 +92,7 @@ export default function MealCard({ meal, office }) {
         {[...meal.dishes, ...meal.sides].map((d, n) => <Dish key={d.id ?? n} dish={d} showName={several} />)}
         {meal.addOns.map((a) => (
           <section key={a.id}>
-            <h4>{a.name}</h4>
+            <h4>{titleCase(a.name)}</h4>
             {a.macros && <Macros macros={a.macros} />}
             <Ingredients items={a.ingredients} />
             <Steps how={a.how} />
@@ -101,7 +101,7 @@ export default function MealCard({ meal, office }) {
         {meal.options.map((o) => <Option key={o.id} option={o} />)}
         {meal.kind === 'open_slot' && office && eyeballGuide && (
           <section>
-            <h4>Judging a catered plate</h4>
+            <h4>Judging a Catered Plate</h4>
             <Markdown>{eyeballGuide.note}</Markdown>
             <ul className="rows stacked">
               {eyeballGuide.rows.map((r) => <li key={r.item}><span>{r.item}</span><span className="qty">{r.estimate}</span></li>)}

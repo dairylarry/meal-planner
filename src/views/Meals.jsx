@@ -6,7 +6,7 @@ import MealCard from '../components/MealCard'
 import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { formatDay } from '../lib/dates'
-import { cap, formatMeal, num } from '../lib/format'
+import { cap, formatMeal, num, titleCase } from '../lib/format'
 import { remindersFor, today, week } from '../lib/plan'
 
 function Reminders({ date }) {
@@ -26,7 +26,7 @@ function Reminders({ date }) {
 function Supplements({ macros }) {
   const parts = [macros.calories && `${num(macros.calories)} kcal`, ...[['protein_g', 'protein'], ['fat_g', 'fat'], ['carbs_g', 'carbs'], ['fiber_g', 'fiber']]
     .map(([k, label]) => macros[k] && `${num(macros[k])} g ${label}`)].filter(Boolean)
-  return parts.length > 0 && <p className="supplements">Total includes supplements: {parts.join(', ')}</p>
+  return parts.length > 0 && <p className="supplements">*Total includes supplements: {parts.join(', ')}</p>
 }
 
 function Day({ day }) {
@@ -70,10 +70,10 @@ export default function Meals() {
       {showWeek ? (
         <>
           <Markdown>{week.banner}</Markdown>
-          {week.average && <MacroTotal macros={week.average} label="Daily average" />}
+          {week.average && <MacroTotal macros={week.average} label="Daily Average" />}
           {week.days.map((d) => <Day key={d.date} day={d} />)}
           {week.appendix.length > 0 && <h2>Notes</h2>}
-          {week.appendix.map((a) => <section key={a.tag}><h3>{cap(a.tag)}</h3><Markdown>{a.text}</Markdown></section>)}
+          {week.appendix.map((a) => <section key={a.tag}><h3>{titleCase(a.tag)}</h3><Markdown>{a.text}</Markdown></section>)}
         </>
       ) : <Day key={day.date} day={day} />}
     </Page>

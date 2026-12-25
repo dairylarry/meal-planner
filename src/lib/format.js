@@ -2,6 +2,12 @@
 import { formatDay } from './dates.js'
 
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+
+// Title Case for headings: "tuna pouch and apple" -> "Tuna Pouch and Apple".
+// Units stay lowercase, and capitals already in the text are kept.
+const SMALL = new Set(['a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'over', 'the', 'to', 'with', 'g', 'oz', 'ml', 'lb', 'tsp', 'tbsp', 'kcal'])
+export const titleCase = (s) => cap(s.replace(/[\p{L}\d'’]+/gu, (w) => (SMALL.has(w) ? w : cap(w))))
+
 export const num = (n) => (n == null ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-US'))
 
 // "2026-12-29 dinner" -> "Tue 12/29 dinner"
