@@ -269,10 +269,10 @@ standing:
         label: "Whole Foods hot bar"
         area: office
         tags: [estimate]
-        source: estimate   # ~7 oz cooked chicken breast (USDA) 330 / 62 / 7, 1 cup cooked brown rice 215 / 5 / 2 / 45, 1.5 cups roasted veg with oil ~150 / 5 / 8 / 15, greens, +1 tsp oil on the chicken
+        source: estimate   # ~7 oz cooked chicken breast (USDA) 330 / 62 / 7, 1 cup cooked brown rice 215 / 5 / 2 / 45, 1.5 cups roasted veg with oil ~150 / 5 / 8 / 15, greens, +1 tsp oil on the chicken. White fish alt: ~255 g cooked cod (USDA ~105 kcal / 23 g per 100 g) = ~270 / 59 / 2
         macros: { calories: 740, protein_g: 73, fat_g: 21, carbs_g: 62, fiber_g: 10 }
-        spec_md: "Hot bar, by weight · **two palm-sized pieces of plain grilled or roasted chicken breast** (~7 oz) · 1 cup brown rice · a heaped cup or two of roasted vegetables · salad-bar greens and cucumber · **lemon or vinegar to dress.**"
-        notes_md: "Estimate. Glazed, fried or creamy dishes are where it goes wrong; plain chicken is the reliable protein."
+        spec_md: "Hot bar, by weight · **about 7 oz rosemary grilled chicken breast**, or **about 9 oz plain baked white fish** (cod, haddock) if that is what is out · 1 cup brown rice · 1–2 cups roasted vegetables · salad-bar greens and cucumber · **lemon or vinegar to dress.**"
+        notes_md: "Whole Foods publishes no hot-bar nutrition, so this is built from USDA. Database entries for its rosemary grilled chicken (~130 kcal per 3 oz) agree. Fish is not always out; the bigger portion matches the chicken protein for ~60 kcal less."
       poke:
         label: "Poke bowl"
         area: anywhere
