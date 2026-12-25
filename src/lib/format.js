@@ -1,0 +1,31 @@
+// Display text shared by the views.
+import { formatDay } from './dates.js'
+
+export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+export const num = (n) => (n == null ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-US'))
+
+// "2026-12-29 dinner" -> "Tue 12/29 dinner"
+export const formatMeal = (key) => {
+  const [date, slot] = key.split(' ')
+  return `${formatDay(date)} ${slot}`
+}
+
+const FRACTIONS = [[0.25, '1/4'], [0.33, '1/3'], [0.375, '3/8'], [0.5, '1/2'], [0.67, '2/3'], [0.75, '3/4']]
+function amountText(n) {
+  if (typeof n !== 'number') return String(n)
+  const whole = Math.trunc(n)
+  const hit = FRACTIONS.find(([v]) => Math.abs(n - whole - v) < 0.006)
+  return hit ? `${whole ? `${whole} ` : ''}${hit[1]}` : num(n)
+}
+
+const PLURALS = { clove: 'cloves', slice: 'slices', can: 'cans', cup: 'cups', scoop: 'scoops', head: 'heads', bunch: 'bunches', piece: 'pieces', pouch: 'pouches', container: 'containers' }
+const unitText = (amount, unit) => (amount > 1 ? (PLURALS[unit] ?? unit) : unit)
+
+// "9 oz (255 g)", "1/2 cup (40 g)", "150 g", "2"
+export function formatAmount({ amount, unit, grams }) {
+  const g = grams != null ? `${num(grams)} g` : null
+  if (amount == null || unit === 'g') return g ?? (amount != null ? `${num(amount)} g` : '')
+  const plain = typeof amount === 'string' || !unit || unit === 'ea' || unit === 'egg'
+  const text = plain ? amountText(amount) : `${amountText(amount)} ${unitText(amount, unit)}`
+  return g ? `${text} (${g})` : text
+}

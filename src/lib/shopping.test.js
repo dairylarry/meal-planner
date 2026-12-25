@@ -1,0 +1,176 @@
+import { describe, expect, it } from 'vitest'
+import { formatDay } from './dates.js'
+import { buildShopping } from './shopping.js'
+import { FIXTURE, fixtureVariant, grocery, loadWeek, rubyShopping, standing, weekPaths } from './test/ruby.js'
+
+const build = (path, start) => buildShopping(loadWeek(path), standing, grocery, start)
+const allItems = (list) => list.stores.flatMap((s) => s.classes.flatMap((c) => c.items))
+
+// Renders the JS result the way shopping.rb prints it, so the two compare as text.
+function asRuby(list) {
+  const qty = (q) => (q.need ? `${q.buy}  (${q.need})` : q.buy)
+  const oz = (g) => `${Math.round(g / 28.3495)} oz (${Math.round(g)} g)`
+  const items = allItems(list)
+  const shelf = ({ brands, spec, substitute }) => [
+    ...brands.map((b) => (b.store ? `${b.store}: ${b.name}` : b.name)),
+    ...(spec ? [spec] : []),
+    ...(substitute ? [`if out: ${substitute.item}`] : []),
+  ].join(' · ')
+  return {
+    main: items.filter((i) => i.now).map((i) => `${i.store} | ${i.name} | ${qty(i.now)}`).sort(),
+    pickups: items.flatMap((i) => i.later.map((l) => `${formatDay(l.date).toLowerCase()} ${i.store} | ${i.name} | ${qty(l.qty)}`)).sort(),
+    thaw: list.thaw.map((t) => (t.method === 'cold-water'
+      ? `${formatDay(t.doOn)}: quick-thaw ${t.name} ${oz(t.grams)}`
+      : `${formatDay(t.doOn)} night: move ${t.name} ${oz(t.grams)}${t.freezeOn ? ` freeze ${formatDay(t.freezeOn)}` : ''}`)).sort(),
+    restock: list.restock.map((r) => `${r.name} | ${r.store}${r.weekUses ? ` · week uses ~${r.weekUses}` : ''}`).sort(),
+    // Ruby repeats the detail under each trip an item is bought on.
+    shelf: items.filter((i) => i.shelf).flatMap((i) =>
+      Array(i.later.length + (i.now ? 1 : 0)).fill(`${i.name} | ${shelf(i.shelf)}`)).sort(),
+    unmatched: [...list.unmatched].sort(),
+  }
+}
+// Drops the thaw instructions' prose, keeping day, item, amount and freeze day.
+const trimThaw = (s) => {
+  const [, head] = s.match(/^(.*?\(\d+ g\))/)
+  const freeze = s.match(/freeze it on arrival (\w+ \d+\/\d+)/)
+  return head + (freeze ? ` freeze ${freeze[1]}` : '')
+}
+
+function expectSameAsRuby(path, start) {
+  const js = build(path, start)
+  const rb = rubyShopping(path, ...(start ? ['--from', start.date] : []))
+  expect(asRuby(js)).toEqual({ ...rb, thaw: rb.thaw.map(trimThaw).sort() })
+  expect(rb.main.length).toBeGreaterThan(0) // guards against parsing nothing
+  return js
+}
+
+describe('full week matches shopping.rb', () => {
+  it.each(weekPaths)('%s', (path) => {
+    expectSameAsRuby(path)
+  })
+
+  it('with fresh sides on a batch cook, and an item missing from the catalog', () => {
+    const path = fixtureVariant([
+      ['        batch: { id: 2, portions: 3, carb_servings: 4 }\n', `        batch: { id: 2, portions: 3, carb_servings: 4 }
+        sides:
+          - id: greens
+            name: "Greens"
+            ingredients:
+              - { item: "yu choy", amount: 250, unit: g, grams: 250, role: veg }
+              - { item: "dragon fruit", amount: 1, unit: ea, grams: 200, role: other }
+        sides_macros: { calories: 60, protein_g: 4, fat_g: 1, carbs_g: 10, fiber_g: 6 }
+`],
+    ])
+    const js = expectSameAsRuby(path)
+    expect(js.unmatched).toEqual(['dragon fruit'])
+    expect(allItems(js).some((i) => i.id === 'yu-choy')).toBe(true)
+  })
+})
+
+describe('spare sweet potato cooked with a batch', () => {
+  // Batch 2 also cooks a sweet potato, and Friday's salmon eats that instead of rice.
+  const potato = '{ item: "japanese sweet potato", amount: 200, unit: g, grams: 200, role: carb }'
+  const path = fixtureVariant([
+    ['                - { item: "sugar", amount: 1.5, unit: tsp, grams: 6, role: sauce }\n', `                - { item: "sugar", amount: 1.5, unit: tsp, grams: 6, role: sauce }\n                - ${potato}\n`],
+    [`- { item: "brown rice", amount: 0.375, unit: cup, grams: 75, role: carb, basis: dry, note: "batch 2's 4th serving, cooked Wednesday" }`, `- ${potato}`],
+  ])
+  const grams = (list) => list.byMeal.flatMap((m) => m.ingredients.map((i) => ({ meal: m.key, ...i }))).filter((i) => i.id === 'japanese-sweet-potato')
+
+  it('is bought once, under the cook, and matches Ruby', () => {
+    const list = expectSameAsRuby(path)
+    expect(grams(list).filter((i) => i.meal === '2026-12-30 dinner')).toHaveLength(1)
+    expect(grams(list).filter((i) => i.meal === '2027-01-01 dinner')).toEqual([])
+  })
+  it('counts as made once the cook has passed', () => {
+    const list = build(path, { date: '2026-12-31', slot: 'breakfast' })
+    expect(grams(list).filter((i) => i.meal === '2027-01-01 dinner')).toEqual([])
+  })
+})
+
+describe('from a day that splits no batch matches shopping.rb --from', () => {
+  it.each(['2026-12-27', '2026-12-30', '2027-01-02'])('%s breakfast', (date) => {
+    expectSameAsRuby(FIXTURE, { date, slot: 'breakfast' })
+  })
+})
+
+describe('from a given meal', () => {
+  const full = build(FIXTURE)
+  const need = (list, id) => {
+    const item = allItems(list).find((i) => i.id === id)
+    return item ? (item.qty.need ?? item.qty.buy) : null
+  }
+  const mealFoods = (list, key) => list.byMeal.find((m) => m.key === key)?.ingredients.filter((i) => !i.addOn).map((i) => i.id)
+
+  it('Sunday breakfast is the full week', () => {
+    expect(build(FIXTURE, { date: '2026-12-27', slot: 'breakfast' })).toEqual(full)
+  })
+
+  it('Sunday dinner: all of batch 1, no salmon for Sunday lunch', () => {
+    const list = build(FIXTURE, { date: '2026-12-27', slot: 'dinner' })
+    expect(need(list, 'chicken-breast')).toBe('1275 g') // 765 batch + 255 Thu + 255 Sat
+    expect(need(full, 'salmon')).toBe('454 g needed')
+    expect(need(list, 'salmon')).toBe('227 g needed') // Friday's only
+    expect(list.byMeal[0].key).toBe('2026-12-27 dinner')
+  })
+
+  it('Monday: nothing from batch 1, including Monday dinner\'s rice', () => {
+    const list = build(FIXTURE, { date: '2026-12-28', slot: 'breakfast' })
+    expect(need(list, 'chicken-breast')).toBe('510 g')
+    expect(need(list, 'napa-cabbage')).toBe('300 g') // Friday's side dish only
+    expect(mealFoods(list, '2026-12-28 lunch')).toEqual([])
+    expect(mealFoods(list, '2026-12-28 dinner')).not.toContain('brown-rice')
+    expect(list.restock.find((r) => r.id === 'brown-rice').weekUses).toBe('300 g') // batch 2's
+  })
+
+  it('Tuesday dinner: flank steak bought today and all of batch 2, no breakfast sardines', () => {
+    const list = build(FIXTURE, { date: '2026-12-29', slot: 'dinner' })
+    const flank = allItems(list).find((i) => i.id === 'flank-steak')
+    expect(flank.later).toEqual([])
+    expect(flank.now).toEqual({ buy: '8 oz', need: '227 g' })
+    expect(need(list, 'ground-beef')).toBe('454 g needed')
+    expect(need(list, 'ground-turkey')).toBe('454 g needed')
+    expect(allItems(list).some((i) => i.name.includes('Brisling'))).toBe(false)
+  })
+
+  it('Thursday: batch 2 is made, but its fresh green beans are still bought', () => {
+    const list = build(FIXTURE, { date: '2026-12-31', slot: 'breakfast' })
+    expect(need(list, 'ground-beef')).toBeNull()
+    expect(need(list, 'ground-turkey')).toBeNull()
+    expect(list.restock.find((r) => r.id === 'brown-rice').weekUses).toBeNull()
+    expect(allItems(list).find((i) => i.name === 'Frozen green beans').qty.need).toBe('400 g needed')
+  })
+
+  it('never shops an open slot', () => {
+    expect(mealFoods(full, '2026-12-30 lunch')).toEqual([])
+  })
+
+  it('after the last meal, or with no days, buys nothing', () => {
+    expect(build(FIXTURE, { date: '2027-01-03', slot: 'breakfast' }).stores).toEqual([])
+    expect(buildShopping({ week: { id: '2026-12-27' } }, standing, grocery).stores).toEqual([])
+  })
+})
+
+describe('protein groups', () => {
+  const classOf = (catalog, id) => buildShopping(loadWeek(FIXTURE), standing, catalog).stores
+    .flatMap((s) => s.classes).find((c) => c.items.some((i) => i.id === id)).class
+  const without = Object.fromEntries(Object.entries(grocery).map(([id, { protein_group, ...c }]) => [id, c]))
+
+  it('splits protein by protein_group', () => {
+    const tagged = { ...without }
+    for (const [id, g] of [['chicken-breast', 'meat'], ['kefir', 'dairy'], ['eggs', 'other']]) tagged[id] = { ...without[id], protein_group: g }
+    expect(['chicken-breast', 'kefir', 'eggs'].map((id) => classOf(tagged, id))).toEqual(['meat', 'dairy', 'other-protein'])
+  })
+  it('keeps an ungrouped item on the list under protein', () => {
+    expect(classOf(without, 'eggs')).toBe('protein')
+    expect(classOf(without, 'kefir')).toBe('dairy')
+  })
+})
+
+describe('full week tags', () => {
+  it('keeps the flank steak on the list, tagged to buy Tuesday', () => {
+    const flank = allItems(build(FIXTURE)).find((i) => i.id === 'flank-steak')
+    expect(flank.qty).toEqual({ buy: '8 oz', need: '227 g' })
+    expect(flank.now).toBeNull()
+    expect(flank.later.map((l) => l.date)).toEqual(['2026-12-29'])
+  })
+})

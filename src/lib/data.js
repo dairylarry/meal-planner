@@ -1,9 +1,11 @@
 // Loads the repo's YAML at build time. Vite inlines each file as a string
-// (?raw) and js-yaml parses it in the browser — no server, no fetch.
-import yaml from 'js-yaml'
+// (?raw) and it's parsed in the browser — no server, no fetch.
+import { parseYaml } from './parse.js'
 import targetsRaw from '../../data/targets.yml?raw'
 import standingRaw from '../../data/standing.yml?raw'
 import groceryRaw from '../../data/grocery.yml?raw'
+import huelRaw from '../../data/huel.yml?raw'
+import masterListRaw from '../../docs/grocery-list.md?raw'
 
 const weekFiles = import.meta.glob('../../data/weeks/*.yml', {
   query: '?raw',
@@ -11,11 +13,14 @@ const weekFiles = import.meta.glob('../../data/weeks/*.yml', {
   eager: true,
 })
 
-export const targets = yaml.load(targetsRaw).targets
-export const standing = yaml.load(standingRaw).standing
-export const catalog = yaml.load(groceryRaw).catalog
+export const targets = parseYaml(targetsRaw).targets
+export const standing = parseYaml(standingRaw).standing
+export const catalog = parseYaml(groceryRaw).catalog
+export const huel = parseYaml(huelRaw).huel
+export const masterList = masterListRaw // Markdown
 
 // Newest week first.
 export const weeks = Object.values(weekFiles)
-  .map((raw) => yaml.load(raw))
-  .sort((a, b) => String(b.week.id).localeCompare(String(a.week.id)))
+  .map(parseYaml)
+  .filter((w) => w?.week?.id)
+  .sort((a, b) => b.week.id.localeCompare(a.week.id))

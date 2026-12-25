@@ -1,0 +1,133 @@
+# App architecture
+
+Status: v1 is built. The logic in `src/lib/` is tested against the Ruby scripts. The week schema is still changing; `templates/meals-week.template.yml` is the contract.
+
+## What it is
+
+A static, read-only, phone-first site on GitHub Pages, used while shopping and cooking. There is no server, no login, no saved state and no checkboxes. The YAML is bundled at build time and every view is computed in the browser. Each push to `main` redeploys.
+
+## Views
+
+Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
+
+| Route | View | Source |
+|---|---|---|
+| `#/` | Home: links to the five views | none |
+| `#/meals/:date?` | Meals | week file, `standing.yml`, `huel.yml`, `targets.yml` |
+| `#/shopping` | Shopping list | week file, `grocery.yml`, `standing.yml` |
+| `#/targets` | Macro targets | `targets.yml` |
+| `#/master-list` | Master shopping list | `docs/grocery-list.md`, rendered as is |
+| `#/huel` | Huel | `huel.yml` |
+
+### Meals
+
+- Opens on today, with all four meals shown at once.
+- A Sun–Sat strip switches days. A "Week" button shows all seven days.
+- A meal card shows the slot, title and macros. Tapping it shows ingredients, steps and the Huel option.
+- Card macros include soup and sides. The day total is shown against target, with supplements on their own line so the cards add up to it.
+- A leftover takes its macros and ingredients from its cook meal, and shows its own reheat steps.
+- A snack has no title in the data, so its title is built from its ingredients.
+- An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eyeball_guide` in `standing.yml`).
+- A day's header shows its workout or activity, and any office or holiday flag.
+- The "Week" view opens with the week's banner and ends with its appendix notes.
+- Freeze and thaw reminders appear on the day they're due, assuming a Sunday shop.
+
+#### Huel on a meal
+
+- Every meal except snacks offers Huel. The app picks the choice whose total protein is closest to the meal's own, from the base alone or any add-on in `huel.yml`. The meal's own macros exclude soup.
+- If the week file names an add-on in `alt`, that one wins and its note is shown.
+- A batch meal shows the cost of skipping first. A leftover moves to the next day if that is within 3 days of the cook; otherwise it's thrown out. On a cook night, the advice is to cook earlier and have Huel at the other meal.
+
+### Shopping list
+
+Two modes:
+
+- **Full week:** everything for all seven days, as if bought on Sunday. An item that won't keep until it's eaten stays on the list, tagged with the day to buy it.
+- **From today:** only what the remaining meals need. A day and meal picker sets the starting meal, so "from lunch" and "from dinner" work. It starts at today's breakfast.
+
+Layout:
+
+- Grouped by store: supermarket, Chinatown, then Japanese market and online.
+- Within a store, grouped by class: meat and fish, dairy, other protein (from the catalog's `protein_group`), carbs, veg, fruit, aromatics, other.
+- Each line has the product name and quantity. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
+- Monthly staples sit in their own "restock if low" section.
+- Freeze and thaw reminders follow the list.
+- **Ingredients by meal**, at the bottom: each meal with the ingredients being bought for it. A batch's ingredients appear once, under the cook.
+
+Rules:
+
+- **Batches count as made.** If the starting meal is after a batch's cook, nothing in `cook_ingredients` is bought, including spare rice or sweet potato for another meal. Fresh extras and sides for the remaining portions are still bought. If the cook is at or after the starting meal, the whole batch is bought.
+- **Open slots are never shopped.** Their food is assumed to be in the pantry.
+- **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
+- **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
+
+### Macro targets
+
+Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+". Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once.
+
+### Huel
+
+Plain Huel with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
+
+## Today's date
+
+One function, `getToday()`, supplies the date to every view. Nothing else reads the clock.
+
+1. A `?today=YYYY-MM-DD` override in the URL wins, for testing any day. It goes before the `#`: `/meal-planner/?today=2026-12-29#/shopping`.
+2. Otherwise it returns the phone's local date, but never earlier than `2026-12-27`. This is the beta rule. It stops having any effect on that date and can then be deleted.
+
+The current week is the one containing today. If there is none, show the nearest upcoming week, then the latest past week, clearly labeled. If there are no week files, show an empty state. The test fixture is never shown on the live site.
+
+## Code layout
+
+```
+src/lib/data.js       loads the YAML (the only file that imports from Vite)
+src/lib/parse.js      YAML -> objects, keeping dates as strings
+src/lib/dates.js      date and meal-order helpers
+src/lib/today.js      getToday(), the beta rule, picking the week to show
+src/lib/catalog.js    ingredient -> catalog item (port of scripts/lib/catalog.rb)
+src/lib/week.js       resolved meals, day totals, week average (from validate.rb)
+src/lib/shopping.js   shopping list, buy-later tags, freeze and thaw (from shopping.rb)
+src/lib/huel.js       Huel menu and the suggestion for a meal
+src/lib/targets.js    targets as display rows
+src/lib/format.js     display text
+src/lib/plan.js       the week on screen, resolved once for the views
+src/components/       pieces shared by views
+src/views/            one component per route
+```
+
+- Views only use what `src/lib/` returns, never raw YAML field names. A schema change should stop at `src/lib/`.
+- Everything in `src/lib/` except `data.js` and `plan.js` takes data as arguments and doesn't import from Vite, so Node can run it later as the generator's gate.
+- Dates stay `YYYY-MM-DD` strings. By default js-yaml turns an unquoted date into UTC midnight, which displays as the previous day in US time zones, so `parse.js` uses a schema without dates.
+- An unknown macro displays as "—", never 0, and marks its total as partial.
+- `notes_md` and the master list need a Markdown renderer with table support.
+
+## Testing
+
+The main test input is `data/fixtures/test-week.yml`, a frozen week that is never published. The Ruby scripts are the spec. `npm test` (needs Ruby) runs them and the JS on the fixture and on any files in `data/weeks/`, and compares:
+
+- Day totals, week average and batch accounting against `validate.rb`.
+- Full-week quantities against `shopping.rb`, with its main trip and pickups combined.
+
+The deploy workflow runs `npm test`, so a mismatch blocks publishing.
+
+"From today" deliberately differs from `shopping.rb --from`, which rebuys a share of a batch that's already cooked and has no meal-level start. The two agree when the start day splits no batch, so Sunday, Wednesday and Saturday starts are checked against Ruby. The rest is worked out by hand from the fixture:
+
+| Start | Expect |
+|---|---|
+| Sun 12/27 breakfast | Same quantities as Full week |
+| Sun 12/27 dinner | All of batch 1; no salmon for Sunday lunch |
+| Mon 12/28 breakfast | Nothing from batch 1, including Monday dinner's rice |
+| Tue 12/29 dinner | Tuesday's flank steak, all of batch 2, no Tuesday breakfast sardines |
+| Thu 12/31 breakfast | Nothing from batch 2, including Friday dinner's rice, except the fresh green beans for its leftovers |
+
+Sides, unknown macros, a missing meal and an item not in the catalog aren't in the fixture. The tests make temporary edited copies of it for those, and compare them with Ruby too.
+
+The JS doesn't port the scripts' pass/fail checks (target bands, dairy caps, whole packs). Those stay in Ruby until it's retired.
+
+## Not in v1
+
+- Past weeks (wanted; first thing after the MVP).
+- Ingredient swaps with recalculated macros. The data has macros per meal, not per ingredient. V1 shows meal macros so whole meals can be compared.
+- Offline support.
+- Retiring the Ruby scripts in favor of the JS module.

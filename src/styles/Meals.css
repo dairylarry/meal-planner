@@ -1,0 +1,88 @@
+/* This app's own pieces: meal cards, shopping rows, the day strip. Base styles
+   (typography, tables, buttons) come from Page.css and Home.css. */
+
+.back { min-height: 44px; margin: -0.75rem 0 0; -webkit-tap-highlight-color: transparent; color: #111; }
+.home h1 { margin-bottom: 2rem; }
+
+.page h2 small { display: block; font-size: 0.8rem; font-weight: 400; color: #555; text-transform: none; letter-spacing: 0; }
+.page h5 { margin: 0.75rem 0 0.25rem; font-size: 0.8rem; font-weight: 600; color: #555; }
+.week-label { color: #555; }
+.warning { color: #dc2626; }
+
+/* Day strip and view toggle */
+.day-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.25rem; }
+.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.day-strip button,
+.toggle button {
+  min-height: 44px;
+  padding: 0.25rem 0;
+  border: 2px solid #111;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font-size: 0.95rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.day-strip button { font-size: 0.75rem; border-width: 1px; border-color: #ccc; }
+.day-strip button small { display: block; font-size: 0.65rem; }
+.day-strip button.is-today { border-color: #111; font-weight: 700; }
+.day-strip button[aria-pressed='true'],
+.toggle button[aria-pressed='true'] { background: #111; border-color: #111; color: #fff; }
+
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.8rem; color: #555; }
+.start select { display: block; width: 100%; min-height: 44px; margin-top: 0.2rem; padding: 0 0.5rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #111; }
+
+/* Day header */
+.day h2 { margin-top: 1.5rem; margin-bottom: 0.4rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.total { margin-bottom: 0.75rem; }
+.total small { display: block; color: #555; font-size: 0.75rem; line-height: 1.5; }
+.supplements { color: #555; }
+
+.macros { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; font-size: 0.8rem; color: #555; font-variant-numeric: tabular-nums; }
+.macros strong { color: #111; }
+.supplements .macros { display: inline-flex; margin-left: 0.4rem; }
+
+.badge { background: #e5e5e5; color: #333; }
+.badge--later { background: #111; color: #fff; margin-left: 0.4rem; }
+
+.page .reminders { background: #fff; border: 1px solid #111; border-radius: 4px; padding: 0.6rem 0.75rem 0.35rem 0.4rem; }
+
+/* Expandable card */
+.card { background: #fff; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 0.6rem; }
+.card > summary,
+.has-shelf summary { list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+.card > summary { position: relative; display: block; min-height: 44px; padding: 0.7rem 2.2rem 0.7rem 0.8rem; }
+.card > summary::after { content: '+'; position: absolute; right: 0.8rem; top: 0.6rem; font-size: 1.1rem; color: #555; }
+.card[open] > summary::after { content: '−'; }
+.card[open] > summary { border-bottom: 1px solid #e5e5e5; }
+.card .slot { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: #555; }
+.card .title { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0.1rem 0 0.25rem; }
+.card--static { padding: 0.7rem 0.8rem; }
+.card--static p { margin: 0.35rem 0 0; }
+.card-body { padding: 0.7rem 0.8rem; overflow-wrap: anywhere; }
+.card-body section + section, .card-body p + section { margin-top: 1rem; }
+.card-body h4:first-child { margin-top: 0; }
+.card-body h4 .badge { margin-left: 0.4rem; }
+.card-body .macros { margin-bottom: 0.4rem; }
+.huel { border-top: 1px solid #e5e5e5; padding-top: 0.8rem; }
+
+/* Name on the left, amount on the right */
+.page .rows li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; margin: 0; border-bottom: 1px solid #eee; }
+.page .rows > li::before { content: none; }
+.page .rows li:last-child { border-bottom: none; }
+.rows small { display: block; font-size: 0.75rem; color: #555; }
+.rows .qty { text-align: right; flex-shrink: 0; max-width: 55%; font-variant-numeric: tabular-nums; }
+.page .rows.stacked li { display: block; }
+.rows.stacked .qty { display: block; max-width: none; text-align: left; color: #555; }
+.page .rows.panel { background: #fff; border: 1px solid #ddd; border-radius: 4px; }
+.page .rows.panel li { padding: 0.6rem 0.8rem; min-height: 44px; align-items: center; }
+
+.page .rows li.has-shelf { display: block; padding: 0; }
+.has-shelf summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: 0.6rem 0.8rem; }
+.has-shelf summary > span:first-child { text-decoration: underline dotted #999; text-underline-offset: 3px; }
+.has-shelf .badge { text-decoration: none; }
+.shelf { padding: 0 0.8rem 0.6rem; }
+.shelf p { font-size: 0.8rem; color: #333; margin-bottom: 0.2rem; }

@@ -18,7 +18,7 @@ Copied from `../workout-tracker/STYLE.md` so the two apps look and behave alike.
 
 ## Edit & Save Flows
 
-The app is read-only for now; these apply once it gains any edit state (e.g. shopping-list checkboxes are not edits — they need no Save).
+The app is read-only, with no checkboxes or saved state; these apply only if it ever gains an edit state.
 
 - **Page-level edit/save actions go at the bottom** of the page content, full-width, and static (never sticky/fixed).
 - **Co-locate entry and exit.** An edit-mode trigger and the control that ends it (`Save`/`Cancel`/`Done`) live in the same bottom action zone — never put the trigger at the top and the save at the bottom.

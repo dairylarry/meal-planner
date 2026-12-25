@@ -1,52 +1,39 @@
-import { targets, catalog, weeks } from './lib/data'
+import { useEffect } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import Home from './views/Home'
+import Huel from './views/Huel'
+import MasterList from './views/MasterList'
+import Meals from './views/Meals'
+import Shopping from './views/Shopping'
+import Targets from './views/Targets'
 import './styles/App.css'
 import './styles/Home.css'
 import './styles/Page.css'
+import './styles/Meals.css'
 
-// Hello world: proves the static site can load and parse the repo's YAML.
-// Views (day, recipe, shopping list) get built on top of lib/data.js.
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  // Braces matter: newer browsers return a promise from scrollTo, and React
+  // would call whatever an effect returns as its cleanup.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   return (
-    <div className="page">
-      <h1>Meal Planner</h1>
-
-      <h2>Targets</h2>
-      <p>
-        {targets.calories} kcal · protein {targets.protein_g.min}–{targets.protein_g.max} g · fat
-        floor {targets.fat_g.floor} g · fiber {targets.fiber_g.min}–{targets.fiber_g.max} g
-      </p>
-
-      <h2>Weeks</h2>
-      {weeks.length === 0 ? (
-        <p>No weeks yet. Run /gen-meals.</p>
-      ) : (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Week of</th>
-                <th>Status</th>
-                <th>Days</th>
-                <th>Meals</th>
-              </tr>
-            </thead>
-            <tbody>
-              {weeks.map((w) => (
-                <tr key={w.week.id}>
-                  <td>{w.week.id}</td>
-                  <td>{w.week.status}</td>
-                  <td>{w.days.length}</td>
-                  <td>{w.days.reduce((n, d) => n + d.meals.length, 0)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      <p>
-        <em>{Object.keys(catalog).length} items in the grocery catalog.</em>
-      </p>
-    </div>
+    <HashRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/meals/:date?" element={<Meals />} />
+        <Route path="/shopping" element={<Shopping />} />
+        <Route path="/targets" element={<Targets />} />
+        <Route path="/huel" element={<Huel />} />
+        <Route path="/master-list" element={<MasterList />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </HashRouter>
   )
 }
