@@ -15,7 +15,8 @@
 # outside the week, two snacks, a batch eaten past its 3-day window, a
 # breakfast that isn't a standing breakfast, missing grams.
 #
-# Shape (follows status): every dish and side has a non-empty `steps` list; days
+# Shape (follows status): every dish and side has a non-empty `steps` list; rice
+# (catalog items with cooked_yield) says basis: dry or cooked; days
 # carry only date, lifting, office, holiday, meals.
 #
 # Dairy (catalog items with dairy: true): the same dairy twice in a day and a
@@ -234,6 +235,9 @@ days.each do |day|
     dishes.each { |d| hard.("#{where}: dish '#{d['id']}' has no steps") if Array(d['steps']).empty? }
     ings = dishes.flat_map { |d| (d['ingredients'] || []) + ((d['cook'] || {})['cook_ingredients'] || []) } + (m['ingredients'] || [])
     ings.each do |ing|
+      if CAT.resolve(ing['item'], track: false).any? { |id| (CAT[id] || {})['cooked_yield'] } && !%w[dry cooked].include?(ing['basis'])
+        hard.("#{where}: '#{ing['item']}' needs basis: dry or cooked (rice weighs ~3x more cooked)")
+      end
       if %w[protein carb fat].include?(ing['role']) && ing['grams'].nil?
         fails << "#{where}: '#{ing['item']}' (role #{ing['role']}) has no grams"
       end

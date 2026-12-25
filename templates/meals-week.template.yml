@@ -17,7 +17,8 @@
 #
 # Dish contract: `steps` (a pithy list, in order, with quantities),
 # `notes_md` (asides only). Same on sides, cooked snacks, standing recipes.
-# Ingredient contract: one list per dish; role (protein|carb|veg|aromatic|sauce|
+# Rice always says `basis: dry` (or cooked); steps give both weights, using the
+# catalog's cooked_yield. Ingredient contract: one list per dish; role (protein|carb|veg|aromatic|sauce|
 # fat|other); grams REQUIRED on anything macro-bearing (optional on negligible
 # aromatics); amount+unit for display. Each `item` must resolve in data/grocery.yml
 # by name/aka (run shopping.rb; if it reports an unmatched item, add it to the

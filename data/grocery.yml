@@ -15,7 +15,8 @@
 # item becomes a dated pickup, a freezable supermarket item gets freeze & thaw),
 # protein_group (meat | dairy | other, required on every category: protein entry; the
 # app groups the shopping list by it — fish counts as meat, eggs as other; separate
-# from the dairy flag), dairy (counts toward the weekly dairy cap), substitute ({item, note, macro_ref}: the generic to buy when the brand is out,
+# from the dairy flag), cooked_yield (grams cooked per gram dry, for rice: use it
+# instead of recalculating), dairy (counts toward the weekly dairy cap), substitute ({item, note, macro_ref}: the generic to buy when the brand is out,
 # and the figures to log then; catalog.rb also matches `item` as an alias), on_hand (assumed pantry, never bought),
 # cadence (monthly = STANDING STAPLE: always listed on every shopping list as a
 # restock-if-low reminder), macro_ref, weekly_cap, spec_match, aka, supermarket_alt
@@ -385,6 +386,7 @@ catalog:
   # ---- carb ----
   brown-rice:
     name: "Brown rice"
+    cooked_yield: 3.1   # g cooked per g dry. USDA: raw ~367–370 kcal/100 g, cooked ~111–123 → 3.0–3.3. Weigh one batch to replace.
     aka: ["cooked brown rice"]
     category: carb
     store: chinatown
@@ -393,6 +395,7 @@ catalog:
     supermarket_alt: { item: "brown rice", note: "supermarket carries it", free: true }
   white-rice:
     name: "White rice"
+    cooked_yield: 2.8   # g cooked per g dry. USDA: raw ~355–365 kcal/100 g, cooked ~130.
     aka: ["white rice", "cooked white rice"]
     category: carb
     store: chinatown
