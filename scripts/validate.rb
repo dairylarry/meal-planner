@@ -234,6 +234,14 @@ days.each do |day|
     dishes = (m['dishes'] || []) + (m['sides'] || [])
     dishes.each { |d| hard.("#{where}: dish '#{d['id']}' has no steps") if Array(d['steps']).empty? }
     ings = dishes.flat_map { |d| (d['ingredients'] || []) + ((d['cook'] || {})['cook_ingredients'] || []) } + (m['ingredients'] || [])
+    # rice cooker batch sizes: a cook_ingredient whose catalog entry lists batch_g must match one (within 3%)
+    dishes.flat_map { |d| (d['cook'] || {})['cook_ingredients'] || [] }.each do |ci|
+      sizes = CAT.resolve(ci['item'], track: false).map { |id| (CAT[id] || {})['batch_g'] }.compact.first
+      next unless sizes && ci['grams']
+      unless sizes.any? { |g| (ci['grams'] - g).abs <= g * 0.03 }
+        hard.("#{where}: '#{ci['item']}' batch is #{ci['grams']} g dry; the cooker does #{sizes.join(' or ')} g")
+      end
+    end
     ings.each do |ing|
       if CAT.resolve(ing['item'], track: false).any? { |id| (CAT[id] || {})['cooked_yield'] } && !%w[dry cooked].include?(ing['basis'])
         hard.("#{where}: '#{ing['item']}' needs basis: dry or cooked (rice weighs ~3x more cooked)")

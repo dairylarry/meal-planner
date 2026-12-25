@@ -88,7 +88,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | | kcal | Protein | Carbs | Fiber |
 |---|---|---|---|---|
 | Brown rice, 75 g dry (1 cup cooked) | 270 | 6 g | 56 g | 3.5 g |
-| Banza chickpea pasta, 70 g dry | 245 | 17 g | 40 g | 10 g |
+| Banza chickpea pasta, 70 g dry | 240 | 16 g | 40 g | 6 g |
 | Mestemacher rye, 1 slice (71 g) | 180 | 4 g | 33 g | 8 g |
 | Oats, 40 g dry | 150 | 5 g | 27 g | 4 g |
 | Sweet potato, orange, 100 g | 86 | 1.6 g | 20 g | 3 g |

@@ -39,6 +39,7 @@ Training blocks and nutrition targets live in the separate [`workout-tracker`](.
 | `data/targets.yml` | Daily targets: 2,300 kcal (the one hard target), 200 g protein floor, 55 g fat floor, 30 g fiber floor, dairy caps. |
 | `data/standing.yml` | Standing recipes by id (soups, breakfasts), the snack rule, supplements, the office eyeball guide. **Its recipe macros are the source of truth.** |
 | `data/huel.yml` | Huel base and topper table, referenced by id from meal swaps. |
+| `data/swaps.yml` | Equal-calorie carb swaps for a brown rice serving (sweet potato, Banza, Barilla Protein+), with sources. |
 | `data/grocery.yml` | The grocery catalog: store, pack size, brand/spec, aliases, supermarket swaps, on-hand and monthly flags. |
 
 ### Human-readable masters (`docs/`)

@@ -138,7 +138,7 @@ Maintenance is ~2,700–2,750, so 2,300 is a ~400–450/day deficit, about 0.8 l
 These are hard. A plan that violates them is wrong.
 
 - **Stove top only. No oven.** No roasting, baking, sheet pans, broiling. Pan, pot, wok. Microwave-steamable is fine.
-- **Rice cooker cooks one fixed batch size per grain.** Not a variable amount, and part batches are not possible. One batch is **2.25 cups dry white (450 g)** or **1.5 cups dry brown (300 g)**. The one exception: with Japanese sweet potato steaming above, brown drops to 0.75 cup (150 g) so it fits. See the rice arithmetic below.
+- **The rice cooker works in 0.75-cup scoops.** Brown rice is either **1 scoop (0.75 cup dry, 150 g, 2 servings)** or **2 scoops (1.5 cups dry, 300 g, 4 servings)**; nothing in between, and the gate checks it. White is **3 scoops (2.25 cups dry, 450 g)**. With Japanese sweet potato steaming above, brown is 1 scoop. See the rice arithmetic below.
 - **One cooking session a day.** Breakfast does not count. One of lunch or dinner is cooked; the other comes out of a batch. Cooking both on the same day is occasional, and when it happens **dinner is the batch cook**, not a second single meal.
 - **A batch is one large dish, not several.** Never design a session producing four different things. One pot or pan, scaled up.
 - **Size batches to whole retail packages.** Ground beef comes in 1 lb packs, so a batch uses 1 lb or 2 lb, never 1.5. Same logic for anything sold in fixed units. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack. The check is on the week's total: one pack split across two fresh meals is fine, and `shopping.rb` says to freeze the later portion on arrival.
@@ -492,7 +492,7 @@ Do a verification pass on every number. The failure mode is optimistic calorie f
 
 | Source | Fiber per serving | % of its carbs |
 |---|---|---|
-| Banza, 70 g dry | 10 g | 25% |
+| Banza, 70 g dry | 6 g | 15% |
 | Mestemacher, 1 slice | 8 g | 24% |
 | Sweet potato, 200 g | 6 g | 14% |
 | Oats, 40 g | 4 g | 15% |
@@ -526,10 +526,12 @@ Specify which form a meal uses and size the portion to that form. Never carry a 
 
 **Japanese sweet potato can be cooked with a batch and used as a starch later in the week.** Two ways, both on the batch-cook day:
 
-- **Pot-in-pot:** chopped sweet potato steams above the rice. The cooker is too small for that plus a full batch, so the rice drops to **0.75 cup dry brown (150 g, 2 servings)**. This is the only half batch: plain rice is always the full batch.
+- **Pot-in-pot:** chopped sweet potato steams above the rice. The cooker is too small for that plus 2 scoops, so the rice is 1 scoop: **0.75 cup dry brown (150 g, 2 servings)**.
 - **On the stove:** boiled or steamed in a pot during the batch session, any amount, with the full rice batch in the cooker. It runs itself, so it doesn't count against the one-cook-a-day rule.
 
 Either way it belongs to that batch. List it in the batch's `cook.cook_ingredients` at raw weight and count its servings in `carb_servings` along with the rice. Any meal inside the batch's 3-day window can then take it as its starch with `carb_from: <batch id>`: a lunch or dinner instead of rice, or a breakfast instead of the rye. Cooked sweet potato keeps 3–5 days, so the window covers it.
+
+**Japanese sweet potatoes are bought whole:** a small-to-medium one is about 212 g (7.5 oz) raw, ~275 kcal. Plan whole potatoes: one per serving, or one split across two meals (~106 g each, easiest when it's cooked with a batch). `shopping.rb` notes a week whose total isn't close to whole potatoes.
 
 **Frozen kabocha squash is a carb swap, not a fiber source.** 200 g is 70 kcal and 16 g carbs against sweet potato's 180 kcal and 42 g — same plate volume for a third of the calories. Use it on any day as the lighter starch, whenever that fits.
 
@@ -641,16 +643,17 @@ If a dish genuinely cannot be done in 20 minutes, it belongs in a cook session, 
 
 **Brown rice is the default.** White is the fallback for days he wants it faster or simpler. Plan brown unless there's a reason not to, and note white as the swap rather than the baseline. Brown takes roughly 45–50 min in the cooker against ~30 for white, which is the whole tradeoff.
 
-A serving is 75 g dry brown rice, about 230 g cooked.
+A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (sweet potato, Banza, Barilla Protein+) are in `data/swaps.yml`.
 
 **Always say dry or cooked for rice.** Ingredients carry the dry weight with `basis: dry`, since that's what the macros use; an ingredient weighed cooked says `basis: cooked`. Steps and notes give both where it helps: "75 g dry (≈230 g cooked) brown rice". When splitting a batch into containers, give the cooked weight per container so he can portion by scale. Convert with the catalog's `cooked_yield` (brown 3.1, white 2.8) rather than recalculating. The gate fails a live week if a rice ingredient has no `basis`.
 
 | Batch | Dry | Yields | Per serving |
 |---|---|---|---|
-| **Brown, 1.5 cups** | 300 g | 4 servings | 275 kcal, 58 g carb, 2.5 g fiber |
+| **Brown, 1.5 cups (2 scoops)** | 300 g | 4 servings | 275 kcal, 58 g carb, 2.5 g fiber |
+| Brown, 0.75 cup (1 scoop) | 150 g | 2 servings | 275 kcal, 58 g carb, 2.5 g fiber |
 | White, 2.25 cups | 450 g | 6 servings | 270 kcal, 59 g carb |
 
-**A brown batch yields 4 servings at 75 g dry, or 3 bigger ones** (see the resize table below). Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber. **No beans as the starch**; he doesn't like them as a carb.
+**A 2-scoop brown batch yields 4 servings at 75 g dry, or 3 bigger ones** (see the resize table below); a 1-scoop batch yields 2. Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber. **No beans as the starch**; he doesn't like them as a carb.
 
 **He does not freeze rice.** Do not propose it. Every batch has to be eaten from the fridge in the meals that follow that cook session.
 
@@ -849,7 +852,7 @@ Give the substitution rule, not just the brand. Say what to match on:
 - **Ground turkey** — 99% lean breast only. 107 kcal / 26 g protein per 100 g raw, **24 g per 100 kcal — tied with the tuna pouch for the best ratio available, and it's a main rather than a snack.** 8 oz is 240 kcal / 58 g against 345 / 48 for the same weight of 93/7 beef. Frees ~7 g of fat against an equal weight of 93/7 beef, which makes it the pick for a day already running heavy on fat. Beef carries ~2.5× the iron and ~3× the zinc, so don't move every dish off it.
 - **Salmon** — sockeye or coho. Avoid farmed Atlantic unless the macros are adjusted.
 - **Protein powder** — match grams of protein per 100 kcal, not scoop size. Orgain is 14.
-- **Pasta** — any chickpea or lentil pasta. Match fiber per serving; Banza is 10 g per 70 g dry.
+- **Pasta** — any chickpea or lentil pasta. Match fiber per serving; Banza is about 6 g per 70 g dry (current label).
 - **Bread** — any dense whole-rye vacuum pack. Match fiber per slice; Mestemacher is 8 g.
 - **Store brands are fine** for frozen vegetables, frozen fruit, canned tomatoes, oats, rice, olive oil and eggs. Name the category and size rather than a brand.
 

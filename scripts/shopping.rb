@@ -225,6 +225,7 @@ STORE_LABEL = { "supermarket" => "SUPERMARKET (Wegmans / Whole Foods)", "chinato
 
 # ---- rule checks (whole packs, weekly caps) ---------------------------------
 issues = []
+advice = [] # printed, never fails: e.g. produce bought whole but planned in part
 USES.each do |id, uses|
   c = CAT[id]; pack = c["pack"] || {}
   if !FROM && pack["whole"] && pack["grams"]
@@ -232,6 +233,13 @@ USES.each do |id, uses|
     n = g / pack["grams"]
     if g.positive? && (n - n.round).abs > 0.05
       issues << "#{c['name']}: #{g.round} g is #{n.round(2)} × #{pack['unit']}. Size it to whole packs (#{pack['grams']} or #{pack['grams'] * 2} g), and adjust the portion and snack to absorb it."
+    end
+  end
+  if !FROM && pack["whole"] && pack["each_grams"]
+    g = uses.sum { |u| u[:grams] }
+    n = g / pack["each_grams"]
+    if g.positive? && (n.round.zero? || (n - n.round).abs > 0.25)
+      advice << "#{c['name']}: #{g.round} g is about #{n.round(2)} of one (~#{pack['each_grams']} g each). Plan whole ones: one per serving, or one split across two meals."
     end
   end
   cap = c["weekly_cap"]
@@ -325,6 +333,11 @@ unless unused.empty?
 end
 
 fail = false
+unless advice.empty?
+  puts
+  puts "NOTES (not a failure):"
+  advice.each { |x| puts "    - #{x}" }
+end
 unless issues.empty?
   puts
   puts "⚠ RULE CHECKS#{LIVE ? '' : ' (beta week: reported, not failed)'}:"

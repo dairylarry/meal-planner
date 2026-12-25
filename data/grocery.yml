@@ -193,12 +193,12 @@ catalog:
     aka: ["japanese sweet potato", "satsumaimo"]
     category: carb
     store: supermarket
-    pack: { by: weight }
+    pack: { unit: ea, each_grams: 212, whole: true }   # bought whole: a small-to-medium potato, ~212 g (7.5 oz) raw
     perishable_days: 14
     spec_match: "Japanese (satsumaimo), raw; ~130 kcal / 31 g carbs per 100 g, ~1.5x the frozen orange by weight; log separately"
   chickpea-pasta:
     name: "Chickpea pasta"
-    substitute: { item: "lentil pasta", note: "any chickpea or lentil pasta; match fiber per serving (Banza is 10 g per 70 g dry)" }
+    substitute: { item: "lentil pasta", note: "any chickpea or lentil pasta; match fiber per serving (Banza is about 6 g per 70 g dry)" }
     aka: ["banza", "chickpea pasta"]
     category: carb
     store: supermarket
@@ -386,6 +386,7 @@ catalog:
   # ---- carb ----
   brown-rice:
     name: "Brown rice"
+    batch_g: [150, 300]   # rice cooker: 1 or 2 scoops of 0.75 cup dry; the gate checks batch cooks
     cooked_yield: 3.1   # g cooked per g dry. USDA: raw ~367–370 kcal/100 g, cooked ~111–123 → 3.0–3.3. Weigh one batch to replace.
     aka: ["cooked brown rice"]
     category: carb
