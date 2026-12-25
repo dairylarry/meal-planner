@@ -23,11 +23,23 @@ export function instructions({ steps, notes_md: notes }) {
   return { steps: sentences((notes ?? '').replace(/\s+/g, ' ').trim()), note: null, ordered: false }
 }
 
+// A note's topics: a new one starts at each bold label that opens a sentence.
+const topics = (text) => text.trim().split(/(?<=[.!?]\)?) (?=\*\*)/)
+
+// Moves the "Soup swap" topic from a main's note to the soup's own, where it's looked for.
+export function moveSoupSwap(main, soup) {
+  const all = main.note ? topics(main.note) : []
+  const swap = all.filter((t) => /^\*\*soup swap/i.test(t))
+  if (!swap.length) return [main, soup]
+  const join = (parts) => parts.filter(Boolean).join(' ') || null
+  return [{ ...main, note: join(all.filter((t) => !swap.includes(t))) }, { ...soup, note: join([soup.note, ...swap]) }]
+}
+
 // Lays out a one-paragraph note as Markdown blocks: each bold topic starts a paragraph,
 // and "intro: a · b · c" becomes a bulleted list. A note with line breaks is left alone.
 export function layOutNote(text) {
   if (text.trim().includes('\n')) return text
-  return text.trim().split(/(?<=[.!?]\)?) (?=\*\*)/).flatMap((topic) => {
+  return topics(text).flatMap((topic) => {
     const blocks = ['']
     for (const s of sentences(topic)) {
       const list = s.match(/^(.*?:(?:\*\*)?) (.+ · .+)$/)

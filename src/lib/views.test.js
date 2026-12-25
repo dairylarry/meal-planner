@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
 import { huelMenu, shakeMenus, suggestHuel } from './huel.js'
-import { instructions, layOutNote } from './instructions.js'
+import { instructions, layOutNote, moveSoupSwap } from './instructions.js'
 import { parseYaml } from './parse.js'
 import { createCatalog } from './catalog.js'
 import { prepareOn } from './prepare.js'
@@ -85,6 +85,19 @@ describe('notes', () => {
   })
   it('leaves a plain note or one with its own layout alone', () => {
     for (const s of ['Eat cold. A **bold** word stays put.', 'One.\n\n- a · b']) expect(layOutNote(s)).toBe(s)
+  })
+  it('moves the soup swap to the soup, and nothing else', () => {
+    const main = { steps: ['A.'], note: '**Carb swap:** x. **Soup swap:** miso, 40 less. **Sodium:** y.' }
+    const [m, s] = moveSoupSwap(main, { steps: ['B.'], note: 'Own note.' })
+    expect([m.note, s.note]).toEqual(['**Carb swap:** x. **Sodium:** y.', 'Own note. **Soup swap:** miso, 40 less.'])
+    expect(moveSoupSwap({ note: null }, s)).toEqual([{ note: null }, s])
+  })
+  it('shows the soup swap under the soup on every fixed meal that has one', () => {
+    const meals = resolveWeek(loadWeek('data/fallback-week.yml'), standing).days.flatMap((d) => d.meals)
+    const withSoup = meals.filter((x) => x.addOns.length)
+    expect(withSoup.length).toBeGreaterThan(0)
+    expect(withSoup.every((x) => /Soup swap/.test(x.addOns[0].how.note))).toBe(true)
+    expect(meals.some((x) => x.dishes.some((d) => /Soup swap/.test(d.how.note)))).toBe(false)
   })
   it('keeps every word of the real notes', () => {
     const words = (s) => s.replace(/[·\-.\s]+/g, '')

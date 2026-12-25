@@ -8,7 +8,7 @@ import { resolveWeek } from './week.js'
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '')
 
 // Lunches and dinners are grouped by their meat or fish. By catalog id, because the
-// catalog only says "meat".
+// catalog only says "meat". Sardines are left out on purpose: those meals go under Other.
 export const PROTEINS = ['beef', 'poultry', 'seafood', 'other']
 const PROTEIN_OF = {
   'ground-beef': 'beef',
@@ -19,8 +19,6 @@ const PROTEIN_OF = {
   salmon: 'seafood',
   shrimp: 'seafood',
   'tuna-pouch': 'seafood',
-  'sardine-season': 'seafood',
-  'sardine-mwpolar': 'seafood',
 }
 
 // The first meat or fish on the plate; soup doesn't count. Null for a slot that isn't grouped.

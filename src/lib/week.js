@@ -2,7 +2,7 @@
 // and batch accounting. Port of the derivations in scripts/validate.rb (not its
 // checks: the Ruby gate still does those). Pure: takes data, imports no YAML.
 import { SLOTS, addDays, daysBetween } from './dates.js'
-import { instructions } from './instructions.js'
+import { instructions, moveSoupSwap } from './instructions.js'
 
 export const MACROS = ['calories', 'protein_g', 'fat_g', 'carbs_g', 'fiber_g']
 
@@ -71,6 +71,9 @@ export function resolveWeek(file, standing) {
     const dishes = (m.dishes ?? []).map((d) =>
       toDish(cook ? { ...d, ingredients: d.ingredients ?? cookDishes.get(d.id)?.ingredients } : d),
     )
+
+    const soup = addOns.find((a) => recipes[a.id]?.type === 'soup')
+    if (soup) for (const d of dishes) [d.how, soup.how] = moveSoupSwap(d.how, soup.how)
 
     return {
       key: `${date} ${m.slot}`,
