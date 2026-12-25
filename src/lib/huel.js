@@ -13,12 +13,12 @@ const baseOption = (h) => ({ id: 'none', name: 'Huel + frozen fruit', spec: h.ba
 const topperOptions = (h) =>
   Object.entries(h.toppers ?? {}).map(([id, t]) => ({ id, name: `Huel + fruit + ${t.name}`, addOn: t.name, macros: t.total }))
 
-// Everything on the Huel page, simplest first.
+// Everything on the Huel page: plain, base, then add-ons by protein, then calories, low to high.
 export function huelMenu(h) {
   return [
     ...(h.plain ? [{ id: 'plain', name: 'Huel + water', spec: h.plain.spec_md, macros: h.plain.macros }] : []),
     baseOption(h),
-    ...topperOptions(h),
+    ...topperOptions(h).sort((a, b) => a.macros.protein_g - b.macros.protein_g || a.macros.calories - b.macros.calories),
   ]
 }
 

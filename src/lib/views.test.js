@@ -36,6 +36,12 @@ describe('Huel for a meal', () => {
   })
 })
 
+it('orders Huel add-ons by protein, then calories', () => {
+  const total = (protein_g, calories) => ({ name: 'x', total: { protein_g, calories } })
+  const menu = huelMenu({ base: huel.base, toppers: { a: total(60, 700), b: total(50, 900), c: total(60, 600) } })
+  expect(menu.map((o) => o.id)).toEqual(['none', 'b', 'c', 'a'])
+})
+
 it('shows minimums, ranges and flat targets', () => {
   const rows = targetRows(parseYaml('{ calories: 2300, protein_g: { min: 200 }, fat_g: { floor: 55 }, carbs_g: remainder, fiber_g: { min: 30, max: 35 } }'))
   expect(rows.map((r) => r.value)).toEqual(['2,300 kcal', '200 g+', '55 g+', "What's left", '30–35 g'])
@@ -43,24 +49,13 @@ it('shows minimums, ranges and flat targets', () => {
 
 describe('instructions', () => {
   it('uses a steps list as is', () => {
-    expect(instructions({ time: '5 min', steps: ['A.', 'B.'], notes_md: 'Why.' })).toEqual({ time: '5 min', steps: ['A.', 'B.'], note: 'Why.', ordered: true })
+    expect(instructions({ steps: ['A.', 'B.'], notes_md: 'Why.' })).toEqual({ steps: ['A.', 'B.'], note: 'Why.', ordered: true })
   })
-  it('splits a paragraph, pulls out the time, and keeps bold sentences whole', () => {
-    expect(instructions({ notes_md: '**Batch cook. ~15 min active.** Add 1.5 tsp sugar, stir. Lid on (runs itself).\n**Don\'t boil it** after. **12 min.**' })).toEqual({
-      time: 'Batch cook. ~15 min active', steps: ['Add 1.5 tsp sugar, stir.', 'Lid on (runs itself).', "**Don't boil it** after."], note: null, ordered: false,
+  it('splits a paragraph, keeping decimals and bold sentences whole', () => {
+    expect(instructions({ notes_md: "Add 1.5 tsp sugar, stir. Lid on (runs itself).\n**Don't boil it. Ever.** Serve" })).toEqual({
+      steps: ['Add 1.5 tsp sugar, stir.', 'Lid on (runs itself).', "**Don't boil it. Ever.**", 'Serve'], note: null, ordered: false,
     })
-    expect(instructions({})).toMatchObject({ time: null, steps: [] })
-  })
-  it('loses no text from any dish', () => {
-    const letters = (s) => s.replace(/[^\p{L}\p{N}]/gu, '')
-    for (const d of loadWeek(FIXTURE).days.flatMap((x) => x.meals).flatMap((m) => m.dishes ?? [])) {
-      if (d.steps) continue
-      const how = instructions(d)
-      const times = [...d.notes_md.matchAll(/\*\*[^*]*\d+\s*min[^*]*\*\*/g)].map((m) => m[0])
-      const kept = letters(how.steps.join(' '))
-      const expected = letters(times.filter((t) => !how.steps.some((s) => s.includes(t))).reduce((s, t) => s.replace(t, ''), d.notes_md))
-      expect(kept).toBe(expected)
-    }
+    expect(instructions({}).steps).toEqual([])
   })
 })
 

@@ -15,7 +15,7 @@ Routing uses `HashRouter`, because GitHub Pages returns a 404 for deep links.
 | `#/` | Home: links to the five views | none |
 | `#/meals/:date?` | Meals | week file, `standing.yml`, `huel.yml`, `targets.yml` |
 | `#/shopping` | Shopping list | week file, `grocery.yml`, `standing.yml` |
-| `#/targets` | Macro targets | `targets.yml` |
+| `#/targets` | Daily Macro Targets | `targets.yml` |
 | `#/master-list` | Master shopping list | `docs/grocery-list.md`, rendered as is |
 | `#/huel` | Huel | `huel.yml` |
 
@@ -62,7 +62,7 @@ Rules:
 - **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
 - **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
 
-### Macro targets
+### Daily Macro Targets
 
 Calories are the one hard target. Protein, fat and fiber are minimums, shown as "200 g+". Going over a minimum is never styled as a miss. The view handles a target with or without a maximum, since these rules have already changed once.
 

@@ -57,6 +57,8 @@
 /* Number over label, one row */
 .macros { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; margin-top: 0.4rem; font-variant-numeric: tabular-nums; }
 .macros strong { display: block; font-size: 0.9rem; font-weight: 600; }
+.macros--protein span:nth-child(-n + 2) strong { font-weight: 700; }
+.macros--protein span:nth-child(n + 3) strong { font-weight: 400; color: #555; }
 .macros small { display: block; font-size: 0.7rem; color: #555; }
 
 .badge { background: #e5e5e5; color: #333; }
@@ -85,8 +87,7 @@ summary::-webkit-details-marker { display: none; }
 .card > summary small { color: #555; font-size: 0.75rem; }
 
 /* Cooking steps */
-.page .time { font-weight: 600; margin-top: 0.8rem; }
-.page .steps { margin-top: 0.5rem; }
+.page .steps { margin-top: 0.8rem; }
 .page .steps li { margin-bottom: 0.5rem; line-height: 1.5; }
 .page .steps li p { margin: 0; }
 .page .steps li { padding-left: 1.5rem; }

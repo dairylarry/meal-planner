@@ -11,9 +11,10 @@ const show = (macros, k, unit = '') => {
 }
 
 // One row of number-over-label columns, for a meal or an option.
-export default function Macros({ macros }) {
+// `proteinFirst` bolds only calories and protein, for comparing options.
+export default function Macros({ macros, proteinFirst = false }) {
   return (
-    <span className="macros">
+    <span className={proteinFirst ? 'macros macros--protein' : 'macros'}>
       <span><strong>{show(macros, 'calories')}</strong><small>kcal</small></span>
       {PARTS.map(([k, label]) => (
         <span key={k}><strong>{show(macros, k, ' g')}</strong><small>{label}</small></span>

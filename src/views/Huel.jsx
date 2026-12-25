@@ -9,7 +9,7 @@ export default function Huel() {
   const card = (o) => (
     <div key={o.id} className="card card--static">
       <span className="title">{o.addOn ? `+ ${o.addOn}` : o.name}</span>
-      <Macros macros={o.macros} />
+      <Macros macros={o.macros} proteinFirst />
       {o.spec && <Markdown>{o.spec}</Markdown>}
     </div>
   )

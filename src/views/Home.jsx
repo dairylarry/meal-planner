@@ -4,7 +4,7 @@ import { VERSION } from '../constants/version'
 const LINKS = [
   ['/meals', 'Meals'],
   ['/shopping', 'Shopping list'],
-  ['/targets', 'Macro targets'],
+  ['/targets', 'Daily Macro Targets'],
   ['/huel', 'Huel'],
   ['/master-list', 'Master shopping list'],
 ]
