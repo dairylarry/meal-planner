@@ -343,7 +343,7 @@ catalog:
   berries-frozen:
     name: "Frozen berry mix"
     aka: ["frozen fruit", "frozen berry mix", "berry mix"]
-    topper: "Huel base (1 cup a shake)"
+    topper: "Shake topper"
     category: fruit
     store: supermarket
     pack: { unit: "bag", grams: 340 }
