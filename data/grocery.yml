@@ -309,8 +309,8 @@ catalog:
     pack: { by: weight }
     perishable_days: 7
   bell-pepper:
-    name: "Peppers"
-    aka: ["pepper", "bell pepper", "peppers"]
+    name: "Bell peppers"
+    aka: ["pepper", "bell pepper", "bell peppers", "peppers"]
     category: veg
     store: supermarket
     pack: { unit: ea, each_grams: 120 }

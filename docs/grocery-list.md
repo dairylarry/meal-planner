@@ -24,7 +24,7 @@
 - Tomatoes (canned or fresh)
 - Eggplant
 - Zucchini
-- Peppers
+- Bell peppers
 - Onions
 - Celery
 - Cucumber

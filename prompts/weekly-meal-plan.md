@@ -560,11 +560,11 @@ Neither counts against the one-cook-a-day rule.
 
 The bigger green side wins on fiber and texture. The frozen blend is the easy vegetable on a bowl with no green side.
 
-**Vegetables sautéed into a dish are not a side.** The beef skillet's zucchini and peppers are cooked into the sauce as part of the dish, so a plate of greens alongside is a normal Chinese meal, not doubling up.
+**Vegetables sautéed into a dish are not a side.** The beef skillet's zucchini and bell peppers are cooked into the sauce as part of the dish, so a plate of greens alongside is a normal Chinese meal, not doubling up.
 
 **Frozen vegetables are never batched either.** They are already high-water; cooked and held three days they go grey and watery. Add them per meal straight from the bag — 200 g microwaved covered for 3–4 min is the same effort as a sweet potato steam bag and doesn't break the one-appliance rule on a batch lunch.
 
-**Vegetables sautéed into a batch dish are fine** — the zucchini and peppers in the beef skillet are in sauce, which is exactly what reheats well. They soften over three days, which is normal for a skillet dish. The distinction is sautéed-into-the-sauce (batch it) versus steamed-alongside (don't).
+**Vegetables sautéed into a batch dish are fine** — the zucchini and bell peppers in the beef skillet are in sauce, which is exactly what reheats well. They soften over three days, which is normal for a skillet dish. The distinction is sautéed-into-the-sauce (batch it) versus steamed-alongside (don't).
 
 **Keep the technique identical every time.** Garlic, 1 tsp oil, greens, toss, five minutes. Or boil two minutes and dress. One method for every green, so it stops being a decision.
 
@@ -824,7 +824,7 @@ Reference for setting `perishable_days` in the catalog:
 | Frozen veg, kabocha, peas, berries | Indefinite |
 | Carrots, apples, oranges, onions | 2–4 weeks |
 | Napa and Taiwan cabbage | 2 weeks |
-| Mushrooms, zucchini, peppers, spinach | ~1 week |
+| Mushrooms, zucchini, bell peppers, spinach | ~1 week |
 | Eggplant | 4–5 days |
 | **Chinese leafy greens** | **3–4 days** |
 
