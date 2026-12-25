@@ -54,15 +54,30 @@ export function buildShopping(file, standing, grocery, start = null) {
     })
   }
 
+  const byMeal = groupByMeal(file, uses, catalog, start)
+  if (byMeal.length) items.push(...spareToppers(catalog, byItem))
+
   return {
     shopDay,
     stores: groupItems(items),
     thaw: thaw.sort((a, b) => a.doOn.localeCompare(b.doOn) || a.name.localeCompare(b.name)),
     restock: restockList(catalog, byItem),
-    byMeal: groupByMeal(file, uses, catalog, start),
+    byMeal,
     remade, // batches to cook again, with the rice they need
     unmatched: [...catalog.unmatched],
   }
+}
+
+// Toppers no meal uses: one pack each, so a shake is always possible. Only
+// these carry `topper`; one the plan uses is an ordinary item.
+// Monthly ones are already under restock.
+function spareToppers(catalog, byItem) {
+  return Object.entries(catalog.items)
+    .filter(([id, c]) => c.topper && !c.on_hand && c.cadence !== 'monthly' && !byItem.has(id))
+    .map(([id, c]) => {
+      const qty = { buy: c.pack?.unit ? `1 × ${c.pack.unit}` : '1', need: null }
+      return { id, name: c.name, store: c.store, class: classOf(c), shelf: shelfDetail(c), topper: c.topper, qty, now: qty, later: [] }
+    })
 }
 
 // A first-day leftover always counts: its soup and fresh sides aren't in the batch.
@@ -267,7 +282,7 @@ function restockList(catalog, byItem) {
       const g = uses.reduce((n, u) => n + u.grams, 0)
       const n = uses.reduce((t, u) => t + u.count, 0)
       const weekUses = g > 0 ? `${Math.round(clean(g))} g` : n > 0 ? String(Math.trunc(n)) : null
-      return { id, name: c.name, store: c.store, weekUses }
+      return { id, name: c.name, store: c.store, topper: uses.length ? null : (c.topper ?? null), weekUses }
     })
     .sort((a, b) => STORES.indexOf(a.store) - STORES.indexOf(b.store) || a.name.localeCompare(b.name))
 }

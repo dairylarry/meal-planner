@@ -4,7 +4,7 @@ import Markdown from '../components/Markdown'
 import Page from '../components/Page'
 import { huel, swaps } from '../lib/data'
 import { titleCase } from '../lib/format'
-import { bobaMenu, huelMenu } from '../lib/huel'
+import { huelMenu, shakeMenus } from '../lib/huel'
 
 function Card({ title, amount, macros, spec, notes }) {
   return (
@@ -18,15 +18,30 @@ function Card({ title, amount, macros, spec, notes }) {
   )
 }
 
-// A drink on its own, then with each add-on.
-function Drinks({ menu, note }) {
-  const card = (o) => <Card key={o.id} title={o.addOn ? `+ ${o.addOn}` : o.name} macros={o.macros} spec={o.spec} notes={o.notes} />
+const drinkCard = (o) => <Card key={o.id} title={o.addOn ? `+ ${o.addOn}` : o.name} macros={o.macros} spec={o.spec} notes={o.notes} />
+
+function Huel({ menu }) {
   return (
     <>
-      {menu.filter((o) => !o.addOn).map(card)}
+      {menu.filter((o) => !o.addOn).map(drinkCard)}
       <h2>With an Add-On</h2>
-      <p>{note}</p>
-      {menu.filter((o) => o.addOn).map(card)}
+      <p>Totals for the whole meal: Huel, frozen fruit and the add-on.</p>
+      {menu.filter((o) => o.addOn).map(drinkCard)}
+    </>
+  )
+}
+
+// Each powder on its own, then with each add-on.
+function Shakes({ shakes }) {
+  return (
+    <>
+      <p>One scoop. With an add-on, totals are for the whole drink.</p>
+      {shakes.map((s) => (
+        <section key={s.id}>
+          <h2>{titleCase(s.name)}</h2>
+          {s.menu.map(drinkCard)}
+        </section>
+      ))}
     </>
   )
 }
@@ -54,8 +69,8 @@ function Carbs({ base, options }) {
 
 export default function Swaps() {
   const tabs = [
-    ['Huel', <Drinks menu={huelMenu(huel)} note="Totals for the whole meal: Huel, frozen fruit and the add-on." />],
-    ['Boba Protein', <Drinks menu={bobaMenu(huel)} note="Totals for the whole drink: one scoop and the add-on." />],
+    ['Huel', <Huel menu={huelMenu(huel)} />],
+    ['Protein Shakes', <Shakes shakes={shakeMenus(huel)} />],
     ['Carbs', <Carbs {...swaps.carbs} />],
   ]
   const [tab, setTab] = useState(0)

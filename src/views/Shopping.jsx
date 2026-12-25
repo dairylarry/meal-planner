@@ -19,17 +19,21 @@ const STORES = {
 const TABS = ['supermarket', 'chinatown']
 const CLASSES = { meat: 'Meat and Fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other Protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
 
+const Topper = ({ text }) => text && <span className="tag-chip tag-chip--badge badge">{text}</span>
+
 function Item({ item }) {
   const { shelf } = item
   const row = (
     <>
       <span>
-        {item.name}
+        {item.name}{' '}
+        <Topper text={item.topper} />
         {item.later.map((l) => (
           <span key={l.date} className="tag-chip tag-chip--badge badge badge--later">
             {item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}`}
           </span>
         ))}
+        {item.topper && <small>Not in the plan. Skip if you have one.</small>}
       </span>
       <span className="qty">{withPounds(item.qty.buy)}{item.qty.need && <small>{item.qty.need}</small>}</span>
     </>
@@ -200,7 +204,7 @@ export default function Shopping() {
         <div className="card-body">
           <ul className="rows">
             {list.restock.map((r) => (
-              <li key={r.id}><span>{r.name}<small>{STORES[r.store]?.[0]}</small></span><span className="qty">{r.weekUses && <small>uses {r.weekUses}</small>}</span></li>
+              <li key={r.id}><span>{r.name} <Topper text={r.topper} /><small>{STORES[r.store]?.[0]}</small></span><span className="qty">{r.weekUses && <small>uses {r.weekUses}</small>}</span></li>
             ))}
           </ul>
         </div>

@@ -62,6 +62,7 @@ Rules:
 - **Batches count as made.** If a batch's cook is before the first day, or is turned off under "Include", nothing in `cook_ingredients` is bought, including spare rice or sweet potato for another meal. Fresh extras and sides for the remaining portions are still bought. Otherwise the whole batch is bought.
 - **A prepped meal that's off is already made.** Only its soup and fresh sides are bought, since they aren't in the batch. Turning it on means it isn't made: the list buys every serving left of that batch, plus the rice or sweet potato other meals would have taken from it.
 - **Rice for a batch made again** is rounded up to an amount the cooker does (`batch_g`; one scoop is the smallest). A note under Include says how much to cook. For a single serving it suggests the highest-protein carb swap instead.
+- **Shake toppers are always listed** (`topper` in the catalog, which is also the tag's text), so a shake is always possible. One the meals use is an ordinary item. If no meal uses it, the list adds one pack, tagged "Shake topper" and marked "Not in the plan. Skip if you have one." Monthly toppers stay under "Restock if low", with the tag only when no meal uses them.
 - **Open slots are never shopped.** Their food is assumed to be in the pantry.
 - **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
 - **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
@@ -75,7 +76,7 @@ Calories are the one hard target. Protein, fat and fiber are minimums, shown as 
 Three tabs:
 
 - **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
-- **Boba Protein:** one scoop, then each topper listed in `boba_shake.toppers`. The app adds the topper's `add` to the scoop.
+- **Protein Shakes:** a section for each powder in `protein_shakes`: one scoop with water, then each topper it lists. The app adds the topper's `add` to the scoop. A new powder there shows up without a code change.
 - **Carbs:** the standard brown rice portion, then the amount of each other carb with about the same kcal, from `swaps.yml`.
 
 ### Eating Out

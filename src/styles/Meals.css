@@ -158,6 +158,8 @@ summary::-webkit-details-marker { display: none; }
 .page .rows li.has-shelf { display: block; padding: 0; }
 .has-shelf summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: 0.6rem 0.8rem; }
 .has-shelf summary > span:first-child { text-decoration: underline dotted #999; text-underline-offset: 3px; }
+.rows .badge { margin: 0 0.4rem 0 0; }
 .has-shelf .badge { text-decoration: none; }
+.has-shelf summary > span:first-child small { display: inline-block; } /* keeps the underline off the note */
 .shelf { padding: 0 0.8rem 0.6rem; }
 .shelf p { font-size: 0.8rem; color: #333; margin-bottom: 0.2rem; }

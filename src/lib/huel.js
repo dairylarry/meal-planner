@@ -26,16 +26,21 @@ export function huelMenu(h) {
   ]
 }
 
-// Boba Tea Protein on its own, then with each topper it lists. Same order as Huel's.
-export function bobaMenu(h) {
-  const b = h.boba_shake
-  if (!b) return []
-  const withTopper = (b.toppers ?? []).filter((id) => h.toppers?.[id]).map((id) => ({
-    id,
-    addOn: h.toppers[id].name,
-    macros: sumMacros([{ macros: b.macros }, { macros: h.toppers[id].add }]),
-  }))
-  return [{ id: 'plain', name: b.name, spec: b.spec_md, notes: b.notes_md, macros: b.macros }, ...withTopper.sort(byProtein)]
+// Each protein powder shaken with water, then with each topper it lists. Powders keep
+// the data's order; toppers sort like Huel's.
+export function shakeMenus(h) {
+  return Object.entries(h.protein_shakes ?? {}).map(([id, s]) => {
+    const withTopper = (s.toppers ?? []).filter((t) => h.toppers?.[t]).map((t) => ({
+      id: t,
+      addOn: h.toppers[t].name,
+      macros: sumMacros([{ macros: s.macros }, { macros: h.toppers[t].add }]),
+    }))
+    return {
+      id,
+      name: s.name.split(',')[0], // "Orgain, water" -> "Orgain"
+      menu: [{ id: 'plain', name: s.name, spec: s.spec_md, notes: s.notes_md, macros: s.macros }, ...withTopper.sort(byProtein)],
+    }
+  })
 }
 
 // The Huel to offer in place of a meal: the add-on the plan names, else the one

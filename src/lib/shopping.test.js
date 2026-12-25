@@ -17,12 +17,12 @@ function asRuby(list) {
     ...(substitute ? [`if out: ${substitute.item}`] : []),
   ].join(' · ')
   return {
-    main: items.filter((i) => i.now).map((i) => `${i.store} | ${i.name} | ${qty(i.now)}`).sort(),
+    main: items.filter((i) => i.now).map((i) => `${i.store} | ${i.name} | ${qty(i.now)}${i.topper ? '   [topper]' : ''}`).sort(),
     pickups: items.flatMap((i) => i.later.map((l) => `${formatDay(l.date).toLowerCase()} ${i.store} | ${i.name} | ${qty(l.qty)}`)).sort(),
     thaw: list.thaw.map((t) => (t.method === 'cold-water'
       ? `${formatDay(t.doOn)}: quick-thaw ${t.name} ${oz(t.grams)}`
       : `${formatDay(t.doOn)} night: move ${t.name} ${oz(t.grams)}${t.freezeOn ? ` freeze ${formatDay(t.freezeOn)}` : ''}`)).sort(),
-    restock: list.restock.map((r) => `${r.name} | ${r.store}${r.weekUses ? ` · week uses ~${r.weekUses}` : ''}`).sort(),
+    restock: list.restock.map((r) => `${r.name} | ${r.store}${r.topper ? ' [topper]' : ''}${r.weekUses ? ` · week uses ~${r.weekUses}` : ''}`).sort(),
     // Ruby repeats the detail under each trip an item is bought on.
     shelf: items.filter((i) => i.shelf).flatMap((i) =>
       Array(i.later.length + (i.now ? 1 : 0)).fill(`${i.name} | ${shelf(i.shelf)}`)).sort(),
@@ -216,6 +216,29 @@ describe('protein groups', () => {
   it('keeps an ungrouped item on the list under protein', () => {
     expect(classOf(without, 'eggs')).toBe('protein')
     expect(classOf(without, 'kefir')).toBe('dairy')
+  })
+})
+
+describe('shake toppers', () => {
+  const find = (list, id) => allItems(list).find((i) => i.id === id)
+
+  it('adds one pack of a topper no meal uses, and says so', () => {
+    const list = build(FIXTURE, { date: '2027-01-02' })
+    expect(find(list, 'cottage-cheese-2pct')).toMatchObject({ topper: grocery['cottage-cheese-2pct'].topper, now: { buy: '1 × 16 oz', need: null } })
+    expect(list.byMeal.flatMap((m) => m.ingredients).some((i) => i.id === 'cottage-cheese-2pct')).toBe(false)
+  })
+  it('lists one the plan uses as an ordinary item', () => {
+    const berries = find(build(FIXTURE), 'berries-frozen')
+    expect(berries.qty.need).toBe('140 g needed')
+    expect(berries.topper).toBeUndefined()
+  })
+  it('leaves monthly toppers under restock, tagged only when no meal uses them', () => {
+    for (const start of [null, { date: '2026-12-27' }, { date: '2027-01-02' }]) {
+      const list = build(FIXTURE, start)
+      expect(find(list, 'orgain')).toBeUndefined()
+      const used = list.byMeal.some((m) => m.ingredients.some((i) => i.id === 'orgain'))
+      expect(list.restock.find((r) => r.id === 'orgain').topper).toBe(used ? null : grocery.orgain.topper)
+    }
   })
 })
 

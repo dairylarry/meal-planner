@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
-import { bobaMenu, huelMenu, suggestHuel } from './huel.js'
+import { huelMenu, shakeMenus, suggestHuel } from './huel.js'
 import { instructions } from './instructions.js'
 import { parseYaml } from './parse.js'
 import { bestCarbSwap } from './swaps.js'
@@ -43,14 +43,19 @@ it('orders Huel add-ons by protein, then calories', () => {
   expect(menu.map((o) => o.id)).toEqual(['none', 'b', 'c', 'a'])
 })
 
-it('adds each topper it lists to the boba protein', () => {
+it('adds each topper a protein powder lists to its shake', () => {
   const m = (calories, protein_g) => ({ calories, protein_g, fat_g: 1, carbs_g: 1, fiber_g: 0 })
-  const menu = bobaMenu({
-    boba_shake: { name: 'Boba', macros: m(150, 25), toppers: ['a', 'b', 'gone'] },
+  const [boba, other] = shakeMenus({
+    protein_shakes: {
+      boba: { name: 'Boba, water', macros: m(150, 25), toppers: ['a', 'b', 'gone'] },
+      other: { name: 'Other, water', macros: m(150, 21) },
+    },
     toppers: { a: { name: 'A', add: m(140, 23) }, b: { name: 'B', add: m(110, 10) }, c: { name: 'C', add: m(1, 1) } },
   })
-  expect(menu.map((o) => [o.id, o.macros.calories, o.macros.protein_g])).toEqual([['plain', 150, 25], ['b', 260, 35], ['a', 290, 48]])
-  expect(bobaMenu({ toppers: {} })).toEqual([])
+  expect(boba.name).toBe('Boba')
+  expect(boba.menu.map((o) => [o.id, o.macros.calories, o.macros.protein_g])).toEqual([['plain', 150, 25], ['b', 260, 35], ['a', 290, 48]])
+  expect(other.menu).toHaveLength(1)
+  expect(shakeMenus({ toppers: {} })).toEqual([])
 })
 
 it('shows minimums, ranges and flat targets', () => {
@@ -128,7 +133,9 @@ it('scales the highest-protein carb swap to a serving of rice', () => {
   expect(bestCarbSwap(swaps, grocery['brown-rice'].name, 75)).not.toBeNull() // the real names line up
 })
 
-it('has a boba drink whose toppers all exist', () => {
-  expect(huel.boba_shake.toppers.filter((id) => !huel.toppers[id])).toEqual([])
-  expect(bobaMenu(huel).length).toBe(1 + huel.boba_shake.toppers.length)
+it('has protein shakes whose toppers all exist', () => {
+  const shakes = Object.values(huel.protein_shakes)
+  expect(shakes.length).toBeGreaterThan(0)
+  expect(shakes.flatMap((s) => s.toppers).filter((id) => !huel.toppers[id])).toEqual([])
+  expect(shakeMenus(huel).map((s) => s.menu.length)).toEqual(shakes.map((s) => 1 + s.toppers.length))
 })
