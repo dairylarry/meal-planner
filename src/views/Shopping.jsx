@@ -5,7 +5,7 @@ import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { swaps } from '../lib/data'
 import { SLOTS, formatDay } from '../lib/dates'
-import { cap, formatAmount, macrosCover, titleCase, withPounds } from '../lib/format'
+import { cap, formatAmount, formatMeal, macrosCover, titleCase, withPounds } from '../lib/format'
 import { shoppingFrom, today, week, when } from '../lib/plan'
 import { bestCarbSwap } from '../lib/swaps'
 
@@ -19,7 +19,7 @@ const STORES = {
 const TABS = ['supermarket', 'chinatown']
 const CLASSES = { meat: 'Meat and Fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other Protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
 
-const Topper = ({ text }) => text && <span className="tag-chip tag-chip--badge badge">{text}</span>
+const Tag = ({ text }) => text && <span className="tag-chip tag-chip--badge badge">{text}</span>
 
 function Item({ item }) {
   const { shelf } = item
@@ -27,13 +27,14 @@ function Item({ item }) {
     <>
       <span>
         {item.name}{' '}
-        <Topper text={item.topper} />
+        <Tag text={item.restock ? 'Restock if low' : item.topper} />
+        <Tag text={item.restock && !item.unplanned && 'For this week'} />
         {item.later.map((l) => (
           <span key={l.date} className="tag-chip tag-chip--badge badge badge--later">
             {item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}`}
           </span>
         ))}
-        {item.topper && <small>Not in the plan. Skip if you have one.</small>}
+        {item.unplanned && <small>{item.restock ? 'Not used this week.' : 'Not in the plan. Skip if you have one.'}</small>}
       </span>
       <span className="qty">{withPounds(item.qty.buy)}{item.qty.need && <small>{item.qty.need}</small>}</span>
     </>
@@ -124,7 +125,7 @@ function ByMeal({ meals }) {
               <ul className="rows">
                 {m.ingredients.map((i, n) => (
                   <li key={n}>
-                    <span>{i.name}{i.batchCook != null && <small>whole batch</small>}{i.addOn && <small>{i.addOn.replaceAll('-', ' ')}</small>}</span>
+                    <span>{i.name}{i.batchCook != null && <small>whole batch</small>}{i.have && <small>already have</small>}{i.addOn && <small>{i.addOn.replaceAll('-', ' ')}</small>}</span>
                     <span className="qty">{formatAmount(i)}</span>
                   </li>
                 ))}
@@ -199,12 +200,28 @@ export default function Shopping() {
           <div className="card-body"><Classes classes={classesOf(id)} /></div>
         </details>
       ))}
+      {list.have.length > 0 && (
+        <details className="card">
+          <summary><span className="title">Already Have</span><small>{list.have.length} to check</small></summary>
+          <div className="card-body">
+            <p>Check the freezer or pantry. These amounts aren't on the list above.</p>
+            <ul className="rows">
+              {list.have.map((h) => (
+                <li key={h.id}>
+                  <span>{h.name}<small>For {h.for.map(formatMeal).join(', ')}</small></span>
+                  <span className="qty">{withPounds(h.qty.buy)}{h.qty.need && <small>{h.qty.need}</small>}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )}
       <details className="card">
-        <summary><span className="title">Restock if Low</span></summary>
+        <summary><span className="title">Restock if low (bulk &amp; monthly)</span></summary>
         <div className="card-body">
           <ul className="rows">
             {list.restock.map((r) => (
-              <li key={r.id}><span>{r.name} <Topper text={r.topper} /><small>{STORES[r.store]?.[0]}</small></span><span className="qty">{r.weekUses && <small>uses {r.weekUses}</small>}</span></li>
+              <li key={r.id}><span>{r.name} <Tag text={r.topper} /><small>{STORES[r.store]?.[0]}</small></span></li>
             ))}
           </ul>
         </div>

@@ -78,12 +78,12 @@ const byLongestName = Object.values(grocery).map((c) => c.name).sort((a, b) => b
 
 // -> { main, pickups, thaw, restock, shelf, unmatched }, each a sorted list of strings.
 export function rubyShopping(path, ...args) {
-  const out = { main: [], pickups: [], thaw: [], restock: [], shelf: [], unmatched: [] }
+  const out = { main: [], pickups: [], thaw: [], have: [], restock: [], shelf: [], unmatched: [] }
   let section = null
   let group = null
   let lastName = null
   for (const line of ruby('shopping.rb', path, ...args).split('\n')) {
-    const head = ['MAIN TRIP', 'PICKUPS', 'FREEZE & THAW', 'STANDING STAPLES', 'NOT USED', '⚠ RULE', '⚠ UNMATCHED'].find((h) => line.startsWith(h))
+    const head = ['MAIN TRIP', 'PICKUPS', 'FREEZE & THAW', 'ALREADY HAVE', 'Restock if low', 'NOT USED', '⚠ RULE', '⚠ UNMATCHED'].find((h) => line.startsWith(h))
     if (head) section = head
     else if (section === 'MAIN TRIP' && /^[A-Z]/.test(line)) group = line.split(' ')[0].toLowerCase()
     else if (section === 'PICKUPS' && /^ {2}\S/.test(line)) group = line.trim().split(' · ').map((s) => s.toLowerCase()).join(' ')
@@ -98,7 +98,8 @@ export function rubyShopping(path, ...args) {
     const name = byLongestName.find((n) => text.startsWith(`${n} `))
     lastName = name
     const rest = text.slice(name.length).trim().split('   — ')[0]
-    if (section === 'STANDING STAPLES') out.restock.push(`${name} | ${rest.replace(/\s+/g, ' ')}`)
+    if (section === 'ALREADY HAVE') out.have.push(`${name} | ${rest}`)
+    else if (section === 'Restock if low') out.restock.push(`${name} | ${rest.replace(/\s+/g, ' ')}`)
     else out[section === 'PICKUPS' ? 'pickups' : 'main'].push(`${group} | ${name} | ${rest}`)
   }
   for (const k of Object.keys(out)) out[k].sort()

@@ -3,6 +3,9 @@ import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
 import { huelMenu, shakeMenus, suggestHuel } from './huel.js'
 import { instructions } from './instructions.js'
 import { parseYaml } from './parse.js'
+import { createCatalog } from './catalog.js'
+import { prepareOn } from './prepare.js'
+import { proteinsOn } from './proteins.js'
 import { bestCarbSwap } from './swaps.js'
 import { targetRows } from './targets.js'
 import { FIXTURE, grocery, huel, loadWeek, standing, swaps } from './test/ruby.js'
@@ -138,4 +141,40 @@ it('has protein shakes whose toppers all exist', () => {
   expect(shakes.length).toBeGreaterThan(0)
   expect(shakes.flatMap((s) => s.toppers).filter((id) => !huel.toppers[id])).toEqual([])
   expect(shakeMenus(huel).map((s) => s.menu.length)).toEqual(shakes.map((s) => 1 + s.toppers.length))
+})
+
+describe('overnight oats to prepare', () => {
+  const oats = (...dates) => ({ days: dates.map((date) => ({ date, meals: [{ slot: 'breakfast', dishes: [{ id: 'overnight-oats' }] }] })) })
+
+  it('makes back-to-back days together, the night before the first', () => {
+    const plan = [loadWeek(FIXTURE)]
+    const days = week.days.map((d) => d.date)
+    expect(days.filter((d) => prepareOn(d, plan).length)).toEqual(['2026-12-31'])
+    expect(prepareOn('2026-12-31', plan)).toEqual([{ id: 'overnight-oats', servings: 2, for: ['2027-01-01 breakfast', '2027-01-02 breakfast'] }])
+  })
+  it('makes separate batches when there is a gap', () => {
+    const plan = [oats('2027-01-05', '2027-01-07')]
+    expect(['2027-01-04', '2027-01-05', '2027-01-06'].map((d) => prepareOn(d, plan)[0]?.servings)).toEqual([1, undefined, 1])
+  })
+  it('covers the next week from Saturday night', () => {
+    expect(prepareOn('2027-01-02', [oats('2027-01-03', '2027-01-04'), oats('2026-12-28')])[0].servings).toBe(2)
+  })
+  it('names a breakfast that exists', () => {
+    expect(standing.recipes['overnight-oats'].type).toBe('breakfast')
+  })
+})
+
+describe('proteins for a day', () => {
+  const on = (date) => proteinsOn(week.days.find((d) => d.date === date), week, createCatalog(grocery))
+    .map((p) => [p.slot, p.id, p.status, p.status === 'prepped' ? null : p.grams, p.servings])
+
+  it('gives a batch cook its whole raw weight, and skips canned fish, eggs and dairy', () => {
+    expect(on('2026-12-27')).toEqual([['lunch', 'salmon', 'cook', 227, null], ['dinner', 'chicken-breast', 'batch', 765, 3]])
+  })
+  it('marks a leftover as prepped', () => {
+    expect(on('2026-12-29')).toEqual([['lunch', 'chicken-breast', 'prepped', null, null], ['dinner', 'flank-steak', 'cook', 227, null]])
+  })
+  it('lists every meat in a mixed batch', () => {
+    expect(on('2026-12-30').filter((p) => p[2] === 'batch').map((p) => p[1]).sort()).toEqual(['ground-beef', 'ground-turkey'])
+  })
 })

@@ -1,6 +1,9 @@
 // The week the app is showing, resolved once from the bundled data.
+import { createCatalog } from './catalog.js'
 import { catalog, huel, standing, weeks } from './data.js'
 import { suggestHuel } from './huel.js'
+import { prepareOn } from './prepare.js'
+import { proteinsOn } from './proteins.js'
 import { buildShopping } from './shopping.js'
 import { getToday, pickWeek } from './today.js'
 import { resolveWeek } from './week.js'
@@ -17,6 +20,7 @@ export const eyeballGuide = guide
   : null
 
 export const shoppingFrom = (start) => buildShopping(picked.week, standing, catalog, start)
+export const proteinsFor = (day) => proteinsOn(day, week, createCatalog(catalog))
 export const huelFor = (meal) => suggestHuel(meal, week, huel)
 
 // What to do on a day, assuming the main shop is on the first day of the week.
@@ -27,5 +31,6 @@ export function remindersFor(date) {
     buy: items.flatMap((i) => i.later.filter((l) => l.date === date).map((l) => ({ ...l, id: i.id, name: i.name, store: i.store }))),
     freeze: list.thaw.filter((t) => t.freezeOn === date),
     thaw: list.thaw.filter((t) => t.doOn === date),
+    prepare: prepareOn(date, weeks).map((p) => ({ ...p, doOn: date, name: standing.recipes?.[p.id]?.name ?? p.id.replaceAll('-', ' ') })),
   }
 }

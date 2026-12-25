@@ -35,7 +35,7 @@ Meals and Shopping List link to each other from the top right corner.
 - An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eating_out.eyeball_guide` in `standing.yml`).
 - A day's header shows any office or holiday flag.
 - The "Week" view opens with the week's banner and ends with its appendix notes.
-- Freeze and thaw reminders appear on the day they're due, assuming a Sunday shop. They're collapsed, with separate Freeze and Thaw lists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder is never collapsed.
+- "Freeze, Thaw, and Prepare" shows reminders on the day they're due, assuming a Sunday shop. It's collapsed, with a separate list for each. It opens with "Proteins for This Day": the meat and fish on each meal, and whether to cook it, batch cook it (raw weight of the whole batch, and servings) or that it's already prepped. Canned fish, eggs, dairy, tofu and powders are left out. Prepare covers overnight oats, with the number of servings: back-to-back days are made together, the night before the first. Saturday covers the next week's Sunday once that week's file exists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder is never collapsed.
 
 #### Huel on a meal
 
@@ -55,7 +55,7 @@ Layout:
 - Supermarket and Chinatown are tabs, one shown at a time, with item counts. They keep their place when switching between Full week and From today. Online and the Japanese market sit under More.
 - Within a store, grouped by class: meat and fish, dairy, other protein (from the catalog's `protein_group`), carbs, veg, fruit, aromatics, other.
 - Each line has the product name and quantity. Meat sold by weight shows ounces and pounds. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
-- Monthly staples sit in their own "restock if low" section.
+- A monthly staple that a meal uses is on the main list with the amount needed, tagged "Restock if low" and "For this week". The ones marked `main_list: true` in the catalog (both rices, salmon, shrimp, frozen berries, Fairlife) are there every week: when no meal uses one, it shows one pack and "Not used this week." Other unused staples sit in their own "restock if low" section.
 - Freeze and thaw reminders follow the list, collapsed.
 - **Ingredients by meal**, at the bottom: each meal with its macros (soup and sides included, as on its card) and the ingredients being bought for it. A batch's ingredients appear once, under the cook.
 
@@ -65,6 +65,7 @@ Rules:
 - **A prepped meal that's off is already made.** Only its soup and fresh sides are bought, since they aren't in the batch. Turning it on means it isn't made: the list buys every serving left of that batch, plus the rice or sweet potato other meals would have taken from it.
 - **Rice for a batch made again** is rounded up to an amount the cooker does (`batch_g`; one scoop is the smallest). A note under Include says how much to cook. For a single serving it suggests the highest-protein carb swap instead.
 - **Shake toppers are always listed** (`topper` in the catalog, which is also the tag's text), so a shake is always possible. One the meals use is an ordinary item. If no meal uses it, the list adds one pack, tagged "Shake topper" and marked "Not in the plan. Skip if you have one." Monthly toppers stay under "Restock if low", with the tag only when no meal uses them.
+- **Food marked `on_hand: true` on its line in the week file isn't bought.** It's listed under "Already Have", with the meals it's for, so it can be checked before shopping. Meat and fish are assumed to be in the freezer, so they still get a thaw reminder. This is separate from `on_hand` in the catalog, which hides an item completely.
 - **Open slots are never shopped.** Their food is assumed to be in the pantry.
 - **Seasonings are assumed on hand** (`on_hand: true`) and never listed.
 - **The app doesn't know what's in the fridge.** "From today" lists what the meals need, not what's missing.
@@ -104,6 +105,8 @@ src/lib/today.js      getToday(), the beta rule, picking the week to show
 src/lib/catalog.js    ingredient -> catalog item (port of scripts/lib/catalog.rb)
 src/lib/week.js       resolved meals, day totals, week average (from validate.rb)
 src/lib/shopping.js   shopping list, buy-later tags, freeze and thaw (from shopping.rb)
+src/lib/proteins.js   the meat and fish on a day's meals
+src/lib/prepare.js    breakfasts to make the night before
 src/lib/huel.js       Huel menu and the suggestion for a meal
 src/lib/instructions.js  cooking steps from a dish
 src/lib/swaps.js      the carb swap to suggest for one serving of rice

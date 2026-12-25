@@ -17,12 +17,13 @@ function asRuby(list) {
     ...(substitute ? [`if out: ${substitute.item}`] : []),
   ].join(' · ')
   return {
-    main: items.filter((i) => i.now).map((i) => `${i.store} | ${i.name} | ${qty(i.now)}${i.topper ? '   [topper]' : ''}`).sort(),
+    main: items.filter((i) => i.now).map((i) => `${i.store} | ${i.name} | ${qty(i.now)}${i.restock ? `   [restock if low]${i.unplanned ? '' : '   [for this week]'}` : i.topper ? '   [topper]' : ''}`).sort(),
     pickups: items.flatMap((i) => i.later.map((l) => `${formatDay(l.date).toLowerCase()} ${i.store} | ${i.name} | ${qty(l.qty)}`)).sort(),
     thaw: list.thaw.map((t) => (t.method === 'cold-water'
       ? `${formatDay(t.doOn)}: quick-thaw ${t.name} ${oz(t.grams)}`
       : `${formatDay(t.doOn)} night: move ${t.name} ${oz(t.grams)}${t.freezeOn ? ` freeze ${formatDay(t.freezeOn)}` : ''}`)).sort(),
-    restock: list.restock.map((r) => `${r.name} | ${r.store}${r.topper ? ' [topper]' : ''}${r.weekUses ? ` · week uses ~${r.weekUses}` : ''}`).sort(),
+    have: list.have.map((h) => `${h.name} | ${qty(h.qty)}`).sort(),
+    restock: list.restock.map((r) => `${r.name} | ${r.store}${r.topper ? ' [topper]' : ''}`).sort(),
     // Ruby repeats the detail under each trip an item is bought on.
     shelf: items.filter((i) => i.shelf).flatMap((i) =>
       Array(i.later.length + (i.now ? 1 : 0)).fill(`${i.name} | ${shelf(i.shelf)}`)).sort(),
@@ -119,7 +120,7 @@ describe('from a given meal', () => {
     expect(need(list, 'napa-cabbage')).toBe('300 g') // Friday's side dish only
     expect(mealFoods(list, '2026-12-28 lunch')).toEqual([])
     expect(mealFoods(list, '2026-12-28 dinner')).not.toContain('brown-rice')
-    expect(list.restock.find((r) => r.id === 'brown-rice').weekUses).toBe('300 g') // batch 2's
+    expect(need(list, 'brown-rice')).toBe('300 g needed') // batch 2's
   })
 
   it('Tuesday dinner: flank steak bought today and all of batch 2, no breakfast sardines', () => {
@@ -136,7 +137,7 @@ describe('from a given meal', () => {
     const list = build(FIXTURE, { date: '2026-12-31' })
     expect(need(list, 'ground-beef')).toBeNull()
     expect(need(list, 'ground-turkey')).toBeNull()
-    expect(list.restock.find((r) => r.id === 'brown-rice').weekUses).toBeNull()
+    expect(allItems(list).find((i) => i.id === 'brown-rice').unplanned).toBe(true)
     expect(allItems(list).find((i) => i.name === 'Frozen green beans').qty.need).toBe('400 g needed')
   })
 
@@ -219,6 +220,57 @@ describe('protein groups', () => {
   })
 })
 
+describe('staples on the main list', () => {
+  const STAPLES = ['brown-rice', 'white-rice', 'salmon', 'shrimp', 'berries-frozen', 'fairlife-milk']
+  const find = (list, id) => allItems(list).find((i) => i.id === id)
+
+  it('are listed every week, tagged, and never under restock', () => {
+    for (const start of [null, { date: '2026-12-31' }, { date: '2027-01-02' }]) {
+      const list = build(FIXTURE, start)
+      expect(STAPLES.filter((id) => !find(list, id)?.restock)).toEqual([])
+      expect(list.restock.filter((r) => STAPLES.includes(r.id))).toEqual([])
+    }
+  })
+  it('are joined by any other staple a meal uses', () => {
+    const list = build(FIXTURE)
+    expect(find(list, 'miso')).toMatchObject({ restock: true, store: 'japanese' })
+    expect(list.restock.some((r) => r.id === 'miso')).toBe(false)
+  })
+  it('show what the week needs, or one pack', () => {
+    const list = build(FIXTURE)
+    expect(find(list, 'fairlife-milk').qty.need).toBe('240 g needed')
+    expect(find(list, 'white-rice')).toMatchObject({ unplanned: true, qty: { buy: '1 × 5 lb bag', need: null } })
+  })
+})
+
+describe('food marked on_hand in the plan', () => {
+  const mark = (name, line) => [`${name}${line} }\n`, `${name}${line}, on_hand: true }\n`]
+  const path = fixtureVariant([
+    mark('            name: "Pan-seared salmon, skillet zucchini and peppers, kabocha"\n            ingredients:\n',
+      '              - { item: "sockeye salmon", amount: 8, unit: oz, grams: 227, role: protein'),
+    mark('', '          - { item: "kefir", amount: 0.5, unit: cup, grams: 120, role: protein'),
+    mark('            name: "Velveted chicken stir-fry with Taiwan cabbage, Japanese sweet potato"\n            ingredients:\n',
+      '              - { item: "chicken breast", amount: 9, unit: oz, grams: 255, role: protein'),
+  ])
+
+  it('is listed apart and only the rest is bought, as in Ruby', () => {
+    const list = expectSameAsRuby(path)
+    expect(list.have.map((h) => [h.id, h.for])).toEqual([['chicken-breast', ['2027-01-02 dinner']], ['salmon', ['2026-12-27 lunch']], ['kefir', ['2027-01-02 snack']]])
+    expect(allItems(list).find((i) => i.id === 'salmon').qty.need).toBe('227 g needed') // Friday's
+    expect(list.byMeal[1].ingredients.find((i) => i.id === 'salmon').have).toBe(true)
+  })
+  it('is thawed the night before, but not frozen again', () => {
+    const thaw = build(path).thaw.filter((t) => t.for === '2027-01-02 dinner')
+    expect(thaw).toMatchObject([{ id: 'chicken-breast', doOn: '2027-01-01', method: 'overnight', freezeOn: null }])
+  })
+  it('is no extra pack when it is a shake topper', () => {
+    expect(allItems(build(path)).some((i) => i.id === 'kefir')).toBe(false)
+  })
+  it('drops off once its meal has passed', () => {
+    expect(build(path, { date: '2026-12-28' }).have.map((h) => h.id)).toEqual(['chicken-breast', 'kefir'])
+  })
+})
+
 describe('shake toppers', () => {
   const find = (list, id) => allItems(list).find((i) => i.id === id)
 
@@ -228,16 +280,16 @@ describe('shake toppers', () => {
     expect(list.byMeal.flatMap((m) => m.ingredients).some((i) => i.id === 'cottage-cheese-2pct')).toBe(false)
   })
   it('lists one the plan uses as an ordinary item', () => {
-    const berries = find(build(FIXTURE), 'berries-frozen')
-    expect(berries.qty.need).toBe('140 g needed')
-    expect(berries.topper).toBeUndefined()
+    const kefir = find(build(FIXTURE), 'kefir')
+    expect(kefir.qty.need).toBe('120 g needed')
+    expect(kefir.topper).toBeUndefined()
   })
-  it('leaves monthly toppers under restock, tagged only when no meal uses them', () => {
+  it('leaves a monthly topper under restock when no meal uses it', () => {
     for (const start of [null, { date: '2026-12-27' }, { date: '2027-01-02' }]) {
       const list = build(FIXTURE, start)
-      expect(find(list, 'orgain')).toBeUndefined()
       const used = list.byMeal.some((m) => m.ingredients.some((i) => i.id === 'orgain'))
-      expect(list.restock.find((r) => r.id === 'orgain').topper).toBe(used ? null : grocery.orgain.topper)
+      expect(Boolean(find(list, 'orgain'))).toBe(used)
+      expect(list.restock.find((r) => r.id === 'orgain')?.topper).toBe(used ? undefined : grocery.orgain.topper)
     }
   })
 })

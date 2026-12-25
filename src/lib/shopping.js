@@ -26,7 +26,8 @@ function classOf(c) {
 // slot means it isn't, so every serving left of that batch is bought to cook fresh.
 export function buildShopping(file, standing, grocery, start = null) {
   const catalog = createCatalog(grocery)
-  const { uses, remade } = collectUses(file, standing.recipes ?? {}, catalog, start)
+  const { uses: all, remade } = collectUses(file, standing.recipes ?? {}, catalog, start)
+  const uses = all.filter((u) => !u.have)
   const shopDay = start?.date ?? file.week.id
 
   const byItem = new Map()
@@ -39,7 +40,6 @@ export function buildShopping(file, standing, grocery, start = null) {
   const thaw = []
   for (const [id, list] of byItem) {
     const c = catalog.items[id]
-    if (c.cadence === 'monthly') continue // listed under restock
     const plan = planPurchase(c, list, shopDay)
     thaw.push(...plan.thaw.map((t) => ({ id, name: c.name, ...t })))
     items.push({
@@ -48,35 +48,45 @@ export function buildShopping(file, standing, grocery, start = null) {
       store: c.store,
       class: classOf(c),
       shelf: shelfDetail(c),
+      restock: c.cadence === 'monthly', // a staple: buy it if it's low
       qty: quantity(c, list), // everything, if bought in one trip
       now: plan.now.length ? quantity(c, plan.now) : null,
       later: plan.later.map(({ date, uses: u }) => ({ date, qty: quantity(c, u), for: mealKeys(u) })),
     })
   }
 
-  const byMeal = groupByMeal(file, uses, catalog, start)
-  if (byMeal.length) items.push(...spareToppers(catalog, byItem))
+  const byMeal = groupByMeal(file, all, catalog, start)
+  const onHand = all.filter((u) => u.have)
+  const have = haveList(catalog, onHand)
+  for (const u of onHand) {
+    const c = catalog.items[u.id]
+    if (inFreezer(c)) thaw.push({ id: u.id, name: c.name, ...thawFor(u, shopDay, false) })
+  }
+  const planned = new Set(all.map((u) => u.id))
+  if (byMeal.length) items.push(...unplannedItems(catalog, planned))
 
   return {
     shopDay,
     stores: groupItems(items),
     thaw: thaw.sort((a, b) => a.doOn.localeCompare(b.doOn) || a.name.localeCompare(b.name)),
-    restock: restockList(catalog, byItem),
+    have,
+    restock: restockList(catalog, planned),
     byMeal,
     remade, // batches to cook again, with the rice they need
     unmatched: [...catalog.unmatched],
   }
 }
 
-// Toppers no meal uses: one pack each, so a shake is always possible. Only
-// these carry `topper`; one the plan uses is an ordinary item.
-// Monthly ones are already under restock.
-function spareToppers(catalog, byItem) {
+// Listed every week even when no meal uses them, one pack each: the `main_list` staples,
+// and shake toppers, so a shake is always possible. Only an unplanned topper carries
+// `topper`. Other monthly items no meal uses are under restock.
+function unplannedItems(catalog, planned) {
   return Object.entries(catalog.items)
-    .filter(([id, c]) => c.topper && !c.on_hand && c.cadence !== 'monthly' && !byItem.has(id))
+    .filter(([id, c]) => !c.on_hand && !planned.has(id) && (c.main_list || (c.topper && c.cadence !== 'monthly')))
     .map(([id, c]) => {
       const qty = { buy: c.pack?.unit ? `1 × ${c.pack.unit}` : '1', need: null }
-      return { id, name: c.name, store: c.store, class: classOf(c), shelf: shelfDetail(c), topper: c.topper, qty, now: qty, later: [] }
+      const tags = c.main_list ? { restock: true } : { restock: false, topper: c.topper }
+      return { id, name: c.name, store: c.store, class: classOf(c), shelf: shelfDetail(c), ...tags, unplanned: true, qty, now: qty, later: [] }
     })
 }
 
@@ -100,6 +110,7 @@ function collectUses(file, recipes, catalog, start) {
         grams: ids.length === 1 ? Number(ing.grams ?? 0) : 0,
         count: typeof ing.amount === 'number' && COUNT_UNITS.has(String(ing.unit)) ? ing.amount : 0,
         ingredient: ing,
+        have: Boolean(ing.on_hand), // already in the freezer or pantry, for this plan only
         ...extra,
       })
     }
@@ -187,6 +198,20 @@ const mealKeys = (uses) => [...new Set([...uses].sort(byTime).map((u) => `${u.da
 
 // ---- when: buy now, buy later, or freeze and thaw --------------------------------
 
+function thawFor(u, shopDay, freeze) {
+  const sameDay = u.date === shopDay
+  return {
+    doOn: sameDay ? u.date : addDays(u.date, -1),
+    method: sameDay ? 'cold-water' : 'overnight',
+    grams: u.grams,
+    freezeOn: freeze ? shopDay : null, // set aside and freeze when you get home
+    for: `${u.date} ${u.slot}`,
+  }
+}
+
+// Meat or fish that's already on hand is assumed to be frozen.
+const inFreezer = (c) => c.category === 'protein' && Boolean(c.freezable || c.sold_frozen) && c.thaw_reminder !== false
+
 function planPurchase(c, list, shopDay) {
   const plan = scheduleTrips(c, list, shopDay)
   // Some food thaws in minutes, so the catalog can switch its reminder off.
@@ -195,16 +220,7 @@ function planPurchase(c, list, shopDay) {
 
 function scheduleTrips(c, list, shopDay) {
   const uses = [...list].sort(byTime)
-  const thawOf = (u, freeze) => {
-    const sameDay = u.date === shopDay
-    return {
-      doOn: sameDay ? u.date : addDays(u.date, -1),
-      method: sameDay ? 'cold-water' : 'overnight',
-      grams: u.grams,
-      freezeOn: freeze ? shopDay : null, // set aside and freeze when you get home
-      for: `${u.date} ${u.slot}`,
-    }
-  }
+  const thawOf = (u, freeze) => thawFor(u, shopDay, freeze)
   if (c.sold_frozen) return { now: uses, later: [], thaw: uses.map((u) => thawOf(u, false)) }
 
   const keeps = (u) => c.perishable_days == null || daysBetween(shopDay, u.date) <= c.perishable_days
@@ -274,20 +290,23 @@ function groupItems(items) {
   })).filter((s) => s.classes.length)
 }
 
-function restockList(catalog, byItem) {
+// Food the plan marks as already bought: not on the list, but worth checking for.
+function haveList(catalog, uses) {
+  return [...new Set(uses.map((u) => u.id))].map((id) => {
+    const list = uses.filter((u) => u.id === id)
+    return { id, name: catalog.items[id].name, qty: quantity(catalog.items[id], list), for: mealKeys(list) }
+  }).sort((a, b) => a.name.localeCompare(b.name))
+}
+
+// Monthly staples no meal uses this week.
+function restockList(catalog, planned) {
   return Object.entries(catalog.items)
-    .filter(([, c]) => c.cadence === 'monthly' && !c.on_hand)
-    .map(([id, c]) => {
-      const uses = byItem.get(id) ?? []
-      const g = uses.reduce((n, u) => n + u.grams, 0)
-      const n = uses.reduce((t, u) => t + u.count, 0)
-      const weekUses = g > 0 ? `${Math.round(clean(g))} g` : n > 0 ? String(Math.trunc(n)) : null
-      return { id, name: c.name, store: c.store, topper: uses.length ? null : (c.topper ?? null), weekUses }
-    })
+    .filter(([id, c]) => c.cadence === 'monthly' && !c.on_hand && !c.main_list && !planned.has(id))
+    .map(([id, c]) => ({ id, name: c.name, store: c.store, topper: c.topper ?? null }))
     .sort((a, b) => STORES.indexOf(a.store) - STORES.indexOf(b.store) || a.name.localeCompare(b.name))
 }
 
-// Every meal in range with what is bought for it. A batch's ingredients sit under
+// Every meal in range with what is bought for it, or already on hand. A batch's ingredients sit under
 // its cook; a leftover lists only its fresh extras, sides and soup.
 function groupByMeal(file, uses, catalog, start) {
   return (file.days ?? []).flatMap((d) =>
@@ -308,7 +327,7 @@ function groupByMeal(file, uses, catalog, start) {
             amount: u.ingredient.amount ?? null,
             unit: u.ingredient.unit ?? null,
             grams: u.ingredient.grams ?? null,
-            staple: catalog.items[u.id].cadence === 'monthly',
+            have: u.have,
             batchCook: u.batchCook ?? null,
             addOn: u.addOn ?? null,
           })),

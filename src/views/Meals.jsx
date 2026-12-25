@@ -7,10 +7,10 @@ import Page, { NoWeek } from '../components/Page'
 import WeekLabel from '../components/WeekLabel'
 import { formatDay } from '../lib/dates'
 import { cap, formatMeal, num, titleCase, withPounds } from '../lib/format'
-import { remindersFor, today, week } from '../lib/plan'
+import { proteinsFor, remindersFor, today, week } from '../lib/plan'
 
-function Reminders({ date }) {
-  const { buy, freeze, thaw } = remindersFor(date)
+function Reminders({ day }) {
+  const { buy, freeze, thaw, prepare } = remindersFor(day.date)
   return (
     <>
       {buy.length > 0 && (
@@ -18,7 +18,7 @@ function Reminders({ date }) {
           {buy.map((b) => <li key={b.id}>Buy {b.name.toLowerCase()} today, {withPounds(b.qty.buy)} ({cap(b.store)}), for {b.for.map(formatMeal).join(', ')}</li>)}
         </ul>
       )}
-      <FreezeThaw freeze={freeze} thaw={thaw} />
+      <FreezeThaw title="Freeze, Thaw, and Prepare" proteins={proteinsFor(day)} freeze={freeze} thaw={thaw} prepare={prepare} />
     </>
   )
 }
@@ -36,7 +36,7 @@ function Day({ day }) {
       <h2>{formatDay(day.date)}{day.date === today && ' · Today'}</h2>
       {tags.length > 0 && <p className="tags">{tags.map((t) => <span key={t} className="tag-chip tag-chip--badge badge">{t}</span>)}</p>}
       <MacroTotal macros={day.total} />
-      <Reminders date={day.date} />
+      <Reminders day={day} />
       {day.meals.map((m) => <MealCard key={m.key} meal={m} office={day.office} />)}
       {day.supplements && <Supplements macros={day.supplements} />}
     </section>
