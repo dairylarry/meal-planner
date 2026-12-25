@@ -231,7 +231,7 @@ Options with known numbers carry all five `macros` and the exact order in `spec_
 
 ### Standing office backups
 
-**Include both on every office-day open slot as `{ ref: chipotle }` and `{ ref: sweetgreen }`.** Their orders and macros live in `data/standing.yml` (`eating_out.places`, which also holds the other office and Chinatown spots on the app's Eating Out page); don't restate them in the week file. The orders below are for reference. They're the fallback when the catering doesn't look clean. Chains near his office: Chipotle, Sweetgreen, CAVA, Naya, Dos Toros, Pura Vida Miami.
+**Include both on every office-day open slot as `{ ref: chipotle }` and `{ ref: sweetgreen }`.** Their orders and macros live in `data/standing.yml` (`eating_out.places`, which also holds the other office and Chinatown spots on the app's Eating Out page); don't restate them in the week file. The orders below are for reference. They're the fallback when the catering doesn't look clean. Chains near his office: Chipotle, Sweetgreen, CAVA, Naya, Dos Toros, Pura Vida Miami, and a Whole Foods with a hot bar and salad bar (`whole-foods-bar`).
 
 **Chipotle — the default order**
 > Burrito bowl · **double chicken** · brown rice · black beans · fajita veggies · fresh tomato salsa · romaine

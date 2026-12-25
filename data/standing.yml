@@ -265,6 +265,14 @@ standing:
         macros: { calories: 650, protein_g: 45, fat_g: 25, carbs_g: 55, fiber_g: 8 }
         spec_md: "**Chicken shawarma** bowl · salad base · half rice · hummus or baba ghanoush · pickles · **garlic sauce on the side, sparingly.**"
         notes_md: "The garlic sauce is the big variable."
+      whole-foods-bar:
+        label: "Whole Foods hot bar"
+        area: office
+        tags: [estimate]
+        source: estimate   # ~7 oz cooked chicken breast (USDA) 330 / 62 / 7, 1 cup cooked brown rice 215 / 5 / 2 / 45, 1.5 cups roasted veg with oil ~150 / 5 / 8 / 15, greens, +1 tsp oil on the chicken
+        macros: { calories: 740, protein_g: 73, fat_g: 21, carbs_g: 62, fiber_g: 10 }
+        spec_md: "Hot bar, by weight · **two palm-sized pieces of plain grilled or roasted chicken breast** (~7 oz) · 1 cup brown rice · a heaped cup or two of roasted vegetables · salad-bar greens and cucumber · **lemon or vinegar to dress.**"
+        notes_md: "Estimate. Glazed, fried or creamy dishes are where it goes wrong; plain chicken is the reliable protein."
       poke:
         label: "Poke bowl"
         area: anywhere
