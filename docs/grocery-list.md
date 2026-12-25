@@ -1,0 +1,126 @@
+# Shopping List
+
+## Whole Foods / Wegmans
+
+### Carb
+
+- Mestemacher whole rye bread
+- Sweet potatoes (frozen or fresh)
+- Chickpea pasta
+- Barilla protein pasta
+- Oats
+
+### Veg and fruit
+
+- Wegmans Pepper & Onion Blend (12 / 16 / 32 oz — peppers and onions only, low fiber)
+- Stir fry veggie mix
+- Frozen broccoli
+- Frozen green beans
+- Frozen shelled edamame
+- Baby carrots
+- Pre-washed spinach
+- Frozen berry mix
+- Tomatoes (canned or fresh)
+- Eggplant
+- Zucchini
+- Peppers
+- Onions
+- Carrots
+- Celery
+- Cucumber
+- Lemons
+- Apple
+- Orange
+- Raspberries / strawberries (fresh)
+
+### Protein
+
+- Chicken breast
+- Frozen salmon
+- Frozen shrimp
+- Ground beef (93/7)
+- Ground turkey breast, 99% lean — *Wegmans own brand (best value) · Whole Foods: Nature's Rancher, not 365*
+- Ribeye
+- Flank steak
+- Eggs
+- Egg whites
+- Kefir
+- Cottage cheese
+- Greek yogurt / skyr
+- Fairlife Core Power Elite
+- Fairlife fat-free ultra-filtered milk
+
+### Misc
+
+- Olive oil
+- Chia seeds
+- Honey
+- Metamucil / psyllium husk
+
+## Chinatown
+
+### Carb
+
+- White rice
+- Brown rice
+
+### Veg
+
+- Onions
+- Mushrooms (oyster or shiitake)
+- Dried shiitake
+- Kabocha squash
+- Frozen peas
+- Garlic
+- Ginger
+- Scallions
+
+### Greens
+
+Pick one or two a week. All cook the same way: stir-fry with garlic, or boil and dress with soy and oyster sauce. Under six minutes.
+
+Note: Most Chinese greens are cool-season crops — best from fall through spring. Only kong xin cai and amaranth are summer greens. Chinese supermarkets stock nearly everything year-round, so "in season" here means better quality and cheaper, not the only time you can buy it.
+
+| Green | Chinese | Peak season |
+|---|---|---|
+| Tong hao, chrysanthemum greens | 茼蒿 | **Winter** — the hot-pot green |
+| Napa cabbage | 大白菜 | Fall–winter |
+| Taiwan cabbage | 高麗菜 | Fall–spring |
+| Bok choy / baby bok choy | 白菜 / 小白菜 | Fall–spring |
+| Yu choy, choy sum | 菜心 | Fall–spring |
+| Gai lan, Chinese broccoli | 芥蘭 | Fall–spring |
+| A-choy, Taiwanese lettuce | A菜 | Fall–spring |
+| Gai choy, Chinese mustard greens | 芥菜 | Fall–spring |
+| Watercress | 西洋菜 | Fall–spring |
+| Dou miao, pea shoots | 豆苗 | Spring, second run in fall |
+| Chinese chives | 韭菜 | Spring |
+| Kong xin cai, water spinach | 空心菜 | **Summer**, ~Jun–Sep |
+| Xian cai, amaranth greens | 莧菜 | **Summer**, ~May–Sep, peaks in heat |
+
+**In January:** everything except kong xin cai and amaranth. Tong hao is at its best.
+
+### Protein
+
+- Flank steak
+- Tofu
+- Eggs
+
+### Pantry
+
+- Bamboo shoots in chili oil
+
+## Japanese Market
+
+- Dried seaweed
+- Miso
+- Kimchi
+- Natto
+- Furikake
+
+## Online — Walmart+ preferred, Amazon fallback
+- Orgain protein powder
+- StarKist chunk light tuna pouches, 2.6 oz (never albacore)
+- Season Wild Caught Sardines in Water, 4.37 oz
+- MW Polar Smoked Brisling in Spring Water, 3.52 oz
+- Huel Black
+- Nordic Naturals ProOmega 2000 (2 softgels daily)

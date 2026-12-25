@@ -1,0 +1,44 @@
+# Breakfast Context & Preferences
+
+- **Style:** Usually very light.
+- **Usage:** Pick from the approved options below when building weekly meal plans and generating the shopping list.
+
+## Approved Breakfast Options
+
+### 1. Savory Oatmeal Porridge
+- **Ingredients:**
+  - 1/2 cup plain oats
+  - 6–8 tbsp egg whites (mixed in)
+  - 1/2 cup (67 g) frozen peas
+  - 1 tbsp bamboo shoots in chili oil
+- *Full recipe and variations: [recipes.md](recipes.md)*
+
+### 2. Yogurt / Skyr
+- **Ingredients:**
+  - 1 container (150g) yogurt or skyr
+  - (Optional) Drizzle (tsp?) of honey
+
+### 3. Sunny-Side Up Eggs
+- **Ingredients:**
+  - [1-2] whole eggs
+  - [1 tsp / 1 tbsp] olive oil *(for cooking)*
+  - 1 slice Mestemacher whole rye — always have eggs with a bit of bread
+
+### 4. Bread with Sardines
+- **Ingredients:**
+  - [1] slice bread
+  - [1 can] sardines
+
+### 5. Overnight Oats
+- **Ingredients:**
+  - 1/3 cup old-fashioned oats
+  - 1/2 cup Fairlife fat-free milk
+  - 2 scoops Orgain protein powder
+  - 1 tbsp chia seeds
+  - *Optional:* [1/2 cup] fresh raspberries or strawberries
+
+### 6. Huel Fruit Smoothie
+- **Ingredients:**
+  - [2 scoops] Huel Black powder
+  - Water (to blend)
+  - [1 cup] frozen fruit
