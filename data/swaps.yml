@@ -39,7 +39,7 @@ swaps:
         source: "Barilla Protein+ label, 2 oz (56 g) dry: 190 kcal / 10 P / 1 F / 38 C / 5 fiber"
       - item: "Old-fashioned oats"
         dry_g: 73
-        measure: "about 1 cup dry"
+        measure: "just under 1 cup dry"
         macros: { calories: 277, protein_g: 9.6, fat_g: 4.8, carbs_g: 49.4, fiber_g: 7.4 }
         notes_md: "73 g is the exact match for the rice. A full cup is about 80 g, ~26 kcal more, which is fine."
         source: "USDA FoodData Central, rolled oats, old fashioned (379 kcal / 13.15 P / 6.52 F / 67.7 C / 10.1 fiber per 100 g), the same oats as the breakfasts (30 g = 114 kcal); 80 g per cup"
