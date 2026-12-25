@@ -103,7 +103,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Orgain, 1 scoop | 150 | 21 g |
 | Huel Black, 2 scoops | 400 | 40 g |
 | Huel + 1 cup frozen fruit | 470 | 41 g |
-| Huel + fruit + 1 bottle (14 oz) Fairlife | 610 | 64 g |
+| Huel + fruit + 14 oz (1¾ cups) Fairlife | 610 | 64 g |
 | Huel + fruit + 200 g cottage cheese | 634 | 66 g |
 | Season sardines in water, 1 can | 170 | 22 g |
 | MW Polar brisling in water, 1 can | 100 | 13 g |

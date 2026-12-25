@@ -197,14 +197,14 @@ standing:
       boba-fairlife-shake:
         type: snack
         name: "Boba Tea Protein shake with Fairlife"
-        serving: { amount: 1, unit: shake, note: "1 scoop Boba Tea Protein (milk tea) shaken with one 14 oz Fairlife fat-free bottle" }
+        serving: { amount: 1, unit: shake, note: "1 scoop Boba Tea Protein (milk tea) shaken with 14 oz (1¾ cups) Fairlife fat-free" }
         macros: { calories: 290, protein_g: 48, fat_g: 3.5, carbs_g: 15.5, fiber_g: 0 }
         source: "Boba Tea Protein scoop 150 / 25 / 3.5 / 5 + Fairlife 14 oz 140 / 23 / 0 / 10.5"
         note: "Counts as the day's one snack. ~100–120 mg caffeine: not in the evening."
       orgain-fairlife-shake:
         type: snack
         name: "Orgain shake with Fairlife"
-        serving: { amount: 1, unit: shake, note: "1 scoop Orgain shaken with one 14 oz Fairlife fat-free bottle" }
+        serving: { amount: 1, unit: shake, note: "1 scoop Orgain shaken with 14 oz (1¾ cups) Fairlife fat-free" }
         macros: { calories: 290, protein_g: 44, fat_g: 4, carbs_g: 25.5, fiber_g: 2 }
         source: "Orgain scoop 150 / 21 / 4 / 15 / 2 + Fairlife 14 oz 140 / 23 / 0 / 10.5"
         note: "Counts as the day's one snack. No caffeine, so it's the evening choice, and the default once the Boba is gone."

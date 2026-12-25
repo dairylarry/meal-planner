@@ -47,7 +47,7 @@
 - Kefir — *Lifeway Low Fat (1%) Plain Unsweetened, 32 fl oz*
 - Cottage cheese — *Good Culture 2%; if out, any 2% (log the generic entry)*
 - Greek yogurt / skyr
-- Fairlife fat-free ultra-filtered milk, 14 oz bottles (monthly: keep a couple for shakes and overnight oats)
+- Fairlife fat-free ultra-filtered milk, 52 oz bottles (14 oz singles also fine; monthly: keep one for shakes and overnight oats)
 
 ### Misc
 

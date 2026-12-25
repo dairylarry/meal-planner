@@ -30,18 +30,18 @@ huel:
       name: "Boba Tea Protein, water"
       spec_md: "1 scoop Boba Tea Protein (milk tea) shaken with about 12 oz cold water."
       macros: { calories: 150, protein_g: 25, fat_g: 3.5, carbs_g: 5, fiber_g: 0 }   # per scoop: brand label (kcal, protein) + database (fat, carbs)
-      notes_md: "Snack-sized, not a meal like Huel. About 100–120 mg caffeine a scoop, so not in the evening. With a Fairlife bottle it's the default snack shake while the stock lasts."
+      notes_md: "Snack-sized, not a meal like Huel. About 100–120 mg caffeine a scoop, so not in the evening. With 14 oz (1¾ cups) Fairlife it's the default snack shake while the stock lasts."
       toppers: [fairlife, kefir, greek-yogurt]
     orgain:
       name: "Orgain, water"
       spec_md: "1 scoop Orgain shaken with about 12 oz cold water."
       macros: { calories: 150, protein_g: 21, fat_g: 4, carbs_g: 15, fiber_g: 2 }   # per scoop, as the orgain topper
-      notes_md: "Snack-sized, not a meal like Huel. No caffeine, so fine in the evening. With a Fairlife bottle it's the snack shake once the Boba is gone."
+      notes_md: "Snack-sized, not a meal like Huel. No caffeine, so fine in the evening. With 14 oz (1¾ cups) Fairlife it's the snack shake once the Boba is gone."
       toppers: [fairlife, kefir, greek-yogurt]
 
   toppers:
     fairlife:
-      name: "1 bottle (14 oz) Fairlife fat-free"
+      name: "14 oz (1¾ cups) Fairlife fat-free"
       add:   { calories: 140, protein_g: 23, fat_g: 0,   carbs_g: 10.5, fiber_g: 0 }   # per-cup label x 1.75
       total: { calories: 610, protein_g: 64, fat_g: 16.5, carbs_g: 54.5, fiber_g: 12.5 }
     cottage:
@@ -53,7 +53,7 @@ huel:
       add:   { calories: 150, protein_g: 21, fat_g: 4,   carbs_g: 15,   fiber_g: 2 }   # label serving
       total: { calories: 620, protein_g: 62, fat_g: 20.5, carbs_g: 59,   fiber_g: 14.5 }
     cottage-fairlife:
-      name: "200 g cottage cheese + 1 bottle (14 oz) Fairlife"
+      name: "200 g cottage cheese + 14 oz (1¾ cups) Fairlife"
       add:   { calories: 304, protein_g: 48, fat_g: 5,   carbs_g: 17.5, fiber_g: 0 }
       total: { calories: 774, protein_g: 89, fat_g: 21.5, carbs_g: 61.5, fiber_g: 12.5 }
     greek-yogurt:
@@ -82,4 +82,4 @@ huel:
     cook earlier and have Huel at the other meal. Guidance, not rules: a dairy topper
     beats extra powder; more than one a day is a lot of liquid; skipping a batch
     leftover strands that portion unless it's eaten the next day. Fairlife is a
-    whole 14 oz bottle (~140 kcal / 23 g, from the per-cup label x 1.75).
+    14 oz pour, 1¾ cups (~140 kcal / 23 g, from the per-cup label x 1.75).

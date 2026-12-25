@@ -318,16 +318,16 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 
 | Topper (`id` in `data/huel.yml`) | kcal | Protein | g per 100 kcal |
 |---|---|---|---|
-| **1 bottle (14 oz) Fairlife fat-free** (`fairlife`) | 140 | 23 g | **16.4** |
+| **14 oz (1¾ cups) Fairlife fat-free** (`fairlife`) | 140 | 23 g | **16.4** |
 | 200 g cottage cheese (`cottage`) | 164 | 25 g | 15.2 |
 | 1 scoop Orgain (`orgain`) | 150 | 21 g | 14.0 |
 | 250 g Greek yogurt or skyr, 1% (`greek-yogurt`) | 175 | 26 g | 14.9 |
 | 1 cup kefir, Lifeway 1% (`kefir`) | 110 | 10 g | 9.1 |
 | 1 scoop Boba Tea Protein (`boba`) | 150 | 25 g | 16.7 |
 | 1 extra scoop Huel (`huel-scoop`) | 200 | 20 g | 10.0 |
-| Cottage cheese plus the Fairlife bottle (`cottage-fairlife`) | 304 | 48 g | 15.8 |
+| Cottage cheese plus 14 oz Fairlife (`cottage-fairlife`) | 304 | 48 g | 15.8 |
 
-**Blend it with a whole 14 oz bottle of Fairlife fat-free** when there's one in the fridge: 610 kcal / 64 g, better texture, and the best protein-per-calorie liquid on the list. Water is fine when there isn't. Fairlife is also the liquid in the overnight oats, at 40 kcal and 6.5 g per 1/2 cup.
+**Blend it with 14 oz (1¾ cups) of Fairlife fat-free** when there's some in the fridge: 610 kcal / 64 g, better texture, and the best protein-per-calorie liquid on the list. Water is fine when there isn't. Fairlife is also the liquid in the overnight oats, at 40 kcal and 6.5 g per 1/2 cup.
 
 Guidance, not rules:
 
@@ -399,7 +399,7 @@ Protein plus produce keeps it a one-decision snack, and the produce adds 3–4.5
 
 **One snack a day, maximum.** A snack is one eating occasion between meals, closer to a mini-meal than to a nibble. Fruit, cucumber salad, kimchi, miso soup and natto eaten alongside a meal are part of that meal and do not count.
 
-A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with a 14 oz Fairlife bottle: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). Orgain is the same kind of product and works the same way: 1 scoop with the Fairlife bottle is ~290 kcal / 44 g (`orgain-fairlife-shake`). It has no caffeine, so use it in the evening, and as the default once the Boba is gone. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
+A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with 14 oz (1¾ cups) Fairlife: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). Orgain is the same kind of product and works the same way: 1 scoop with the Fairlife bottle is ~290 kcal / 44 g (`orgain-fairlife-shake`). It has no caffeine, so use it in the evening, and as the default once the Boba is gone. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
 
 This is the constraint most likely to break a plan. Four eating events a day: breakfast, lunch, dinner, one snack. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs.
 
@@ -784,7 +784,7 @@ Preferred brands, where he has one:
 | Cottage cheese | **Good Culture 2%**, 16 oz tubs |
 | Greek yogurt / skyr | **Fage Total 1%** (907 g tub) · **Icelandic Provisions** or **siggi's** (150 g cups). Interchangeable; keep it 1% |
 | Kefir | **Lifeway Low Fat (1%) Plain Unsweetened**, 32 fl oz. Not whole, not nonfat |
-| Milk | **Fairlife fat-free ultra-filtered**, 14 oz bottles. Not the 2%. A monthly staple: buy a couple whenever you see them, so there is always a bottle for a shake |
+| Milk | **Fairlife fat-free ultra-filtered**, 52 oz bottles by default (14 oz singles also fine). Not the 2%. Always on the shopping list, tagged restock if low, so there is some for a shake (14 oz, 1¾ cups) |
 | Sardines, breakfast | **MW Polar Smoked Brisling in Spring Water**, 3.52 oz |
 | Sardines, snack | **Season Wild Caught in Water**, 4.37 oz |
 | Bread | **Mestemacher whole rye**, vacuum pack |

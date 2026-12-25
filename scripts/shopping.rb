@@ -15,14 +15,22 @@
 #   - Leftovers add nothing but their own fresh `sides`. A carb_from meal's rice
 #     was bought with its batch.
 #   - add_ons (soup) pull their ingredients from standing.recipes, per occurrence.
-#   - on_hand pantry is never bought. Every cadence:monthly item is ALWAYS listed
-#     under STANDING STAPLES as a restock-if-low reminder.
+#   - on_hand pantry is never bought. A cadence:monthly staple the week USES is
+#     on the main trip like any item, tagged [restock if low] [for this week]. One
+#     it doesn't use is under STANDING STAPLES, except a `main_list` staple (rice,
+#     salmon, shrimp, frozen berries, Fairlife): that one is ALWAYS on the main
+#     trip, as one pack tagged [restock if low], "not used this week". Only on hand
+#     (ingredient-level on_hand), a staple is under ALREADY HAVE alone.
 #   - A catalog `topper` item (anything that goes in a shake, frozen fruit included) is
 #     ALWAYS listed. If the week uses it, it is an ordinary line. If not, it is
 #     tagged [topper]: one pack on the main trip, skipped if one is already on
 #     hand, so a shake always has its topper. Monthly toppers stay under
 #     STANDING STAPLES, tagged only when the week does not use them.
 #   - open_slot meals (eaten out / options) are not shopped.
+#   - An ingredient line marked `on_hand: true` (already in the freezer or
+#     pantry, for this plan only) is not bought: it is listed under ALREADY HAVE
+#     with its amount and meal. It still counts toward weekly caps, never gets a
+#     spare topper pack, and on-hand frozen protein still gets its thaw reminder.
 # WHEN to buy (from each use's date and the catalog's perishable_days):
 #   - MAIN TRIP on the shop day (week start, or --from) for everything that keeps.
 #   - PICKUPS: a Chinatown item, or a non-freezable supermarket item, eaten past
@@ -71,6 +79,7 @@ def fmt(date) = date.strftime("%a %-m/%-d")
 # ---- uses: every ingredient, tagged with the day it's eaten ---------------
 COUNT_UNITS = %w[ea egg can slice head bunch clove dozen piece pouch].freeze
 USES = Hash.new { |h, k| h[k] = [] } # id -> [{ date:, grams:, count:, where: }]
+HAVE = Hash.new { |h, k| h[k] = [] } # same, for ingredient lines marked on_hand: true
 
 def add_ingredient(ing, mult, date, where)
   ids = CAT.resolve(ing["item"])
@@ -79,7 +88,7 @@ def add_ingredient(ing, mult, date, where)
     u = { date: date, grams: 0.0, count: 0.0, where: where }
     u[:grams] = ing["grams"].to_f * mult if ing["grams"] && ids.size == 1
     u[:count] = ing["amount"].to_f * mult if ing["amount"].is_a?(Numeric) && COUNT_UNITS.include?(ing["unit"].to_s)
-    USES[id] << u
+    (ing["on_hand"] ? HAVE : USES)[id] << u
   end
 end
 
@@ -156,7 +165,6 @@ thaw    = []                            # [{ id:, use:, freeze: }]
 
 USES.each do |id, uses|
   c = CAT[id]
-  next if c["cadence"] == "monthly" # standing staples, listed separately
   uses = uses.sort_by { |u| u[:date] }
   life = c["perishable_days"]
   if c["sold_frozen"]
@@ -177,6 +185,14 @@ USES.each do |id, uses|
       pickups[day] << { id: id, uses: group }
     end
   end
+end
+
+# On-hand protein is in the freezer: it gets the usual night-before thaw reminder
+# (not the freeze-on-arrival one). Pantry items and thaw_reminder: false get none.
+HAVE.each do |id, uses|
+  c = CAT[id]
+  next unless c["category"] == "protein" && (c["freezable"] || c["sold_frozen"]) && c["thaw_reminder"] != false
+  uses.each { |u| thaw << { id: id, use: u, freeze: false } }
 end
 
 # ---- render helpers -----------------------------------------------------------
@@ -248,7 +264,7 @@ USES.each do |id, uses|
     end
   end
   cap = c["weekly_cap"]
-  count = uses.sum { |u| u[:count] }
+  count = uses.sum { |u| u[:count] } + HAVE.fetch(id, []).sum { |u| u[:count] }
   issues << "#{c['name']}: #{count.to_i} this week, over the weekly cap of #{cap}" if cap && count > cap
 end
 
@@ -263,12 +279,20 @@ buy = Hash.new { |h, k| h[k] = [] }
 main.each do |id, uses|
   next if uses.empty?
   store, note = placement(id)
-  buy[store] << { cat: CAT[id]["category"], name: CAT[id]["name"], qty: render_qty(id, rec_of(uses)), note: note, detail: detail_line(id) }
+  buy[store] << { cat: CAT[id]["category"], name: CAT[id]["name"], qty: render_qty(id, rec_of(uses)), note: note, detail: detail_line(id), restock: CAT[id]["cadence"] == "monthly", this_week: CAT[id]["cadence"] == "monthly" }
+end
+# main_list staples the week doesn't use: one pack on the main trip anyway.
+CAT.items.each do |id, c|
+  next unless c["main_list"] && !c["on_hand"]
+  next if main[id].any? || HAVE.key?(id) || pickups.values.flatten.any? { |p| p[:id] == id }
+  store, note = placement(id)
+  unit = c.dig("pack", "unit")
+  buy[store] << { cat: c["category"], name: c["name"], qty: unit ? "1 × #{unit}" : "1", note: ["not used this week", note].compact.join("; "), detail: detail_line(id), restock: true }
 end
 # Toppers the week doesn't buy: one pack each, so a shake always has its topper.
 CAT.items.each do |id, c|
   next unless c["topper"] && !c["on_hand"] && c["cadence"] != "monthly"
-  next if main[id].any? || pickups.values.flatten.any? { |p| p[:id] == id }
+  next if main[id].any? || HAVE.key?(id) || pickups.values.flatten.any? { |p| p[:id] == id }
   store, note = placement(id)
   unit = c.dig("pack", "unit")
   buy[store] << { cat: c["category"], name: c["name"], qty: unit ? "1 × #{unit}" : "1", note: ["not in the plan; skip if you have one", note].compact.join("; "), detail: detail_line(id), topper: c["topper"] }
@@ -285,7 +309,9 @@ STORE_ORDER.each do |store|
   items.sort_by { |i| [CAT_ORDER.index(i[:cat]) || 99, i[:name]] }.each do |i|
     (puts "  #{i[:cat].upcase}"; last_cat = i[:cat]) if i[:cat] != last_cat
     line = "    [ ] #{i[:name].ljust(34)} #{i[:qty]}"
-    line += "   [topper]" if i[:topper]
+    line += "   [restock if low]" if i[:restock]
+    line += "   [for this week]" if i[:this_week]
+    line += "   [topper]" if i[:topper] && !i[:restock]
     line += "   — #{i[:note]}" if i[:note]
     puts line
     puts "          #{i[:detail]}" if i[:detail]
@@ -324,24 +350,27 @@ unless thaw.empty?
   end
 end
 
-restock = CAT.items.select { |_, c| c["cadence"] == "monthly" && !c["on_hand"] }
+unless HAVE.empty?
+  puts
+  puts "ALREADY HAVE — check the freezer or pantry (marked on hand in the plan; not bought)"
+  HAVE.sort_by { |id, _| CAT[id]["name"] }.each do |id, uses|
+    puts "    [ ] #{CAT[id]['name'].ljust(34)} #{render_qty(id, rec_of(uses))}   — for #{uses.sort_by { |u| u[:date] }.map { |u| u[:where] }.uniq.join(', ')}"
+  end
+end
+
+restock = CAT.items.select { |id, c| c["cadence"] == "monthly" && !c["on_hand"] && !c["main_list"] && !USES.key?(id) && !HAVE.key?(id) }
 unless restock.empty?
   puts
-  puts "STANDING STAPLES — restock if low (bulk & monthly; not a weekly buy)"
+  puts "Restock if low (bulk & monthly)"
   restock.sort_by { |_, c| [STORE_ORDER.index(c["store"]) || 99, c["name"]] }.each do |id, c|
     line = "    [ ] #{c['name'].ljust(34)} #{c['store']}"
-    line += "   [topper]" if c["topper"] && !USES.key?(id)
-    if USES.key?(id)
-      r = rec_of(USES[id])
-      ctx = r[:grams].positive? ? "#{r[:grams].round} g" : (r[:count].positive? ? r[:count].to_i.to_s : nil)
-      line += "   · week uses ~#{ctx}" if ctx
-    end
+    line += "   [topper]" if c["topper"]
     puts line
   end
 end
 
 # Completeness against the master list: catalog items this week doesn't buy.
-unused = CAT.items.reject { |id, c| c["on_hand"] || c["cadence"] == "monthly" || c["topper"] || USES.key?(id) }.map { |_, c| c["name"] }.sort
+unused = CAT.items.reject { |id, c| c["on_hand"] || c["cadence"] == "monthly" || c["topper"] || USES.key?(id) || HAVE.key?(id) }.map { |_, c| c["name"] }.sort
 unless unused.empty?
   puts
   puts "NOT USED THIS WEEK (#{unused.size}): #{unused.join(', ')}"

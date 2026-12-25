@@ -73,6 +73,9 @@ catalog:
     protein_group: meat
     store: supermarket
     pack: { unit: "1 lb (2 fillets)", grams: 454 }
+    cadence: monthly
+    main_list: true    # always on the main trip, tagged restock if low
+    products: { whole_foods: "frozen wild sockeye, 1 lb bag (2 fillets)", wegmans: "Wild Caught Sockeye Salmon Fillets, FAMILY PACK, frozen, individually wrapped (label says 32 oz; check)" }
     freezable: true
     sold_frozen: true
     thaw_reminder: false   # stays frozen; thaws in ~10 min in cold water
@@ -84,6 +87,8 @@ catalog:
     protein_group: meat
     store: supermarket
     pack: { unit: "bag", grams: 340 }
+    cadence: monthly
+    main_list: true    # always on the main trip, tagged restock if low
     freezable: true
     sold_frozen: true
     thaw_reminder: false   # thaws in ~10 min in cold water
@@ -161,10 +166,12 @@ catalog:
     category: protein
     protein_group: dairy
     store: supermarket
-    pack: { unit: "14 fl oz bottle", grams: 414 }
+    pack: { unit: "52 fl oz bottle", grams: 1538 }
+    products: { any: "52 fl oz bottle by default; 14 fl oz single bottles work too (one is exactly a shake's 1¾ cups)" }
     cadence: monthly
+    main_list: true    # always on the main trip, tagged restock if low
     topper: "Shake topper"
-    note: "buy a couple whenever you see them: one bottle tops a shake; overnight oats take 1/2 cup per jar"
+    note: "a shake takes 14 oz (1¾ cups); overnight oats take 1/2 cup per jar"
 
   # ---- carb ----
   rye:
@@ -347,6 +354,8 @@ catalog:
     category: fruit
     store: supermarket
     pack: { unit: "bag", grams: 340 }
+    cadence: monthly    # each Huel shake also takes 1 cup (140 g), which the plan doesn't count
+    main_list: true    # always on the main trip, tagged restock if low
     freezable: true
 
   # ---- misc / fat ----
@@ -390,6 +399,7 @@ catalog:
     store: chinatown
     pack: { unit: "2 lb bag", grams: 907 }
     cadence: monthly
+    main_list: true    # always on the main trip, tagged restock if low
     supermarket_alt: { item: "brown rice", note: "supermarket carries it", free: true }
   white-rice:
     name: "White rice"
@@ -399,6 +409,7 @@ catalog:
     store: chinatown
     pack: { unit: "5 lb bag", grams: 2268 }
     cadence: monthly
+    main_list: true    # always on the main trip, tagged restock if low
     supermarket_alt: { item: "white rice", note: "supermarket carries it", free: true }
 
   # ---- veg ----
@@ -563,6 +574,7 @@ catalog:
     store: online
     pack: { unit: "tub" }
     cadence: monthly
+    note: "How Barry uses it: 2 scoops for a shake, 1 scoop in overnight oats. The plan's figures (150 kcal / 21 g per 'scoop', 92 g for 2) are unconfirmed against the tub's label serving."
   huel-black:
     name: "Huel Black"
     substitute: { item: "complete meal-replacement powder", note: "no exact swap; match ~400 kcal / 40 g protein per serving" }
