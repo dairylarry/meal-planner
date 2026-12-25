@@ -24,6 +24,8 @@
 .pick-all { display: flex; align-items: center; gap: 1.25rem; margin: 0.4rem 0; }
 .pick-all button { min-height: 44px; padding: 0; border: none; background: none; color: #111; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pick-all small { margin-left: auto; color: #555; font-size: 0.75rem; }
+.page .pick-group h3 { margin: 0.9rem 0 0.35rem; }
+.page .pick-group:first-child h3 { margin-top: 0.25rem; }
 .pick { position: relative; margin-bottom: 0.5rem; border: 1px solid #ddd; border-radius: 4px; background: #fff; }
 .pick > details > summary { display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 0.55rem 8.2rem 0.55rem 1.7rem; border-radius: 3px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pick > details > summary::before { content: '›'; position: absolute; left: 0.65rem; color: #555; font-size: 1.3rem; line-height: 1; }
@@ -173,7 +175,11 @@ summary::-webkit-details-marker { display: none; }
 .page .steps li p { margin: 0; }
 .page .steps li { padding-left: 1.5rem; }
 .note { border-left: 3px solid #ddd; padding-left: 0.6rem; }
-.page .note p { color: #555; font-size: 0.85rem; }
+.page .note p,
+.page .note li { color: #555; font-size: 0.85rem; }
+.page .note strong { color: #111; }
+.page .note ul { margin-bottom: 0.5rem; }
+.page .note > :last-child { margin-bottom: 0; }
 .huel { border-top: 1px solid #e5e5e5; padding-top: 0.8rem; }
 
 /* Name on the left, amount on the right */

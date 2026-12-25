@@ -2,7 +2,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import Macros from '../components/Macros'
 import { MealBody } from '../components/MealCard'
 import { SLOTS } from '../lib/dates'
-import { countPicks } from '../lib/fixed'
+import { PROTEINS, countPicks } from '../lib/fixed'
 import { cap, macrosCover, num, titleCase } from '../lib/format'
 import { fixedMeals } from '../lib/plan'
 import { usePicks } from '../lib/saved'
@@ -53,19 +53,27 @@ export default function FixedMeals() {
       <nav className="slot-filter" aria-label="Choose a meal">
         {[...SLOTS, 'all'].map((s) => (
           <button key={s} className={`meal--${s}`} aria-pressed={s === filter} onClick={() => navigate(`/meals/${s}`, { replace: true })}>
-            {cap(s)}<small>{countPicks(inSlot(s), picks)} picked</small>
+            {s === 'breakfast' ? 'Bfast' : cap(s)}<small>{countPicks(inSlot(s), picks)} picked</small>
           </button>
         ))}
       </nav>
       <div className="pick-all">
-        <button onClick={() => setShown((e) => e.perWeek)}>Select all</button>
+        <button onClick={() => setShown((e) => e.perWeek || picks[e.id])}>Select all</button>
         <button onClick={() => setShown(() => 0)}>Deselect all</button>
         <small>All = a full week</small>
       </div>
       {(filter === 'all' ? SLOTS : [filter]).map((slot) => (
         <section key={slot}>
           {filter === 'all' && <h2>{cap(slot)}</h2>}
-          {inSlot(slot).map((e) => <Row key={e.id} entry={e} n={picks[e.id] ?? 0} onChange={(n) => setPicks({ [e.id]: n })} />)}
+          {[null, ...PROTEINS].map((protein) => {
+            const rows = inSlot(slot).filter((e) => e.protein === protein)
+            return rows.length > 0 && (
+              <div key={protein} className="pick-group">
+                {protein && <h3>{cap(protein)}</h3>}
+                {rows.map((e) => <Row key={e.id} entry={e} n={picks[e.id] ?? 0} onChange={(n) => setPicks({ [e.id]: n })} />)}
+              </div>
+            )
+          })}
         </section>
       ))}
     </>

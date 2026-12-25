@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
 import { huelMenu, shakeMenus, suggestHuel } from './huel.js'
-import { instructions } from './instructions.js'
+import { instructions, layOutNote } from './instructions.js'
 import { parseYaml } from './parse.js'
 import { createCatalog } from './catalog.js'
 import { prepareOn } from './prepare.js'
@@ -75,6 +75,22 @@ describe('instructions', () => {
       steps: ['Add 1.5 tsp sugar, stir.', 'Lid on (runs itself).', "**Don't boil it. Ever.**", 'Serve'], note: null, ordered: false,
     })
     expect(instructions({}).steps).toEqual([])
+  })
+})
+
+describe('notes', () => {
+  it('gives each bold topic a paragraph and lists the options', () => {
+    expect(layOutNote('**Big one** (~1,180): fine. **Carb swap**, same as rice: 1 potato (8 min) · 81 g dry Banza. Banza adds ~13 g. **Sodium:** about 1.5 g. Go lighter.')).toBe(
+      '**Big one** (~1,180): fine.\n\n**Carb swap**, same as rice:\n\n- 1 potato (8 min)\n- 81 g dry Banza\n\nBanza adds ~13 g.\n\n**Sodium:** about 1.5 g. Go lighter.')
+  })
+  it('leaves a plain note or one with its own layout alone', () => {
+    for (const s of ['Eat cold. A **bold** word stays put.', 'One.\n\n- a · b']) expect(layOutNote(s)).toBe(s)
+  })
+  it('keeps every word of the real notes', () => {
+    const words = (s) => s.replace(/[·\-.\s]+/g, '')
+    const notes = loadWeek('data/fallback-week.yml').days.flatMap((d) => d.meals).flatMap((m) => m.dishes ?? []).map((d) => d.notes_md).filter(Boolean)
+    expect(notes.some((n) => layOutNote(n).includes('\n- '))).toBe(true)
+    for (const n of notes) expect(words(layOutNote(n))).toBe(words(n))
   })
 })
 

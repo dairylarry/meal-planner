@@ -21,7 +21,7 @@ export const eyeballGuide = guide
   : null
 
 export const shoppingFrom = (start) => buildShopping(picked.week, standing, catalog, start)
-export const fixedMeals = fallbackWeek ? fixedMenu(fallbackWeek, standing) : []
+export const fixedMeals = fallbackWeek ? fixedMenu(fallbackWeek, standing, catalog) : []
 export const fixedShoppingFor = (picks) => fixedShopping(fixedMeals, picks, standing, catalog)
 export const proteinsFor = (day) => proteinsOn(day, week, createCatalog(catalog))
 export const huelFor = (meal) => suggestHuel(meal, week, huel)

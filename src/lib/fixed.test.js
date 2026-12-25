@@ -5,7 +5,7 @@ import { ROOT, grocery, loadWeek, rubyShopping, standing } from './test/ruby.js'
 
 const PATH = 'data/fallback-week.yml'
 const file = loadWeek(PATH)
-const menu = fixedMenu(file, standing)
+const menu = fixedMenu(file, standing, grocery)
 const everything = Object.fromEntries(menu.map((e) => [e.id, e.perWeek]))
 const shop = (picks) => fixedShopping(menu, picks, standing, grocery)
 const items = (list) => list.stores.flatMap((s) => s.classes.flatMap((c) => c.items))
@@ -17,6 +17,22 @@ describe('fixed menu', () => {
     expect(new Set(menu.map((e) => `${e.slot} ${e.meal.title}`)).size).toBe(menu.length)
     // Fixed Meals has no batches or open slots, so the list can treat every meal alone.
     expect(menu.filter((e) => !['standard', 'snack'].includes(e.meal.kind))).toEqual([])
+  })
+  it('groups lunches and dinners by meat or fish', () => {
+    const group = (slot, title) => menu.find((e) => e.slot === slot && title.test(e.meal.title)).protein
+    expect([/Beef/, /Flank/, /Lo Mein/, /Salmon/, /Natto/].map((t) => group('dinner', t))).toEqual(['beef', 'beef', 'chicken', 'seafood', 'seafood'])
+    expect([/Chicken/, /Tuna/, /Scramble/].map((t) => group('lunch', t))).toEqual(['chicken', 'seafood', 'other'])
+    expect(menu.filter((e) => ['breakfast', 'snack'].includes(e.slot)).map((e) => e.protein)).toEqual(menu.filter((e) => ['breakfast', 'snack'].includes(e.slot)).map(() => null))
+  })
+  it('adds extras: on the menu, bought when picked, not part of a full week', () => {
+    const flank = file.days.flatMap((d) => d.meals).find((m) => /flank/i.test(m.title))
+    const extras = ['Extra One', 'Extra Two'].map((title) => ({ ...flank, title }))
+    const more = fixedMenu({ ...file, extras }, standing, grocery)
+    const added = more.filter((e) => /^Extra/.test(e.meal.title))
+    expect(added.map((e) => [e.id, e.protein, e.perWeek])).toEqual([['dinner-extra-one', 'beef', 0], ['dinner-extra-two', 'beef', 0]])
+    expect(countPicks(more, Object.fromEntries(more.map((e) => [e.id, e.perWeek])))).toBe(28)
+    const list = fixedShopping(more, { 'dinner-extra-one': 1, 'dinner-extra-two': 2 }, standing, grocery)
+    expect(items(list).find((i) => i.id === 'flank-steak').qty.need).toBe('1362 g')
   })
   it('drops saved picks it cannot use', () => {
     const { id } = menu[0]

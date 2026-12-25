@@ -22,3 +22,20 @@ export function instructions({ steps, notes_md: notes }) {
   if (steps?.length) return { steps, note: notes ?? null, ordered: true }
   return { steps: sentences((notes ?? '').replace(/\s+/g, ' ').trim()), note: null, ordered: false }
 }
+
+// Lays out a one-paragraph note as Markdown blocks: each bold topic starts a paragraph,
+// and "intro: a · b · c" becomes a bulleted list. A note with line breaks is left alone.
+export function layOutNote(text) {
+  if (text.trim().includes('\n')) return text
+  return text.trim().split(/(?<=[.!?]\)?) (?=\*\*)/).flatMap((topic) => {
+    const blocks = ['']
+    for (const s of sentences(topic)) {
+      const list = s.match(/^(.*?:(?:\*\*)?) (.+ · .+)$/)
+      if (list) {
+        blocks[blocks.length - 1] += ` ${list[1]}`
+        blocks.push(list[2].replace(/\.$/, '').split(' · ').map((o) => `- ${o}`).join('\n'), '')
+      } else blocks[blocks.length - 1] += ` ${s}`
+    }
+    return blocks.map((b) => b.trim()).filter(Boolean)
+  }).join('\n\n')
+}

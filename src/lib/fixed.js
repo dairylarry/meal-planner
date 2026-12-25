@@ -1,24 +1,54 @@
 // Fixed Meals: the fallback week as an undated menu. Pick meals and quantities, and the
 // shopping list covers those. Pure.
+import { createCatalog } from './catalog.js'
 import { SLOTS } from './dates.js'
 import { buildShopping } from './shopping.js'
 import { resolveWeek } from './week.js'
 
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '')
 
-// Each different meal once, by slot. `perWeek` is how often the week has it.
+// Lunches and dinners are grouped by their meat or fish. By catalog id, because the
+// catalog only says "meat".
+export const PROTEINS = ['beef', 'chicken', 'seafood', 'other']
+const PROTEIN_OF = {
+  'ground-beef': 'beef',
+  'flank-steak': 'beef',
+  ribeye: 'beef',
+  'chicken-breast': 'chicken',
+  salmon: 'seafood',
+  shrimp: 'seafood',
+  'tuna-pouch': 'seafood',
+  'sardine-season': 'seafood',
+  'sardine-mwpolar': 'seafood',
+}
+
+// The first meat or fish on the plate; soup doesn't count. Null for a slot that isn't grouped.
+function proteinOf(meal, catalog) {
+  if (!['lunch', 'dinner'].includes(meal.slot)) return null
+  const ids = meal.dishes.flatMap((d) => d.ingredients).flatMap((i) => catalog.resolve(i.item))
+  return PROTEIN_OF[ids.find((id) => PROTEIN_OF[id])] ?? 'other'
+}
+
+// Each different meal once, by slot and then protein. `perWeek` is how often the week has
+// it: 0 for one of the file's `extras`, which are on the menu but not on any day.
 // Meals merge when slot, title, ingredients and add-ons match.
-export function fixedMenu(file, standing) {
-  const raw = new Map(file.days.flatMap((d) => d.meals.map((m) => [`${d.date} ${m.slot}`, m])))
+export function fixedMenu(file, standing, grocery) {
+  const catalog = createCatalog(grocery)
+  // Each extra gets a made-up day, so it resolves like any other meal.
+  const extras = (file.extras ?? []).map((m, n) => ({ date: `extra-${n}`, meals: [m] }))
+  const days = [...file.days, ...extras]
+  const raw = new Map(days.flatMap((d) => d.meals.map((m) => [`${d.date} ${m.slot}`, m])))
   const byContent = new Map()
-  for (const meal of resolveWeek(file, standing).days.flatMap((d) => d.meals)) {
+  for (const meal of resolveWeek({ ...file, days }, standing).days.flatMap((d) => d.meals)) {
     const source = raw.get(meal.key)
     const content = JSON.stringify([meal.slot, meal.title, source.ingredients, source.dishes?.map((d) => d.ingredients), source.add_ons])
     const seen = byContent.get(content)
-    if (seen) seen.perWeek += 1
-    else byContent.set(content, { id: `${meal.slot}-${slug(meal.title)}`, slot: meal.slot, perWeek: 1, meal, source })
+    const perWeek = meal.date.startsWith('extra-') ? 0 : 1
+    if (seen) seen.perWeek += perWeek
+    else byContent.set(content, { id: `${meal.slot}-${slug(meal.title)}`, slot: meal.slot, protein: proteinOf(meal, catalog), perWeek, meal, source })
   }
-  return [...byContent.values()].sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot))
+  return [...byContent.values()].sort((a, b) =>
+    SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot) || PROTEINS.indexOf(a.protein) - PROTEINS.indexOf(b.protein))
 }
 
 // The saved quantities, without meals that have left the menu or numbers that make no sense.
