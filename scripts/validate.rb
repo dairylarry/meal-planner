@@ -18,6 +18,9 @@
 # Swap-only items (catalog swap_only: true, e.g. quinoa) FAIL anywhere in a day's
 # meals: they're carb swaps he picks himself, never planned.
 #
+# Veg sides (fallback only): `veg_sides: { standard, note_md, items }`. A meal with
+# veg_side: true is eaten with one side, so the day totals add veg_sides.standard.
+#
 # Extras (fallback only): a top-level `extras:` list of standalone meals not on a
 # day. Checked like a meal (slot, kind standard or snack, macros, steps, grams,
 # catalog items, unique title per slot), never counted in day totals.
@@ -150,6 +153,37 @@ Array(extras).each_with_index do |m, i|
   end
 end
 puts "EXTRAS: #{extras.size} (#{extras.map { |m| "#{m['slot']}: #{m['title']}" }.join('; ')})" unless Array(extras).empty?
+
+# ---- veg sides: the fallback's pick-one vegetable sides -----------------------
+# A meal with veg_side: true is eaten with one side; the gate counts
+# veg_sides.standard for it in the day totals (the meal's own macros exclude it).
+vs = wk['veg_sides']
+VEG_STD = vs.is_a?(Hash) ? vs['standard'] : nil
+if days.any? { |d| (d['meals'] || []).any? { |m| m['veg_side'] } } || Array(wk['extras']).any? { |m| m['veg_side'] }
+  miss = MK.reject { |k| (VEG_STD || {})[k].is_a?(Numeric) }
+  fails << "veg_side meals need veg_sides.standard with all five macros (missing #{miss.join(', ')})" unless miss.empty?
+end
+if vs
+  seen_ids = {}
+  Array(vs['items']).each_with_index do |v, i|
+    where = "veg_sides[#{i}] #{v['title'].inspect}"
+    fails << "#{where}: no id" if v['id'].to_s.empty?
+    fails << "#{where}: id #{v['id']} repeated" if seen_ids[v['id']]
+    seen_ids[v['id']] = true
+    mac = v['macros'] || {}
+    miss = MK.reject { |k| mac[k].is_a?(Numeric) }
+    fails << "#{where}: macros missing #{miss.join(', ')}" unless miss.empty?
+    fails << "#{where}: no steps" if Array(v['steps']).empty?
+    ings = Array(v['ingredients'])
+    fails << "#{where}: no ingredients" if ings.empty?
+    ings.each do |ing|
+      ids = CAT.resolve(ing['item'], track: false)
+      fails << "#{where}: '#{ing['item']}' is not in data/grocery.yml" if ids.empty?
+      fails << "#{where}: '#{ing['item']}' has no grams" if ing['grams'].nil?
+    end
+  end
+  puts "VEG SIDES: #{Array(vs['items']).size}"
+end
 
 # ---- pass 1: collect batch declarations + their per-portion macros ----------
 batch_decl = {}       # id -> {cook_date, portions, carb_servings, dish}
@@ -310,6 +344,7 @@ days.each do |day|
     add(acc, known, own_macros.(m), meal_source: true)
     add(acc, known, m['sides_macros'], meal_source: true) unless (m['sides'] || []).empty?
     (m['add_ons'] || []).each { |a| add(acc, known, (RECIPES[a] || {})['macros'], meal_source: false) }
+    add(acc, known, VEG_STD, meal_source: false) if m['veg_side'] && VEG_STD
   end
   add(acc, known, SUPP, meal_source: false)
 

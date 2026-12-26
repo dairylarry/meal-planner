@@ -505,6 +505,15 @@ catalog:
     pack: { by: weight }
     perishable_days: 3
     supermarket_alt: { item: "pre-washed spinach bag", note: "same green, milder and more tender", free: true }
+  water-spinach:
+    name: "Water spinach (空心菜)"
+    aka: ["空心菜", "water spinach", "kong xin cai", "ong choy"]
+    category: veg
+    store: chinatown
+    pack: { by: weight }
+    perishable_days: 3
+    note: "a summer green, ~Jun–Sep"
+    supermarket_alt: { item: "pre-washed spinach bag", note: "out of season or out of stock", free: true }
   hot-peppers:
     name: "Hot green peppers (Chinese or jalapeño)"
     aka: ["jalapeno", "jalapeño", "jalapenos", "jalapeños", "chinese peppers", "green chili", "green chilies", "hot peppers", "chili peppers"]
@@ -517,10 +526,10 @@ catalog:
   yu-choy:     { name: "Yu choy",    aka: ["choy sum"],      category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
   napa-cabbage: { name: "Napa cabbage",                       category: veg, store: chinatown, pack: { by: weight }, perishable_days: 14, supermarket_alt: { item: "napa or green cabbage", note: "macro-equivalent", free: true } }
   taiwan-cabbage: { name: "Taiwan cabbage", aka: ["taiwanese cabbage", "flat cabbage"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 14, supermarket_alt: { item: "green cabbage", note: "macro-equivalent", free: true } }
-  tong-hao:    { name: "Tong hao (chrysanthemum greens)",    category: veg, store: chinatown, pack: { by: weight }, perishable_days: 3, supermarket_alt: { item: "any leafy green", note: "winter green; hard to find at supermarket", free: true } }
-  a-choy:      { name: "A-choy (Taiwanese lettuce)",         category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "romaine or any leafy green", note: "macro-equivalent", free: true } }
+  tong-hao:    { name: "Tong hao (chrysanthemum greens)",    aka: ["tong hao", "茼蒿", "chrysanthemum greens"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 3, supermarket_alt: { item: "any leafy green", note: "winter green; hard to find at supermarket", free: true } }
+  a-choy:      { name: "A-choy (Taiwanese lettuce)",         aka: ["a-choy", "a choy", "A菜"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "romaine or any leafy green", note: "macro-equivalent", free: true } }
   watercress:  { name: "Watercress",                         category: veg, store: chinatown, pack: { by: weight }, perishable_days: 3, supermarket_alt: { item: "watercress or arugula", note: "macro-equivalent", free: true } }
-  pea-shoots:  { name: "Dou miao (pea shoots)",              category: veg, store: chinatown, pack: { by: weight }, perishable_days: 3, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
+  pea-shoots:  { name: "Dou miao (pea shoots)",              aka: ["dou miao", "pea shoots", "豆苗"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 3, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
 
   # ---- aromatics ----
   garlic:

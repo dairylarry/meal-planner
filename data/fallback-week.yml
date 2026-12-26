@@ -55,7 +55,7 @@ days:
         kind: standard
         title: "Chicken and Sweet Potato"
         add_ons: []
-        macros: { calories: 665, protein_g: 57.1, fat_g: 15.3, carbs_g: 72.5, fiber_g: 12.5 }
+        macros: { calories: 630, protein_g: 56.5, fat_g: 15.2, carbs_g: 64.3, fiber_g: 9.7 }
         dishes:
           - id: fallback-lunch-chicken
             name: "Chicken and Sweet Potato"
@@ -64,13 +64,13 @@ days:
               - { item: "frozen sweet potato", amount: 320, unit: g, grams: 320, role: carb }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
-              - { item: "baby carrots", amount: 100, unit: g, grams: 100, role: veg }
             steps:
               - "320 g frozen sweet potato, covered, microwave 7 min."
               - "Pan medium-high, 1 tsp olive oil, 8 oz chicken sliced thin, 5–6 min until cooked through."
-              - "Over the sweet potato, 1 tsp olive oil and 1 tsp light soy. 100 g baby carrots alongside."
-            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+              - "Over the sweet potato, 1 tsp olive oil and 1 tsp light soy."
+            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
+        veg_side: true
       - slot: snack
         kind: snack
         title: "Sardines and an Orange"
@@ -79,7 +79,7 @@ days:
         ingredients:
           - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
           - { item: "orange", amount: 1, unit: ea, grams: 131, role: other }
-        notes_md: "No-cook; a can and a piece of fruit. An orange, not an apple: the apple makes it ~30 kcal bigger than the skyr snack's range. Skip it on a sardines-lunch day."
+        notes_md: "No-cook; a can and a piece of fruit. An orange, not an apple: the apple makes it ~30 kcal bigger than the skyr snack's range. Skip it on a day with sardines at another meal (the sardine lunch or a natto bowl)."
       - slot: dinner
         kind: standard
         title: "Salmon with Broccoli and Sweet Potato"
@@ -210,23 +210,23 @@ days:
         kind: standard
         title: "Salmon, Sweet Potato and Broccoli"
         add_ons: []
-        macros: { calories: 654, protein_g: 60.2, fat_g: 15.9, carbs_g: 71, fiber_g: 14.2 }
+        macros: { calories: 614.9, protein_g: 56.3, fat_g: 15.4, carbs_g: 64.3, fiber_g: 9.6 }
         dishes:
           - id: fallback-lunch-salmon
             name: "Salmon, Sweet Potato and Broccoli"
             ingredients:
               - { item: "sockeye salmon", amount: 1, unit: fillet, grams: 227, role: protein }
               - { item: "frozen sweet potato", amount: 320, unit: g, grams: 320, role: carb }
-              - { item: "frozen broccoli", amount: 150, unit: g, grams: 150, role: veg }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
             steps:
               - "1 frozen salmon fillet, sealed, in cold water 10 min, pat dry."
-              - "320 g frozen sweet potato, covered, microwave 7 min. 150 g frozen broccoli, covered, microwave 4 min, drain."
+              - "320 g frozen sweet potato, covered, microwave 7 min."
               - "Pan medium-high, 1 tsp olive oil, salmon skin side down 4 min, flip, 3 min."
-              - "Over the sweet potato, broccoli alongside, 1 tsp light soy over it."
-            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+              - "Over the sweet potato, 1 tsp light soy over it."
+            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
+        veg_side: true
       - slot: snack
         kind: snack
         title: "Skyr and Apple"
@@ -286,7 +286,7 @@ days:
         kind: standard
         title: "Sardines and Eggs on Rye"
         add_ons: []
-        macros: { calories: 663.6, protein_g: 61.7, fat_g: 20.5, carbs_g: 52.6, fiber_g: 10.9 }
+        macros: { calories: 628.6, protein_g: 61.1, fat_g: 20.4, carbs_g: 44.4, fiber_g: 8.1 }
         dishes:
           - id: fallback-lunch-sardines
             name: "Sardines and Eggs on Rye"
@@ -294,13 +294,14 @@ days:
               - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
               - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
               - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
-              - { item: "baby carrots", amount: 100, unit: g, grams: 100, role: veg }
               - { item: "Fairlife fat-free milk", amount: 1.75, unit: cup, grams: 414, role: protein }
             steps:
               - "2 eggs into boiling water, 9 min, into cold water, peel."
               - "Toast 1 slice rye. 1 can sardines, drained, on the toast, eggs halved alongside."
-              - "100 g baby carrots and the Fairlife alongside."
+              - "The Fairlife alongside."
+            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
+        veg_side: true
       - slot: snack
         kind: snack
         title: "Skyr and Apple"
@@ -475,7 +476,7 @@ days:
         kind: standard
         title: "Natto, Egg and Sardines over Rice, Egg Drop Soup"
         add_ons: [egg-drop-tofu-soup]
-        macros: { calories: 749.9, protein_g: 58.6, fat_g: 26.2, carbs_g: 72.9, fiber_g: 10 }
+        macros: { calories: 710.8, protein_g: 54.7, fat_g: 25.7, carbs_g: 66.2, fiber_g: 5.4 }
         dishes:
           - id: fallback-natto-bowl
             name: "Natto, Egg and Sardines over Rice, Egg Drop Soup"
@@ -487,15 +488,14 @@ days:
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
               - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
-              - { item: "frozen broccoli", amount: 150, unit: g, grams: 150, role: veg }
               - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
             steps:
               - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
-              - "150 g frozen broccoli, covered, microwave 4 min, drain."
               - "Pan medium, 1 tsp olive oil, 1 egg and 100 g egg whites, softly scrambled, 2–3 min."
               - "1 pack natto stirred with 1 tsp light soy (or its own sauce packet) and 1 sliced scallion."
-              - "Bowl: rice, natto, eggs, 1 can sardines drained on top. Broccoli alongside, the soup with it."
-            notes_md: "Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+              - "Bowl: rice, natto, eggs, 1 can sardines drained on top. The soup with it."
+            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+        veg_side: true
   - date: 2027-01-09
     lifting: false
     office: false
@@ -578,7 +578,7 @@ extras:
     kind: standard
     title: "Mapo Turkey over Rice"
     add_ons: []
-    macros: { calories: 1086.1, protein_g: 123.1, fat_g: 32.2, carbs_g: 81.8, fiber_g: 13.5 }
+    macros: { calories: 1007.9, protein_g: 115.2, fat_g: 31.1, carbs_g: 68.3, fiber_g: 4.3 }
     dishes:
       - id: fallback-turkey-mapo
         name: "Mapo Turkey over Rice"
@@ -591,21 +591,20 @@ extras:
           - { item: "cornstarch", amount: 1, unit: tsp, grams: 3, role: sauce }
           - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
           - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
-          - { item: "frozen broccoli", amount: 300, unit: g, grams: 300, role: veg }
           - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
         steps:
           - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
-          - "300 g frozen broccoli, covered, microwave 5 min, drain."
           - "Wok medium-high, 1 tbsp olive oil, 1 lb ground turkey, break it up, 5 min until no pink."
           - "2 cloves garlic and 5 g ginger, minced, and 1 tbsp doubanjiang, 1 min."
           - "1/2 cup water, simmer 2 min. 1 tsp cornstarch in a splash of water, stir in until glossy. Heat off, 1 tsp sesame oil."
-          - "Sliced scallion on top. Over the rice, broccoli alongside."
-        notes_md: "**Swappable with beef:** 1 lb 93/7 ground beef in place of the turkey, and skip both oils (the beef renders its own fat): about the same macros. Mapo-style, with lean turkey and no tofu, so the protein sits with the other dinners; turkey is very lean, which is why it takes a full tablespoon of oil plus the sesame oil. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap**, same calories as the 75 g dry rice: 81 g dry Barilla Protein+ or Banza, boiled, for mapo noodles."
+          - "Sliced scallion on top. Over the rice."
+        notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Swappable with beef:** 1 lb 93/7 ground beef in place of the turkey, and skip both oils (the beef renders its own fat): about the same macros. Mapo-style, with lean turkey and no tofu, so the protein sits with the other dinners; turkey is very lean, which is why it takes a full tablespoon of oil plus the sesame oil. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap**, same calories as the 75 g dry rice: 81 g dry Barilla Protein+ or Banza, boiled, for mapo noodles."
+    veg_side: true
   - slot: dinner
     kind: standard
     title: "Natto, Chinese Scrambled Eggs and Sardines over Rice, Egg Drop Soup"
     add_ons: [egg-drop-tofu-soup]
-    macros: { calories: 763, protein_g: 59.7, fat_g: 26.5, carbs_g: 75.1, fiber_g: 11.2 }
+    macros: { calories: 723.9, protein_g: 55.8, fat_g: 26, carbs_g: 68.4, fiber_g: 6.6 }
     dishes:
       - id: fallback-natto-chive-bowl
         name: "Natto, Chinese Scrambled Eggs and Sardines over Rice, Egg Drop Soup"
@@ -619,13 +618,136 @@ extras:
           - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
           - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
           - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
-          - { item: "frozen broccoli", amount: 150, unit: g, grams: 150, role: veg }
           - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
         steps:
           - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
-          - "150 g frozen broccoli, covered, microwave 4 min, drain."
           - "1 egg and 100 g egg whites beaten with 30 g garlic chives (1-inch pieces) and 1 jalapeño, sliced."
           - "Pan medium, 1 tsp olive oil, eggs in, scramble 2–3 min until just set."
           - "1 pack natto stirred with 1 tsp light soy (or its own sauce packet) and 1 sliced scallion."
-          - "Bowl: rice, natto, eggs, 1 can sardines drained on top. Broccoli alongside, the soup with it."
-        notes_md: "The natto bowl with Chinese-style scrambled eggs: the garlic chives and jalapeño add about 13 kcal. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+          - "Bowl: rice, natto, eggs, 1 can sardines drained on top. The soup with it."
+        notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. The natto bowl with Chinese-style scrambled eggs: the garlic chives and jalapeño add about 13 kcal. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+    veg_side: true
+veg_sides:
+  standard: { calories: 60, protein_g: 3, fat_g: 0.5, carbs_g: 10, fiber_g: 6 }   # what the gate adds for a veg_side meal
+  note_md: "A side is about 60 kcal and 6 g fiber. Blanched greens are plain; dressing them with 1 tsp light soy adds ~280 mg sodium."
+  items:
+    - id: veg-broccoli
+      title: "Broccoli"
+      macros: { calories: 65.2, protein_g: 7, fat_g: 0.7, carbs_g: 12, fiber_g: 7.5 }
+      ingredients:
+        - { item: "frozen broccoli", amount: 250, unit: g, grams: 250, role: veg }
+      steps:
+        - "250 g frozen broccoli, covered, microwave 5 min, drain."
+    - id: veg-green-beans
+      title: "Green beans"
+      macros: { calories: 66, protein_g: 3.6, fat_g: 0.4, carbs_g: 15.1, fiber_g: 5.2 }
+      ingredients:
+        - { item: "frozen green beans", amount: 200, unit: g, grams: 200, role: veg }
+      steps:
+        - "200 g frozen green beans, covered, microwave 4 min, drain."
+    - id: veg-baby-carrots
+      title: "Baby carrots"
+      macros: { calories: 52.5, protein_g: 1, fat_g: 0.2, carbs_g: 12.4, fiber_g: 4.4 }
+      ingredients:
+        - { item: "baby carrots", amount: 150, unit: g, grams: 150, role: veg }
+      steps:
+        - "150 g baby carrots, raw."
+    - id: veg-cucumber
+      title: "Cucumber"
+      macros: { calories: 45, protein_g: 2, fat_g: 0.3, carbs_g: 10.9, fiber_g: 1.5 }
+      ingredients:
+        - { item: "cucumber", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g cucumber, sliced or smashed, raw."
+      notes_md: "Only ~1.5 g fiber: light on fiber for a side."
+    - id: veg-gai-lan
+      title: "Gai lan (芥蘭)"
+      macros: { calories: 66, protein_g: 3.4, fat_g: 2.2, carbs_g: 11.4, fiber_g: 7.5 }
+      ingredients:
+        - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g gai lan, stems split. Boil 2–3 min, drain well."
+    - id: veg-bok-choy
+      title: "Bok choy (白菜)"
+      macros: { calories: 39, protein_g: 4.5, fat_g: 0.6, carbs_g: 6.5, fiber_g: 3 }
+      ingredients:
+        - { item: "bok choy", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g bok choy, halved. Boil 1–2 min, drain well."
+    - id: veg-yu-choy
+      title: "Yu choy (菜心)"
+      macros: { calories: 66, protein_g: 6.6, fat_g: 0.9, carbs_g: 11.7, fiber_g: 8.4 }
+      ingredients:
+        - { item: "yu choy", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g yu choy. Boil 1–2 min, drain well."
+      notes_md: "USDA mustard spinach as the stand-in."
+    - id: veg-napa
+      title: "Napa cabbage (大白菜)"
+      macros: { calories: 48, protein_g: 3.6, fat_g: 0.6, carbs_g: 9.7, fiber_g: 3.6 }
+      ingredients:
+        - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g napa in 2-inch pieces. Boil 2 min, or stir-fry with garlic in 1 tsp oil (+40 kcal)."
+    - id: veg-taiwan-cabbage
+      title: "Taiwan cabbage (高麗菜)"
+      macros: { calories: 75, protein_g: 3.8, fat_g: 0.3, carbs_g: 17.4, fiber_g: 7.5 }
+      ingredients:
+        - { item: "taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g Taiwan cabbage, torn. Stir-fry 3 min with garlic in 1 tsp oil (+40 kcal), or boil 2 min."
+    - id: veg-tong-hao
+      title: "Tong hao (茼蒿)"
+      macros: { calories: 72, protein_g: 10.1, fat_g: 1.7, carbs_g: 9.1, fiber_g: 9 }
+      ingredients:
+        - { item: "tong hao", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g tong hao. Boil 1 min, drain well."
+    - id: veg-a-choy
+      title: "A-choy (A菜)"
+      macros: { calories: 51, protein_g: 3.7, fat_g: 0.9, carbs_g: 9.9, fiber_g: 6.3 }
+      ingredients:
+        - { item: "a-choy", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g A-choy. Boil 1 min, or stir-fry with garlic in 1 tsp oil (+40 kcal)."
+      notes_md: "USDA romaine as the stand-in."
+    - id: veg-dou-miao
+      title: "Pea shoots (豆苗)"
+      macros: { calories: 60, protein_g: 7, fat_g: 1, carbs_g: 8, fiber_g: 5 }
+      ingredients:
+        - { item: "dou miao", amount: 200, unit: g, grams: 200, role: veg }
+      steps:
+        - "200 g pea shoots. Stir-fry 1 min with garlic in 1 tsp oil (+40 kcal)."
+      notes_md: "No USDA entry: an estimate."
+    - id: veg-watercress
+      title: "Watercress (西洋菜)"
+      macros: { calories: 33, protein_g: 6.9, fat_g: 0.3, carbs_g: 3.9, fiber_g: 1.5 }
+      ingredients:
+        - { item: "watercress", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g watercress. Boil 1 min, drain well."
+      notes_md: "Only ~1.5 g fiber: light on fiber for a side."
+    - id: veg-chinese-spinach
+      title: "Chinese spinach (菠菜)"
+      macros: { calories: 69, protein_g: 8.6, fat_g: 1.2, carbs_g: 10.9, fiber_g: 6.6 }
+      ingredients:
+        - { item: "chinese spinach", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g 菠菜, washed well. Boil 1 min, drain and squeeze."
+      notes_md: "Keeps ~3 days: eat it early in the week."
+    - id: veg-water-spinach
+      title: "Water spinach (空心菜)"
+      macros: { calories: 57, protein_g: 7.8, fat_g: 0.6, carbs_g: 9.4, fiber_g: 6.3 }
+      ingredients:
+        - { item: "water spinach", amount: 300, unit: g, grams: 300, role: veg }
+      steps:
+        - "300 g 空心菜 in 3-inch pieces. Stir-fry 2 min with garlic in 1 tsp oil (+40 kcal)."
+      notes_md: "A summer green (~Jun–Sep). No USDA lab entry: an estimate."
+    - id: veg-kimchi
+      title: "Kimchi"
+      macros: { calories: 15, protein_g: 1.1, fat_g: 0.5, carbs_g: 2.4, fiber_g: 1.6 }
+      ingredients:
+        - { item: "kimchi", amount: 100, unit: g, grams: 100, role: veg }
+      steps:
+        - "100 g kimchi, straight from the jar."
+      notes_md: "Under the 60 kcal / 6 g guide, and ~500 mg sodium."

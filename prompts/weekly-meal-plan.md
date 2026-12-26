@@ -538,6 +538,8 @@ Edamame is the only vegetable here carrying real protein, which matters at a 205
 
 **A vegetable side in its own pan is fine if it is stupid easy:** one vegetable, one technique, under six minutes. Garlic stir-fry, or boiled and dressed with soy and oyster sauce. What's out is multi-step prep — blanch-then-shock-then-sauce, anything needing its own marinade, or anything requiring trimming and halving.
 
+**What goes on the side and what goes in the dish.** Side vegetables are the ones that are simply microwaved, blanched or lightly stir-fried and served alongside: frozen broccoli, frozen green beans, baby carrots, cucumber, every Chinese green (gai lan, bok choy, yu choy, napa, Taiwan cabbage, tong hao, A-choy, pea shoots, watercress, 菠菜, and 空心菜 in summer), and kimchi. **He likes these mixed into the dish, never served as a side:** the frozen stir-fry blend, the pepper and onion blend, bagged spinach (also into the miso soup) and zucchini. A side is about 60 kcal and 6 g fiber; the fallback week lists them under `veg_sides`.
+
 **Green sides are always cooked fresh. Never batch them.** Leafy greens go limp, grey and watery within a day, so batching trades five minutes for a worse meal.
 
 **Blanching is the default method.** 白灼 — boil water, greens in 1–2 min for leafy, 2–3 for gai lan stems, drain well, dress with 1 tbsp light soy, 1 tsp oyster sauce and a drop of sesame oil.
