@@ -20,7 +20,7 @@
 - Frozen green beans
 - Frozen shelled edamame
 - Baby carrots — for snacks; interchangeable with Chinatown carrots
-- Pre-washed spinach
+- Spinach, pre-washed bags
 - Frozen berry mix
 - Tomatoes (canned or fresh)
 - Eggplant
@@ -74,6 +74,7 @@
 - Garlic
 - Ginger
 - Scallions
+- Hot green peppers (Chinese long peppers or jalapeños; the supermarket's jalapeños are the same thing)
 - Chinese garlic chives (韭菜) — a flavor veg: quick stir-fry with eggs, tofu or meat; wilts in 3–4 days
 - Carrots — for cooking; interchangeable with baby carrots
 - White radish (daikon) — soups, braises, quick pickles; keeps two weeks
@@ -90,6 +91,7 @@ Pick one or two a week. All cook the same way: stir-fry with garlic, or boil and
 | Napa cabbage | 大白菜 | Fall–winter |
 | Taiwan cabbage | 高麗菜 | Fall–spring |
 | Bok choy / baby bok choy | 白菜 / 小白菜 | Fall–spring |
+| Chinese spinach | 菠菜 | Fall–spring; limp in ~3 days, so buy it for early in the week |
 | Yu choy, choy sum | 菜心 | Fall–spring |
 | Gai lan, Chinese broccoli | 芥蘭 | Fall–spring |
 | A-choy, Taiwanese lettuce | A菜 | Fall–spring |

@@ -268,11 +268,11 @@ catalog:
     pack: { unit: "bag", grams: 340 }
     freezable: true
   spinach:
-    name: "Pre-washed spinach"
-    aka: ["spinach"]
+    name: "Spinach, pre-washed bag"
+    aka: ["spinach", "pre-washed spinach", "baby spinach", "spinach bag"]
     category: veg
     store: supermarket
-    pack: { unit: "box", grams: 142 }
+    pack: { unit: "5 oz bag", grams: 142 }
     perishable_days: 5
   baby-carrots:
     name: "Baby carrots"
@@ -497,6 +497,22 @@ catalog:
     pack: { by: weight }
     perishable_days: 4
     supermarket_alt: { item: "broccolini or broccoli", note: "macro-equivalent green", free: true }
+  chinese-spinach:
+    name: "Chinese spinach (菠菜)"
+    aka: ["菠菜", "chinese spinach", "bo cai", "bocai"]
+    category: veg
+    store: chinatown
+    pack: { by: weight }
+    perishable_days: 3
+    supermarket_alt: { item: "pre-washed spinach bag", note: "same green, milder and more tender", free: true }
+  hot-peppers:
+    name: "Hot green peppers (Chinese or jalapeño)"
+    aka: ["jalapeno", "jalapeño", "jalapenos", "jalapeños", "chinese peppers", "green chili", "green chilies", "hot peppers", "chili peppers"]
+    category: veg
+    store: chinatown
+    pack: { unit: ea }
+    perishable_days: 7
+    supermarket_alt: { item: "jalapeños", note: "interchangeable", free: true }
   bok-choy:    { name: "Bok choy",   aka: ["baby bok choy"], category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
   yu-choy:     { name: "Yu choy",    aka: ["choy sum"],      category: veg, store: chinatown, pack: { by: weight }, perishable_days: 4, supermarket_alt: { item: "any leafy green", note: "macro-equivalent", free: true } }
   napa-cabbage: { name: "Napa cabbage",                       category: veg, store: chinatown, pack: { by: weight }, perishable_days: 14, supermarket_alt: { item: "napa or green cabbage", note: "macro-equivalent", free: true } }
