@@ -15,7 +15,8 @@
 #              with a tofu soup (egg drop by default, or miso); a frozen veg and a
 #              single-serving carb. ~1,060-1,120 kcal, 100 g+ P; the flank
 #              night is the big one (~1,180), so pair it with a lighter lunch.
-# extras: menu meals not on a day (mapo turkey), shown as extra cards.
+# extras: menu meals not on a day (mapo turkey, the chive-egg natto bowl),
+#         shown as extra cards.
 # The app shows it as Fixed Meals, an undated menu: repeated meals merge into one
 # card, so keep each repeat's title, ingredients and add_ons identical. The dates
 # are only there for the gate and shopping.rb.
@@ -600,3 +601,31 @@ extras:
           - "1/2 cup water, simmer 2 min. 1 tsp cornstarch in a splash of water, stir in until glossy. Heat off, 1 tsp sesame oil."
           - "Sliced scallion on top. Over the rice, broccoli alongside."
         notes_md: "**Swappable with beef:** 1 lb 93/7 ground beef in place of the turkey, and skip both oils (the beef renders its own fat): about the same macros. Mapo-style, with lean turkey and no tofu, so the protein sits with the other dinners; turkey is very lean, which is why it takes a full tablespoon of oil plus the sesame oil. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap**, same calories as the 75 g dry rice: 81 g dry Barilla Protein+ or Banza, boiled, for mapo noodles."
+  - slot: dinner
+    kind: standard
+    title: "Natto, Chinese Scrambled Eggs and Sardines over Rice, Egg Drop Soup"
+    add_ons: [egg-drop-tofu-soup]
+    macros: { calories: 763, protein_g: 59.7, fat_g: 26.5, carbs_g: 75.1, fiber_g: 11.2 }
+    dishes:
+      - id: fallback-natto-chive-bowl
+        name: "Natto, Chinese Scrambled Eggs and Sardines over Rice, Egg Drop Soup"
+        ingredients:
+          - { item: "natto", amount: 1, unit: pack, grams: 45, role: protein }
+          - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein }
+          - { item: "liquid egg whites", amount: 100, unit: g, grams: 100, role: protein }
+          - { item: "garlic chives", amount: 30, unit: g, grams: 30, role: veg }
+          - { item: "jalapeño", amount: 1, unit: ea, grams: 14, role: veg }
+          - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
+          - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+          - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
+          - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
+          - { item: "frozen broccoli", amount: 150, unit: g, grams: 150, role: veg }
+          - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
+        steps:
+          - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
+          - "150 g frozen broccoli, covered, microwave 4 min, drain."
+          - "1 egg and 100 g egg whites beaten with 30 g garlic chives (1-inch pieces) and 1 jalapeño, sliced."
+          - "Pan medium, 1 tsp olive oil, eggs in, scramble 2–3 min until just set."
+          - "1 pack natto stirred with 1 tsp light soy (or its own sauce packet) and 1 sliced scallion."
+          - "Bowl: rice, natto, eggs, 1 can sardines drained on top. Broccoli alongside, the soup with it."
+        notes_md: "The natto bowl with Chinese-style scrambled eggs: the garlic chives and jalapeño add about 13 kcal. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
