@@ -242,15 +242,14 @@ days:
         notes_md: "One 150 g cup. Any fruit works in place of the apple."
       - slot: dinner
         kind: standard
-        title: "Ground Beef with Green Beans and Sweet Potato"
+        title: "Ground Beef with Sweet Potato"
         add_ons: []
-        macros: { calories: 1106.6, protein_g: 103.7, fat_g: 37.5, carbs_g: 87, fiber_g: 12.7 }
+        macros: { calories: 1031.7, protein_g: 99.6, fat_g: 37, carbs_g: 69.9, fiber_g: 6.8 }
         dishes:
           - id: fallback-beef-beans
-            name: "Ground Beef with Green Beans and Sweet Potato"
+            name: "Ground Beef with Sweet Potato"
             ingredients:
               - { item: "ground beef 93/7", amount: 1, unit: lb, grams: 454, role: protein }
-              - { item: "frozen green beans", amount: 227, unit: g, grams: 227, role: veg }
               - { item: "garlic", amount: 2, unit: clove, grams: 6, role: aromatic }
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
@@ -258,12 +257,12 @@ days:
               - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
             steps:
               - "1 Japanese sweet potato (about 212 g), pierced, microwave 8 min."
-              - "227 g frozen green beans, covered, microwave 4 min, drain."
               - "Pan high, 1 lb beef in dry, break it up, 7 min until browned."
               - "2 cloves garlic, sliced, 30 sec."
-              - "Beans in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 1 min. Heat off, 1 tsp sesame oil."
+              - "1 tbsp light soy and 1 tbsp oyster sauce into the beef, toss 1 min. Heat off, 1 tsp sesame oil."
               - "Sweet potato alongside."
-            notes_md: "**Carb swap**, same calories as the Japanese sweet potato: 75 g dry brown rice (boil 30 min) · 320 g frozen orange sweet potato (microwave 7 min). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Carb swap**, same calories as the Japanese sweet potato: 75 g dry brown rice (boil 30 min) · 320 g frozen orange sweet potato (microwave 7 min). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+        veg_side: true
   - date: 2027-01-06
     lifting: false
     office: false
