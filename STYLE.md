@@ -49,7 +49,7 @@ The app never edits the plan. Its only saved state is the Fixed Meals switch and
 
 ## Color Fills (this app only)
 
-- Each meal has one fill everywhere it appears: breakfast `#fff3d1`, lunch `#e3f1df`, snack `#fbe6e4`, dinner `#e8e4f5`. Vegetable sides in Fixed Meals use `#d9eeea`. Fixed Meals tags: +Veg teal (`#c5e4dd`), Hi kcal sand (`#e8dabd`).
+- Each meal has one fill everywhere it appears: breakfast `#fff3d1`, lunch `#e3f1df`, snack `#fbe6e4`, dinner `#e8e4f5`. Vegetable sides in Fixed Meals use `#d9eeea`. In Fixed Meals, a meal that wants a side ends its title with "[+VEG]", highlighted teal (`#c5e4dd`); the Hi kcal tag is sand (`#e8dabd`).
 - The Shopping List's Include buttons use the same fills when on, with a check. Off is white with an empty circle, so state never depends on color alone.
 - In Fixed Meals, a row is white until it's picked, then takes its meal's fill. The number beside it says the same thing, so state never depends on color alone.
 - Fill the card's header only. Ingredients and steps stay on white, and so does the day's macro total.

@@ -26,14 +26,9 @@ function Row({ entry, n, onChange }) {
     <div className={`pick meal--${entry.slot}${n > 0 ? ' is-picked' : ''}`}>
       <details>
         <summary>
-          <span className="title">{name}</span>
+          <span className="title">{name}{entry.wantsVeg && <> <span className="veg-mark">[+VEG]</span></>}</span>
           <small>{num(Math.round(meal.macros.calories))} kcal · {entry.slot === 'veg' ? `${Math.round(meal.macros.fiber_g)} g fiber` : `${Math.round(meal.macros.protein_g)} g protein`}</small>
-          {(entry.wantsVeg || entry.hiKcal) && (
-            <span className="item-tags">
-              {entry.wantsVeg && <span className="tag-chip tag-chip--badge badge badge--veg">+Veg</span>}
-              {entry.hiKcal && <span className="tag-chip tag-chip--badge badge badge--hi-kcal">Hi kcal</span>}
-            </span>
-          )}
+          {entry.hiKcal && <span className="item-tags"><span className="tag-chip tag-chip--badge badge badge--hi-kcal">Hi kcal</span></span>}
         </summary>
         <div className="card-body">
           {entry.hiKcal && <p className="hi-kcal-rule">Higher kcal: have at most two of these a day.</p>}
