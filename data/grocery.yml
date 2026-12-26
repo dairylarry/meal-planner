@@ -109,6 +109,7 @@ catalog:
     freezable: true
     perishable_days: 1
     note: "Listed at both stores in docs/grocery-list.md; Chinatown, bought the day it's cooked (meat-run rule)"
+    spec_match: "bought in 0.5 lb increments"
     supermarket_alt: { item: "flank steak", note: "supermarket carries it", free: true }
   eggs:
     name: "Eggs"
