@@ -352,7 +352,7 @@ days.each do |day|
   hard.("#{date}: incomplete macros (#{unknown.join(', ')} unknown); every meal carries all five") unless unknown.empty?
 
   line = []
-  cal = acc['calories']
+  cal = acc['calories'] && acc['calories'].round(1) # float sums print as 2318.3999999999996 otherwise
   if known['calories']
     off = ((cal - targets['calories']).to_f / targets['calories'] * 100).round(1)
     if off.abs > 10 then fails << "#{date}: calories #{cal} is #{off}% off target (>±10%)"
