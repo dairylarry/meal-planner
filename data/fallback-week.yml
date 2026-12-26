@@ -402,7 +402,7 @@ days:
         kind: standard
         title: "Flank Steak with Pepper and Onion, a Little Rice"
         add_ons: []
-        macros: { calories: 1169.6, protein_g: 111.1, fat_g: 47.5, carbs_g: 63.2, fiber_g: 12.2 }
+        macros: { calories: 1176.9, protein_g: 111.3, fat_g: 47.6, carbs_g: 64.7, fiber_g: 12.3 }
         dishes:
           - id: fallback-flank
             name: "Flank Steak with Pepper and Onion, a Little Rice"
@@ -416,9 +416,9 @@ days:
               - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
               - { item: "Wegmans Pepper & Onion Blend", amount: 250, unit: g, grams: 250, role: veg }
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
-              - { item: "brown rice", amount: 35, unit: g, grams: 35, role: carb, basis: dry }
+              - { item: "brown rice", amount: 37, unit: g, grams: 37, role: carb, basis: dry }
             steps:
-              - "35 g dry brown rice into a pot of boiling water, 30 min, drain (about 110 g cooked, about half a usual serving)."
+              - "37 g dry brown rice into a pot of boiling water, 30 min, drain (about 115 g cooked, half a usual serving)."
               - "1 lb flank sliced thin against the grain, toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min."
               - "Wok screaming hot, 1 tsp olive oil, beef in two batches, 90 sec each, out."
               - "2 cloves garlic and 5 g ginger, sliced, 30 sec. 250 g pepper and onion blend from frozen, high, 4 min."
