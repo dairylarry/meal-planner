@@ -17,6 +17,8 @@
 #              night is the big one (~1,180), so pair it with a lighter lunch.
 # extras: menu meals not on a day (mapo turkey, the chive-egg natto bowl),
 #         shown as extra cards.
+# heavier: true marks the biggest option in its slot; at most two a day keeps
+# every combination within about 8% of target.
 # The app shows it as Fixed Meals, an undated menu: repeated meals merge into one
 # card, so keep each repeat's title, ingredients and add_ons identical. The dates
 # are only there for the gate and shopping.rb.
@@ -71,6 +73,7 @@ days:
             notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
         veg_side: true
+        heavier: true
       - slot: snack
         kind: snack
         title: "Sardines and an Orange"
@@ -80,6 +83,7 @@ days:
           - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
           - { item: "orange", amount: 1, unit: ea, grams: 131, role: other }
         notes_md: "No-cook; a can and a piece of fruit. An orange, not an apple: the apple makes it ~30 kcal bigger than the skyr snack's range. Skip it on a day with sardines at another meal (the sardine lunch or a natto bowl)."
+        heavier: true
       - slot: dinner
         kind: standard
         title: "Salmon with Broccoli and Sweet Potato"
@@ -227,6 +231,7 @@ days:
             notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
         veg_side: true
+        heavier: true
       - slot: snack
         kind: snack
         title: "Skyr and Apple"
@@ -282,6 +287,7 @@ days:
               - "1 tsp olive oil in a cold pan, 2 eggs in, 100 g egg whites around them, low heat, lid on, 3–4 min."
               - "Over 1 slice toasted rye."
             notes_md: "The standing recipe with its 'plus egg whites' scale-up."
+        heavier: true
       - slot: lunch
         kind: standard
         title: "Sardines and Eggs on Rye"
@@ -302,6 +308,7 @@ days:
             notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
         veg_side: true
+        heavier: true
       - slot: snack
         kind: snack
         title: "Skyr and Apple"
@@ -417,6 +424,7 @@ days:
               - "2 cloves garlic and 5 g ginger, sliced, 30 sec. 250 g pepper and onion blend from frozen, high, 4 min."
               - "Beef back in, 1 tbsp oyster sauce, toss 30 sec. Over the rice."
             notes_md: "**Runs about 100 kcal over the other dinners** (~1,180): a full pound of flank, which Chinatown sells by the pound, with half a starch serving. Fine now and then; on its day, a lighter lunch (shrimp, tuna or Huel) evens it out. **Carb swap** for the half rice serving: 40 g dry Barilla Protein+ or Banza, boiled and tossed in with the beef. **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+        heavier: true
   - date: 2027-01-08
     lifting: true
     office: false
@@ -496,6 +504,7 @@ days:
               - "Bowl: rice, natto, eggs, 1 can sardines drained on top. The soup with it."
             notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         veg_side: true
+        heavier: true
   - date: 2027-01-09
     lifting: false
     office: false
@@ -627,6 +636,7 @@ extras:
           - "Bowl: rice, natto, eggs, 1 can sardines drained on top. The soup with it."
         notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. The natto bowl with Chinese-style scrambled eggs: the garlic chives and jalapeño add about 13 kcal. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
     veg_side: true
+    heavier: true
 veg_sides:
   standard: { calories: 60, protein_g: 3, fat_g: 0.5, carbs_g: 10, fiber_g: 6 }   # what the gate adds for a veg_side meal
   note_md: "A side is about 60 kcal and 6 g fiber. Blanched greens are plain; dressing them with 1 tsp light soy adds ~280 mg sodium."
