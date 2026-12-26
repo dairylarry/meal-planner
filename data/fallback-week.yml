@@ -10,11 +10,10 @@
 #              Every lunch has Huel + Fairlife as the alt.
 #   Snack:     skyr cup + fruit (200 kcal) or a can of sardines + an orange
 #              (232 kcal; not on a sardines-lunch day).
-#   Dinner:    a whole 1 lb pack of beef, 1 lb flank, 1 lb salmon, a bag of
+#   Dinner:    a whole 1 lb pack of beef, 1/2 lb flank + miso soup, 1 lb salmon, a bag of
 #              shrimp + eggs, or 8 oz chicken or a natto + egg + sardine bowl
 #              with a tofu soup (egg drop by default, or miso); a frozen veg and a
-#              single-serving carb. ~1,060-1,120 kcal, 100 g+ P; the flank
-#              night is the big one (~1,180), so pair it with a lighter lunch.
+#              single-serving carb. ~1,060-1,200 kcal, 100 g+ P.
 # extras: menu meals not on a day (mapo turkey, the chive-egg natto bowl),
 #         shown as extra cards.
 # hi_kcal: true (shown as Hi kcal) marks the biggest option in its slot; at most two a day keeps
@@ -400,14 +399,14 @@ days:
         notes_md: "One 150 g cup. Any fruit works in place of the apple."
       - slot: dinner
         kind: standard
-        title: "Flank Steak with Pepper and Onion, a Little Rice"
-        add_ons: []
-        macros: { calories: 1176.9, protein_g: 111.3, fat_g: 47.6, carbs_g: 64.7, fiber_g: 12.3 }
+        title: "Flank Steak with Pepper and Onion over Rice, Miso Soup"
+        add_ons: [miso-soup]
+        macros: { calories: 812.9, protein_g: 58.3, fat_g: 26.3, carbs_g: 80.1, fiber_g: 7.4 }
         dishes:
           - id: fallback-flank
-            name: "Flank Steak with Pepper and Onion, a Little Rice"
+            name: "Flank Steak with Pepper and Onion over Rice, Miso Soup"
             ingredients:
-              - { item: "flank steak", amount: 1, unit: lb, grams: 454, role: protein }
+              - { item: "flank steak", amount: 8, unit: oz, grams: 227, role: protein }
               - { item: "cornstarch", amount: 1, unit: tsp, grams: 3, role: sauce }
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "Shaoxing", amount: 1, unit: tbsp, grams: 15, role: sauce }
@@ -416,14 +415,14 @@ days:
               - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
               - { item: "Wegmans Pepper & Onion Blend", amount: 250, unit: g, grams: 250, role: veg }
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
-              - { item: "brown rice", amount: 37, unit: g, grams: 37, role: carb, basis: dry }
+              - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
             steps:
-              - "37 g dry brown rice into a pot of boiling water, 30 min, drain (about 115 g cooked, half a usual serving)."
-              - "1 lb flank sliced thin against the grain, toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min."
-              - "Wok screaming hot, 1 tsp olive oil, beef in two batches, 90 sec each, out."
+              - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
+              - "8 oz flank sliced thin against the grain, toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min."
+              - "Wok screaming hot, 1 tsp olive oil, beef in one layer, 90 sec, out."
               - "2 cloves garlic and 5 g ginger, sliced, 30 sec. 250 g pepper and onion blend from frozen, high, 4 min."
-              - "Beef back in, 1 tbsp oyster sauce, toss 30 sec. Over the rice."
-            notes_md: "**Runs about 100 kcal over the other dinners** (~1,180): a full pound of flank, which Chinatown sells by the pound, with half a starch serving. Fine now and then; on its day, a lighter lunch (shrimp, tuna or Huel) evens it out. **Carb swap** for the half rice serving: 40 g dry Barilla Protein+ or Banza, boiled and tossed in with the beef. **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+              - "Beef back in, 1 tbsp oyster sauce, toss 30 sec. Over the rice, the soup with it."
+            notes_md: "Half a pound of flank (Chinatown sells it by the pound) with a full rice serving and the miso soup: about 1,200 kcal with the soup, the biggest dinner, so a lighter lunch evens it out. With the Shaoxing and the miso, the whole meal is about 2,350 mg sodium. **Carb swap**, same calories as the 75 g dry rice: 81 g dry Barilla Protein+ or Banza, boiled and tossed in with the beef. **Soup swap:** the egg drop soup works in place of the miso soup: about 40 kcal and 6 g protein more, and a little less sodium (~425 mg a bowl vs ~630). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
         hi_kcal: true
   - date: 2027-01-08
     lifting: true
