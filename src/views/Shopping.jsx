@@ -44,14 +44,14 @@ function Item({ item }) {
       <span>
         {item.name}
         <Tags tags={itemTags(item)} />
-        {item.topper && <small>Not in the plan. Skip if you have one.</small>}
       </span>
       <span className="qty">{withPounds(item.qty.buy)}{item.qty.need && <small>{item.qty.need}</small>}</span>
     </>
   )
-  if (!shelf) return <li>{row}</li>
+  const unused = item.unplanned ? ' is-unused' : '' // on the list, but no meal needs it
+  if (!shelf) return <li className={unused.trim() || undefined}>{row}</li>
   return (
-    <li className="has-shelf">
+    <li className={`has-shelf${unused}`}>
       <details>
         <summary>{row}</summary>
         <div className="shelf">

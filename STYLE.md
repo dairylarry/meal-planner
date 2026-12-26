@@ -55,6 +55,7 @@ The app never edits the plan. Its only saved state is the Fixed Meals switch and
 - Fill the card's header only. Ingredients and steps stay on white, and so does the day's macro total.
 - Freeze and thaw is a slim, borderless `#e4e4e4` bar, so it doesn't read as a meal.
 - Text on a fill stays `#111` or `#555`.
+- Shopping List items that no meal needs (unused staples and shake toppers) have a light gray row (`#ebebeb`). Needed items are white.
 - Shopping List tags sit on their own line under the item's name. Restock if low is peach (`#fde5cf`), For this week blue (`#d9e9f7`), Shake topper lilac (`#f0e0f0`), each with darker text in the same hue. A date to buy on ("For Tue 12/29") is black, so it stands out.
 
 ## Spacing

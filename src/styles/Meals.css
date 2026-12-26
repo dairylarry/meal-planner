@@ -192,6 +192,11 @@ summary::-webkit-details-marker { display: none; }
 .rows.stacked .qty { display: block; max-width: none; text-align: left; color: #555; }
 .page .rows.panel { background: #fff; border: 1px solid #ddd; border-radius: 4px; }
 .page .rows.panel li { padding: 0.6rem 0.8rem; min-height: 44px; align-items: center; }
+/* Always on the list, but not needed for the meals */
+.page .rows.panel li.is-unused { background: #ebebeb; border-bottom-color: #d6d6d6; }
+.rows.panel li:first-child { border-radius: 3px 3px 0 0; }
+.rows.panel li:last-child { border-radius: 0 0 3px 3px; }
+.rows.panel li:only-child { border-radius: 3px; }
 
 .page .rows li.has-shelf { display: block; padding: 0; }
 .has-shelf summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: 0.6rem 0.8rem; }
@@ -200,6 +205,5 @@ summary::-webkit-details-marker { display: none; }
 .item-tags { display: inline-flex; width: 100%; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
 .item-tags .badge { margin: 0; padding: 0.1rem 0.4rem; font-size: 0.65rem; white-space: nowrap; }
 .has-shelf .badge { text-decoration: none; }
-.has-shelf summary > span:first-child small { display: inline-block; } /* keeps the underline off the note */
 .shelf { padding: 0 0.8rem 0.6rem; }
 .shelf p { font-size: 0.8rem; color: #333; margin-bottom: 0.2rem; }
