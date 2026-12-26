@@ -68,7 +68,7 @@ days:
               - "320 g frozen sweet potato, covered, microwave 7 min."
               - "Pan medium-high, 1 tsp olive oil, 8 oz chicken sliced thin, 5–6 min until cooked through."
               - "Over the sweet potato, 1 tsp olive oil and 1 tsp light soy. 100 g baby carrots alongside."
-            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g · 81 g dry Banza or Barilla Protein+, boiled. Banza adds ~13 g protein, Barilla ~8. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -103,7 +103,7 @@ days:
               - "Pan medium-high, 2 tsp olive oil, salmon skin side down 4 min, flip, 3 min."
               - "Salmon out. 2 cloves garlic, 30 sec, broccoli in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 1 min. Heat off, 1 tsp sesame oil."
               - "Salmon over the sweet potato, broccoli alongside."
-            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 81 g dry Banza · 81 g dry Barilla Protein+ · 75 g dry brown rice (boil 30 min). Banza adds ~13 g protein, Barilla ~8. **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 75 g dry brown rice (boil 30 min). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
   - date: 2027-01-04
     lifting: true
     office: false
@@ -146,7 +146,7 @@ days:
               - "170 g edamame, covered, microwave 4 min, drain."
               - "1 pouch tuna, 1 tsp sesame oil, 1 tsp light soy, toss."
               - "1 slice rye and the Fairlife alongside."
-            notes_md: "**Carb swap**, same calories as the slice of rye: 200 g frozen orange sweet potato (microwave 5 min) · 50 g dry Banza or Barilla Protein+ (boil ~9 min). A Japanese sweet potato is half again the rye's calories, so it isn't offered here. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "**Carb swap**, same calories as the slice of rye: 50 g dry Banza or Barilla Protein+ (boil ~9 min), for a tuna pasta salad. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -181,7 +181,7 @@ days:
               - "2 cloves garlic, sliced, 30 sec."
               - "Vegetables in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 1 min. Heat off, 1 tsp sesame oil."
               - "Over the rice."
-            notes_md: "**Carb swap**, same calories as the 75 g dry rice: 320 g frozen orange sweet potato (microwave 7 min) · 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 81 g dry Banza (boil a minute under the box time) · 81 g dry Barilla Protein+ (boil 10 min). Banza adds ~13 g protein, Barilla ~8. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "**Carb swap**, same calories as the 75 g dry rice: 81 g dry Barilla Protein+ or Banza, boiled and tossed through like lo mein (Barilla adds ~8 g protein, Banza ~13). **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
   - date: 2027-01-05
     lifting: true
     office: false
@@ -224,7 +224,7 @@ days:
               - "320 g frozen sweet potato, covered, microwave 7 min. 150 g frozen broccoli, covered, microwave 4 min, drain."
               - "Pan medium-high, 1 tsp olive oil, salmon skin side down 4 min, flip, 3 min."
               - "Over the sweet potato, broccoli alongside, 1 tsp light soy over it."
-            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g · 81 g dry Banza or Barilla Protein+, boiled. Banza adds ~13 g protein, Barilla ~8. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "**Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -258,7 +258,7 @@ days:
               - "2 cloves garlic, sliced, 30 sec."
               - "Beans in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 1 min. Heat off, 1 tsp sesame oil."
               - "Sweet potato alongside."
-            notes_md: "**Carb swap**, same calories as the Japanese sweet potato: 75 g dry brown rice (boil 30 min) · 320 g frozen orange sweet potato · 81 g dry Banza · 81 g dry Barilla Protein+. **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "**Carb swap**, same calories as the Japanese sweet potato: 75 g dry brown rice (boil 30 min) · 320 g frozen orange sweet potato (microwave 7 min). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
   - date: 2027-01-06
     lifting: false
     office: false
@@ -299,7 +299,6 @@ days:
               - "2 eggs into boiling water, 9 min, into cold water, peel."
               - "Toast 1 slice rye. 1 can sardines, drained, on the toast, eggs halved alongside."
               - "100 g baby carrots and the Fairlife alongside."
-            notes_md: "**Carb swap**, same calories as the slice of rye: 200 g frozen orange sweet potato (microwave 5 min) · 50 g dry Banza or Barilla Protein+ (boil ~9 min). A Japanese sweet potato is half again the rye's calories, so it isn't offered here."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -334,7 +333,7 @@ days:
               - "Pan high, 1 tbsp olive oil, shrimp 2 min a side until pink, out."
               - "2 cloves garlic, sliced, 30 sec. 3 eggs beaten with 1 tbsp light soy in, stir until just set."
               - "Shrimp and peas back in, toss. Heat off, 1 tsp sesame oil. Over the rice."
-            notes_md: "**Carb swap**, same calories as the 75 g dry rice: 320 g frozen orange sweet potato (microwave 7 min) · 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 81 g dry Banza (boil a minute under the box time) · 81 g dry Barilla Protein+ (boil 10 min). Banza adds ~13 g protein, Barilla ~8. **Sodium:** the 1 tbsp light soy is about 900 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "**Sodium:** the 1 tbsp light soy is about 900 mg of this meal. Go lighter on it on a salty day."
   - date: 2027-01-07
     lifting: true
     office: false
@@ -379,7 +378,7 @@ days:
               - "170 g edamame, covered, microwave 4 min, drain."
               - "Pan high, 1 tsp olive oil, 1 clove garlic sliced, shrimp 2 min a side until pink."
               - "Edamame in, 1 tsp light soy, toss. Heat off, 1 tsp sesame oil. 1 slice rye alongside."
-            notes_md: "**Carb swap**, same calories as the slice of rye: 200 g frozen orange sweet potato (microwave 5 min) · 50 g dry Banza or Barilla Protein+ (boil ~9 min). A Japanese sweet potato is half again the rye's calories, so it isn't offered here. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "**Carb swap**, same calories as the slice of rye: 50 g dry Banza or Barilla Protein+ (boil ~9 min), tossed with the shrimp. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -415,7 +414,7 @@ days:
               - "Wok screaming hot, 1 tsp olive oil, beef in two batches, 90 sec each, out."
               - "2 cloves garlic and 5 g ginger, sliced, 30 sec. 250 g pepper and onion blend from frozen, high, 4 min."
               - "Beef back in, 1 tbsp oyster sauce, toss 30 sec. Over the rice."
-            notes_md: "**Runs about 100 kcal over the other dinners** (~1,180): a full pound of flank, which Chinatown sells by the pound, with half a starch serving. Fine now and then; on its day, a lighter lunch (shrimp, tuna or Huel) evens it out. **Carb swap** for the half serving: 160 g frozen orange sweet potato · 40 g dry Banza or Barilla Protein+. Half a Japanese sweet potato is not practical, so it is not offered. **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "**Runs about 100 kcal over the other dinners** (~1,180): a full pound of flank, which Chinatown sells by the pound, with half a starch serving. Fine now and then; on its day, a lighter lunch (shrimp, tuna or Huel) evens it out. **Carb swap** for the half rice serving: 40 g dry Barilla Protein+ or Banza, boiled and tossed in with the beef. **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
   - date: 2027-01-08
     lifting: true
     office: false
@@ -460,7 +459,7 @@ days:
               - "170 g edamame, covered, microwave 4 min, drain."
               - "Pan high, 1 tsp olive oil, 1 clove garlic sliced, shrimp 2 min a side until pink."
               - "Edamame in, 1 tsp light soy, toss. Heat off, 1 tsp sesame oil. 1 slice rye alongside."
-            notes_md: "**Carb swap**, same calories as the slice of rye: 200 g frozen orange sweet potato (microwave 5 min) · 50 g dry Banza or Barilla Protein+ (boil ~9 min). A Japanese sweet potato is half again the rye's calories, so it isn't offered here. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "**Carb swap**, same calories as the slice of rye: 50 g dry Banza or Barilla Protein+ (boil ~9 min), tossed with the shrimp. **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -495,7 +494,7 @@ days:
               - "Pan medium, 1 tsp olive oil, 1 egg and 100 g egg whites, softly scrambled, 2–3 min."
               - "1 pack natto stirred with 1 tsp light soy (or its own sauce packet) and 1 sliced scallion."
               - "Bowl: rice, natto, eggs, 1 can sardines drained on top. Broccoli alongside, the soup with it."
-            notes_md: "**Carb swap**, same calories as the 75 g dry rice: 320 g frozen orange sweet potato (microwave 7 min) · 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 81 g dry Banza (boil a minute under the box time) · 81 g dry Barilla Protein+ (boil 10 min). Banza adds ~13 g protein, Barilla ~8. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
   - date: 2027-01-09
     lifting: false
     office: false
@@ -538,7 +537,7 @@ days:
               - "Pan medium, 1 tsp olive oil, 67 g frozen peas, 2 min."
               - "2 eggs and 150 g egg whites in, stir until set, 3 min."
               - "Over 1 slice toasted rye, Fairlife alongside."
-            notes_md: "**Carb swap**, same calories as the slice of rye: 200 g frozen orange sweet potato (microwave 5 min) · 50 g dry Banza or Barilla Protein+ (boil ~9 min). A Japanese sweet potato is half again the rye's calories, so it isn't offered here."
+            notes_md: "**Carb swap**, same calories as the slice of rye: 200 g frozen orange sweet potato (microwave 5 min)."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
       - slot: snack
         kind: snack
@@ -572,7 +571,7 @@ days:
               - "8 oz chicken sliced thin. Pan high, 1 tsp olive oil, chicken 5–6 min until cooked through."
               - "2 cloves garlic, sliced, 30 sec."
               - "Pasta and broccoli in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 1 min. Heat off, 1 tsp sesame oil."
-            notes_md: "**Carb swap**, same calories as the 81 g Barilla: 75 g dry brown rice (boil 30 min) · 320 g frozen orange sweet potato · 1 Japanese sweet potato, about 212 g · 81 g dry Banza. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "**Carb swap**, same calories as the 81 g Barilla: 81 g dry Banza (boil a minute under the box time) · 75 g dry brown rice (boil 30 min), with the chicken and broccoli over it. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
 extras:
   - slot: dinner
     kind: standard
@@ -600,4 +599,4 @@ extras:
           - "2 cloves garlic and 5 g ginger, minced, and 1 tbsp doubanjiang, 1 min."
           - "1/2 cup water, simmer 2 min. 1 tsp cornstarch in a splash of water, stir in until glossy. Heat off, 1 tsp sesame oil."
           - "Sliced scallion on top. Over the rice, broccoli alongside."
-        notes_md: "**Swappable with beef:** 1 lb 93/7 ground beef in place of the turkey, and skip both oils (the beef renders its own fat): about the same macros. Mapo-style, with lean turkey and no tofu, so the protein sits with the other dinners; turkey is very lean, which is why it takes a full tablespoon of oil plus the sesame oil. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap**, same calories as the 75 g dry rice: 320 g frozen orange sweet potato (microwave 7 min) · 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 81 g dry Banza (boil a minute under the box time) · 81 g dry Barilla Protein+ (boil 10 min). Banza adds ~13 g protein, Barilla ~8."
+        notes_md: "**Swappable with beef:** 1 lb 93/7 ground beef in place of the turkey, and skip both oils (the beef renders its own fat): about the same macros. Mapo-style, with lean turkey and no tofu, so the protein sits with the other dinners; turkey is very lean, which is why it takes a full tablespoon of oil plus the sesame oil. **Sodium:** the 1 tbsp doubanjiang is about 1,250 mg of this meal; go lighter on it on a salty day. **Carb swap**, same calories as the 75 g dry rice: 81 g dry Barilla Protein+ or Banza, boiled, for mapo noodles."
