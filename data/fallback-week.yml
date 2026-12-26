@@ -208,12 +208,12 @@ days:
             notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
-        title: "Salmon, Sweet Potato and Broccoli"
+        title: "Salmon and Sweet Potato"
         add_ons: []
         macros: { calories: 614.9, protein_g: 56.3, fat_g: 15.4, carbs_g: 64.3, fiber_g: 9.6 }
         dishes:
           - id: fallback-lunch-salmon
-            name: "Salmon, Sweet Potato and Broccoli"
+            name: "Salmon and Sweet Potato"
             ingredients:
               - { item: "sockeye salmon", amount: 1, unit: fillet, grams: 227, role: protein }
               - { item: "frozen sweet potato", amount: 320, unit: g, grams: 320, role: carb }
@@ -395,7 +395,7 @@ days:
         kind: standard
         title: "Flank Steak with Pepper and Onion, a Little Rice"
         add_ons: []
-        macros: { calories: 1176.9, protein_g: 111.3, fat_g: 47.6, carbs_g: 64.7, fiber_g: 12.3 }
+        macros: { calories: 1169.6, protein_g: 111.1, fat_g: 47.5, carbs_g: 63.2, fiber_g: 12.2 }
         dishes:
           - id: fallback-flank
             name: "Flank Steak with Pepper and Onion, a Little Rice"
@@ -409,9 +409,9 @@ days:
               - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
               - { item: "Wegmans Pepper & Onion Blend", amount: 250, unit: g, grams: 250, role: veg }
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
-              - { item: "brown rice", amount: 37, unit: g, grams: 37, role: carb, basis: dry }
+              - { item: "brown rice", amount: 35, unit: g, grams: 35, role: carb, basis: dry }
             steps:
-              - "37 g dry brown rice into a pot of boiling water, 30 min, drain (about 115 g cooked, half a usual serving)."
+              - "35 g dry brown rice into a pot of boiling water, 30 min, drain (about 110 g cooked, about half a usual serving)."
               - "1 lb flank sliced thin against the grain, toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min."
               - "Wok screaming hot, 1 tsp olive oil, beef in two batches, 90 sec each, out."
               - "2 cloves garlic and 5 g ginger, sliced, 30 sec. 250 g pepper and onion blend from frozen, high, 4 min."
@@ -476,7 +476,7 @@ days:
         kind: standard
         title: "Natto, Egg and Sardines over Rice, Egg Drop Soup"
         add_ons: [egg-drop-tofu-soup]
-        macros: { calories: 710.8, protein_g: 54.7, fat_g: 25.7, carbs_g: 66.2, fiber_g: 5.4 }
+        macros: { calories: 690.9, protein_g: 54.7, fat_g: 23.5, carbs_g: 66.2, fiber_g: 5.4 }
         dishes:
           - id: fallback-natto-bowl
             name: "Natto, Egg and Sardines over Rice, Egg Drop Soup"
@@ -485,13 +485,13 @@ days:
               - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein }
               - { item: "liquid egg whites", amount: 100, unit: g, grams: 100, role: protein }
               - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
-              - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "olive oil", amount: 0.5, unit: tsp, grams: 2.3, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
               - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
               - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
             steps:
               - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
-              - "Pan medium, 1 tsp olive oil, 1 egg and 100 g egg whites, softly scrambled, 2–3 min."
+              - "Nonstick pan medium, 1/2 tsp olive oil, 1 egg and 100 g egg whites, softly scrambled, 2–3 min."
               - "1 pack natto stirred with 1 tsp light soy (or its own sauce packet) and 1 sliced scallion."
               - "Bowl: rice, natto, eggs, 1 can sardines drained on top. The soup with it."
             notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
@@ -604,7 +604,7 @@ extras:
     kind: standard
     title: "Natto, Chinese Scrambled Eggs and Sardines over Rice, Egg Drop Soup"
     add_ons: [egg-drop-tofu-soup]
-    macros: { calories: 723.9, protein_g: 55.8, fat_g: 26, carbs_g: 68.4, fiber_g: 6.6 }
+    macros: { calories: 704, protein_g: 55.8, fat_g: 23.8, carbs_g: 68.4, fiber_g: 6.6 }
     dishes:
       - id: fallback-natto-chive-bowl
         name: "Natto, Chinese Scrambled Eggs and Sardines over Rice, Egg Drop Soup"
@@ -615,14 +615,14 @@ extras:
           - { item: "garlic chives", amount: 30, unit: g, grams: 30, role: veg }
           - { item: "jalapeño", amount: 1, unit: ea, grams: 14, role: veg }
           - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
-          - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+          - { item: "olive oil", amount: 0.5, unit: tsp, grams: 2.3, role: fat }
           - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
           - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
           - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
         steps:
           - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked)."
           - "1 egg and 100 g egg whites beaten with 30 g garlic chives (1-inch pieces) and 1 jalapeño, sliced."
-          - "Pan medium, 1 tsp olive oil, eggs in, scramble 2–3 min until just set."
+          - "Nonstick pan medium, 1/2 tsp olive oil, eggs in, scramble 2–3 min until just set."
           - "1 pack natto stirred with 1 tsp light soy (or its own sauce packet) and 1 sliced scallion."
           - "Bowl: rice, natto, eggs, 1 can sardines drained on top. The soup with it."
         notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. The natto bowl with Chinese-style scrambled eggs: the garlic chives and jalapeño add about 13 kcal. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
@@ -688,14 +688,14 @@ veg_sides:
       ingredients:
         - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
       steps:
-        - "300 g napa in 2-inch pieces. Boil 2 min, or stir-fry with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g napa in 2-inch pieces. Boil 2 min, drain well. Or stir-fry 1–2 min with garlic in 1 tsp oil (+40 kcal)."
     - id: veg-taiwan-cabbage
       title: "Taiwan cabbage (高麗菜)"
       macros: { calories: 75, protein_g: 3.8, fat_g: 0.3, carbs_g: 17.4, fiber_g: 7.5 }
       ingredients:
         - { item: "taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
       steps:
-        - "300 g Taiwan cabbage, torn. Stir-fry 3 min with garlic in 1 tsp oil (+40 kcal), or boil 2 min."
+        - "300 g Taiwan cabbage, torn. Boil 2 min, drain well. Or stir-fry 3 min with garlic in 1 tsp oil (+40 kcal)."
     - id: veg-tong-hao
       title: "Tong hao (茼蒿)"
       macros: { calories: 72, protein_g: 10.1, fat_g: 1.7, carbs_g: 9.1, fiber_g: 9 }
@@ -709,7 +709,7 @@ veg_sides:
       ingredients:
         - { item: "a-choy", amount: 300, unit: g, grams: 300, role: veg }
       steps:
-        - "300 g A-choy. Boil 1 min, or stir-fry with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g A-choy. Boil 1 min, drain well. Or stir-fry 1–2 min with garlic in 1 tsp oil (+40 kcal)."
       notes_md: "USDA romaine as the stand-in."
     - id: veg-dou-miao
       title: "Pea shoots (豆苗)"
@@ -717,7 +717,7 @@ veg_sides:
       ingredients:
         - { item: "dou miao", amount: 200, unit: g, grams: 200, role: veg }
       steps:
-        - "200 g pea shoots. Stir-fry 1 min with garlic in 1 tsp oil (+40 kcal)."
+        - "200 g pea shoots. Boil 30 sec, drain well. Or stir-fry 1 min with garlic in 1 tsp oil (+40 kcal)."
       notes_md: "No USDA entry: an estimate."
     - id: veg-watercress
       title: "Watercress (西洋菜)"
@@ -741,7 +741,7 @@ veg_sides:
       ingredients:
         - { item: "water spinach", amount: 300, unit: g, grams: 300, role: veg }
       steps:
-        - "300 g 空心菜 in 3-inch pieces. Stir-fry 2 min with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g 空心菜 in 3-inch pieces. Boil 1–2 min, drain well. Or stir-fry 2 min with garlic in 1 tsp oil (+40 kcal)."
       notes_md: "A summer green (~Jun–Sep). No USDA lab entry: an estimate."
     - id: veg-kimchi
       title: "Kimchi"
