@@ -16,4 +16,4 @@ export default function Page({ title, shortcut, toggle, children }) {
   )
 }
 
-export const NoWeek = () => <p>No meal plan yet.</p>
+export const NoWeek = () => <p className="no-week">No meals generated for this week.</p>
