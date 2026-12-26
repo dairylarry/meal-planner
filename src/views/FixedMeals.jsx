@@ -33,7 +33,7 @@ function Row({ entry, n, onChange }) {
         <div className="card-body">
           {entry.hiKcal && <p className="hi-kcal-rule">Higher kcal: have at most two of these a day.</p>}
           <Macros macros={meal.macros} label={macrosCover(meal)} />
-          <MealBody meal={meal} />
+          <MealBody meal={meal} huelSwap={entry.protein !== 'huel'} />
         </div>
       </details>
       <Quantity name={name} n={n} onChange={onChange} />

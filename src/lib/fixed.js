@@ -9,7 +9,8 @@ const slug = (s) => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$
 
 // Lunches and dinners are grouped by their meat or fish. By catalog id, because the
 // catalog only says "meat". Sardines are left out on purpose: those meals go under Other.
-export const PROTEINS = ['beef', 'poultry', 'seafood', 'other']
+// Huel comes last, as its own group.
+export const PROTEINS = ['beef', 'poultry', 'seafood', 'other', 'huel']
 const PROTEIN_OF = {
   'ground-beef': 'beef',
   'flank-steak': 'beef',
@@ -19,9 +20,10 @@ const PROTEIN_OF = {
   salmon: 'seafood',
   shrimp: 'seafood',
   'tuna-pouch': 'seafood',
+  'huel-black': 'huel',
 }
 
-// The first meat or fish on the plate; soup doesn't count. Null for a slot that isn't grouped.
+// The first meat or fish on the plate, or Huel; soup doesn't count. Null for a slot that isn't grouped.
 function proteinOf(meal, catalog) {
   if (!['lunch', 'dinner'].includes(meal.slot)) return null
   const ids = meal.dishes.flatMap((d) => d.ingredients).flatMap((i) => catalog.resolve(i.item))

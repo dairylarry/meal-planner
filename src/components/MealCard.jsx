@@ -93,8 +93,9 @@ function Huel({ meal }) {
   )
 }
 
-// Everything under a meal's header: ingredients, steps, options and the Huel swap.
-export function MealBody({ meal, office }) {
+// Everything under a meal's header: ingredients, steps, options and the Huel swap,
+// which a meal that is Huel turns off.
+export function MealBody({ meal, office, huelSwap = true }) {
   return (
     <>
       {meal.kind === 'open_slot' && <p>The macros above are the target for this meal.</p>}
@@ -110,7 +111,7 @@ export function MealBody({ meal, office }) {
         </section>
       )}
       {meal.noSwapNote && <Markdown>{meal.noSwapNote}</Markdown>}
-      <Huel meal={meal} />
+      {huelSwap && <Huel meal={meal} />}
     </>
   )
 }
