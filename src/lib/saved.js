@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { startOfWeek } from './dates.js'
 import { cleanPicks } from './fixed.js'
-import { fixedMeals, today, when } from './plan'
+import { fixedEntries, fixedMeals, today, when } from './plan'
 
 const read = (key) => {
   try { return JSON.parse(localStorage.getItem(key)) } catch { return null }
@@ -25,9 +25,9 @@ export function useFixedMode() {
 }
 
 export function usePicks() {
-  const [picks, setPicks] = useState(() => cleanPicks(fixedMeals, read('fixed-picks')))
+  const [picks, setPicks] = useState(() => cleanPicks(fixedEntries, read('fixed-picks')))
   return [picks, (changes) => {
-    const next = cleanPicks(fixedMeals, { ...picks, ...changes })
+    const next = cleanPicks(fixedEntries, { ...picks, ...changes })
     write('fixed-picks', next)
     setPicks(next)
   }]

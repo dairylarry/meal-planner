@@ -1,10 +1,11 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import Macros from '../components/Macros'
+import Markdown from '../components/Markdown'
 import { MealBody } from '../components/MealCard'
 import { SLOTS } from '../lib/dates'
 import { PROTEINS, countPicks } from '../lib/fixed'
 import { cap, macrosCover, num, titleCase } from '../lib/format'
-import { fixedMeals } from '../lib/plan'
+import { fixedMeals, fixedSides, sidesNote } from '../lib/plan'
 import { usePicks } from '../lib/saved'
 
 function Quantity({ name, n, onChange }) {
@@ -26,15 +27,38 @@ function Row({ entry, n, onChange }) {
       <details>
         <summary>
           <span className="title">{name}</span>
-          <small>{num(Math.round(meal.macros.calories))} kcal · {Math.round(meal.macros.protein_g)} g protein</small>
+          <small>{num(Math.round(meal.macros.calories))} kcal · {entry.slot === 'veg' ? `${Math.round(meal.macros.fiber_g)} g fiber` : `${Math.round(meal.macros.protein_g)} g protein`}</small>
+          {(entry.wantsVeg || entry.hiKcal) && (
+            <span className="item-tags">
+              {entry.wantsVeg && <span className="tag-chip tag-chip--badge badge badge--veg">+Veg</span>}
+              {entry.hiKcal && <span className="tag-chip tag-chip--badge badge badge--hi-kcal">Hi kcal</span>}
+            </span>
+          )}
         </summary>
         <div className="card-body">
+          {entry.hiKcal && <p className="hi-kcal-rule">Higher kcal: have at most two of these a day.</p>}
           <Macros macros={meal.macros} label={macrosCover(meal)} />
           <MealBody meal={meal} />
         </div>
       </details>
       <Quantity name={name} n={n} onChange={onChange} />
     </div>
+  )
+}
+
+// Picked separately and shared by lunch and dinner. Closed at first: it's a long list.
+function VegSides({ picks, setPicks }) {
+  return (
+    <details className="card card--sides meal--veg">
+      <summary>
+        <span className="title">Vegetable Sides</span>
+        <small>For lunch or dinner</small>
+      </summary>
+      <div className="card-body">
+        <Markdown>{sidesNote}</Markdown>
+        {fixedSides.map((e) => <Row key={e.id} entry={e} n={picks[e.id] ?? 0} onChange={(n) => setPicks({ [e.id]: n })} />)}
+      </div>
+    </details>
   )
 }
 
@@ -46,7 +70,8 @@ export default function FixedMeals() {
   const filter = param === 'all' || SLOTS.includes(param) ? param : SLOTS[0]
   const inSlot = (slot) => fixedMeals.filter((e) => slot === 'all' || e.slot === slot)
   const shown = inSlot(filter)
-  const setShown = (quantity) => setPicks(Object.fromEntries(shown.map((e) => [e.id, quantity(e)])))
+  const showSides = fixedSides.length > 0 && ['lunch', 'dinner', 'all'].includes(filter)
+  const setAll = (entries, quantity) => setPicks(Object.fromEntries(entries.map((e) => [e.id, quantity(e)])))
 
   return (
     <>
@@ -58,10 +83,13 @@ export default function FixedMeals() {
         ))}
       </nav>
       <div className="pick-all">
-        <button onClick={() => setShown((e) => e.perWeek || picks[e.id])}>Select all</button>
-        <button onClick={() => setShown(() => 0)}>Deselect all</button>
+        <button onClick={() => setAll(shown, (e) => e.perWeek || picks[e.id])}>Select all</button>
+        <button onClick={() => setAll(filter === 'all' ? [...shown, ...fixedSides] : shown, () => 0)}>Deselect all</button>
         <small>All = a full week</small>
       </div>
+      {showSides && (
+        <p className="veg-count">Vegetable Sides · {countPicks(fixedSides, picks)} of {countPicks(fixedMeals.filter((e) => e.wantsVeg), picks)} picked</p>
+      )}
       {(filter === 'all' ? SLOTS : [filter]).map((slot) => (
         <section key={slot}>
           {filter === 'all' && <h2>{cap(slot)}</h2>}
@@ -76,6 +104,7 @@ export default function FixedMeals() {
           })}
         </section>
       ))}
+      {showSides && <VegSides picks={picks} setPicks={setPicks} />}
     </>
   )
 }

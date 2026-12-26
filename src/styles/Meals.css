@@ -37,6 +37,14 @@
 .quantity { position: absolute; top: 8px; right: 6px; display: flex; align-items: center; justify-content: flex-end; }
 .quantity strong { min-width: 1.4rem; text-align: center; font-variant-numeric: tabular-nums; }
 .quantity button { width: 44px; height: 44px; padding: 0; border: 6px solid transparent; border-radius: 50%; background: #fff padding-box; box-shadow: inset 0 0 0 1px #111; color: #111; font-size: 1.1rem; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.page .hi-kcal-rule { color: #58410f; font-size: 0.8rem; }
+.page .veg-count { margin: 0 0 1rem; font-size: 0.85rem; font-weight: 600; }
+/* A section, not a card: only the header is boxed */
+.card.card--sides { margin-top: 1.5rem; border: none; background: none; }
+.card.card--sides > summary { border: 1px solid #ddd; border-radius: 4px; }
+.card.card--sides[open] > summary { border-radius: 4px; }
+.card.card--sides > .card-body { padding: 0.7rem 0 0; }
+.card.card--sides > .card-body > p { color: #555; font-size: 0.8rem; }
 .action { width: 100%; min-height: 44px; margin-top: 0.5rem; border: 2px solid #111; border-radius: 4px; background: #111; color: #fff; font-size: 0.95rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* Day strip and view toggle */
@@ -79,7 +87,8 @@
 .tabs button[aria-pressed='true'] { border-bottom-color: #111; color: #111; font-weight: 600; }
 .tabs small { color: #555; font-weight: 400; }
 .page .store-hint { margin: 0.6rem 0 0; color: #555; font-size: 0.8rem; }
-.store-hint + div h3 { margin-top: 0.75rem; }
+.store-hint + div h3,
+.tabs + div h3 { margin-top: 0.75rem; }
 .card-body > div:first-child h3 { margin-top: 0; }
 
 /* Day header */
@@ -110,6 +119,8 @@
 .badge--restock { background: #fde5cf; color: #7a3e10; }
 .badge--week { background: #d9e9f7; color: #1d4a73; }
 .badge--topper { background: #f0e0f0; color: #6a2f68; }
+.badge--veg { background: #c5e4dd; color: #1f4f47; }
+.badge--hi-kcal { background: #e8dabd; color: #58410f; }
 .badge--later { background: #111; color: #fff; }
 
 .page .start .hint { margin: -0.25rem 0 0; color: #555; font-size: 0.8rem; line-height: 1.4; }
@@ -143,6 +154,7 @@ summary::-webkit-details-marker { display: none; }
 .meal--lunch { --fill: #e3f1df; }
 .meal--snack { --fill: #fbe6e4; }
 .meal--dinner { --fill: #e8e4f5; }
+.meal--veg { --fill: #d9eeea; }
 .card[class*='meal--'] > summary { background: var(--fill); }
 .card > summary { border-radius: 3px; }
 .card[open] > summary { border-radius: 3px 3px 0 0; }

@@ -44,10 +44,20 @@ export function fixedMenu(file, standing, grocery) {
     const seen = byContent.get(content)
     const perWeek = meal.date.startsWith('extra-') ? 0 : 1
     if (seen) seen.perWeek += perWeek
-    else byContent.set(content, { id: `${meal.slot}-${slug(meal.title)}`, slot: meal.slot, protein: proteinOf(meal, catalog), perWeek, meal, source })
+    else byContent.set(content, { id: `${meal.slot}-${slug(meal.title)}`, slot: meal.slot, protein: proteinOf(meal, catalog), perWeek, wantsVeg: Boolean(source.veg_side), hiKcal: Boolean(source.hi_kcal), meal, source })
   }
   return [...byContent.values()].sort((a, b) =>
     SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot) || PROTEINS.indexOf(a.protein) - PROTEINS.indexOf(b.protein))
+}
+
+// The vegetable sides, as entries that pick and shop like meals. A snack is the closest
+// kind: ingredients and steps, no dishes.
+export function vegSides(file, standing) {
+  const items = file.veg_sides?.items ?? []
+  const sources = items.map((i) => ({ ...i, slot: 'veg', kind: 'snack' }))
+  const days = sources.map((m, n) => ({ date: `side-${n}`, meals: [m] }))
+  return resolveWeek({ ...file, days }, standing).days.map((d, n) =>
+    ({ id: items[n].id, slot: 'veg', protein: null, perWeek: 0, wantsVeg: false, hiKcal: false, meal: d.meals[0], source: sources[n] }))
 }
 
 // The saved quantities, without meals that have left the menu or numbers that make no sense.

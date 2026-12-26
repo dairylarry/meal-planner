@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { startOfWeek } from './dates.js'
-import { cleanPicks, countPicks, fixedMenu, fixedShopping } from './fixed.js'
+import { cleanPicks, countPicks, fixedMenu, fixedShopping, vegSides } from './fixed.js'
 import { ROOT, grocery, loadWeek, rubyShopping, standing } from './test/ruby.js'
 
 const PATH = 'data/fallback-week.yml'
@@ -8,6 +8,7 @@ const file = loadWeek(PATH)
 const menu = fixedMenu(file, standing, grocery)
 const everything = Object.fromEntries(menu.map((e) => [e.id, e.perWeek]))
 const shop = (picks) => fixedShopping(menu, picks, standing, grocery)
+const flankGrams = file.days.flatMap((d) => d.meals).flatMap((m) => m.dishes ?? []).flatMap((d) => d.ingredients).find((i) => i.item === 'flank steak').grams
 const items = (list) => list.stores.flatMap((s) => s.classes.flatMap((c) => c.items))
 
 describe('fixed menu', () => {
@@ -32,7 +33,13 @@ describe('fixed menu', () => {
     expect(added.map((e) => [e.id, e.protein, e.perWeek])).toEqual([['dinner-extra-one', 'beef', 0], ['dinner-extra-two', 'beef', 0]])
     expect(countPicks(more, Object.fromEntries(more.map((e) => [e.id, e.perWeek])))).toBe(28)
     const list = fixedShopping(more, { 'dinner-extra-one': 1, 'dinner-extra-two': 2 }, standing, grocery)
-    expect(items(list).find((i) => i.id === 'flank-steak').qty.need).toBe('1362 g')
+    expect(items(list).find((i) => i.id === 'flank-steak').qty.need).toBe(`${3 * flankGrams} g`)
+  })
+  it('marks the high-kcal meals', () => {
+    const raw = [...file.days.flatMap((d) => d.meals), ...file.extras]
+    const titles = (list) => [...new Set(list)].sort()
+    expect(raw.some((m) => m.hi_kcal)).toBe(true)
+    expect(titles(menu.filter((e) => e.hiKcal).map((e) => `${e.slot} ${e.meal.title}`))).toEqual(titles(raw.filter((m) => m.hi_kcal).map((m) => `${m.slot} ${m.title}`)))
   })
   it('drops saved picks it cannot use', () => {
     const { id } = menu[0]
@@ -52,7 +59,7 @@ describe('fixed shopping list', () => {
   it('adds up servings and leaves out meals not picked', () => {
     const flank = menu.find((e) => /flank/i.test(e.meal.title))
     const grams = (list) => items(list).find((i) => i.id === 'flank-steak')?.qty.need
-    expect([1, 2].map((n) => grams(shop({ [flank.id]: n })))).toEqual(['454 g', '908 g'])
+    expect([1, 2].map((n) => grams(shop({ [flank.id]: n })))).toEqual([`${flankGrams} g`, `${2 * flankGrams} g`])
     const list = shop({ [flank.id]: 2 })
     expect(items(list).some((i) => i.id === 'chicken-breast')).toBe(false)
     expect(list.byMeal).toHaveLength(1)
@@ -67,6 +74,32 @@ describe('fixed shopping list', () => {
     expect(list.thaw).toEqual([])
   })
   it('is empty with nothing picked', () => expect(items(shop({}))).toEqual([]))
+})
+
+describe('vegetable sides', () => {
+  const sides = vegSides(file, standing)
+
+  it('lists every side with its own macros, steps and id', () => {
+    expect(sides.length).toBe(file.veg_sides.items.length)
+    expect(new Set([...menu, ...sides].map((e) => e.id)).size).toBe(menu.length + sides.length)
+    for (const s of sides) {
+      expect(s.meal.macros.partial, s.id).toEqual([])
+      expect(s.meal.how.steps.length, s.id).toBeGreaterThan(0)
+    }
+  })
+  it('buys the picked sides, and nothing unknown', () => {
+    const list = fixedShopping([...menu, ...sides], { 'veg-gai-lan': 2 }, standing, grocery)
+    expect(items(list).find((i) => i.id === 'gai-lan').qty.buy).toBe('600 g')
+    const all = fixedShopping(sides, Object.fromEntries(sides.map((s) => [s.id, 1])), standing, grocery)
+    expect(all.unmatched).toEqual([])
+    expect(all.byMeal.every((m) => m.ingredients.length)).toBe(true)
+  })
+  it('marks the meals that want one, without adding it to their numbers', () => {
+    const raw = [...file.days.flatMap((d) => d.meals), ...file.extras].filter((m) => m.veg_side)
+    const marked = menu.filter((e) => e.wantsVeg)
+    expect(marked.map((e) => e.meal.title).sort()).toEqual([...new Set(raw.map((m) => m.title))].sort())
+    for (const e of marked) expect(e.meal.ownMacros.calories).toBe(raw.find((m) => m.title === e.meal.title).macros.calories)
+  })
 })
 
 it('finds the Sunday a week starts on', () => {

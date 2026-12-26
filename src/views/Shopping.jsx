@@ -14,7 +14,7 @@ import { bestCarbSwap } from '../lib/swaps'
 
 const STORES = {
   supermarket: ['Supermarket', 'Wegmans or Whole Foods'],
-  chinatown: ['Chinatown', 'Closes around 7pm'],
+  chinatown: ['Chinatown'],
   japanese: ['Japanese Market'],
   online: ['Online'],
 }
@@ -165,7 +165,7 @@ function StoreList({ list, sections }) {
           </button>
         ))}
       </div>
-      <p className="store-hint">{STORES[store][1]}</p>
+      {STORES[store][1] && <p className="store-hint">{STORES[store][1]}</p>}
       {itemCount(store) > 0 ? <Classes classes={classesOf(store)} /> : <p>Nothing to buy here.</p>}
 
       <h2>More</h2>
@@ -263,8 +263,7 @@ function FixedShopping() {
   const navigate = useNavigate()
   const [picks] = usePicks()
   const list = useMemo(() => fixedShoppingFor(picks), [picks])
-  const total = list.byMeal.reduce((n, m) => n + m.servings, 0)
-  if (!total) {
+  if (!list.byMeal.length) {
     return (
       <>
         <p>No meals picked yet. The list is built from the meals you pick.</p>
@@ -274,17 +273,12 @@ function FixedShopping() {
   }
   const sections = list.byMeal.map((m) => ({
     key: m.id,
-    heading: `${cap(m.meal.slot)} · ${titleCase(m.meal.title)}${m.servings > 1 ? ` × ${m.servings} (amounts for one)` : ''}`,
+    heading: `${m.meal.slot === 'veg' ? 'Vegetable Side' : cap(m.meal.slot)} · ${titleCase(m.meal.title)}${m.servings > 1 ? ` × ${m.servings} (amounts for one)` : ''}`,
     meal: m.meal,
     ingredients: m.ingredients,
     status: 'Nothing to buy.',
   }))
-  return (
-    <>
-      <p className="week-label">For {total} picked {total === 1 ? 'meal' : 'meals'}</p>
-      <StoreList list={list} sections={sections} />
-    </>
-  )
+  return <StoreList list={list} sections={sections} />
 }
 
 export default function Shopping() {
