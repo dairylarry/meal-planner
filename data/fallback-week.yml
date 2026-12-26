@@ -14,8 +14,8 @@
 #              shrimp + eggs, or 8 oz chicken or a natto + egg + sardine bowl
 #              with a tofu soup (egg drop by default, or miso); a frozen veg and a
 #              single-serving carb. ~1,060-1,200 kcal, 100 g+ P.
-# extras: menu meals not on a day (mapo turkey, the chive-egg natto bowl),
-#         shown as extra cards.
+# extras: menu meals not on a day (mapo turkey, the chive-egg natto bowl, the
+#         Huel lunch), shown as extra cards.
 # hi_kcal: true (shown as Hi kcal) marks the biggest option in its slot; at most two a day keeps
 # every combination within about 8% of target.
 # The app shows it as Fixed Meals, an undated menu: repeated meals merge into one
@@ -636,6 +636,21 @@ extras:
         notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. The natto bowl with Chinese-style scrambled eggs: the garlic chives and jalapeño add about 13 kcal. Natto is the one Japanese-market item; Whole Foods usually carries it too, and it freezes. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
     veg_side: true
     hi_kcal: true
+  - slot: lunch
+    kind: standard
+    title: "Huel with Fruit and Fairlife"
+    add_ons: []
+    macros: { calories: 610, protein_g: 64, fat_g: 16.5, carbs_g: 54.5, fiber_g: 12.5 }
+    dishes:
+      - id: fallback-lunch-huel
+        name: "Huel with Fruit and Fairlife"
+        ingredients:
+          - { item: "Huel Black", amount: 2, unit: scoop, grams: 90, role: protein }
+          - { item: "frozen berry mix", amount: 1, unit: cup, grams: 140, role: other }
+          - { item: "Fairlife fat-free milk", amount: 1.75, unit: cup, grams: 414, role: protein }
+        steps:
+          - "2 scoops Huel Black, 1 cup frozen fruit and 14 oz (1¾ cups) Fairlife, blended. About 2 min."
+        notes_md: "The lazy-day lunch: the same shake every lunch offers as its swap. Huel Black 2 scoops 400 kcal / 40 g (US label), fruit ~70 kcal, Fairlife 14 oz 140 kcal / 23 g. Best kept to a few lunches a week."
 veg_sides:
   standard: { calories: 60, protein_g: 3, fat_g: 0.5, carbs_g: 10, fiber_g: 6 }   # what the gate adds for a veg_side meal
   note_md: "A side is about 60 kcal and 6 g fiber. Blanched greens are plain; dressing them with 1 tsp light soy adds ~280 mg sodium."
