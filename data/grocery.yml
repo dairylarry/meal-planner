@@ -661,7 +661,7 @@ catalog:
     store: online
     pack: { unit: "tub" }
     cadence: monthly
-    note: "How Barry uses it: 2 scoops for a shake, 1 scoop in overnight oats. The plan's figures (150 kcal / 21 g per 'scoop', 92 g for 2) are unconfirmed against the tub's label serving."
+    note: "One serving is 2 scoops (46 g), 150 kcal / 21 g (label; Barry 2026-12-29, from memory, so check the tub). How he uses it: 2 scoops for a shake, 1 scoop in overnight oats."
   huel-black:
     name: "Huel Black"
     substitute: { item: "complete meal-replacement powder", note: "no exact swap; match ~400 kcal / 40 g protein per serving" }

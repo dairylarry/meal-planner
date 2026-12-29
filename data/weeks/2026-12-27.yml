@@ -463,18 +463,19 @@ days:
         kind: standard
         title: "Overnight Oats"
         add_ons: []
-        macros: { calories: 548, protein_g: 55, fat_g: 14, carbs_g: 67, fiber_g: 16 }
+        macros: { calories: 498, protein_g: 55, fat_g: 9.5, carbs_g: 48, fiber_g: 12 }
         dishes:
           - id: overnight-oats
             name: "Overnight oats, jar 1 of 2"
             ingredients:
               - { item: "old-fashioned oats", amount: 0.33, unit: cup, grams: 30, role: carb }
               - { item: "Fairlife fat-free milk", amount: 0.5, unit: cup, grams: 120, role: protein }
-              - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
+              - { item: "skyr 1%", amount: 150, unit: g, grams: 150, role: protein }
+              - { item: "Boba Tea Protein", amount: 1, unit: scoop, grams: 39, role: protein }
               - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
             steps:
-              - "Thu night: 30 g oats, 1/2 cup Fairlife, 2 scoops Orgain, 1 tbsp chia into a jar, stir, 70 g frozen berries on top."
+              - "Thu night: 30 g oats, 1/2 cup Fairlife, 150 g skyr, 1 scoop Boba Tea Protein, 1 tbsp chia into a jar, stir, 70 g frozen berries on top."
               - "Lid on, into the fridge. Eat cold."
             notes_md: "Make both jars Thursday night, this one and Saturday's. A morning-after breakfast with no stove."
 
@@ -543,18 +544,19 @@ days:
         kind: standard
         title: "Overnight Oats"
         add_ons: []
-        macros: { calories: 548, protein_g: 55, fat_g: 14, carbs_g: 67, fiber_g: 16 }
+        macros: { calories: 498, protein_g: 55, fat_g: 9.5, carbs_g: 48, fiber_g: 12 }
         dishes:
           - id: overnight-oats
             name: "Overnight oats, jar 2 of 2"
             ingredients:
               - { item: "old-fashioned oats", amount: 0.33, unit: cup, grams: 30, role: carb }
               - { item: "Fairlife fat-free milk", amount: 0.5, unit: cup, grams: 120, role: protein }
-              - { item: "Orgain protein powder", amount: 2, unit: scoop, grams: 92, role: protein }
+              - { item: "skyr 1%", amount: 150, unit: g, grams: 150, role: protein }
+              - { item: "Boba Tea Protein", amount: 1, unit: scoop, grams: 39, role: protein }
               - { item: "chia seeds", amount: 1, unit: tbsp, grams: 12, role: fat }
               - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
             steps:
-              - "Thu night, with Friday's: 30 g oats, 1/2 cup Fairlife, 2 scoops Orgain, 1 tbsp chia into the second jar, stir, 70 g frozen berries on top."
+              - "Thu night, with Friday's: 30 g oats, 1/2 cup Fairlife, 150 g skyr, 1 scoop Boba Tea Protein, 1 tbsp chia into the second jar, stir, 70 g frozen berries on top."
               - "Lid on, into the fridge. Eat cold."
             notes_md: "Day 2 in the jar, the limit for texture. Fuel before pickleball or the run."
 
@@ -621,4 +623,4 @@ appendix:
   - tag: outlier
     md: "Thursday's mapo is the heaviest plate of the week at 902 kcal and 106 g protein, and puts Thursday's fat at 76 g, high for a lifting day. The batch 2 beef portion (822 kcal) is the other big plate, by design: two whole 1 lb packs over three portions."
   - tag: supplement
-    md: "Fri and Sat overnight oats carry 2 scoops of Orgain each, about 42 g of powder protein, which is at the ~40 g/day cap. Every other day is all food."
+    md: "Fri and Sat overnight oats carry 1 scoop of Boba Tea Protein each, 25 g of powder protein, inside the ~40 g/day cap, plus 150 g skyr stirred in. Boba has ~100–120 mg caffeine a scoop. Every other day is all food."
