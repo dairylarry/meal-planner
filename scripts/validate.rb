@@ -29,6 +29,11 @@
 # (catalog items with cooked_yield) says basis: dry or cooked; days
 # carry only date, lifting, office, holiday, meals.
 #
+# Huel swap (not the fallback): every standard or batch-cook lunch and dinner
+# names `alt: { source: huel, topper }`; missing follows status, and a topper
+# other than the closest (calories first, protein no more than 10 g under) is a
+# notice. Every huel.yml option's ingredients resolve in the catalog.
+#
 # Starch: every standard or batch-cook lunch and dinner has a role: carb
 # ingredient (Huel meals exempt); follows status, and always fails on an extra.
 #
@@ -85,6 +90,22 @@ SLOTS   = %w[breakfast lunch snack dinner]
 KINDS   = %w[standard snack batch_cook batch_leftover open_slot]
 BREAKFASTS = RECIPES.select { |_, r| r['type'] == 'breakfast' }.keys
 topper_ok = ->(t) { t.nil? || t == 'none' || HUEL.key?(t) } # nil / 'none' = Huel base alone
+
+# The Huel swap closest to a meal: calories first, among options whose protein is
+# no more than 10 g under the meal's own (the most protein if none are). Options
+# are the base alone ('none') and each topper's total, all with the fruit.
+HUEL_OPTS = ([['none', huel && huel.dig('base', 'macros')]] + HUEL.map { |id, t| [id, t['total']] }).select { |_, m| m }
+closest_huel = lambda do |mac|
+  p = mac['protein_g'].to_f; k = mac['calories'].to_f
+  ok = HUEL_OPTS.select { |_, t| t['protein_g'].to_f >= p - 10 }
+  ok.empty? ? HUEL_OPTS.max_by { |_, t| t['protein_g'].to_f } : ok.min_by { |_, t| [(t['calories'].to_f - k).abs, -t['protein_g'].to_f] }
+end
+# Every Huel option's ingredients resolve in the catalog (the app lists them).
+(huel ? [['plain', huel['plain']], ['base', huel['base']]] + HUEL.to_a : []).each do |id, o|
+  Array(o && o['ingredients']).each do |ing|
+    fails << "huel.yml #{id}: '#{ing['item']}' is not in data/grocery.yml" if CAT.resolve(ing['item'], track: false).empty?
+  end
+end
 
 # add a macro hash into an accumulator; nil in a MEAL means "unknown" and poisons
 # that macro's completeness so a band check won't run on a half-known number.
@@ -297,6 +318,18 @@ days.each do |day|
 
     if (alt = m['alt']).is_a?(Hash) && alt['source'] == 'huel'
       fails << "#{where}: alt huel topper '#{alt['topper']}' not in huel.yml" unless topper_ok.(alt['topper'])
+    end
+    # A generated week names the closest Huel swap on every cooked lunch and dinner
+    # (the fallback keeps its standing Fairlife swap). Missing follows status; a
+    # different topper is a notice, so a deliberate pick still goes through.
+    if !FALLBACK && %w[lunch dinner].include?(m['slot']) && %w[standard batch_cook].include?(m['kind']) && m['macros'] && !HUEL_OPTS.empty?
+      best, bm = closest_huel.(m['macros'])
+      landing = "#{bm['calories']} kcal / #{bm['protein_g']} g"
+      if !(alt.is_a?(Hash) && alt['source'] == 'huel')
+        hard.("#{where}: no Huel swap; add alt: { source: huel, topper: #{best} } (closest: #{landing})")
+      elsif (alt['topper'] || 'none') != best
+        notes << "#{where}: Huel swap '#{alt['topper'] || 'none'}' isn't the closest; '#{best}' lands at #{landing} (calories first, protein no more than 10 g under)"
+      end
     end
     (m['options'] || []).each do |opt|
       fails << "#{where}: option ref '#{opt['ref']}' not in standing.eating_out.places" if opt['ref'] && !OFFICE.key?(opt['ref'])

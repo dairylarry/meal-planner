@@ -40,6 +40,7 @@ days:
         title: "Pan-Seared Salmon with Skillet Veg and Kabocha"
         add_ons: []
         macros: { calories: 548.3, protein_g: 57.8, fat_g: 21.1, carbs_g: 40, fiber_g: 9.1 }
+        alt: { source: huel, topper: orgain }
         dishes:
           - id: salmon-pan-seared-skillet-veg
             name: "Pan-seared salmon with zucchini and pepper"
@@ -75,6 +76,7 @@ days:
         batch: { id: 1, portions: 3, carb_servings: 4 }
         add_ons: [egg-drop-tofu-soup]
         macros: { calories: 659, protein_g: 64.3, fat_g: 13.3, carbs_g: 70.7, fiber_g: 9.1 }
+        alt: { source: huel, topper: huel-scoop }
         dishes:
           - id: chicken-bowl-shredded
             name: "Instant Pot shredded chicken over brown rice"
@@ -158,6 +160,7 @@ days:
         title: "Flank with Gai Lan and Black Bean"
         add_ons: [egg-drop-tofu-soup]
         macros: { calories: 657.6, protein_g: 56.3, fat_g: 31.9, carbs_g: 35.1, fiber_g: 10.7 }
+        alt: { source: huel, topper: huel-scoop }
         dishes:
           - id: flank-gai-lan-black-bean
             name: "Flank stir-fry with gai lan and black bean, kabocha on the side"
@@ -241,6 +244,7 @@ days:
         add_ons: [miso-soup]
         carb_from: 1
         macros: { calories: 725, protein_g: 50.1, fat_g: 22.8, carbs_g: 82.9, fiber_g: 12.6 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: tomato-egg-stir-fry
             name: "番茄炒蛋 tomato and egg stir-fry over rice"
@@ -325,6 +329,7 @@ days:
         batch: { id: 2, portions: 3, carb_servings: 4 }
         add_ons: []
         macros: { calories: 829.4, protein_g: 74.3, fat_g: 24.3, carbs_g: 77.2, fiber_g: 6.9 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: beef-rice-skillet
             name: "Ground beef skillet with zucchini and peppers over brown rice"
@@ -434,6 +439,7 @@ days:
         add_ons: []
         carb_from: 2
         macros: { calories: 775.4, protein_g: 80.4, fat_g: 13.3, carbs_g: 83.4, fiber_g: 10.5 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: garlic-shrimp-taiwan-cabbage
             name: "Garlic shrimp with Taiwan cabbage over rice"
@@ -526,6 +532,7 @@ days:
         title: "Miso-Glazed Salmon with Japanese Sweet Potato"
         add_ons: []
         macros: { calories: 746, protein_g: 60.5, fat_g: 16.9, carbs_g: 93.5, fiber_g: 14.8 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: salmon-miso-glazed
             name: "Miso-glazed salmon with Japanese sweet potato"
@@ -550,7 +557,6 @@ days:
             steps:
               - "Pot of water to a boil, 300 g Taiwan cabbage torn, 2 min, drain well, a pinch of salt."
             notes_md: "Taiwan cabbage keeps two weeks: a back-half green, like the napa."
-        alt: { source: huel, topper: fairlife, notes_md: "If New Year's Day runs late: Huel blended with 14 oz Fairlife lands near this meal's protein." }
 
   # ---------------------------------------------------------------- SAT 1/2 ----
   - date: 2027-01-02
@@ -582,6 +588,7 @@ days:
         title: "Tuna and Edamame with Japanese Sweet Potato"
         add_ons: []
         macros: { calories: 723.1, protein_g: 62.6, fat_g: 16.5, carbs_g: 89.2, fiber_g: 17.6 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: tuna-pouch-bowl
             name: "Tuna pouch bowl with edamame and cucumber"
@@ -613,6 +620,7 @@ days:
         title: "Chicken with Tomato and Zucchini over Banza"
         add_ons: []
         macros: { calories: 827.8, protein_g: 82.6, fat_g: 23.1, carbs_g: 83.6, fiber_g: 15.3 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: chicken-banza
             name: "Chicken with tomato and zucchini over Banza"

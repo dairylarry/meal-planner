@@ -108,6 +108,7 @@ The gate prints the week average. **Cite its figures, never your own.** If a fig
 - Every breakfast is a standing breakfast id. *(gate)*
 - A batch meal's `sides` carry `sides_macros`; `sides` appear only on batch meals. *(gate)*
 - Every open slot has a target. Any `alt` or Huel option names a topper that exists in `data/huel.yml`. *(gate)*
+- Every cooked lunch and dinner names its closest Huel swap. *(gate)*
 - Calories within ±10% and protein at or over 200 g every day; fat over the 55 g floor. *(gate)*
 - Rice has a `basis` and comes in the cooker's scoops; quinoa (catalog `swap_only`) is never planned. *(gate)*
 - Never the same dairy twice in a day; every day 100–250 g of dairy; week dairy within ~1,400 g. *(gate)*
@@ -441,7 +442,7 @@ Built from ~90 g rib meat off 150 g bone-in (250 kcal / 22 g), 45–110 kcal of 
 
 ### Huel: the anytime fallback
 
-**Huel is what he reaches for when he's lazy, out of ingredients, or didn't shop.** It stands in for any meal (fresh, batch, breakfast or open slot), with or without a topper, and keeps the day's macros close. The app offers it as a normal option on fresh meals, breakfasts and open slots, with the topper closest to that meal's protein worked out from `data/huel.yml`. On batch meals it leads with the cost instead. The week file doesn't need to spell any of this out; `alt` is optional (section 9).
+**Huel is what he reaches for when he's lazy, out of ingredients, or didn't shop.** It stands in for any meal (fresh, batch, breakfast or open slot), with or without a topper, and keeps the day's macros close. The app offers it as a normal option on fresh meals, breakfasts and open slots, with the topper closest to that meal's protein worked out from `data/huel.yml`. On batch meals it leads with the cost instead. Every cooked lunch and dinner in the week file names its closest swap as `alt` (section 9), and the app lists that swap's full ingredients.
 
 **Huel Black is a meal replacement, and that is a calorie argument rather than a ban.** At 400 kcal for 40 g protein it is 10 g per 100 kcal, because the 16 g fat, 28 g carbs and 9 g fiber are deliberate parts of a complete meal. Closing the same 40 g gap costs 180 kcal with chicken, 245 with cottage cheese and yogurt, 285 with Orgain.
 
@@ -463,7 +464,7 @@ Built from ~90 g rib meat off 150 g bone-in (250 kcal / 22 g), 45–110 kcal of 
 
 Guidance, not rules:
 
-- **Pick the topper closest to the replaced meal's protein.** A dairy topper is food and has the better ratio; an extra Huel scoop is the weakest. No topper is fine too.
+- **Closest means calories first,** among toppers whose protein is no more than 10 g under the meal's own (the one with the most protein if none qualify). The gate works it out and names it. A dairy topper is food and has the better ratio; an extra Huel scoop is the weakest.
 - **A topper usually comes before adding a soup.** Use the soup instead when the day already has its dairy. Either is fine as long as the day's macros land.
 - **Swapping a batch leftover strands that portion** unless it's eaten the next day, inside its 3-day window, or it's binned. On a batch-cook night, the better move is cooking earlier (at lunch) and having Huel at the other meal, because skipping the cook empties the next two lunches.
 - **More than one Huel a day is a lot of liquid** (~940 kcal for two). Fine now and then, not as a pattern: protein should mostly come from food.
@@ -727,7 +728,7 @@ Do a verification pass on every number. **The failure mode is optimistic calorie
 
 **Name the ingredient and its quantity in the step.** "Veg from frozen, 3 min" is useless — he'd have to scroll back to find out which vegetable and how much. Write "200 g frozen stir-fry blend, covered, 3 min". The steps should be followable without reading anything above them. Reheat notes differ by dish (section 4).
 
-**`alt` is optional.** Huel is available on every meal, and the app offers it with the topper that best fits that meal. Write `alt: { source: huel, topper: <id>, notes_md: "..." }` only to name something more specific for the day, like a topper chosen because that day already has its dairy. On a batch cook, an optional `no_alt_md` can say to move the cook rather than skip it, since the leftovers depend on it. For reference, the toppers line up with dish size roughly like this (ids are in `data/huel.yml`):
+**Every `standard` and `batch_cook` lunch and dinner carries `alt: { source: huel, topper: <id> }` with the closest Huel swap:** calories first, among toppers whose protein is no more than 10 g under the meal's own macros (the most protein if none qualify). Compare against the meal's own `macros`, not its soup. The gate fails a missing `alt` and names the closest topper; it notes a different pick, so a deliberate one (say, a non-dairy topper on a day already at its dairy) still goes through, with the reason in `alt.notes_md`. Leftovers, open slots and breakfasts don't need one. The fixed meals keep their standing Fairlife swap. On a batch cook, an optional `no_alt_md` can say to move the cook rather than skip it, since the leftovers depend on it. Each topper's ingredients are in `data/huel.yml`, so the app shows the whole recipe. Roughly how the toppers line up with dish size (the gate's pick is what counts):
 
 | Dish being replaced | `topper` | Lands at |
 |---|---|---|
