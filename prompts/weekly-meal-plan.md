@@ -71,7 +71,7 @@ Ask what he plans to cook that week, or wait for him to say. He will name anythi
 | **Ground beef** | Rice skillet · mapo tofu · skillet bolognese + Banza · beef with Taiwan cabbage |
 | **Ground turkey 99/1** | Mapo tofu · ground meat with green beans · lettuce cups. **Sauce-carried dishes only** — it is dry and near flavorless on its own. Never in the bolognese. |
 | **Flank** | Stir-fry with napa and mushroom · with gai lan and black bean · with pepper and onion |
-| **Salmon** | Pan-seared with skillet veg · miso-glazed · with blanched greens over rice · steamed, the simple version |
+| **Salmon** | Pan-seared with skillet veg · miso-glazed · with blanched greens over rice |
 | **Shrimp** | Garlic shrimp with veg · shrimp fried rice *(occasionally)* |
 | **Tofu** | Mapo · braised with shiitake · tofu and ground beef over rice |
 | **Eggs / pantry** | Tomato and egg stir-fry (番茄炒蛋) · steamed egg (蒸水蛋) · sardine rice bowl · tuna pouch bowl |
@@ -427,7 +427,7 @@ Those figures assume **firm** tofu at 144 kcal/100 g. Medium-firm is ~110, which
 
 Made in a small pot alongside the main pan. Does not break the one-pan rule.
 
-**Occasional, user-initiated:** a batch of Chinese spare rib soup with daikon, lotus root or winter melon. He will say when. It replaces the default soup for that week, and **he adds the same 8 oz of tofu to it.** Assume **medium-to-well skimmed**. Planning figure per bowl:
+**Spare rib soup is only for when he asks** (a special occasion, or he wants it): a batch of Chinese spare rib soup with daikon, lotus root or winter melon. Never plan it otherwise. The soup order stays egg drop, then miso; in a week he asks for spare rib, it takes the soup slots that week, and **he adds the same 8 oz of tofu to it.** Assume **medium-to-well skimmed**. Planning figure per bowl:
 
 | Bowl | kcal | Protein |
 |---|---|---|
