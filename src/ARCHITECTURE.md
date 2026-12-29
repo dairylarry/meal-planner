@@ -78,7 +78,7 @@ Calories are the one hard target. Protein, fat and fiber are minimums, shown as 
 
 Three tabs:
 
-- **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated. Two switches above the add-ons change every total and aren't saved: "Frozen fruit" (on by default) and "Fairlife instead of water" (off). The toppers marked `liquid: fairlife` have no card of their own, because the switch covers them.
+- **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated. The list starts with "Base Huel", no add-on. Two switches above it change every total and aren't saved: "Frozen fruit" (on by default) and "Fairlife instead of water" (off). The toppers marked `liquid: fairlife` have no card of their own, because the switch covers them.
 - **Protein Shakes:** a section for each powder in `protein_shakes`: the powder with water, then each topper it lists. The app adds the topper's `add` to the powder. A new powder there shows up without a code change.
 - **Carbs:** the standard brown rice portion, then the amount of each other carb with about the same kcal, from `swaps.yml`.
 

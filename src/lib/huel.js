@@ -46,13 +46,13 @@ export function huelMenu(h) {
 }
 
 // The add-ons, with or without the fruit, shaken with water or Fairlife. Toppers marked
-// `liquid: fairlife` are Fairlife combos, so the switch stands in for them; with it on,
-// Huel and Fairlife alone comes first.
+// `liquid: fairlife` are Fairlife combos, so the switch stands in for them.
+// The shake with no add-on comes first.
 export function huelAddOns(h, { fruit, fairlife }) {
   const shake = [fruit ? h.base : h.plain, ...(fairlife ? [{ macros: h.toppers.fairlife.add }] : [])]
   const addOns = Object.entries(h.toppers).filter(([, t]) => !t.liquid)
     .map(([id, t]) => ({ id, addOn: t.name, macros: sumMacros([...shake, { macros: t.add }]) }))
-  return [...(fairlife ? [{ id: 'none', name: 'No Add-On', macros: sumMacros(shake) }] : []), ...addOns.sort(byProtein)]
+  return [{ id: 'none', name: 'Base Huel', macros: sumMacros(shake) }, ...addOns.sort(byProtein)]
 }
 
 // Each protein powder shaken with water, then with each topper it lists. Powders keep

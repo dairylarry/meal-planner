@@ -53,9 +53,11 @@ it('totals the add-ons for every mix of fruit and Fairlife', () => {
   const { toppers } = huel
   const own = Object.keys(toppers).filter((id) => !toppers[id].liquid)
   // With fruit and water these are the totals in the data; the Fairlife combos match theirs.
-  expect(menu(true, false).map((o) => o.id).sort()).toEqual([...own].sort())
+  expect(menu(true, false).map((o) => o.id).sort()).toEqual(['none', ...own].sort())
+  same(find(menu(true, false), 'none'), huel.base.macros)
+  same(find(menu(false, false), 'none'), huel.plain.macros)
   for (const id of own) same(find(menu(true, false), id), toppers[id].total)
-  expect(menu(true, true)[0].id).toBe('none')
+  for (const fairlife of [false, true]) expect(menu(true, fairlife)[0].id).toBe('none')
   same(find(menu(true, true), 'none'), toppers.fairlife.total)
   same(find(menu(true, true), 'cottage'), toppers['cottage-fairlife'].total)
   // Without fruit, everything drops by exactly the fruit.
