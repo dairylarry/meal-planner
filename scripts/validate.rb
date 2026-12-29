@@ -29,6 +29,9 @@
 # (catalog items with cooked_yield) says basis: dry or cooked; days
 # carry only date, lifting, office, holiday, meals.
 #
+# Starch: every standard or batch-cook lunch and dinner has a role: carb
+# ingredient (Huel meals exempt); follows status, and always fails on an extra.
+#
 # Dairy (catalog items with dairy: true): the same dairy twice in a day and a
 # week more than 10% over targets.dairy_g.week follow status, and so does a day
 # outside day_min–day_max (not checked on the fallback); a week over the cap, or
@@ -115,6 +118,16 @@ dups = dates.tally.select { |_, n| n > 1 }.keys
 fails << "duplicate day(s): #{dups.join(', ')}" unless dups.empty?
 notes << 'days are not in date order' unless dates.all? { |d| d.is_a?(Date) } && dates == dates.sort
 
+# Every cooked or assembled lunch and dinner carries a starch (an ingredient with
+# role: carb), even a light one. Leftovers follow their batch and open slots are
+# judged at eat time, so neither is checked; Huel carries its own carbs.
+CARB_MSG = 'no starch; every lunch and dinner has at least a light carb (e.g. 150 g kabocha)'
+needs_carb = lambda do |m|
+  next false unless %w[lunch dinner].include?(m['slot']) && %w[standard batch_cook].include?(m['kind'])
+  ings = (m['dishes'] || []).flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])
+  ings.none? { |i| i['role'] == 'carb' } && ings.none? { |i| CAT.resolve(i['item'], track: false).include?('huel-black') }
+end
+
 # ---- extras: menu meals not assigned to a day (the fallback's Fixed Meals) ---
 # Same shape as a day meal, checked the same way, but standalone only (standard
 # or snack) and outside the day totals; shopping.rb reads days only.
@@ -144,6 +157,7 @@ Array(extras).each_with_index do |m, i|
   dishes.each { |d| fails << "#{where}: dish '#{d['id']}' has no steps" if Array(d['steps']).empty? }
   ings = dishes.flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])
   fails << "#{where}: no ingredients" if ings.empty?
+  fails << "#{where}: #{CARB_MSG}" if needs_carb.(m)
   ings.each do |ing|
     ids = CAT.resolve(ing['item'], track: false)
     fails << "#{where}: '#{ing['item']}' is not in data/grocery.yml" if ids.empty?
@@ -261,6 +275,7 @@ days.each do |day|
     hard.("#{date}: #{day_dairy.round} g dairy, outside #{DAIRY['day_min']}–#{DAIRY['day_max']} g; keep dairy even across days")
   end
   dairy_days[date] = day_dairy
+  meals.each { |m| hard.("#{date} #{m['slot']}: #{CARB_MSG}") if needs_carb.(m) }
 
   ordered = slots.select { |s| SLOTS.include?(s) }
   notes << "#{date}: slots out of order (#{ordered.join(' → ')}); write breakfast, lunch, snack, dinner" unless ordered == ordered.sort_by { |s| SLOTS.index(s) }

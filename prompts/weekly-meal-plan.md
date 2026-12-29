@@ -104,6 +104,7 @@ The gate prints the week average. **Cite its figures, never your own.** If a fig
 - **Starch servings reconcile.** A batch's `carb_servings` (rice, plus any sweet potato cooked with it) equals its eaters plus the meals that take a spare serving with `carb_from: <batch id>`, all inside the window. *(gate)*
 - All 7 days, Sunday first, each with breakfast, lunch, exactly one snack, dinner. *(gate)*
 - Every meal carries all five macros. *(gate)*
+- Every lunch and dinner has a starch, at least a light one. *(gate)*
 - Every breakfast is a standing breakfast id. *(gate)*
 - A batch meal's `sides` carry `sides_macros`; `sides` appear only on batch meals. *(gate)*
 - Every open slot has a target. Any `alt` or Huel option names a topper that exists in `data/huel.yml`. *(gate)*
@@ -358,6 +359,8 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 
 **Shrimp: work it in occasionally without being asked.** A bag lives in the freezer, so it needs no extra shopping. It's the leanest protein on the list at ~85 kcal / 20 g per 100 g raw, which makes it the right pick for a day that's running heavy on calories. He'll also request it sometimes.
 
+**Every lunch and dinner has a starch, at least a light one.** A full serving (75 g rice, a sweet potato, 81 g Banza, rye) where the day has room; when it's tight, a light carb: 150–200 g frozen kabocha, ~50–70 kcal. Never drop the starch to make calories fit; size it down instead. It matters most after a lift. The gate fails a lunch or dinner with no `role: carb` ingredient (leftovers follow their batch; open slots and Huel are exempt, and Huel carries its own carbs).
+
 **Tofu does not need to be in every meal.** It arrives through the soup and mapo. Do not force it elsewhere.
 
 **A Chinese meal is a main and a green over rice, sometimes with a soup.** The green and the soup are separate entries (section 9).
@@ -412,7 +415,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 | Miso with tofu, mushrooms, wakame, scallion | 386 | 43 g | 11.1 |
 | **Chinese whole chicken soup, skinned and skimmed** | 530 | 69 g | **13.0** |
 
-**Whole chicken soup is the best ratio of the three.** He quarters the bird and eats it in the soup; do not propose shredding it out for rice bowls. Skin-on and unskimmed it is 650 kcal / 64 g, so pulling the skin and lifting the chilled fat cap is the difference between the best and the worst soup on the list. It is a whole meal rather than a side — when it appears, the main shrinks or drops.
+**Whole chicken soup is the best ratio of the three.** He quarters the bird and eats it in the soup; do not propose shredding it out for rice bowls. Skin-on and unskimmed it is 650 kcal / 64 g, so pulling the skin and lifting the chilled fat cap is the difference between the best and the worst soup on the list. It is a whole meal rather than a side — when it appears, the main shrinks or drops, and the meal still carries a light carb.
 
 Those figures assume **firm** tofu at 144 kcal/100 g. Medium-firm is ~110, which drops the miso to ~309 kcal and 31 g protein (the `standing.yml` variation). State which the plan assumes.
 
@@ -465,16 +468,16 @@ Guidance, not rules:
 - **Swapping a batch leftover strands that portion** unless it's eaten the next day, inside its 3-day window, or it's binned. On a batch-cook night, the better move is cooking earlier (at lunch) and having Huel at the other meal, because skipping the cook empties the next two lunches.
 - **More than one Huel a day is a lot of liquid** (~940 kcal for two). Fine now and then, not as a pattern: protein should mostly come from food.
 
-**The "light dinner plus Huel" day is explicitly approved** and should be offered as a standing option, not treated as a fallback. Drop the rice from dinner and the freed calories are almost exactly what Huel needs:
+**The "light dinner plus Huel" day is explicitly approved** and should be offered as a standing option, not treated as a fallback. Swap dinner's rice for a light carb and the freed calories are almost exactly what Huel needs:
 
 | | kcal | Protein |
 |---|---|---|
 | Breakfast, whole food | 300 | 28 g |
 | Lunch main with rice | 740 | 70 g |
-| Dinner, no starch — 8 oz shrimp or 7 oz chicken + skillet veg | 340 | 56 g |
+| Dinner, light starch — 8 oz shrimp or 7 oz chicken + skillet veg + 150 g kabocha | 392 | 57.5 g |
 | Huel Black | 400 | 40 g |
 | Fruit and a snack | 400 | 10 g |
-| **Total** | **2,180** | **204 g** |
+| **Total** | **2,232** | **205.5 g** |
 
 Costs ~15 g of protein against the all-food day at the same calories, and still clears the 200 g floor. Use it on nights he won't want to cook a full dinner. What to avoid is the *unplanned* version: reaching for Huel at the end of a day already at 2,100 kcal and short on protein. That is a planning failure, not a Huel problem.
 
