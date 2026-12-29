@@ -35,11 +35,12 @@ export function moveSoupSwap(main, soup) {
   return [{ ...main, note: join(all.filter((t) => !swap.includes(t))) }, { ...soup, note: join([soup.note, ...swap]) }]
 }
 
-// Lays out a one-paragraph note as Markdown blocks: each bold topic starts a paragraph,
-// and "intro: a · b · c" becomes a bulleted list. A note with line breaks is left alone.
+// Lays out a one-paragraph note as Markdown blocks: each bold topic is a bullet
+// (a lone topic stays a paragraph), and "intro: a · b · c" becomes a list under it.
+// A note with line breaks is left alone.
 export function layOutNote(text) {
   if (text.trim().includes('\n')) return text
-  return topics(text).flatMap((topic) => {
+  const laidOut = topics(text).map((topic) => {
     const blocks = ['']
     for (const s of sentences(topic)) {
       const list = s.match(/^(.*?:(?:\*\*)?) (.+ · .+)$/)
@@ -48,6 +49,8 @@ export function layOutNote(text) {
         blocks.push(list[2].replace(/\.$/, '').split(' · ').map((o) => `- ${o}`).join('\n'), '')
       } else blocks[blocks.length - 1] += ` ${s}`
     }
-    return blocks.map((b) => b.trim()).filter(Boolean)
-  }).join('\n\n')
+    return blocks.map((b) => b.trim()).filter(Boolean).join('\n\n')
+  })
+  if (laidOut.length === 1) return laidOut[0]
+  return laidOut.map((t) => `- ${t.replace(/\n(?=.)/g, '\n  ')}`).join('\n')
 }

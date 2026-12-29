@@ -194,6 +194,8 @@ summary::-webkit-details-marker { display: none; }
 .page .note strong { color: #111; }
 .page .note ul { margin-bottom: 0.5rem; }
 .page .note > :last-child { margin-bottom: 0; }
+.page .note li p { margin: 0; }
+.page .note li ul { margin: 0.25rem 0; }
 .huel { border-top: 1px solid #e5e5e5; padding-top: 0.8rem; }
 
 /* Name on the left, amount on the right */

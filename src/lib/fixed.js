@@ -16,6 +16,7 @@ const PROTEIN_OF = {
   'flank-steak': 'beef',
   ribeye: 'beef',
   'chicken-breast': 'poultry',
+  'chicken-thigh': 'poultry',
   'ground-turkey': 'poultry',
   salmon: 'seafood',
   shrimp: 'seafood',

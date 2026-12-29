@@ -79,9 +79,10 @@ describe('instructions', () => {
 })
 
 describe('notes', () => {
-  it('gives each bold topic a paragraph and lists the options', () => {
+  it('gives each bold topic a bullet and lists the options under it', () => {
     expect(layOutNote('**Big one** (~1,180): fine. **Carb swap**, same as rice: 1 potato (8 min) · 81 g dry Banza. Banza adds ~13 g. **Sodium:** about 1.5 g. Go lighter.')).toBe(
-      '**Big one** (~1,180): fine.\n\n**Carb swap**, same as rice:\n\n- 1 potato (8 min)\n- 81 g dry Banza\n\nBanza adds ~13 g.\n\n**Sodium:** about 1.5 g. Go lighter.')
+      '- **Big one** (~1,180): fine.\n- **Carb swap**, same as rice:\n\n  - 1 potato (8 min)\n  - 81 g dry Banza\n\n  Banza adds ~13 g.\n- **Sodium:** about 1.5 g. Go lighter.')
+    expect(layOutNote('**Carb swap:** 1 potato · 81 g dry Banza.')).toBe('**Carb swap:**\n\n- 1 potato\n- 81 g dry Banza') // one topic, no bullet
   })
   it('leaves a plain note or one with its own layout alone', () => {
     for (const s of ['Eat cold. A **bold** word stays put.', 'One.\n\n- a · b']) expect(layOutNote(s)).toBe(s)
