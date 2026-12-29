@@ -1,0 +1,640 @@
+schema_version: 0.5
+
+week:
+  id: "2026-12-27"
+  built_date: 2026-12-29
+  status: live
+  source_ref: "../../workout-tracker/markdown/winter-2027.md"
+  banner_md: |
+    Cut 1 officially starts Mon Jan 4. This week runs on the Cut 1 targets anyway (2,300 kcal flat, 200 g protein floor), as the run-in. Thu 12/31 and Fri 1/1 are holidays: every protein from Thursday on comes out of the freezer, so no store trips are needed on those days.
+
+days:
+
+  # ---------------------------------------------------------------- SUN 12/27 ----
+  - date: 2026-12-27
+    lifting: false
+    office: false
+    holiday: null
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Sunny-Side Eggs with Rye"
+        add_ons: []
+        macros: { calories: 412, protein_g: 26.9, fat_g: 16.2, carbs_g: 34.7, fiber_g: 8 }
+        dishes:
+          - id: sunny-side-eggs
+            name: "Sunny-side up eggs"
+            ingredients:
+              - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
+              - { item: "liquid egg whites", amount: 100, unit: g, grams: 100, role: protein }
+              - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
+            steps:
+              - "1 tsp olive oil in a cold pan, 2 eggs in, 100 g liquid egg whites poured around them, low heat, lid on, 3–4 min."
+              - "Toast 1 slice rye."
+            notes_md: "The standing recipe with its 'plus egg whites' scale-up (+52 kcal, +10.9 g protein)."
+
+      - slot: lunch
+        kind: standard
+        title: "Pan-Seared Salmon with Skillet Veg and Kabocha"
+        add_ons: []
+        macros: { calories: 548.3, protein_g: 57.8, fat_g: 21.1, carbs_g: 40, fiber_g: 9.1 }
+        dishes:
+          - id: salmon-pan-seared-skillet-veg
+            name: "Pan-seared salmon with zucchini and pepper"
+            ingredients:
+              - { item: "sockeye salmon", amount: 1, unit: fillet, grams: 227, role: protein }
+              - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
+              - { item: "zucchini", amount: 200, unit: g, grams: 200, role: veg }
+              - { item: "bell pepper", amount: 1, unit: ea, grams: 120, role: veg }
+              - { item: "garlic", amount: 2, unit: clove, grams: 6, role: aromatic }
+              - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
+              - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
+              - { item: "frozen kabocha squash", amount: 250, unit: g, grams: 250, role: carb }
+            steps:
+              - "1 frozen sockeye fillet (8 oz), sealed, in cold water 10 min, pat dry."
+              - "250 g frozen kabocha, covered, microwave 5 min."
+              - "Pan medium-high, 1 tsp olive oil, salmon skin side down 4 min, flip, 3 min, out."
+              - "1 tsp olive oil, 2 cloves garlic sliced 30 sec, 200 g zucchini and 1 bell pepper, both sliced, 4 min, 1 tsp light soy, toss."
+              - "Salmon on the veg, squeeze of 1/2 lemon, kabocha alongside."
+            notes_md: "Western plate, so no soup. Kabocha is the light starch today; Sunday's rice goes into the batch."
+
+      - slot: snack
+        kind: snack
+        title: "Skyr and an Orange"
+        add_ons: []
+        macros: { calories: 196, protein_g: 23.8, fat_g: 0.2, carbs_g: 23.4, fiber_g: 3.1 }
+        ingredients:
+          - { item: "skyr 1%", amount: 200, unit: g, grams: 200, role: protein }
+          - { item: "orange", amount: 1, unit: ea, grams: 131, role: other }
+
+      - slot: dinner
+        kind: batch_cook
+        title: "Shredded Chicken Bowl"
+        batch: { id: 1, portions: 3, carb_servings: 4 }
+        add_ons: [egg-drop-tofu-soup]
+        macros: { calories: 659, protein_g: 64.3, fat_g: 13.3, carbs_g: 70.7, fiber_g: 9.1 }
+        dishes:
+          - id: chicken-bowl-shredded
+            name: "Instant Pot shredded chicken over brown rice"
+            cook:
+              cook_ingredients:
+                - { item: "chicken breast", amount: 1.5, unit: lb, grams: 680, role: protein }
+                - { item: "brown rice", amount: 1.5, unit: cup, grams: 300, role: carb, basis: dry, note: "2 scoops, 4 servings" }
+              storage_md: "Three containers of rice at ~230 g cooked each: Mon lunch, Tue lunch, Tue dinner (the tomato egg). Two containers of shredded chicken: Mon lunch, Tue lunch. The broccoli, soy, sesame oil and scallion go on fresh at each meal."
+            ingredients:
+              - { item: "chicken breast", amount: 8, unit: oz, grams: 227, role: protein }
+              - { item: "brown rice", amount: 0.38, unit: cup, grams: 75, role: carb, basis: dry }
+              - { item: "frozen broccoli", amount: 200, unit: g, grams: 200, role: veg }
+              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
+              - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
+            steps:
+              - "300 g dry brown rice (2 scoops) into the rice cooker, brown setting."
+              - "1.5 lb chicken breast into the Instant Pot: 1 cup water, trivet, breasts in one layer. High pressure 8 min (10 if thick), natural release 5 min."
+              - "Shred with two forks. Weigh the shredded chicken, split it into three equal piles."
+              - "Rice done (~930 g cooked): one ~230 g plate for tonight, three ~230 g containers for the fridge."
+              - "Tonight's plate: 200 g frozen broccoli, covered, microwave 4 min. Over the rice with one pile of chicken, 1 tbsp light soy, 1 tsp sesame oil, 1 sliced scallion."
+            notes_md: "Breast, per the default for shredded chicken. Buy 2 lb: 1.5 lb cooks here, the other 8 oz goes into the freezer on arrival for Saturday's dinner."
+        sides: []
+        sides_macros: null
+        no_alt_md: "Move the cook rather than skip it: it feeds Mon and Tue lunch, and its fourth rice serving is Tue dinner."
+
+  # ---------------------------------------------------------------- MON 12/28 ----
+  - date: 2026-12-28
+    lifting: true
+    office: false
+    holiday: null
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Overnight Oats"
+        add_ons: []
+        macros: { calories: 359, protein_g: 36.7, fat_g: 7, carbs_g: 38.6, fiber_g: 9.3 }
+        dishes:
+          - id: overnight-oats
+            name: "Overnight oats"
+            ingredients:
+              - { item: "old-fashioned oats", amount: 0.33, unit: cup, grams: 30, role: carb }
+              - { item: "Fairlife fat-free milk", amount: 0.5, unit: cup, grams: 120, role: protein }
+              - { item: "Boba Tea Protein", amount: 1, unit: scoop, grams: 39, role: protein }
+              - { item: "chia seeds", amount: 1, unit: tsp, grams: 4, role: fat }
+              - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
+            steps:
+              - "Sunday night, two jars, each: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
+              - "Eat cold."
+            notes_md: "Jar 1 of 2; jar 2 is Tuesday. The Boba scoop's caffeine doubles as the pre-lift coffee. Its 25 g counts toward the 40 g powder cap, so no shake today."
+
+      - slot: lunch
+        kind: batch_leftover
+        title: "Shredded Chicken Bowl"
+        from: { date: 2026-12-27, slot: dinner }
+        batch_ref: 1
+        add_ons: []
+        sides: []
+        sides_macros: null
+        dishes:
+          - id: chicken-bowl-shredded
+            name: "Instant Pot shredded chicken over brown rice"
+            steps:
+              - "Rice and chicken together, covered, microwave 2 min."
+              - "200 g frozen broccoli separately, covered, microwave 4 min."
+              - "Broccoli on the bowl, 1 tbsp light soy, 1 tsp sesame oil, 1 sliced scallion."
+            notes_md: "Reheats in parts: the broccoli goes on from frozen, never batched. Travels if the day moves."
+
+      - slot: snack
+        kind: snack
+        title: "Skyr and an Apple"
+        add_ons: []
+        macros: { calories: 229, protein_g: 23.1, fat_g: 0.3, carbs_g: 33, fiber_g: 4.4 }
+        ingredients:
+          - { item: "skyr 1%", amount: 200, unit: g, grams: 200, role: protein }
+          - { item: "apple", amount: 1, unit: ea, grams: 182, role: other }
+
+      - slot: dinner
+        kind: standard
+        title: "Flank with Gai Lan and Black Bean"
+        add_ons: [egg-drop-tofu-soup]
+        macros: { calories: 605.1, protein_g: 54.8, fat_g: 31.7, carbs_g: 23.1, fiber_g: 8.4 }
+        dishes:
+          - id: flank-gai-lan-black-bean
+            name: "Flank stir-fry with gai lan and black bean"
+            ingredients:
+              - { item: "flank steak", amount: 8, unit: oz, grams: 227, role: protein }
+              - { item: "cornstarch", amount: 1, unit: tsp, grams: 2.7, role: sauce }
+              - { item: "Shaoxing", amount: 1, unit: tbsp, grams: 15, role: sauce }
+              - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
+              - { item: "fermented black beans", amount: 1, unit: tbsp, grams: 8, role: sauce }
+              - { item: "garlic", amount: 3, unit: clove, grams: 9, role: aromatic }
+              - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
+              - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
+              - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
+            steps:
+              - "8 oz flank sliced thin against the grain, tossed with 1 tsp cornstarch and 1 tbsp Shaoxing."
+              - "1 tbsp fermented black beans rinsed and mashed with 3 cloves garlic, minced, and 5 g ginger, minced."
+              - "Wok screaming hot, 1 tsp olive oil, beef in one layer, 90 sec, out."
+              - "1 tsp olive oil, black bean mix 30 sec. 300 g gai lan cut in 2-inch lengths, splash of water, lid on, 2 min."
+              - "Beef back in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 30 sec."
+            notes_md: "No rice tonight: the soup carries the meal, and the batch's fourth rice serving goes to Tuesday's tomato egg. Flank rides the Sunday Chinatown load (bought the day before, per the meat-run rule). Gai lan is an early-week green (keeps 3–4 days); it's eaten tonight and Wednesday."
+
+  # ---------------------------------------------------------------- TUE 12/29 ----
+  - date: 2026-12-29
+    lifting: true
+    office: true
+    holiday: null
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Overnight Oats"
+        add_ons: []
+        macros: { calories: 359, protein_g: 36.7, fat_g: 7, carbs_g: 38.6, fiber_g: 9.3 }
+        dishes:
+          - id: overnight-oats
+            name: "Overnight oats"
+            ingredients:
+              - { item: "old-fashioned oats", amount: 0.33, unit: cup, grams: 30, role: carb }
+              - { item: "Fairlife fat-free milk", amount: 0.5, unit: cup, grams: 120, role: protein }
+              - { item: "Boba Tea Protein", amount: 1, unit: scoop, grams: 39, role: protein }
+              - { item: "chia seeds", amount: 1, unit: tsp, grams: 4, role: fat }
+              - { item: "frozen berry mix", amount: 0.5, unit: cup, grams: 70, role: other }
+            steps:
+              - "Jar 2 from Sunday night, out of the fridge."
+              - "Eat cold."
+            notes_md: "Jar 2 of 2, assembled Sunday with jar 1. Grab-and-go before the gym and the office."
+
+      - slot: lunch
+        kind: batch_leftover
+        title: "Shredded Chicken Bowl"
+        from: { date: 2026-12-27, slot: dinner }
+        batch_ref: 1
+        add_ons: []
+        sides: []
+        sides_macros: null
+        dishes:
+          - id: chicken-bowl-shredded
+            name: "Instant Pot shredded chicken over brown rice"
+            steps:
+              - "Pack the rice-and-chicken container, 200 g frozen broccoli in a second container, and the scallion sliced."
+              - "At the office: rice and chicken covered, microwave 2 min. Broccoli (thawed by noon) covered, microwave 2 min."
+              - "Broccoli on the bowl, 1 tbsp light soy, 1 tsp sesame oil, the scallion."
+            notes_md: "Travels: take it to the office regardless of the catering. Last chicken portion of batch 1 (day 2)."
+
+      - slot: snack
+        kind: snack
+        title: "Skyr and an Apple"
+        add_ons: []
+        macros: { calories: 195, protein_g: 17.5, fat_g: 0.3, carbs_g: 31, fiber_g: 4.4 }
+        ingredients:
+          - { item: "skyr 1%", amount: 1, unit: container, grams: 150, role: protein }
+          - { item: "apple", amount: 1, unit: ea, grams: 182, role: other }
+        notes_md: "One 150 g cup, portable for the office."
+
+      - slot: dinner
+        kind: standard
+        title: "Tomato and Egg Stir-Fry"
+        add_ons: [miso-soup]
+        carb_from: 1
+        macros: { calories: 725, protein_g: 50.1, fat_g: 22.8, carbs_g: 82.9, fiber_g: 12.6 }
+        dishes:
+          - id: tomato-egg-stir-fry
+            name: "番茄炒蛋 tomato and egg stir-fry over rice"
+            ingredients:
+              - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
+              - { item: "liquid egg whites", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "tomatoes", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
+              - { item: "sugar", amount: 1, unit: tsp, grams: 4, role: sauce }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+              - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
+              - { item: "brown rice", amount: 0.38, unit: cup, grams: 75, role: carb, basis: dry }
+            steps:
+              - "Batch 1's last rice container (~230 g cooked, 75 g dry), covered, microwave 2 min."
+              - "2 eggs and 200 g liquid egg whites beaten with a pinch of salt."
+              - "Pan medium-high, 1 tsp olive oil, eggs in, push around until just set, 1 min, out."
+              - "1 tsp olive oil, 300 g tomatoes in wedges, 3 min until they slump, 1 tsp sugar."
+              - "Eggs back in, toss 30 sec, 1 sliced scallion on top, over the rice."
+          - id: blanched-tong-hao
+            name: "Blanched tong hao"
+            ingredients:
+              - { item: "tong hao", amount: 200, unit: g, grams: 200, role: veg }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+            steps:
+              - "Pot of water to a boil, 200 g tong hao in, 1 min, drain well, a pinch of salt."
+              - "Same pot, rinsed, for the miso soup."
+            notes_md: "Tong hao limps in 3 days, so it's the Tuesday green (day 2 from the Sunday buy). If dinner slips, swap in 200 g napa."
+
+  # ---------------------------------------------------------------- WED 12/30 ----
+  - date: 2026-12-30
+    lifting: false
+    office: true
+    holiday: null
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Savory Oatmeal with Skyr"
+        add_ons: []
+        macros: { calories: 394, protein_g: 37, fat_g: 6, carbs_g: 43, fiber_g: 7.4 }
+        dishes:
+          - id: savory-oatmeal
+            name: "Savory oatmeal porridge"
+            ingredients:
+              - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
+              - { item: "liquid egg whites", amount: 105, unit: g, grams: 105, role: protein }
+              - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
+              - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
+              - { item: "skyr 1%", amount: 1, unit: container, grams: 150, role: protein }
+            steps:
+              - "40 g oats and 67 g frozen peas into water, simmer 5 min."
+              - "Nearly done, off the heat, 105 g egg whites in, keep stirring until thick."
+              - "1 tbsp bamboo shoots on top. 150 g skyr on the side."
+            notes_md: "The standing pairing with skyr, so the snack is non-dairy today."
+
+      - slot: lunch
+        kind: open_slot
+        title: "Office Food"
+        target: { calories: 750, protein_g: 70, fat_g: 22, carbs_g: 70, fiber_g: 10 }
+        notes_md: "No cook available: batch 1 is finished and batch 2 cooks tonight. Hold the catered plate to the target: about two palm-sized chicken breasts, a fist of rice or sweet potato, and vegetables. No soup with a chain bowl."
+        options:
+          - id: office-catering
+            label: "Office catering"
+            tags: [estimate]
+            notes_md: "Judge it against the target and log 20–30% high for hidden oil."
+          - { ref: chipotle }
+          - { ref: sweetgreen }
+
+      - slot: snack
+        kind: snack
+        title: "Season Sardines and an Orange"
+        add_ons: []
+        macros: { calories: 232, protein_g: 23.2, fat_g: 9.2, carbs_g: 15.4, fiber_g: 3.1 }
+        ingredients:
+          - { item: "Season sardines", amount: 1, unit: can, grams: 124, role: protein }
+          - { item: "orange", amount: 1, unit: ea, grams: 131, role: other }
+        notes_md: "Non-dairy because the skyr was at breakfast."
+
+      - slot: dinner
+        kind: batch_cook
+        title: "Ground Beef Rice Skillet"
+        batch: { id: 2, portions: 3, carb_servings: 4 }
+        add_ons: []
+        macros: { calories: 829.4, protein_g: 74.3, fat_g: 24.3, carbs_g: 77.2, fiber_g: 6.9 }
+        dishes:
+          - id: beef-rice-skillet
+            name: "Ground beef skillet with zucchini and peppers over brown rice"
+            cook:
+              cook_ingredients:
+                - { item: "ground beef 93/7", amount: 2, unit: lb, grams: 908, role: protein }
+                - { item: "onion", amount: 1, unit: ea, grams: 180, role: veg }
+                - { item: "garlic", amount: 4, unit: clove, grams: 12, role: aromatic }
+                - { item: "zucchini", amount: 450, unit: g, grams: 450, role: veg }
+                - { item: "bell pepper", amount: 2, unit: ea, grams: 240, role: veg }
+                - { item: "light soy", amount: 3, unit: tbsp, grams: 48, role: sauce }
+                - { item: "oyster sauce", amount: 3, unit: tbsp, grams: 54, role: sauce }
+                - { item: "brown rice", amount: 1.5, unit: cup, grams: 300, role: carb, basis: dry, note: "2 scoops, 4 servings" }
+              storage_md: "Two containers of skillet (a third of the pan each): Thu lunch, Fri lunch. Three containers of rice at ~230 g cooked each: Thu lunch, Fri lunch, Thu dinner (the shrimp)."
+            ingredients:
+              - { item: "ground beef 93/7", amount: 10.7, unit: oz, grams: 303, role: protein }
+              - { item: "onion", amount: 60, unit: g, grams: 60, role: veg }
+              - { item: "garlic", amount: 1.3, unit: clove, grams: 4, role: aromatic }
+              - { item: "zucchini", amount: 150, unit: g, grams: 150, role: veg }
+              - { item: "bell pepper", amount: 80, unit: g, grams: 80, role: veg }
+              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
+              - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
+              - { item: "brown rice", amount: 0.38, unit: cup, grams: 75, role: carb, basis: dry }
+            steps:
+              - "300 g dry brown rice (2 scoops) into the rice cooker, brown setting."
+              - "Large pan or wok high, no oil, 2 lb ground beef 93/7 in, break it up, 7–8 min until browned."
+              - "1 onion diced and 4 cloves garlic minced in, 2 min."
+              - "450 g zucchini in half-moons and 2 bell peppers diced in, 4 min."
+              - "3 tbsp light soy and 3 tbsp oyster sauce, toss 1 min. Split the pan in three."
+              - "Rice done (~930 g cooked): one ~230 g plate for tonight, three ~230 g containers for the fridge."
+              - "Tonight's plate: a third of the skillet over the rice, the gai lan alongside."
+            notes_md: "93/7 renders enough fat to brown without oil. Beef is bought Sunday and frozen on arrival; it moves to the fridge Tuesday night."
+        sides:
+          - id: blanched-gai-lan
+            name: "Blanched gai lan"
+            ingredients:
+              - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+            steps:
+              - "Pot of water to a boil, 300 g gai lan in, 2–3 min for the stems, drain well, a pinch of salt."
+            notes_md: "The rest of Sunday's gai lan, on day 3 of its 3–4 day life. If it's gone limp, swap in 300 g Taiwan cabbage."
+        sides_macros: { calories: 66, protein_g: 3.3, fat_g: 2.1, carbs_g: 11.4, fiber_g: 7.5 }
+        no_alt_md: "Move the cook rather than skip it: it feeds Thu and Fri lunch, and its fourth rice serving is Thu dinner."
+
+  # ---------------------------------------------------------------- THU 12/31 ----
+  - date: 2026-12-31
+    lifting: true
+    office: false
+    holiday: "New Year's Eve"
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Sardines on Rye with an Egg"
+        add_ons: []
+        macros: { calories: 390, protein_g: 23, fat_g: 17, carbs_g: 36, fiber_g: 9 }
+        dishes:
+          - id: sardines-on-rye
+            name: "Bread with sardines"
+            ingredients:
+              - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
+              - { item: "MW Polar Smoked Brisling in Spring Water", amount: 1, unit: can, grams: 100, role: protein }
+              - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein }
+              - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "lemon", amount: 0.5, unit: ea, grams: 30, role: other }
+              - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
+            steps:
+              - "Toast 1 slice rye."
+              - "1 tsp olive oil in a cold pan, 1 egg in, low heat, lid on, 3 min."
+              - "1 can MW Polar on the toast, egg on top, squeeze of 1/2 lemon, 1 tsp chili crisp."
+
+      - slot: lunch
+        kind: batch_leftover
+        title: "Ground Beef Rice Skillet"
+        from: { date: 2026-12-30, slot: dinner }
+        batch_ref: 2
+        add_ons: []
+        dishes:
+          - id: beef-rice-skillet
+            name: "Ground beef skillet with zucchini and peppers over brown rice"
+            steps:
+              - "Skillet and rice together, covered, microwave 2.5 min, stir halfway."
+            notes_md: "Reheats whole: the vegetables are already cooked into the sauce. Travels in one container."
+        sides:
+          - id: blanched-napa
+            name: "Blanched napa"
+            ingredients:
+              - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+            steps:
+              - "Pot of water to a boil, 300 g napa cut in 2-inch pieces, 2 min, drain well, a pinch of salt."
+            notes_md: "Napa keeps two weeks, so it covers the back half of the week."
+        sides_macros: { calories: 39, protein_g: 3.3, fat_g: 0.6, carbs_g: 6.6, fiber_g: 3.6 }
+
+      - slot: snack
+        kind: snack
+        title: "Cottage Cheese and an Orange"
+        add_ons: []
+        macros: { calories: 226, protein_g: 26.2, fat_g: 5.2, carbs_g: 22.4, fiber_g: 3.1 }
+        ingredients:
+          - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
+          - { item: "orange", amount: 1, unit: ea, grams: 131, role: other }
+
+      - slot: dinner
+        kind: standard
+        title: "Garlic Shrimp with Taiwan Cabbage"
+        add_ons: []
+        carb_from: 2
+        macros: { calories: 775.4, protein_g: 80.4, fat_g: 13.3, carbs_g: 83.4, fiber_g: 10.5 }
+        dishes:
+          - id: garlic-shrimp-taiwan-cabbage
+            name: "Garlic shrimp with Taiwan cabbage over rice"
+            ingredients:
+              - { item: "frozen shrimp", amount: 1, unit: bag, grams: 340, role: protein }
+              - { item: "cornstarch", amount: 1, unit: tsp, grams: 2.7, role: sauce }
+              - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
+              - { item: "garlic", amount: 4, unit: clove, grams: 12, role: aromatic }
+              - { item: "Taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "Shaoxing", amount: 1, unit: tbsp, grams: 15, role: sauce }
+              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
+              - { item: "brown rice", amount: 0.38, unit: cup, grams: 75, role: carb, basis: dry }
+            steps:
+              - "1 bag (340 g) frozen shrimp, sealed, in cold water 10 min, pat dry, toss with 1 tsp cornstarch."
+              - "Batch 2's spare rice container (~230 g cooked, 75 g dry), covered, microwave 2 min."
+              - "Wok high, 1 tsp olive oil, shrimp in one layer, 1 min a side, out."
+              - "1 tsp olive oil, 4 cloves garlic sliced 30 sec, 300 g Taiwan cabbage torn, 3 min."
+              - "Shrimp back in, 1 tbsp Shaoxing and 1 tbsp light soy, toss 30 sec, over the rice."
+            notes_md: "Shrimp from the freezer, so New Year's Eve needs no store. The week's one shrimp meal."
+
+  # ---------------------------------------------------------------- FRI 1/1 ----
+  - date: 2027-01-01
+    lifting: true
+    office: false
+    holiday: "New Year's Day"
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Savory Oatmeal with Cottage Cheese"
+        add_ons: []
+        macros: { calories: 458, protein_g: 45, fat_g: 11, carbs_g: 44, fiber_g: 7.4 }
+        dishes:
+          - id: savory-oatmeal
+            name: "Savory oatmeal porridge"
+            ingredients:
+              - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
+              - { item: "liquid egg whites", amount: 105, unit: g, grams: 105, role: protein }
+              - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
+              - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
+              - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
+            steps:
+              - "40 g oats and 67 g frozen peas into water, simmer 5 min."
+              - "Nearly done, off the heat, 105 g egg whites in, keep stirring until thick."
+              - "1 tbsp bamboo shoots on top. 200 g cottage cheese on the side."
+            notes_md: "The standing pairing with cottage cheese, so the snack is non-dairy today."
+
+      - slot: lunch
+        kind: batch_leftover
+        title: "Ground Beef Rice Skillet"
+        from: { date: 2026-12-30, slot: dinner }
+        batch_ref: 2
+        add_ons: []
+        dishes:
+          - id: beef-rice-skillet
+            name: "Ground beef skillet with zucchini and peppers over brown rice"
+            steps:
+              - "Skillet and rice together, covered, microwave 2.5 min, stir halfway."
+            notes_md: "Reheats whole and travels in one container. Last portion of batch 2 (day 2)."
+        sides:
+          - id: blanched-napa
+            name: "Blanched napa"
+            ingredients:
+              - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+            steps:
+              - "Pot of water to a boil, 300 g napa cut in 2-inch pieces, 2 min, drain well, a pinch of salt."
+            notes_md: "The second half of the napa."
+        sides_macros: { calories: 39, protein_g: 3.3, fat_g: 0.6, carbs_g: 6.6, fiber_g: 3.6 }
+
+      - slot: snack
+        kind: snack
+        title: "Egg White Omelette and Baby Carrots"
+        add_ons: []
+        macros: { calories: 224.5, protein_g: 23.9, fat_g: 8.6, carbs_g: 11.6, fiber_g: 3.5 }
+        ingredients:
+          - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein }
+          - { item: "liquid egg whites", amount: 150, unit: g, grams: 150, role: protein }
+          - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
+          - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
+          - { item: "baby carrots", amount: 100, unit: g, grams: 100, role: other }
+        steps:
+          - "1 egg and 150 g liquid egg whites beaten with 1 sliced scallion."
+          - "Nonstick pan medium, no oil, eggs in, lid on, 2–3 min until set, fold."
+          - "1 tsp chili crisp on top, 100 g baby carrots alongside."
+        notes_md: "The week's one hot snack. Non-dairy because the cottage cheese was at breakfast."
+
+      - slot: dinner
+        kind: standard
+        title: "Miso-Glazed Salmon with Japanese Sweet Potato"
+        add_ons: []
+        macros: { calories: 746, protein_g: 60.5, fat_g: 16.9, carbs_g: 93.5, fiber_g: 14.8 }
+        dishes:
+          - id: salmon-miso-glazed
+            name: "Miso-glazed salmon with Japanese sweet potato"
+            ingredients:
+              - { item: "sockeye salmon", amount: 1, unit: fillet, grams: 227, role: protein }
+              - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "miso", amount: 1, unit: tbsp, grams: 17, role: sauce }
+              - { item: "honey", amount: 1, unit: tsp, grams: 7, role: sauce }
+              - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
+              - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
+            steps:
+              - "1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once."
+              - "1 frozen sockeye fillet (8 oz), sealed, in cold water 10 min, pat dry."
+              - "1 tbsp miso, 1 tsp honey, 1 tsp light soy and 1 tbsp water stirred into a glaze."
+              - "Pan medium, 1 tsp olive oil, salmon skin side down 3 min, flip, glaze over the top, lid on, low, 3 min."
+              - "Salmon with the sweet potato, the cabbage alongside."
+          - id: blanched-taiwan-cabbage
+            name: "Blanched Taiwan cabbage"
+            ingredients:
+              - { item: "Taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+            steps:
+              - "Pot of water to a boil, 300 g Taiwan cabbage torn, 2 min, drain well, a pinch of salt."
+            notes_md: "Taiwan cabbage keeps two weeks: a back-half green, like the napa."
+        alt: { source: huel, topper: fairlife, notes_md: "If New Year's Day runs late: Huel blended with 14 oz Fairlife lands near this meal's protein." }
+
+  # ---------------------------------------------------------------- SAT 1/2 ----
+  - date: 2027-01-02
+    lifting: false
+    office: false
+    holiday: null
+    meals:
+
+      - slot: breakfast
+        kind: standard
+        title: "Sunny-Side Eggs with Rye"
+        add_ons: []
+        macros: { calories: 484, protein_g: 33.2, fat_g: 21, carbs_g: 35.1, fiber_g: 8 }
+        dishes:
+          - id: sunny-side-eggs
+            name: "Sunny-side up eggs"
+            ingredients:
+              - { item: "whole egg", amount: 3, unit: egg, grams: 150, role: protein }
+              - { item: "liquid egg whites", amount: 100, unit: g, grams: 100, role: protein }
+              - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
+            steps:
+              - "1 tsp olive oil in a cold pan, 3 eggs in, 100 g liquid egg whites poured around them, low heat, lid on, 3–4 min."
+              - "Toast 1 slice rye."
+            notes_md: "The standing recipe with two scale-ups, a third egg (+72 kcal, +6.3 g) and egg whites (+52, +10.9 g): pickleball or a run today, and there's no batch to lean on."
+
+      - slot: lunch
+        kind: standard
+        title: "Tuna and Edamame with Japanese Sweet Potato"
+        add_ons: []
+        macros: { calories: 723.1, protein_g: 62.6, fat_g: 16.5, carbs_g: 89.2, fiber_g: 17.6 }
+        dishes:
+          - id: tuna-pouch-bowl
+            name: "Tuna pouch bowl with edamame and cucumber"
+            ingredients:
+              - { item: "StarKist chunk light tuna pouch", amount: 2, unit: pouch, grams: 148, role: protein }
+              - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "cucumber", amount: 150, unit: g, grams: 150, role: veg }
+              - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
+              - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
+            steps:
+              - "1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once."
+              - "200 g frozen edamame, covered, microwave 4 min, drain."
+              - "150 g cucumber sliced. 2 pouches tuna, edamame and cucumber in a bowl, 1 tsp sesame oil, 1 tsp light soy, toss."
+              - "Sweet potato alongside."
+            notes_md: "No-cook plate, since dinner is today's cook. Two of the three tuna pouches the week allows."
+
+      - slot: snack
+        kind: snack
+        title: "Cottage Cheese and an Orange"
+        add_ons: []
+        macros: { calories: 226, protein_g: 26.2, fat_g: 5.2, carbs_g: 22.4, fiber_g: 3.1 }
+        ingredients:
+          - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
+          - { item: "orange", amount: 1, unit: ea, grams: 131, role: other }
+
+      - slot: dinner
+        kind: standard
+        title: "Chicken with Tomato and Zucchini over Banza"
+        add_ons: []
+        macros: { calories: 827.8, protein_g: 82.6, fat_g: 23.1, carbs_g: 83.6, fiber_g: 15.3 }
+        dishes:
+          - id: chicken-banza
+            name: "Chicken with tomato and zucchini over Banza"
+            ingredients:
+              - { item: "chicken breast", amount: 8, unit: oz, grams: 227, role: protein }
+              - { item: "banza", amount: 4, unit: oz, grams: 113, role: carb }
+              - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
+              - { item: "garlic", amount: 3, unit: clove, grams: 9, role: aromatic }
+              - { item: "tomatoes", amount: 250, unit: g, grams: 250, role: veg }
+              - { item: "zucchini", amount: 200, unit: g, grams: 200, role: veg }
+              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+            steps:
+              - "Pot of water to a boil, 113 g Banza (half the box), 1 min under the box time, drain."
+              - "8 oz chicken breast sliced thin. Pan medium-high, 1 tsp olive oil, chicken 5–6 min until cooked through, out."
+              - "1 tsp olive oil, 3 cloves garlic sliced 30 sec, 250 g tomatoes chopped and 200 g zucchini in half-moons, a pinch of salt, 5 min until saucy."
+              - "Chicken back in, Banza in, toss 30 sec."
+            notes_md: "The 8 oz of breast frozen on Sunday; it moves to the fridge Friday night. Western plate, so no soup."
+
+appendix:
+  - tag: holidays
+    md: "Thu 12/31 and Fri 1/1 assume dinners at home. Everything from Thursday on comes from the freezer or the Sunday load (shrimp, salmon, the 8 oz of chicken), so the holidays need no store trip. If he eats out on New Year's Eve, skip the shrimp. Batch 2's spare rice serving then goes in the bin, and Thursday is an off-plan day: log it and resume Friday."
+  - tag: late-build
+    md: "Built Tue 12/29, so Sunday and Monday are already past. For what's left to buy, run `ruby scripts/shopping.rb data/weeks/2026-12-27.yml --from 2026-12-29`."
+  - tag: outlier
+    md: "Monday's flank dinner has no starch and runs the day's fat high, by design: the egg drop soup carries the meal and batch 1's fourth rice serving goes to Tuesday. Wednesday's beef skillet is the week's biggest single portion (10.7 oz raw beef over rice); the day stays on target because lunch is the office slot."
+  - tag: fragile
+    md: "The Chinese leafy greens are tong hao (Tue dinner, day 2) and gai lan (Mon dinner, Wed side, day 3). If either meal slips, swap in napa or Taiwan cabbage at the same weight. Both keep two weeks and are already in the Sunday load."

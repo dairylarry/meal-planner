@@ -180,7 +180,7 @@ These are hard. A plan that violates them is wrong.
 
 **Stove top (pan, pot, wok, a Chinese stacked steamer), Instant Pot, rice cooker and microwave. No oven.** No roasting, baking, sheet pans, broiling. Microwave-steamable is fine.
 
-- **The rice cooker works in 0.75-cup scoops, and a serving is half a scoop:** 0.38 cup dry (75 g, ≈230 g cooked). Brown rice is either **1 scoop (0.75 cup dry, 150 g, 2 servings)** or **2 scoops (1.5 cups dry, 300 g, 4 servings)**; nothing in between, and the gate checks it. White is **3 scoops (2.25 cups dry, 450 g)**. With Japanese sweet potato steaming above, brown is 1 scoop. The arithmetic is in section 7.
+- **The rice cooker works in 0.75-cup scoops, and a serving is half a scoop:** 0.38 cup dry (75 g, ≈230 g cooked). Brown rice is either **1 scoop (0.75 cup dry, 150 g, 2 servings)** or **2 scoops (1.5 cups dry, 300 g, 4 servings)**; nothing in between, and the gate checks it. White is **3 scoops (2.25 cups dry, 450 g)**. With Japanese sweet potato steaming above, brown is 1 scoop. **A fresh meal can also cook a single serving in a pot**: 75 g dry boiled pasta-style and drained (brown ~30 min, white ~15), so a non-batch meal can have rice without a cooker batch. The arithmetic is in section 7.
 - **The Instant Pot is for batch cooks, not single fresh meals.** A pan stir-fry is faster for one plate, and fish and shrimp overcook under pressure. Use it where it saves watching a pot, and say the setting, water, pressure time and release in the steps. Pressure time runs itself, so it doesn't count against the 30 active minutes, and it runs alongside the rice cooker. Sauté mode first, then pressure in the same pot, is still one pot. **One food per cook, no pot-in-pot stacking:** cook times rarely match (eggs 5 min, chicken 8, sweet potato 16), so something overcooks. Run the rice cooker alongside instead. Plan these with these times:
   - **Chicken breast for shredding:** 1 cup water or low-sodium chicken broth (more flavor), trivet, breasts in one layer, high pressure 8 min (10 min for thick ones, 12 from frozen), natural release 5 min, shred with two forks. It's the poached chicken, hands-off.
   - **Boneless chicken thigh braise:** sauté aromatics, 1/2 cup low-sodium chicken broth, high pressure 10 min, natural release 10 min. This is where thigh suits the dish.
@@ -221,7 +221,7 @@ These are hard. A plan that violates them is wrong.
 
 ### One cook a day, and batches
 
-- **One cooking session a day.** Breakfast does not count. One of lunch or dinner is cooked; the other comes out of a batch. Cooking both on the same day is occasional, and when it happens **dinner is the batch cook**, not a second single meal. Assembly (overnight oats, a no-cook plate), a soup, a five-minute omelette snack and a blanched green don't count as a cook.
+- **One cooking session a day.** Breakfast does not count. One of lunch or dinner is cooked; the other comes out of a batch. Cooking both on the same day is occasional, and when it happens **dinner is the batch cook**, not a second single meal. **Sunday is the standing exception:** it's the shop and batch day with no batch yet to eat, so it normally cooks a fresh lunch and the batch dinner. The office arithmetic in section 6 assumes this. Assembly (overnight oats, a no-cook plate), a soup, a five-minute omelette snack and a blanched green don't count as a cook.
 - **A batch is one large dish, not several.** Never design a session producing four different things. One pot or pan, scaled up.
 - **Portions: 3 by default, 4 at most.** A 4-portion batch has no slack: skip one lunch and the last portion lands on day 4 and gets binned. Three portions matches a week with 2–3 office days.
 - **The window: finished by day 3, with the cook day as day 0.** A Sunday batch is finished by Wednesday, a Wednesday batch by Saturday. **Cooked rice and cooked chicken: 3 days maximum from the cook session.** This is a hard cap, not a target. Other batched items — stir-fried beef, bolognese sauce, mapo tofu — get the same 3-day cap; they tend to land on day 2 naturally. The gate shows each batch's day count and flags any item landing on day 3 (zero slack). Name that item in the leftover's `notes_md` as the thing to eat first if the week shifts.
@@ -489,7 +489,7 @@ Costs ~15 g of protein against the all-food day at the same calories, and still 
 | | Count |
 |---|---|
 | Batch meals — 2 batches × 3 | 6 |
-| Fresh cooks, capped by one-cook-a-day | 6 |
+| Fresh cooks: one a day, plus Sunday's lunch | 6 |
 | **Covered** | **12 of 14** |
 
 Two lunch slots have no cook available — Wednesday lunch and Saturday lunch.

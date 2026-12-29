@@ -20,6 +20,17 @@ Small pot alongside whatever else is cooking. The alternative to the egg drop to
 
 **Don't boil after the miso goes in** — it flattens the flavour and kills the live cultures.
 
+### Variations
+
+| | Change | Macros |
+|---|---|---|
+| **Seaweed egg drop** | Drop the miso, add 1 egg beaten in a stream and 1 tsp cornstarch slurry | 474 kcal · 49 g protein |
+| **Medium-firm tofu** | Instead of firm | ~309 kcal · 31 g protein · 14 g fat |
+| **Add edamame** | 100 g frozen shelled, in with the mushrooms | +120 kcal · +11 g protein · +5 g fiber |
+| **Add spinach** | A handful at the end | +23 kcal · +2.2 g fiber per 100 g |
+
+Tofu firmness matters more than anything else here. Firm is 144 kcal / 17.3 g protein per 100 g; medium is ~110 / 12. Pick one and log it consistently.
+
 ## Egg Drop Tofu Soup with 紫菜
 
 **424 kcal · 49 g protein · 25 g fat · 9 g carbs · 7 g fiber**
@@ -35,17 +46,6 @@ Small pot alongside whatever else is cooking. The alternative to the egg drop to
 **Method.** Water to a simmer with the dried shrimp, bouillon and salt, 3 minutes. Tofu in for 2, then the 紫菜. Pour the beaten egg in a thin stream while stirring; heat off once it sets.
 
 **Keep the salt and bouillon to a pinch.** About 425 mg sodium a bowl, less than the miso soup (~630). A teaspoon of salt alone would be 2.3 g.
-
-### Variations
-
-| | Change | Macros |
-|---|---|---|
-| **Seaweed egg drop** | Drop the miso, add 1 egg beaten in a stream and 1 tsp cornstarch slurry | 474 kcal · 49 g protein |
-| **Medium-firm tofu** | Instead of firm | ~309 kcal · 31 g protein · 14 g fat |
-| **Add edamame** | 100 g frozen shelled, in with the mushrooms | +120 kcal · +11 g protein · +5 g fiber |
-| **Add spinach** | A handful at the end | +23 kcal · +2.2 g fiber per 100 g |
-
-Tofu firmness matters more than anything else here. Firm is 144 kcal / 17.3 g protein per 100 g; medium is ~110 / 12. Pick one and log it consistently.
 
 ---
 
