@@ -653,7 +653,7 @@ extras:
         notes_md: "The lazy-day lunch: the same shake every lunch offers as its swap. Huel Black 2 scoops 400 kcal / 40 g (US label), fruit ~70 kcal, Fairlife 14 oz 140 kcal / 23 g. Best kept to a few lunches a week."
 veg_sides:
   standard: { calories: 60, protein_g: 3, fat_g: 0.5, carbs_g: 10, fiber_g: 6 }   # what the gate adds for a veg_side meal
-  note_md: "A side is about 60 kcal and 6 g fiber. Blanched greens are plain; dressing them with 1 tsp light soy adds ~280 mg sodium."
+  note_md: "A side is about 60 kcal and 6 g fiber. Greens are boiled plain with a pinch of salt (about 150 mg sodium)."
   items:
     - id: veg-broccoli
       title: "Broccoli"
@@ -689,73 +689,83 @@ veg_sides:
       macros: { calories: 66, protein_g: 3.4, fat_g: 2.2, carbs_g: 11.4, fiber_g: 7.5 }
       ingredients:
         - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g gai lan, stems split. Boil 2–3 min, drain well."
+        - "300 g gai lan, stems split. Boil 2–3 min, drain well, a pinch of salt."
     - id: veg-bok-choy
       title: "Bok choy (白菜)"
       macros: { calories: 39, protein_g: 4.5, fat_g: 0.6, carbs_g: 6.5, fiber_g: 3 }
       ingredients:
         - { item: "bok choy", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g bok choy, halved. Boil 1–2 min, drain well."
+        - "300 g bok choy, halved. Boil 1–2 min, drain well, a pinch of salt."
     - id: veg-yu-choy
       title: "Yu choy (菜心)"
       macros: { calories: 66, protein_g: 6.6, fat_g: 0.9, carbs_g: 11.7, fiber_g: 8.4 }
       ingredients:
         - { item: "yu choy", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g yu choy. Boil 1–2 min, drain well."
+        - "300 g yu choy. Boil 1–2 min, drain well, a pinch of salt."
       notes_md: "USDA mustard spinach as the stand-in."
     - id: veg-napa
       title: "Napa cabbage (大白菜)"
       macros: { calories: 48, protein_g: 3.6, fat_g: 0.6, carbs_g: 9.7, fiber_g: 3.6 }
       ingredients:
         - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g napa in 2-inch pieces. Boil 2 min, drain well. Or stir-fry 1–2 min with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g napa in 2-inch pieces. Boil 2 min, drain well, a pinch of salt. Or stir-fry 1–2 min with garlic in 1 tsp oil (+40 kcal)."
     - id: veg-taiwan-cabbage
       title: "Taiwan cabbage (高麗菜)"
       macros: { calories: 75, protein_g: 3.8, fat_g: 0.3, carbs_g: 17.4, fiber_g: 7.5 }
       ingredients:
         - { item: "taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g Taiwan cabbage, torn. Boil 2 min, drain well. Or stir-fry 3 min with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g Taiwan cabbage, torn. Boil 2 min, drain well, a pinch of salt. Or stir-fry 3 min with garlic in 1 tsp oil (+40 kcal)."
     - id: veg-tong-hao
       title: "Tong hao (茼蒿)"
       macros: { calories: 72, protein_g: 10.1, fat_g: 1.7, carbs_g: 9.1, fiber_g: 9 }
       ingredients:
         - { item: "tong hao", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g tong hao. Boil 1 min, drain well."
+        - "300 g tong hao. Boil 1 min, drain well, a pinch of salt."
     - id: veg-a-choy
       title: "A-choy (A菜)"
       macros: { calories: 51, protein_g: 3.7, fat_g: 0.9, carbs_g: 9.9, fiber_g: 6.3 }
       ingredients:
         - { item: "a-choy", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g A-choy. Boil 1 min, drain well. Or stir-fry 1–2 min with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g A-choy. Boil 1 min, drain well, a pinch of salt. Or stir-fry 1–2 min with garlic in 1 tsp oil (+40 kcal)."
       notes_md: "USDA romaine as the stand-in."
     - id: veg-dou-miao
       title: "Pea shoots (豆苗)"
       macros: { calories: 60, protein_g: 7, fat_g: 1, carbs_g: 8, fiber_g: 5 }
       ingredients:
         - { item: "dou miao", amount: 200, unit: g, grams: 200, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "200 g pea shoots. Boil 30 sec, drain well. Or stir-fry 1 min with garlic in 1 tsp oil (+40 kcal)."
+        - "200 g pea shoots. Boil 30 sec, drain well, a pinch of salt. Or stir-fry 1 min with garlic in 1 tsp oil (+40 kcal)."
       notes_md: "No USDA entry: an estimate."
     - id: veg-watercress
       title: "Watercress (西洋菜)"
       macros: { calories: 33, protein_g: 6.9, fat_g: 0.3, carbs_g: 3.9, fiber_g: 1.5 }
       ingredients:
         - { item: "watercress", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g watercress. Boil 1 min, drain well."
+        - "300 g watercress. Boil 1 min, drain well, a pinch of salt."
       notes_md: "Only ~1.5 g fiber: light on fiber for a side."
     - id: veg-chinese-spinach
       title: "Chinese spinach (菠菜)"
       macros: { calories: 69, protein_g: 8.6, fat_g: 1.2, carbs_g: 10.9, fiber_g: 6.6 }
       ingredients:
         - { item: "chinese spinach", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
         - "300 g 菠菜, washed well. Boil 1 min, drain and squeeze."
       notes_md: "Keeps ~3 days: eat it early in the week."
@@ -764,8 +774,9 @@ veg_sides:
       macros: { calories: 57, protein_g: 7.8, fat_g: 0.6, carbs_g: 9.4, fiber_g: 6.3 }
       ingredients:
         - { item: "water spinach", amount: 300, unit: g, grams: 300, role: veg }
+        - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
       steps:
-        - "300 g 空心菜 in 3-inch pieces. Boil 1–2 min, drain well. Or stir-fry 2 min with garlic in 1 tsp oil (+40 kcal)."
+        - "300 g 空心菜 in 3-inch pieces. Boil 1–2 min, drain well, a pinch of salt. Or stir-fry 2 min with garlic in 1 tsp oil (+40 kcal)."
       notes_md: "A summer green (~Jun–Sep). No USDA lab entry: an estimate."
     - id: veg-kimchi
       title: "Kimchi"

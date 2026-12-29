@@ -355,7 +355,8 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 |---|---|---|---|
 | **14 oz (1¾ cups) Fairlife fat-free** (`fairlife`) | 140 | 23 g | **16.4** |
 | 200 g cottage cheese (`cottage`) | 164 | 25 g | 15.2 |
-| 2 scoops Orgain, one serving (`orgain`) | 150 | 21 g | 14.0 |
+| 1 scoop Orgain (`orgain`), the default | 75 | 10.5 g | 14.0 |
+| 2 scoops Orgain, one serving (`orgain-2`) | 150 | 21 g | 14.0 |
 | 250 g Greek yogurt or skyr, 1% (`greek-yogurt`) | 175 | 26 g | 14.9 |
 | 1 cup kefir, Lifeway 1% (`kefir`) | 110 | 10 g | 9.1 |
 | 1 scoop Boba Tea Protein (`boba`) | 150 | 25 g | 16.7 |
@@ -578,15 +579,15 @@ Either way it belongs to that batch. List it in the batch's `cook.cook_ingredien
 
 Edamame is the only vegetable here carrying real protein, which matters at a 205 g target.
 
-**A vegetable side in its own pan is fine if it is stupid easy:** one vegetable, one technique, under six minutes. Garlic stir-fry, or boiled and dressed with soy and oyster sauce. What's out is multi-step prep — blanch-then-shock-then-sauce, anything needing its own marinade, or anything requiring trimming and halving.
+**A vegetable side in its own pan is fine if it is stupid easy:** one vegetable, one technique, under six minutes. Boiled plain with a pinch of salt, or a garlic stir-fry. What's out is multi-step prep — blanch-then-shock-then-sauce, anything needing its own marinade, or anything requiring trimming and halving.
 
 **What goes on the side and what goes in the dish.** Side vegetables are the ones that are simply microwaved, blanched or lightly stir-fried and served alongside: frozen broccoli, frozen green beans, baby carrots, cucumber, every Chinese green (gai lan, bok choy, yu choy, napa, Taiwan cabbage, tong hao, A-choy, pea shoots, watercress, 菠菜, and 空心菜 in summer), and kimchi. **He likes these mixed into the dish, never served as a side:** the frozen stir-fry blend, the pepper and onion blend, bagged spinach (also into the miso soup) and zucchini. A side is about 60 kcal and 6 g fiber; the fallback week lists them under `veg_sides`.
 
 **Green sides are always cooked fresh. Never batch them.** Leafy greens go limp, grey and watery within a day, so batching trades five minutes for a worse meal.
 
-**Blanching is the default method.** 白灼 — boil water, greens in 1–2 min for leafy, 2–3 for gai lan stems, drain well, dress with 1 tbsp light soy, 1 tsp oyster sauce and a drop of sesame oil.
+**Blanching is the default method, and the greens are plain.** Boil water, greens in 1–2 min for leafy, 2–3 for gai lan stems, drain well, a pinch of salt (~150 mg sodium). No sauce dressing.
 
-It's the right default for three reasons: it's the least cleanup (the pot rinses, a wok needs scrubbing), it's **the same pot as the miso soup** — blanch first, drain, build the soup in it — and at ~80 kcal per 250 g it's leaner than stir-frying with a teaspoon of oil (~136), which leaves more of the day's calories for the rest of the plate.
+It's the right default for three reasons: it's the least cleanup (the pot rinses, a wok needs scrubbing), it's **the same pot as the miso soup** — blanch first, drain, build the soup in it — and plain, at ~55 kcal per 250 g, it's leaner than stir-frying with a teaspoon of oil (~95), which leaves more of the day's calories for the rest of the plate.
 
 **Garlic stir-fry is the alternative** when the pan is already out for a fresh-cooked dinner.
 
@@ -609,7 +610,7 @@ The bigger green side wins on fiber and texture. The frozen blend is the easy ve
 
 **Vegetables sautéed into a batch dish are fine** — the zucchini and bell peppers in the beef skillet are in sauce, which is exactly what reheats well. They soften over three days, which is normal for a skillet dish. The distinction is sautéed-into-the-sauce (batch it) versus steamed-alongside (don't).
 
-**Keep the technique identical every time.** Garlic, 1 tsp oil, greens, toss, five minutes. Or boil two minutes and dress. One method for every green, so it stops being a decision.
+**Keep the technique identical every time:** boil, drain, a pinch of salt. One method for every green, so it stops being a decision.
 
 **Green sides are the most efficient fiber in the plan.** A 300 g portion:
 
