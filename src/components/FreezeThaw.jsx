@@ -23,14 +23,14 @@ function Protein({ p }) {
   return <li><strong>{cap(p.slot)}:</strong> {p.name}{p.status !== 'prepped' && p.grams > 0 && `, ${ounces(p.grams)}`} ({detail})</li>
 }
 
-// Collapsed by default. `proteins` is the day's meat and fish. `freeze` and `thaw` are entries from the shopping list.
+// Collapsed unless `open`. `proteins` is the day's meat and fish. `freeze` and `thaw` are entries from the shopping list.
 // `prepare` is food to make the night before. `dates` writes out every date instead
 // of "Tonight", for a list spanning days.
-export default function FreezeThaw({ title = 'Freeze and Thaw', proteins = [], freeze, thaw, prepare = [], dates = false }) {
+export default function FreezeThaw({ title = 'Freeze and Thaw', proteins = [], freeze, thaw, prepare = [], dates = false, open = false }) {
   if (!proteins.length && !freeze.length && !thaw.length && !prepare.length) return null
   const counts = [freeze.length && `${freeze.length} to freeze`, thaw.length && `${thaw.length} to thaw`, prepare.length && `${prepare.length} to prepare`].filter(Boolean)
   return (
-    <details className="card card--freeze">
+    <details className="card card--freeze" open={open}>
       <summary>
         <span className="title">{title}</span>
         <small>{counts.join(' · ')}</small>

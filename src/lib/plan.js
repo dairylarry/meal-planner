@@ -27,7 +27,12 @@ export const sidesNote = fallbackWeek?.veg_sides?.note_md ?? null
 export const fixedEntries = [...fixedMeals, ...fixedSides] // everything that can be picked
 export const fixedShoppingFor = (picks) => fixedShopping(fixedEntries, picks, standing, catalog)
 export const proteinsFor = (day) => proteinsOn(day, week, createCatalog(catalog))
-export const huelFor = (meal) => suggestHuel(meal, week, huel)
+const products = createCatalog(catalog)
+// The Huel swap for a meal, its ingredients under the names on the shopping list.
+export function huelFor(meal) {
+  const h = suggestHuel(meal, week, huel)
+  return h && { ...h, ingredients: h.ingredients.map((i) => ({ ...i, item: catalog[products.resolve(i.item)[0]]?.name ?? i.item })) }
+}
 
 // What to do on a day, assuming the main shop is on the first day of the week.
 export function remindersFor(date) {

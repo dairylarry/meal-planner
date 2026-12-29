@@ -18,6 +18,10 @@
 .switch::after { content: ''; width: 38px; height: 22px; border-radius: 11px; background: radial-gradient(circle at 11px 11px, #fff 8px, transparent 8.5px) #999; }
 .switch[aria-checked='true']::after { background: radial-gradient(circle at 27px 11px, #fff 8px, transparent 8.5px) #111; }
 
+/* A stack of switches, lined up on the right */
+.switches { margin-bottom: 0.5rem; }
+.switches .switch { width: 100%; justify-content: space-between; margin: 0; }
+
 /* Fixed Meals: filter, then a row per meal with its quantity */
 .slot-filter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; }
 .slot-filter button { min-height: 48px; padding: 0.25rem 0; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #111; font-size: 0.8rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }

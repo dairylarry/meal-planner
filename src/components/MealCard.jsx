@@ -86,7 +86,7 @@ function Huel({ meal }) {
     <section className="huel">
       <h4>Swap for Huel</h4>
       {h.batchCost && <p>{costText(h.batchCost)}</p>}
-      <p>{h.name}</p>
+      {h.ingredients.length > 0 ? <Ingredients items={h.ingredients} /> : <p>{h.name}</p>}
       <Macros macros={h.macros} label={extras.length > 0 && `Huel only, without the ${extras.join(' or ')}`} />
       <Markdown>{h.notes}</Markdown>
     </section>

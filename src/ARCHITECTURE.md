@@ -35,11 +35,11 @@ Meals and Shopping List link to each other from the top right corner. Under that
 - An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eating_out.eyeball_guide` in `standing.yml`).
 - A day's header shows any office or holiday flag.
 - The "Week" view opens with the week's banner and ends with its appendix notes.
-- "Freeze, Thaw, and Prepare" shows reminders on the day they're due, assuming a Sunday shop. It's collapsed, with a separate list for each. It opens with "Proteins for This Day": the meat and fish on each meal, and whether to cook it, batch cook it (raw weight of the whole batch, and servings) or that it's already prepped. Canned fish, eggs, dairy, tofu and powders are left out. Prepare covers overnight oats, with the number of servings: back-to-back days are made together, the night before the first. Saturday covers the next week's Sunday once that week's file exists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder is never collapsed.
+- "Freeze, Thaw, and Prepare" shows reminders on the day they're due, assuming a Sunday shop. It starts expanded and can be closed, with a separate list for each. First comes "Proteins for This Day": the meat and fish on each meal, and whether to cook it, batch cook it (raw weight of the whole batch, and servings) or that it's already prepped. Canned fish, eggs, dairy, tofu and powders are left out. Prepare covers overnight oats, with the number of servings: back-to-back days are made together, the night before the first. Saturday covers the next week's Sunday once that week's file exists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder can't be closed.
 
 #### Huel on a meal
 
-- Every meal except snacks offers Huel. The app picks the choice whose total protein is closest to the meal's own, from the base alone or any add-on in `huel.yml`. The meal's own macros exclude soup.
+- Every meal except snacks offers Huel. The plan names the add-on on cooked lunches and dinners. For the rest the app picks by the same rule as `validate.rb`: the closest calories among the base and add-ons that have at most 10 g less protein than the meal, or the most protein if none do. Every ingredient of the swap is listed with its amount. The meal's own macros exclude soup.
 - If the week file names an add-on in `alt`, that one wins and its note is shown.
 - A batch meal shows the cost of skipping first. A leftover moves to the next day if that is within 3 days of the cook; otherwise it's thrown out. On a cook night, the advice is to cook earlier and have Huel at the other meal.
 
@@ -78,7 +78,7 @@ Calories are the one hard target. Protein, fat and fiber are minimums, shown as 
 
 Three tabs:
 
-- **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
+- **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated. Two switches above the add-ons change every total and aren't saved: "Frozen fruit" (on by default) and "Fairlife instead of water" (off). The toppers marked `liquid: fairlife` have no card of their own, because the switch covers them.
 - **Protein Shakes:** a section for each powder in `protein_shakes`: the powder with water, then each topper it lists. The app adds the topper's `add` to the powder. A new powder there shows up without a code change.
 - **Carbs:** the standard brown rice portion, then the amount of each other carb with about the same kcal, from `swaps.yml`.
 

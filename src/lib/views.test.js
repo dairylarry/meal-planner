@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
-import { huelMenu, shakeMenus, suggestHuel } from './huel.js'
+import { huelAddOns, huelMenu, shakeMenus, suggestHuel } from './huel.js'
 import { instructions, layOutNote, moveSoupSwap } from './instructions.js'
 import { parseYaml } from './parse.js'
 import { createCatalog } from './catalog.js'
@@ -16,14 +16,13 @@ const suggest = (key, change = {}) =>
   suggestHuel({ ...week.days.flatMap((d) => d.meals).find((m) => m.key === key), ...change }, week, huel)
 
 describe('Huel for a meal', () => {
-  it('picks the closest protein for every meal but snacks', () => {
-    for (const m of week.days.flatMap((d) => d.meals)) {
-      const s = suggestHuel(m, week, huel)
-      if (m.kind === 'snack') { expect(s).toBeNull(); continue }
-      if (m.alt) continue
-      const gaps = huelMenu(huel).filter((o) => o.id !== 'plain').map((o) => Math.abs(o.macros.protein_g - m.ownMacros.protein_g))
-      expect(Math.abs(s.macros.protein_g - m.ownMacros.protein_g)).toBe(Math.min(...gaps))
-    }
+  it('picks the closest calories with enough protein, for every meal but snacks', () => {
+    const pick = (calories, protein_g) => suggest('2026-12-29 dinner', { alt: null, ownMacros: { calories, protein_g } }).id
+    expect(pick(400, 30)).toBe('none')
+    expect(pick(548, 57.8)).toBe('orgain')
+    expect(pick(659, 64.3)).toBe('huel-scoop')
+    expect(pick(1100, 110)).toBe('cottage-fairlife') // none has enough, so the most protein
+    for (const m of week.days.flatMap((d) => d.meals)) expect(suggestHuel(m, week, huel) === null).toBe(m.kind === 'snack')
   })
   it('uses the add-on the plan names, with its note', () => {
     const s = suggest('2026-12-29 dinner')
@@ -44,6 +43,34 @@ it('orders Huel add-ons by protein, then calories', () => {
   const total = (protein_g, calories) => ({ name: 'x', total: { protein_g, calories } })
   const menu = huelMenu({ base: huel.base, toppers: { a: total(60, 700), b: total(50, 900), c: total(60, 600) } })
   expect(menu.map((o) => o.id)).toEqual(['none', 'b', 'c', 'a'])
+})
+
+it('totals the add-ons for every mix of fruit and Fairlife', () => {
+  const KEYS = ['calories', 'protein_g', 'fat_g', 'carbs_g', 'fiber_g']
+  const menu = (fruit, fairlife) => huelAddOns(huel, { fruit, fairlife })
+  const find = (list, id) => list.find((o) => o.id === id).macros
+  const same = (got, want) => KEYS.forEach((k) => expect(got[k], k).toBeCloseTo(want[k], 5))
+  const { toppers } = huel
+  const own = Object.keys(toppers).filter((id) => !toppers[id].liquid)
+  // With fruit and water these are the totals in the data; the Fairlife combos match theirs.
+  expect(menu(true, false).map((o) => o.id).sort()).toEqual([...own].sort())
+  for (const id of own) same(find(menu(true, false), id), toppers[id].total)
+  expect(menu(true, true)[0].id).toBe('none')
+  same(find(menu(true, true), 'none'), toppers.fairlife.total)
+  same(find(menu(true, true), 'cottage'), toppers['cottage-fairlife'].total)
+  // Without fruit, everything drops by exactly the fruit.
+  for (const fairlife of [false, true]) {
+    for (const o of menu(true, fairlife)) {
+      for (const k of KEYS) expect(o.macros[k] - find(menu(false, fairlife), o.id)[k]).toBeCloseTo(huel.base.macros[k] - huel.plain.macros[k], 5)
+    }
+  }
+})
+
+it('lists everything in a Huel swap, with extra Huel added to the scoops', () => {
+  const amounts = (topper) => suggest('2026-12-29 dinner', { alt: { topper } }).ingredients.map((i) => `${i.item} ${formatAmount(i)}`)
+  expect(amounts('cottage-fairlife')).toEqual(['Huel Black 2 scoops (90 g)', 'frozen berry mix 1 cup (140 g)', 'cottage cheese 200 g', 'Fairlife fat-free milk 1 3/4 cups (414 g)'])
+  expect(amounts('huel-scoop')).toEqual(['Huel Black 3 scoops (135 g)', 'frozen berry mix 1 cup (140 g)'])
+  expect(amounts('none')).toHaveLength(2)
 })
 
 it('adds each topper a protein powder lists to its shake', () => {

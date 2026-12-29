@@ -4,7 +4,7 @@ import Markdown from '../components/Markdown'
 import Page from '../components/Page'
 import { huel, swaps } from '../lib/data'
 import { titleCase } from '../lib/format'
-import { huelMenu, shakeMenus } from '../lib/huel'
+import { huelAddOns, huelMenu, shakeMenus } from '../lib/huel'
 
 function Card({ title, amount, macros, spec, notes }) {
   return (
@@ -21,12 +21,19 @@ function Card({ title, amount, macros, spec, notes }) {
 const drinkCard = (o) => <Card key={o.id} title={o.addOn ? `+ ${o.addOn}` : o.name} macros={o.macros} spec={o.spec} notes={o.notes} />
 
 function Huel({ menu }) {
+  const [fruit, setFruit] = useState(true)
+  const [fairlife, setFairlife] = useState(false)
+  const shake = ['Huel', fruit && 'frozen fruit', fairlife && 'Fairlife'].filter(Boolean).join(', ')
   return (
     <>
       {menu.filter((o) => !o.addOn).map(drinkCard)}
       <h2>With an Add-On</h2>
-      <p>Totals for the whole meal: Huel, frozen fruit and the add-on.</p>
-      {menu.filter((o) => o.addOn).map(drinkCard)}
+      <div className="switches">
+        <button className="switch" role="switch" aria-checked={fruit} onClick={() => setFruit(!fruit)}>Frozen fruit (1 cup)</button>
+        <button className="switch" role="switch" aria-checked={fairlife} onClick={() => setFairlife(!fairlife)}>Fairlife instead of water (14 oz)</button>
+      </div>
+      <p>Totals for the whole meal: {shake} and the add-on.</p>
+      {huelAddOns(huel, { fruit, fairlife }).map(drinkCard)}
     </>
   )
 }

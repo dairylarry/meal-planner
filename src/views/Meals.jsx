@@ -21,7 +21,7 @@ function Reminders({ day }) {
           {buy.map((b) => <li key={b.id}>Buy {b.name.toLowerCase()} today, {withPounds(b.qty.buy)} ({cap(b.store)}), for {b.for.map(formatMeal).join(', ')}</li>)}
         </ul>
       )}
-      <FreezeThaw title="Freeze, Thaw, and Prepare" proteins={proteinsFor(day)} freeze={freeze} thaw={thaw} prepare={prepare} />
+      <FreezeThaw title="Freeze, Thaw, and Prepare" proteins={proteinsFor(day)} freeze={freeze} thaw={thaw} prepare={prepare} open />
     </>
   )
 }

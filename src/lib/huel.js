@@ -13,9 +13,28 @@ const byProtein = (a, b) => a.macros.protein_g - b.macros.protein_g || a.macros.
 
 const KEEP_DAYS = 3 // a cooked batch portion is good through day 3
 
-const baseOption = (h) => ({ id: 'none', name: 'Huel + frozen fruit', spec: h.base.spec_md, macros: h.base.macros })
+// Amounts are text in the data ("2", "1¾"); as numbers they take their unit's plural.
+const VULGAR = { '¼': 0.25, '½': 0.5, '¾': 0.75, '⅓': 0.33, '⅔': 0.67 }
+function toNumber(amount) {
+  const m = String(amount).match(/^(\d*)([¼½¾⅓⅔]?)$/)
+  return m && m[0] ? Number(m[1] || 0) + (VULGAR[m[2]] ?? 0) : amount
+}
+
+// Huel with fruit plus an add-on's own ingredients, with repeats (extra Huel) added up.
+function ingredientsOf(...parts) {
+  const out = []
+  for (const i of parts.flatMap((p) => p?.ingredients ?? [])) {
+    const amount = toNumber(i.amount)
+    const same = out.find((o) => o.item === i.item && o.unit === i.unit)
+    if (same) Object.assign(same, { amount: same.amount + amount, grams: same.grams + i.grams })
+    else out.push({ ...i, amount })
+  }
+  return out
+}
+
+const baseOption = (h) => ({ id: 'none', name: 'Huel + frozen fruit', spec: h.base.spec_md, macros: h.base.macros, ingredients: ingredientsOf(h.base) })
 const topperOptions = (h) =>
-  Object.entries(h.toppers ?? {}).map(([id, t]) => ({ id, name: `Huel + fruit + ${t.name}`, addOn: t.name, macros: t.total }))
+  Object.entries(h.toppers ?? {}).map(([id, t]) => ({ id, name: `Huel + fruit + ${t.name}`, addOn: t.name, macros: t.total, ingredients: ingredientsOf(h.base, t) }))
 
 // Everything on the Huel page: plain, base, then the add-ons.
 export function huelMenu(h) {
@@ -24,6 +43,16 @@ export function huelMenu(h) {
     baseOption(h),
     ...topperOptions(h).sort(byProtein),
   ]
+}
+
+// The add-ons, with or without the fruit, shaken with water or Fairlife. Toppers marked
+// `liquid: fairlife` are Fairlife combos, so the switch stands in for them; with it on,
+// Huel and Fairlife alone comes first.
+export function huelAddOns(h, { fruit, fairlife }) {
+  const shake = [fruit ? h.base : h.plain, ...(fairlife ? [{ macros: h.toppers.fairlife.add }] : [])]
+  const addOns = Object.entries(h.toppers).filter(([, t]) => !t.liquid)
+    .map(([id, t]) => ({ id, addOn: t.name, macros: sumMacros([...shake, { macros: t.add }]) }))
+  return [...(fairlife ? [{ id: 'none', name: 'No Add-On', macros: sumMacros(shake) }] : []), ...addOns.sort(byProtein)]
 }
 
 // Each protein powder shaken with water, then with each topper it lists. Powders keep
@@ -43,16 +72,21 @@ export function shakeMenus(h) {
   })
 }
 
-// The Huel to offer in place of a meal: the add-on the plan names, else the one
-// closest in protein to the main (soup and sides stay). Null for a snack.
+const MAX_PROTEIN_LOSS = 10 // g
+
+// The Huel to offer in place of a meal: the add-on the plan names, else the closest to
+// the main (soup and sides stay), by validate.rb's rule: closest in calories among those
+// at most 10 g of protein short, or the most protein if none are. Null for a snack.
 export function suggestHuel(meal, week, h) {
   if (meal.kind === 'snack') return null
   const options = [baseOption(h), ...topperOptions(h)]
   const named = meal.alt && options.find((o) => o.id === meal.alt.topper)
-  const protein = meal.ownMacros.protein_g
-  if (!named && protein == null) return null
-  const gap = (o) => Math.abs(o.macros.protein_g - protein)
-  const option = named || options.reduce((best, o) => (gap(o) < gap(best) ? o : best))
+  const { calories, protein_g: protein } = meal.ownMacros
+  if (!named && (protein == null || calories == null)) return null
+  const gap = (o) => Math.abs(o.macros.calories - calories)
+  const enough = options.filter((o) => o.macros.protein_g >= protein - MAX_PROTEIN_LOSS)
+  const moreProtein = (a, b) => b.macros.protein_g - a.macros.protein_g
+  const option = named || (enough.length ? enough.sort((a, b) => gap(a) - gap(b) || moreProtein(a, b)) : options.sort(moreProtein))[0]
   return { ...option, notes: named ? meal.alt.notes : null, batchCost: batchCost(meal, week) }
 }
 
