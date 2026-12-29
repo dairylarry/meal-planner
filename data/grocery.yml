@@ -155,6 +155,8 @@ catalog:
     protein_group: dairy
     store: supermarket
     pack: { unit: "container", grams: 150 }
+    products: { any: "Icelandic Provisions or siggi's plain skyr, 150 g cups; Fage Total 1% tub as the Greek alternative" }
+    spec_match: "plain, nonfat or 1%; ~100 kcal / 17 g protein / 0 g fat per 150 g cup"
     dairy: true
     topper: "Shake topper"
   kefir:

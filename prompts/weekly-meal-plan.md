@@ -338,7 +338,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 - **Breakfasts are deliberately light**, roughly 100–550 kcal depending on the option, far smaller than lunch or dinner. **Build lunch, dinner and the extras first, then fit the breakfast in.** Do not assume an even three-way split of the daily target. The lightest breakfast, yogurt or skyr at ~120 kcal, leaves a lot for the rest of the day to carry; use it when both mains are at the top of the portion range.
 - **Favour whole food.** Five of the seven options in `breakfasts.md` are whole food: savory oatmeal, yogurt or skyr, cottage cheese, sunny-side eggs, bread with sardines. Overnight oats uses 1 scoop of Boba Tea Protein and the Huel smoothie is 2 scoops of Huel. Favour the first five; use the other two for rushed mornings.
 - **Eggs always come with a slice of bread.** Sunny-side eggs alone are 180 kcal and 12 g protein, the weakest breakfast on the list. With a slice of Mestemacher it's 360 / 16 and brings 8 g of fiber. Write the bread in by default.
-- **The sardine breakfast needs the egg.** Bread plus one MW Polar can is only 280 kcal and 17 g. He often adds a whole egg, which takes it to 390 / 23 with the teaspoon of oil to fry it (the `sardines-on-rye` standing recipe). Write it in by default.
+- **The sardine breakfast needs the egg.** Bread plus one MW Polar can is only 280 kcal and 17 g. He often adds a whole egg, which takes it to 427 / 23 with the teaspoon of oil to fry it, the lemon and the chili crisp (the `sardines-on-rye` standing recipe). Write it in by default.
 - **Overnight oats are optional.** Use them when they fit the day's macros. They use Fairlife fat-free milk (1/2 cup is 40 kcal and 6.5 g protein). When used, make 2 jars and eat them within 2 days of each other. He owns 3 jars. Assembly, not cooking, so it doesn't count against the one-cook-a-day rule and a second jar costs nothing. Two rather than three because the third jar is better kept free — with all three full he can't assemble the next pair until the last is eaten. Texture also drops off after day 2, and 3 days is 75 g of powder protein against 50, which pulls the week toward powder. Three is the ceiling, not the plan.
 - Every ingredient those options need is on `docs/grocery-list.md`. If a breakfast gains an ingredient that isn't in the catalog, add it to `data/grocery.yml` and `docs/grocery-list.md` and flag it rather than substituting.
 
@@ -661,7 +661,7 @@ Same ratio, roughly 13 g per 100 kcal. The difference is can size. **Season is a
 
 ### Dairy
 
-- **Greek yogurt and skyr are interchangeable** — within ~5% per 100 g at the same fat level (Siggi's 0% 11.2 g protein, Fage 0% 10.6, Fage 1% 10.6 at 70 kcal). Treat them as one item. Two things do matter: **specify grams, not containers** (skyr cups are 150 g, Greek cups 170 g, Fage tubs 907 g), and **fat level**, where 0% vs 2% at 250 g is a 40 kcal / 5 g swing. He buys 1%.
+- **Greek yogurt and skyr are interchangeable** — within ~5% per 100 g at the same fat level (Siggi's 0% 11.2 g protein, Fage 0% 10.6, Fage 1% 10.6 at 70 kcal). Treat them as one item. Two things do matter: **specify grams, not containers** (skyr cups are 150 g, Greek cups 170 g, Fage tubs 907 g), and **fat level**, where 0% vs 2% at 250 g is a 40 kcal / 5 g swing. **He buys plain skyr, Icelandic Provisions or siggi's, in 150 g cups:** about 100 kcal / 17 g / 0 g fat a cup, the figure the plans use. The two are within a few kcal and a gram of protein of each other. Fage Total 1% is the Greek alternative.
 - **Kefir:** he buys Lifeway Low Fat (1%) Plain Unsweetened, 32 fl oz, as a standing item and it keeps. Log it from the label: 110 kcal, 10 g protein, 2 g fat, ~9 g carbs per cup. Use it freely across the week rather than rationing it to one serving.
 - **Fairlife fat-free** is the liquid in the overnight oats (1/2 cup, 40 kcal, 6.5 g) and the Huel blend (14 oz, 140 kcal, 23 g).
 - The caps and the never-twice rule are under Snack (section 6).
@@ -761,7 +761,7 @@ Preferred brands, where he has one:
 | Item | Buy |
 |---|---|
 | Cottage cheese | **Good Culture 2%**, 16 oz tubs |
-| Greek yogurt / skyr | **Fage Total 1%** (907 g tub) · **Icelandic Provisions** or **siggi's** (150 g cups). Interchangeable; keep it 1% |
+| Greek yogurt / skyr | **Fage Total 1%** (907 g tub) · **Icelandic Provisions** or **siggi's** (150 g cups). Interchangeable; plain, nonfat or 1% |
 | Kefir | **Lifeway Low Fat (1%) Plain Unsweetened**, 32 fl oz. Not whole, not nonfat |
 | Milk | **Fairlife fat-free ultra-filtered**, 52 oz bottles by default (14 oz singles also fine). Not the 2%. Always on the shopping list, tagged restock if low, so there is some for a shake (14 oz, 1¾ cups) |
 | Sardines, breakfast | **MW Polar Smoked Brisling in Spring Water**, 3.52 oz |
@@ -787,7 +787,7 @@ Preferred brands, where he has one:
 
 Give the substitution rule, not just the brand. Say what to match on:
 
-- **Dairy** — match the fat percentage first, then protein per 100 g. Any strained Greek yogurt or skyr at 1% works.
+- **Dairy** — match the fat percentage first, then protein per 100 g. Any plain skyr or strained Greek yogurt, nonfat or 1%, works.
 - **Cottage cheese** — if Good Culture is out, any 2% cottage cheese, logged from the generic lab entry (~162 kcal / 21 g per 200 g). That's ~4 g less protein than Good Culture, so the day may need a little more elsewhere.
 - **Tuna** — if StarKist pouches are out, any chunk light tuna in water, pouch or can, logged from the generic lab entry (~86 kcal / 19 g per 74 g). Never albacore, and it still counts toward the three-a-week cap.
 - **Canned fish** — match the packing medium. **In water, never in oil.** Oil-packed adds ~50 kcal and 8 g fat per tin even drained.

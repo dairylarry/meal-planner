@@ -135,8 +135,8 @@ standing:
     sardines-on-rye:
       type: breakfast
       name: "Bread with sardines"
-      macros: { calories: 390, protein_g: 23, fat_g: 17, carbs_g: 36, fiber_g: 9 }
-      source: "verified plan 2027-01-03 (390 · 23 · 17), as made by default: the egg is written in per the prompt"
+      macros: { calories: 427, protein_g: 23, fat_g: 19, carbs_g: 37, fiber_g: 9 }
+      source: "component sum (2026-12-29): 1 slice Mestemacher (label) 176 / 3.5 / 1.9 / 33.2 / 8.1, MW Polar can (label) 100 / 13 / ~5, 1 egg (USDA) 72 / 6.3 / 4.8, 1 tsp olive oil 40, 1/2 lemon 9, 1 tsp chili crisp ~30 (estimate). Was 390, which left out the lemon and chili crisp"
       ingredients:
         - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
         - { item: "MW Polar Smoked Brisling in Spring Water", amount: 1, unit: can, size: "3.52 oz", grams: 100, role: protein }

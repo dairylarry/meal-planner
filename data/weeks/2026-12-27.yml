@@ -157,10 +157,10 @@ days:
         kind: standard
         title: "Flank with Gai Lan and Black Bean"
         add_ons: [egg-drop-tofu-soup]
-        macros: { calories: 605.1, protein_g: 54.8, fat_g: 31.7, carbs_g: 23.1, fiber_g: 8.4 }
+        macros: { calories: 657.6, protein_g: 56.3, fat_g: 31.9, carbs_g: 35.1, fiber_g: 10.7 }
         dishes:
           - id: flank-gai-lan-black-bean
-            name: "Flank stir-fry with gai lan and black bean"
+            name: "Flank stir-fry with gai lan and black bean, kabocha on the side"
             ingredients:
               - { item: "flank steak", amount: 8, unit: oz, grams: 227, role: protein }
               - { item: "cornstarch", amount: 1, unit: tsp, grams: 2.7, role: sauce }
@@ -172,13 +172,15 @@ days:
               - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
+              - { item: "frozen kabocha squash", amount: 150, unit: g, grams: 150, role: carb }
             steps:
+              - "150 g frozen kabocha, covered, microwave 3 min."
               - "8 oz flank sliced thin against the grain, tossed with 1 tsp cornstarch and 1 tbsp Shaoxing."
               - "1 tbsp fermented black beans rinsed and mashed with 3 cloves garlic, minced, and 5 g ginger, minced."
               - "Wok screaming hot, 1 tsp olive oil, beef in one layer, 90 sec, out."
               - "1 tsp olive oil, black bean mix 30 sec. 300 g gai lan cut in 2-inch lengths, splash of water, lid on, 2 min."
-              - "Beef back in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 30 sec."
-            notes_md: "No rice tonight: the soup carries the meal, and the batch's fourth rice serving goes to Tuesday's tomato egg. Flank rides the Sunday Chinatown load (bought the day before, per the meat-run rule). Gai lan is an early-week green (keeps 3–4 days); it's eaten tonight and Wednesday."
+              - "Beef back in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 30 sec. Kabocha alongside."
+            notes_md: "No rice tonight: the soup carries the meal, and the batch's fourth rice serving goes to Tuesday's tomato egg. The kabocha is a light starch after the lift. Flank rides the Sunday Chinatown load (bought the day before, per the meat-run rule). Gai lan is an early-week green (keeps 3–4 days); it's eaten tonight and Wednesday."
 
   # ---------------------------------------------------------------- TUE 12/29 ----
   - date: 2026-12-29
@@ -378,7 +380,7 @@ days:
         kind: standard
         title: "Sardines on Rye with an Egg"
         add_ons: []
-        macros: { calories: 390, protein_g: 23, fat_g: 17, carbs_g: 36, fiber_g: 9 }
+        macros: { calories: 427, protein_g: 23, fat_g: 19, carbs_g: 37, fiber_g: 9 }
         dishes:
           - id: sardines-on-rye
             name: "Bread with sardines"
