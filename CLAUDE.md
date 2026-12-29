@@ -4,7 +4,7 @@ Barry's training and nutrition. One person, no collaborators.
 
 ## Who this is for
 
-30M, 5'8", ~188 lb, **14.7% body fat** by DEXA (2026-12-17). Trains five days a week: four lifting, one yoga, plus pickleball or a 4–6 mile run on Saturday. Lives in Chinatown. Cooks on a stove top and reheats in a microwave — **no oven, ever.** Logs everything in Cronometer.
+30M, 5'8", ~188 lb, **14.7% body fat** by DEXA (2026-12-17). Trains five days a week: four lifting, one yoga, plus pickleball or a 4–6 mile run on Saturday. Lives in Chinatown. Cooks on a stove top, with a rice cooker and an Instant Pot for batches, and reheats in a microwave — **no oven, ever.** Logs everything in Cronometer.
 
 Currently in **Cut 1: Jan 4 – Mar 28, 2027.** Targets live in [../workout-tracker/markdown/winter-2027.md](../workout-tracker/markdown/winter-2027.md).
 
