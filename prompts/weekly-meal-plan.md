@@ -311,7 +311,7 @@ Breakfasts are deliberately light, roughly 100–550 kcal depending on the optio
 
 **Overnight oats are optional.** Use them when they fit the day's macros. When used, make 2 jars and eat them within 2 days of each other. He owns 3 jars. Assembly, not cooking, so it doesn't count against the one-cook-a-day rule and a second jar costs nothing.
 
-Two rather than three because the third jar is better kept free — with all three full he can't assemble the next pair until the last is eaten. Texture also drops off after day 2, and 3 days is 126 g of Orgain protein against 84, which pulls the week toward powder on his weakest breakfast.
+Two rather than three because the third jar is better kept free — with all three full he can't assemble the next pair until the last is eaten. Texture also drops off after day 2, and 3 days is 75 g of powder protein against 50, which pulls the week toward powder.
 
 Three is the ceiling, not the plan.
 
@@ -339,7 +339,7 @@ When a day still needs topping up, work down this order and stop as soon as it's
 
 1. **A bigger portion of the main.** Another 2 oz of chicken is 13 g for 60 kcal and costs about 30 cents.
 2. **Dairy.** Cottage cheese, Greek yogurt, kefir. 16–18 g per 100 kcal, cheap, and it's food.
-3. **Protein powder.** Fine as a fallback. **Use up the Boba Tea Protein (milk tea flavors) first, then Orgain**: ~150 kcal / 25 g a scoop, about 100–120 mg caffeine, so not in the evening. Cap total supplement protein around **40 g/day**; the overnight oats' 2 scoops (~42 g) are that day's allowance.
+3. **Protein powder.** Fine as a fallback. **Use up the Boba Tea Protein (milk tea flavors) first, then Orgain.** Boba is ~150 kcal / 25 g a scoop with about 100–120 mg caffeine, so not in the evening. Orgain is 150 kcal / 21 g per 2-scoop serving; a shake takes 2 scoops, a jar of overnight oats 1. Cap total supplement protein around **40 g/day**; the overnight oats' scoop (25 g) counts toward it.
 
 No ready-to-drink protein shakes (Core Power and the like): he doesn't drink them, and a Fairlife bottle or Huel covers the same need.
 
@@ -355,7 +355,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 |---|---|---|---|
 | **14 oz (1¾ cups) Fairlife fat-free** (`fairlife`) | 140 | 23 g | **16.4** |
 | 200 g cottage cheese (`cottage`) | 164 | 25 g | 15.2 |
-| 1 scoop Orgain (`orgain`) | 150 | 21 g | 14.0 |
+| 2 scoops Orgain, one serving (`orgain`) | 150 | 21 g | 14.0 |
 | 250 g Greek yogurt or skyr, 1% (`greek-yogurt`) | 175 | 26 g | 14.9 |
 | 1 cup kefir, Lifeway 1% (`kefir`) | 110 | 10 g | 9.1 |
 | 1 scoop Boba Tea Protein (`boba`) | 150 | 25 g | 16.7 |
@@ -398,7 +398,7 @@ Baby carrots are the best option per calorie: 35 kcal and 2.8 g fiber per 100 g,
 | 150 g skyr + apple | 195 | 17.5 g | 0 g | 31 g | 4.5 g |
 | 150 g skyr + orange | 165 | 18 g | 0 g | 22 g | 3 g |
 
-**Cottage cheese is a good default.** Skyr is 8 g lighter on protein at the portions used, which has to be found elsewhere on a 205 g day, so it's the variation rather than the baseline.
+**Skyr is the default snack dairy.** Cottage cheese rotates in: 8 g more protein at the portions used, but ~600 mg sodium per 200 g against well under 100 mg for 150 g of skyr.
 
 **Cap dairy at roughly 200 g a day, ~1,400 g a week.** The 200 g is an average, not a per-day cap. The gate totals catalog items marked `dairy` (cottage cheese, yogurt/skyr, kefir), fails a week more than 10% over 1,400 g, and fails the same dairy twice in a day. He eats a lot of dairy and likes it, but 300–350 g of cottage cheese in one sitting is past comfortable. A snack that large is a symptom: the mains didn't deliver enough protein and the snack is backfilling 40 g+.
 
@@ -434,7 +434,7 @@ Protein plus produce keeps it a one-decision snack, and the produce adds 3–4.5
 
 **One snack a day, maximum.** A snack is one eating occasion between meals, closer to a mini-meal than to a nibble. Fruit, cucumber salad, kimchi, miso soup and natto eaten alongside a meal are part of that meal and do not count.
 
-A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with 14 oz (1¾ cups) Fairlife: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). Orgain is the same kind of product and works the same way: 1 scoop with the Fairlife bottle is ~290 kcal / 44 g (`orgain-fairlife-shake`). It has no caffeine, so use it in the evening, and as the default once the Boba is gone. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
+A shake is a legitimate choice for the one daily snack. While the stock lasts, the default is 1 scoop Boba Tea Protein shaken with 14 oz (1¾ cups) Fairlife: ~290 kcal / 48 g protein (`boba-fairlife-shake` in `standing.yml`). Orgain is the same kind of product and works the same way: 2 scoops (one serving) with the Fairlife bottle is ~290 kcal / 44 g (`orgain-fairlife-shake`). It has no caffeine, so use it in the evening, and as the default once the Boba is gone. At ~40 g it sits inside the supplement cap and does not conflict with the food-first rule, since the rest of the day is whole food.
 
 This is the constraint most likely to break a plan. Four eating events a day: breakfast, lunch, dinner, one snack. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs.
 
@@ -512,7 +512,7 @@ Do **not** build the alternative shape of two medium mains plus three protein dr
 
 Consequence for the shopping list: roughly **8 lb of raw meat and fish a week** rather than the ~5.5 lb a 6 oz portion implies. The derived list shows it. Don't shrink portions to make it look smaller.
 
-**Breakfast selection follows the same rule.** Five of the seven options in `breakfasts.md` are whole food: savory oatmeal, yogurt or skyr, cottage cheese, sunny-side eggs, bread with sardines. Overnight oats uses 2 scoops of Orgain and the Huel smoothie is 2 scoops of Huel. Favour the first five; use the other two for rushed mornings.
+**Breakfast selection follows the same rule.** Five of the seven options in `breakfasts.md` are whole food: savory oatmeal, yogurt or skyr, cottage cheese, sunny-side eggs, bread with sardines. Overnight oats uses 1 scoop of Boba Tea Protein and the Huel smoothie is 2 scoops of Huel. Favour the first five; use the other two for rushed mornings.
 
 ### Check the arithmetic before writing
 

@@ -31,11 +31,11 @@
 
 ### 5. Overnight Oats
 - **Ingredients:**
-  - 1/3 cup old-fashioned oats
+  - 1/3 cup (30 g) old-fashioned oats
   - 1/2 cup Fairlife fat-free milk
-  - 2 scoops Orgain protein powder
-  - 1 tbsp chia seeds
-  - *Optional:* [1/2 cup] frozen berry mix, or fresh raspberries/strawberries if eaten within 3 days
+  - 1 scoop Boba Tea Protein (1 scoop Orgain once the Boba is gone)
+  - 1 tsp chia seeds
+  - 1/2 cup frozen berry mix, or fresh raspberries/strawberries if eaten within 3 days
 
 ### 6. Cottage Cheese
 - **Ingredients:**

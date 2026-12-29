@@ -130,7 +130,7 @@ days:
             steps:
               - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
               - "Eat cold."
-            notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
+            notes_md: "The standing recipe. Boba Tea Protein while the stock lasts (~100–120 mg caffeine, so it doubles as the pre-gym coffee). Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
         title: "Tuna and Edamame with Rye"
@@ -208,7 +208,7 @@ days:
             steps:
               - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
               - "Eat cold."
-            notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
+            notes_md: "The standing recipe. Boba Tea Protein while the stock lasts (~100–120 mg caffeine, so it doubles as the pre-gym coffee). Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
         title: "Salmon and Sweet Potato"
@@ -364,7 +364,7 @@ days:
             steps:
               - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
               - "Eat cold."
-            notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
+            notes_md: "The standing recipe. Boba Tea Protein while the stock lasts (~100–120 mg caffeine, so it doubles as the pre-gym coffee). Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
         title: "Garlic Shrimp and Edamame with Rye"
@@ -446,7 +446,7 @@ days:
             steps:
               - "The night before, per jar: 30 g oats, 1/2 cup Fairlife, 1 scoop Boba Tea Protein and 1 tsp chia, stir, 1/2 cup frozen berries on top, lid on, into the fridge."
               - "Eat cold."
-            notes_md: "The standing recipe with 1 scoop Boba Tea Protein in place of 2 scoops Orgain (using up the stock; ~100–120 mg caffeine, so it doubles as the pre-gym coffee) and 1 tsp chia instead of 1 tbsp. Grab-and-go for a gym morning."
+            notes_md: "The standing recipe. Boba Tea Protein while the stock lasts (~100–120 mg caffeine, so it doubles as the pre-gym coffee). Grab-and-go for a gym morning."
       - slot: lunch
         kind: standard
         title: "Garlic Shrimp and Edamame with Rye"

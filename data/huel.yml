@@ -34,8 +34,8 @@ huel:
       toppers: [fairlife, kefir, greek-yogurt]
     orgain:
       name: "Orgain, water"
-      spec_md: "1 scoop Orgain shaken with about 12 oz cold water."
-      macros: { calories: 150, protein_g: 21, fat_g: 4, carbs_g: 15, fiber_g: 2 }   # per scoop, as the orgain topper
+      spec_md: "2 scoops Orgain (one 46 g serving) shaken with about 12 oz cold water."
+      macros: { calories: 150, protein_g: 21, fat_g: 4, carbs_g: 15, fiber_g: 2 }   # per 2-scoop serving (label), as the orgain topper
       notes_md: "Snack-sized, not a meal like Huel. No caffeine, so fine in the evening. With 14 oz (1¾ cups) Fairlife it's the snack shake once the Boba is gone."
       toppers: [fairlife, kefir, greek-yogurt]
 
@@ -49,7 +49,7 @@ huel:
       add:   { calories: 164, protein_g: 25, fat_g: 5,   carbs_g: 7,    fiber_g: 0 }   # standing.yml snack block
       total: { calories: 634, protein_g: 66, fat_g: 21.5, carbs_g: 51,   fiber_g: 12.5 }
     orgain:
-      name: "1 scoop Orgain"
+      name: "2 scoops Orgain"
       add:   { calories: 150, protein_g: 21, fat_g: 4,   carbs_g: 15,   fiber_g: 2 }   # label serving
       total: { calories: 620, protein_g: 62, fat_g: 20.5, carbs_g: 59,   fiber_g: 14.5 }
     cottage-fairlife:
