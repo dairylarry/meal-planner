@@ -30,8 +30,9 @@
 # carry only date, lifting, office, holiday, meals.
 #
 # Dairy (catalog items with dairy: true): the same dairy twice in a day and a
-# week more than 10% over targets.dairy_g.week follow status; a week over the
-# cap, or one meal over meal_max, is a notice.
+# week more than 10% over targets.dairy_g.week follow status, and so does a day
+# outside day_min–day_max (not checked on the fallback); a week over the cap, or
+# one meal over meal_max, is a notice.
 #
 # How macros compose for a meal:
 #   own macros  +  Σ add_ons (resolved from standing.recipes)  +  (day: supplements)
@@ -68,6 +69,7 @@ rescue => e
 end
 
 LIVE    = wk.dig('week', 'status') == 'live'
+FALLBACK = wk.key?('veg_sides') || wk.key?('extras')   # the fixed-meals menu, not a dated week
 hard    = ->(msg) { (LIVE ? fails : notes) << msg }
 RECIPES = standing['recipes'] || {}
 OFFICE  = standing.dig('eating_out', 'places') || {}   # open-slot `ref`s resolve here
@@ -253,6 +255,11 @@ days.each do |day|
     end
   end
   seen.each { |id, s| hard.("#{date}: #{CAT[id]['name']} at #{s.join(' and ')}; never the same dairy twice in a day") if s.size > 1 }
+  # keep dairy even across days (it moves sodium, and so water weight). Not the
+  # fallback: its days are sample combinations, not a week he eats in order.
+  if !FALLBACK && DAIRY['day_min'] && DAIRY['day_max'] && !(DAIRY['day_min']..DAIRY['day_max']).cover?(day_dairy)
+    hard.("#{date}: #{day_dairy.round} g dairy, outside #{DAIRY['day_min']}–#{DAIRY['day_max']} g; keep dairy even across days")
+  end
   dairy_days[date] = day_dairy
 
   ordered = slots.select { |s| SLOTS.include?(s) }

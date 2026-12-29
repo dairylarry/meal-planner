@@ -257,7 +257,7 @@ days:
         title: "Flank Steak with Pepper and Onion"
         add_ons: []
         carb_from: 1
-        macros: { calories: 883, protein_g: 62.5, fat_g: 27.9, carbs_g: 93.7, fiber_g: 13.6 }
+        macros: { calories: 863, protein_g: 61.1, fat_g: 26.9, carbs_g: 92.4, fiber_g: 13.6 }
         dishes:
           - id: flank-pepper-onion
             name: "Flank stir-fry with pepper and onion, over brown rice"
@@ -283,12 +283,10 @@ days:
             name: "Blanched gai lan"
             ingredients:
               - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
-              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
-              - { item: "oyster sauce", amount: 1, unit: tsp, grams: 6, role: sauce }
-              - { item: "sesame oil", amount: 1, unit: g, grams: 1, role: fat, note: "a drop" }
+              - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
             steps:
               - "Pot of water to a rolling boil. 300 g gai lan, stems in 2 min, leaves in 1 more."
-              - "Drain hard. 1 tbsp light soy, 1 tsp oyster sauce, a drop of sesame oil."
+              - "Drain hard, a pinch of salt."
             notes_md: "Gai lan goes Tuesday because leafy greens limp after 3–4 days. If dinner slips past Wednesday, the gai lan won't hold: swap Taiwan cabbage or napa, which keep two weeks."
 
   # ---------------------------------------------------------------- WED 12/30 ----
@@ -512,7 +510,7 @@ days:
         title: "Salmon over Rice with Blanched Taiwan Cabbage"
         add_ons: []
         carb_from: 2
-        macros: { calories: 657, protein_g: 61, fat_g: 18.3, carbs_g: 64.8, fiber_g: 9.8 }
+        macros: { calories: 637, protein_g: 59.6, fat_g: 17.3, carbs_g: 63.5, fiber_g: 9.8 }
         dishes:
           - id: salmon-rice-greens
             name: "Pan-seared salmon over brown rice"
@@ -530,12 +528,10 @@ days:
             name: "Blanched Taiwan cabbage"
             ingredients:
               - { item: "Taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
-              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
-              - { item: "oyster sauce", amount: 1, unit: tsp, grams: 6, role: sauce }
-              - { item: "sesame oil", amount: 1, unit: g, grams: 1, role: fat, note: "a drop" }
+              - { item: "salt", amount: 1, unit: pinch, grams: 0.4, role: other }
             steps:
               - "Pot of water to a boil. 300 g Taiwan cabbage, torn palm-size, in 2 min."
-              - "Drain hard. 1 tbsp light soy, 1 tsp oyster sauce, a drop of sesame oil."
+              - "Drain hard, a pinch of salt."
             notes_md: "Taiwan cabbage keeps two weeks, so Friday's green comes from the Sunday load with the batch 2 cabbage. Napa works the same way."
 
   # ---------------------------------------------------------------- SAT 01/02 ----

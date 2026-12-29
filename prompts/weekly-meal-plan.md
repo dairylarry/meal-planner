@@ -109,7 +109,7 @@ The gate prints the week average. **Cite its figures, never your own.** If a fig
 - Every open slot has a target. Any `alt` or Huel option names a topper that exists in `data/huel.yml`. *(gate)*
 - Calories within ±10% and protein at or over 200 g every day; fat over the 55 g floor. *(gate)*
 - Rice has a `basis` and comes in the cooker's scoops; quinoa (catalog `swap_only`) is never planned. *(gate)*
-- Never the same dairy twice in a day; week dairy within ~1,400 g. *(gate)*
+- Never the same dairy twice in a day; every day 100–250 g of dairy; week dairy within ~1,400 g. *(gate)*
 - Office backups are `{ ref: chipotle }` / `{ ref: sweetgreen }` and resolve in `standing.yml`. *(gate)*
 - Every ingredient resolves in `data/grocery.yml`. *(shopping.rb)*
 - Whole-pack items (ground beef, ground turkey) are bought in whole packs; tuna stays at three pouches or fewer. *(shopping.rb)*
@@ -398,7 +398,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 
 - **Cap dairy at roughly 200 g a day, ~1,400 g a week.** The 200 g is an average, not a per-day cap. The gate totals catalog items marked `dairy` (cottage cheese, yogurt/skyr, kefir), fails a week more than 10% over 1,400 g, and fails the same dairy twice in a day. He eats a lot of dairy and likes it, but 300–350 g of cottage cheese in one sitting is past comfortable. A snack that large is a symptom: the mains didn't deliver enough protein and the snack is backfilling 40 g+.
 - **Never the same dairy twice in a day.** The savory oatmeal takes either as its side, so whichever goes at breakfast, the other goes at the snack. Both paths land identically — 653 kcal and 62.5 g across the two — so pick on preference. On skyr-and-honey mornings the snack is cottage cheese by default; on cottage-cheese mornings it's skyr or a non-dairy protein.
-- **Keep dairy even across days.** Cottage cheese runs ~300 mg sodium per 100 g and a tablespoon of miso ~600 mg. A week swinging from 0 g of dairy one day to 350 g the next moves sodium by ~1,000 mg, which `winter-2027.md` warns shows up as 1–2 lb of water and a false stall on the 7-day trend. Flat beats optimal here.
+- **Keep dairy even across days: 100–250 g every day.** The gate fails a live week with a day outside that band, so a 0 g day or a 350 g day has to be rebalanced (move a skyr, or make one snack non-dairy). Cottage cheese runs ~300 mg sodium per 100 g and a tablespoon of miso ~600 mg. A week swinging from 0 g of dairy one day to 350 g the next moves sodium by ~1,000 mg, which `winter-2027.md` warns shows up as 1–2 lb of water and a false stall on the 7-day trend. Flat beats optimal here.
 
 ### Soup
 
@@ -674,9 +674,9 @@ Do a verification pass on every number. **The failure mode is optimistic calorie
 
 **Calories.** Re-add each meal from its own ingredient list. Do not carry a number forward from an earlier draft — portions change and totals have to be recomputed. **Compute from raw weights.**
 
-- **Match the figures he will actually log.** He tracks in Cronometer using the lab-analyzed generic databases, NCCDB and USDA SR28. For meat that means the **"separable lean and fat, trimmed to 0 inch fat"** entry, not "separable lean only" — lean-only assumes he trimmed the cut himself, and he does not. Working values per 100 g raw: flank ~155 kcal, ribeye ~260, chicken breast ~120, chicken thigh (trimmed, meat only) ~121, ground beef 93/7 ~152, sockeye ~131, shrimp ~85, firm tofu ~144.
+- **Match the figures he will actually log.** He tracks in Cronometer using the lab-analyzed generic databases, NCCDB and USDA SR28. For meat that means the **"separable lean and fat, trimmed to 0 inch fat"** entry, not "separable lean only" — lean-only assumes he trimmed the cut himself, and he does not. Working values per 100 g raw: flank ~165 kcal (USDA choice, 0" trim), ribeye ~260, chicken breast ~120, chicken thigh (trimmed, meat only) ~121, ground beef 93/7 ~152, sockeye ~131, shrimp ~85, firm tofu ~144.
 - **Prefer a lab-analyzed source.** In Cronometer's source column those are USDA, NCCDB, CNF, NUTTAB, CoFID, NEVO, IFCDB and CFCD. They carry a full micronutrient profile. Label-sourced entries (CRDB, UPC, Nutritionix) give macros only, with micros mostly blank.
-- **Almost everything here has a lab entry**, including Greek yogurt, sardines, natto, eggs, oats, rice, tofu and olive oil. Use the generic. Only these use a label-sourced entry, because no lab equivalent exists or he logs the brand: **Banza, Orgain, Boba Tea Protein, Huel Black, Mestemacher, Lifeway kefir, Good Culture cottage cheese, StarKist tuna pouches.**
+- **Almost everything here has a lab entry**, including Greek yogurt, natto, eggs, oats, rice, tofu and olive oil. Use the generic. Only these use a label-sourced entry, because no lab equivalent exists or he logs the brand: **Banza, Orgain, Boba Tea Protein, Huel Black, Mestemacher, Lifeway kefir, Good Culture cottage cheese, StarKist tuna pouches, and the two sardine brands (MW Polar, Season).**
 - **Count the sauces.** Oyster sauce, soy, Shaoxing, cornstarch and chili crisp add 40–50 kcal to a stir-fry. They are not free.
 - **Count the oil as written.** 1 tbsp is 120 kcal, 1 tsp is 40.
 - **Fruit and the fermented sides count** even though they ride on the meal plate.

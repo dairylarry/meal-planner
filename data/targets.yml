@@ -19,7 +19,7 @@ targets:
   # snack is a standard day). Checked: week total, any one meal, and never the
   # same dairy twice in a day. Milk (Fairlife) isn't counted: the cap is about the
   # solid, salty dairy.
-  dairy_g: { week: 1400, meal_max: 250 }
+  dairy_g: { week: 1400, meal_max: 250, day_min: 100, day_max: 250 }   # day band: keep dairy even across days (the gate fails a live week outside it)
   household: { people: 1, servings_per_meal: 1 }
   # Assumptions behind these targets, shown on the app's targets page as plain
   # bullets. Source: ../workout-tracker/markdown/winter-2027.md. If the step count

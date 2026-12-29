@@ -179,7 +179,7 @@ days:
         title: "Flank Steak with Gai Lan and Black Bean"
         add_ons: []
         carb_from: null
-        macros: { calories: 704.9, protein_g: 59.1, fat_g: 23.5, carbs_g: 62.8, fiber_g: 14.5 }
+        macros: { calories: 706.1, protein_g: 58.7, fat_g: 26.0, carbs_g: 57.8, fiber_g: 13.8 }
         dishes:
           - id: flank-gai-lan-black-bean
             name: "Flank stir-fry with gai lan and black bean, sweet potato on the side"
@@ -194,10 +194,10 @@ days:
               - { item: "fermented black beans", amount: 1, unit: tbsp, grams: 10, role: sauce }
               - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
               - { item: "oyster sauce", amount: 1, unit: tsp, grams: 6, role: sauce }
-              - { item: "frozen sweet potato", amount: 200, unit: g, grams: 200, role: carb }
+              - { item: "frozen sweet potato", amount: 175, unit: g, grams: 175, role: carb }
             steps:
               - "8 oz flank sliced thin against the grain, toss with 1 tsp cornstarch, 1 tbsp light soy, 1 tbsp Shaoxing, 10 min."
-              - "200 g frozen diced sweet potato, covered, microwave 5 min."
+              - "175 g frozen diced sweet potato (about half the bag), covered, microwave 5 min."
               - "300 g gai lan in 2-inch lengths, stems and leaves apart. 1 tbsp black beans rinsed and mashed with the flat of a knife."
               - "Wok screaming hot, 1 tsp olive oil, beef in one layer, 90 sec, out."
               - "2 cloves garlic and 5 g ginger, minced, and the black beans, 30 sec. Gai lan stems and 2 tbsp water, 2 min. Leaves, 1 min."
@@ -306,7 +306,7 @@ days:
       - slot: lunch
         kind: open_slot
         title: "Office food"
-        target: { calories: 700, protein_g: 65, fat_g: 22, carbs_g: 60, fiber_g: 10 }
+        target: { calories: 670, protein_g: 65, fat_g: 22, carbs_g: 52.5, fiber_g: 10 }
         notes_md: "No batch portion today: batch 1 finished Tuesday and batch 2 cooks tonight. Hold the plate to the target: about a palm and a half of chicken, a cup of rice and a vegetable."
         options:
           - id: office-catering
@@ -319,10 +319,11 @@ days:
       - slot: snack
         kind: snack
         add_ons: []
-        macros: { calories: 94.6, protein_g: 0.5, fat_g: 0.3, carbs_g: 25.1, fiber_g: 4.4 }
+        macros: { calories: 119.5, protein_g: 12.3, fat_g: 0.2, carbs_g: 16.4, fiber_g: 4.2 }
         ingredients:
-          - { item: "apple", amount: 1, unit: ea, grams: 182, role: other }
-        notes_md: "Fruit only: the office target, dinner and the miso soup already put the day over 200 g protein."
+          - { item: "skyr", amount: 100, unit: g, grams: 100, role: protein }
+          - { item: "baby carrots", amount: 150, unit: g, grams: 150, role: other }
+        notes_md: "Smaller than standard: the office target, dinner and the miso soup already put the day over 200 g protein. The 100 g skyr keeps dairy even across the week."
 
       - slot: dinner
         kind: batch_cook
@@ -570,11 +571,12 @@ days:
       - slot: snack
         kind: snack
         add_ons: []
-        macros: { calories: 195.1, protein_g: 17.4, fat_g: 0.3, carbs_g: 31.1, fiber_g: 4.4 }
+        macros: { calories: 199.6, protein_g: 18.1, fat_g: 0.9, carbs_g: 33.4, fiber_g: 7.2 }
         ingredients:
-          - { item: "skyr", amount: 150, unit: g, grams: 150, role: protein }
+          - { item: "StarKist chunk light tuna pouch", amount: 1, unit: pouch, grams: 74, role: protein }
           - { item: "apple", amount: 1, unit: ea, grams: 182, role: other }
-
+          - { item: "baby carrots", amount: 100, unit: g, grams: 100, role: other }
+        notes_md: "Non-dairy today: cottage cheese is with breakfast, which keeps Saturday's dairy at 200 g."
       - slot: dinner
         kind: standard
         title: "Ground Turkey with Green Beans"
