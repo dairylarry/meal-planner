@@ -42,7 +42,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 
 ## Constraints
 
-**Kitchen:** stove top with a Chinese stacked steamer (steamed fish, steamed egg, sweet potato, kabocha), microwave, rice cooker and an Instant Pot (for batch cooks: shredded chicken breast, braises, hard-boiled eggs, whole chicken soup). **No oven.** Rice cooker does one fixed batch — 1.5 cups dry brown rice (4 servings) or 2.25 cups white.
+**Kitchen:** stove top with a Chinese stacked steamer (steamed frozen fish fillets, steamed egg, sweet potato, kabocha), microwave, rice cooker and an Instant Pot (for batch cooks: shredded chicken breast, braises, hard-boiled eggs, whole chicken soup). **No oven.** Rice cooker does one fixed batch — 1.5 cups dry brown rice (4 servings) or 2.25 cups white.
 
 **Cooking:** nothing over 20 minutes, one pan. He will not do multi-step prep. Blanching greens, a garlic stir-fry, a steam bag, a reheat — those are the register.
 

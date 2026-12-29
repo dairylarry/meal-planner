@@ -146,7 +146,7 @@ These are hard. A plan that violates them is wrong.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
 - **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
-  - **Cantonese steamed fish:** a thawed fillet on a plate, ginger and scallion, 8–10 min, then 1 tsp light soy and a few drops of sesame oil.
+  - **Steamed fish, the simple version:** a frozen fillet (the salmon, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and a few drops of sesame oil. Never a whole fish, and no hot-oil pour.
   - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
   - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
 - **Cook each ingredient the best simple way, per the table below.** Don't vary the method for its own sake.
@@ -168,8 +168,8 @@ These are hard. A plan that violates them is wrong.
 | Chicken breast or thigh, one meal | Pan, sliced thin, stir-fried |
 | Chicken thigh, batch | Instant Pot braise |
 | Ground beef or turkey, flank | Pan, high heat |
-| Salmon | Pan-seared; or steamer, Cantonese style |
-| White fish | Steamer, Cantonese style |
+| Salmon | Pan-seared; or steamed, the simple version |
+| White fish (frozen fillets) | Steamed, the simple version |
 | Shrimp | Pan |
 | Eggs, hard-boiled | Instant Pot 5-5-5 for a dozen; a pot for two |
 | Eggs, scrambled or fried | Pan |
