@@ -7,6 +7,7 @@
 - Mestemacher whole rye bread
 - Sweet potatoes (frozen or fresh)
 - Japanese sweet potato, fresh (~1.5x the calories by weight vs orange variety)
+- Potato (russet or Yukon Gold) — a carb swap; one large (~12.5 oz raw) matches a serving of rice
 - Chickpea pasta
 - Barilla protein pasta
 - Oats

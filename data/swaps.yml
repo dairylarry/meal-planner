@@ -1,7 +1,7 @@
 # Carb swaps: each option is sized to the same calories as the base serving
 # (calories are the one hard target), so a swap doesn't move the day's total.
-# Macros are at the stated amount. Sources: USDA for rice and orange sweet
-# potato, USDA FoodData Central for rolled oats; brand label (2 oz / 56 g dry)
+# Macros are at the stated amount. Sources: USDA for rice, orange sweet
+# potato and potato, USDA FoodData Central for rolled oats; brand label (2 oz / 56 g dry)
 # for the pastas; Japanese sweet potato
 # has no USDA entry, so it's an estimate. cooked_g only where well sourced.
 swaps:
@@ -26,6 +26,12 @@ swaps:
         measure: "1 small to medium potato, about 7.5 oz"
         macros: { calories: 275, protein_g: 3.4, fat_g: 0.4, carbs_g: 66, fiber_g: 6.4 }
         source: "estimate: ~130 kcal / 31 g carbs per 100 g raw (no USDA lab entry); denser than orange"
+      - item: "Potato (russet or Yukon Gold)"
+        raw_g: 357
+        measure: "1 large potato, about 12.5 oz, skin on"
+        macros: { calories: 275, protein_g: 7.3, fat_g: 0.3, carbs_g: 62.4, fiber_g: 7.5 }
+        notes_md: "Weigh it raw. No oven: boil 1-inch cubes ~15 min, or pierce and microwave whole 8–10 min, turning once. Keep the skin on; most of the fiber is there. Crisping the cooked cubes in a pan takes counted oil (1 tsp is ~40 kcal). The most filling of the options per calorie."
+        source: "USDA, potatoes, flesh and skin, raw (77 kcal / 2.05 P / 0.09 F / 17.5 C / 2.1 fiber per 100 g)"
       - item: "Banza chickpea pasta"
         dry_g: 81
         measure: "about 2.9 oz dry"

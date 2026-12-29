@@ -200,6 +200,15 @@ catalog:
     pack: { unit: ea, each_grams: 212, whole: true }   # bought whole: a small-to-medium potato, ~212 g (7.5 oz) raw
     perishable_days: 14
     spec_match: "Japanese (satsumaimo), raw; ~130 kcal / 31 g carbs per 100 g, ~1.5x the frozen orange by weight; log separately"
+  potato:
+    name: "Potato (russet or Yukon Gold)"
+    aka: ["potato", "potatoes", "russet", "russet potato", "yukon gold"]
+    category: carb
+    store: supermarket
+    pack: { unit: ea, each_grams: 357, whole: true }   # bought loose: one large potato, ~357 g (12.5 oz) raw, ~275 kcal
+    perishable_days: 21
+    spec_match: "russet or Yukon Gold, cooked skin on; weigh raw; log USDA \"Potatoes, flesh and skin, raw\" (77 kcal / 2.1 g fiber per 100 g)"
+    note: "store cool and dark, not in the fridge; no oven: boil 1-inch cubes ~15 min, or pierce and microwave whole 8–10 min, turning once"
   chickpea-pasta:
     name: "Chickpea pasta"
     substitute: { item: "lentil pasta", note: "any chickpea or lentil pasta; match fiber per serving (Banza is about 6 g per 70 g dry)" }
