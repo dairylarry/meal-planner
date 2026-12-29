@@ -24,7 +24,6 @@ Small pot alongside whatever else is cooking. The alternative to the egg drop to
 
 | | Change | Macros |
 |---|---|---|
-| **Seaweed egg drop** | Drop the miso, add 1 egg beaten in a stream and 1 tsp cornstarch slurry | 474 kcal · 49 g protein |
 | **Medium-firm tofu** | Instead of firm | ~309 kcal · 31 g protein · 14 g fat |
 | **Add edamame** | 100 g frozen shelled, in with the mushrooms | +120 kcal · +11 g protein · +5 g fiber |
 | **Add spinach** | A handful at the end | +23 kcal · +2.2 g fiber per 100 g |

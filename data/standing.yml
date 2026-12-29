@@ -34,7 +34,6 @@ standing:
         - "Scallion on top."
       notes_md: "Don't boil after the miso goes in: it flattens the flavour and kills the live cultures."
       variations:
-        - { name: "Seaweed egg drop", change_md: "Drop the miso; 1 egg beaten in a stream + 1 tsp cornstarch slurry", macros: { calories: 474, protein_g: 49 } }
         - { name: "Medium-firm tofu", change_md: "Instead of firm", approx: true, macros: { calories: 309, protein_g: 31, fat_g: 14 } }
         - { name: "Add edamame", change_md: "100 g frozen shelled, in with the mushrooms", delta: true, macros: { calories: 120, protein_g: 11, fiber_g: 5 } }
         - { name: "Add spinach", change_md: "A handful at the end (per 100 g)", delta: true, macros: { calories: 23, fiber_g: 2.2 } }
