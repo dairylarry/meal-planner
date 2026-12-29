@@ -372,11 +372,12 @@ catalog:
     perishable_days: 3
   berries-frozen:
     name: "Frozen berry mix"
-    aka: ["frozen fruit", "frozen berry mix", "berry mix"]
+    aka: ["frozen fruit", "frozen berry mix", "berry mix", "frozen strawberries", "frozen mixed berries"]
     topper: "Shake topper"
     category: fruit
     store: supermarket
     pack: { unit: "bag", grams: 340 }
+    spec_match: "mixed berries or plain strawberries, unsweetened (no added sugar); not a tropical mix, which runs ~100+ kcal a cup"
     cadence: monthly    # each Huel shake also takes 1 cup (140 g), which the plan doesn't count
     main_list: true    # always on the main trip, tagged restock if low
     freezable: true

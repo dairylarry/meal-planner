@@ -22,7 +22,7 @@
 - Frozen shelled edamame
 - Baby carrots — for snacks; interchangeable with Chinatown carrots
 - Spinach, pre-washed bags
-- Frozen berry mix
+- Frozen berry mix or strawberries, unsweetened
 - Tomatoes (canned or fresh)
 - Eggplant
 - Zucchini
