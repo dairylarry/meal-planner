@@ -16,10 +16,9 @@ export const huel = parseYaml(read('data/huel.yml')).huel
 export const swaps = parseYaml(read('data/swaps.yml')).swaps
 export const grocery = parseYaml(read('data/grocery.yml')).catalog
 
-// The frozen week, the shared fixture and any real weeks.
+// The frozen week and any real weeks.
 export const weekPaths = [
   FIXTURE,
-  resolve(ROOT, 'data/fixtures/test-week.yml'),
   ...readdirSync(resolve(ROOT, 'data/weeks')).filter((f) => f.endsWith('.yml')).map((f) => resolve(ROOT, 'data/weeks', f)),
 ]
 

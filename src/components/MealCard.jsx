@@ -116,6 +116,10 @@ export function MealBody({ meal, office, huelSwap = true }) {
   )
 }
 
+// Soups are the only add-ons.
+export const hasSoup = (meal) => meal.addOns.length > 0
+export const SoupTag = () => <span className="tag-chip tag-chip--badge badge badge--soup">Soup</span>
+
 export default function MealCard({ meal, office }) {
   return (
     <details className={`card meal--${meal.slot}`}>
@@ -124,6 +128,7 @@ export default function MealCard({ meal, office }) {
           {cap(meal.slot)}
           {meal.kind === 'batch_cook' && <span className="tag-chip tag-chip--badge badge">Batch cook</span>}
           {meal.kind === 'batch_leftover' && <span className="tag-chip tag-chip--badge badge">Prepped</span>}
+          {hasSoup(meal) && <SoupTag />}
         </span>
         <span className="title">{titleCase(meal.title)}{meal.addOns.map((a) => ` + ${titleCase(a.name)}`)}</span>
         <Macros macros={meal.macros} label={macrosCover(meal)} />

@@ -79,7 +79,7 @@ Calories are the one hard target. Protein, fat and fiber are minimums, shown as 
 Three tabs:
 
 - **Huel:** plain with water, the base (which includes a cup of frozen fruit), then each add-on with its full-meal total. All five macros come from `huel.yml` as stated.
-- **Protein Shakes:** a section for each powder in `protein_shakes`: one scoop with water, then each topper it lists. The app adds the topper's `add` to the scoop. A new powder there shows up without a code change.
+- **Protein Shakes:** a section for each powder in `protein_shakes`: the powder with water, then each topper it lists. The app adds the topper's `add` to the powder. A new powder there shows up without a code change.
 - **Carbs:** the standard brown rice portion, then the amount of each other carb with about the same kcal, from `swaps.yml`.
 
 ### Eating Out
@@ -94,6 +94,7 @@ From `eating_out` in `standing.yml`: general rules, then the places grouped by a
 - **Meals:** each different meal is one row, with its title, kcal and protein, and a quantity. Meals merge when slot, title, ingredients and add-ons match, so repeats must stay identical in the file. Tapping a row opens the usual detail. One kind of meal shows at a time, starting with breakfast; "All" (`#/meals/all`) shows every kind. Lunches and dinners are grouped under Beef, Poultry, Seafood and Other, by the first meat or fish on the plate. Canned sardines don't count, so those meals are under Other. A Huel lunch comes last, under Huel, without the "Swap for Huel" section. The mapping is in `fixed.js`: a new meat in the catalog falls under Other until it's added there.
 - **Select all** picks a full week: each meal as often as the file has it. A meal under the file's `extras` is on the menu but on no day, so Select all leaves its quantity alone. It and "Deselect all" change only the meals shown.
 - **Hi kcal:** a meal with `hi_kcal: true` has that tag, and its detail says to have at most two a day. With that rule every combination stays close to the calorie target. Display only.
+- **Soup:** a meal with an add-on has a "Soup" tag, because soups are the only add-ons. Generated meals have it too, beside the meal's slot. Display only.
 - **Vegetable sides** (`veg_sides` in the file): picked with quantities like meals, in one section shared by Lunch, Dinner and All, closed at first. A meal with `veg_side: true` has "[+VEG]" at the end of its title, and its numbers leave the side out. The line under Select all counts sides picked against servings of those meals. It's display only: nothing enforces it. Select all doesn't pick sides; Deselect all clears them only on All.
 - **Shopping List:** what the picked meals and sides need, as one trip. There are no dates, so no pickup days or thaw reminders. Fresh food that keeps 3 days or less is tagged, such as "Use within 2 days or freeze", from the catalog. Ingredients by Meal gives amounts for one serving.
 - **Saved** in local storage on that device only: `fixed-mode` (with the week it applies to) and `fixed-picks`. Quantities stay until changed. Saved meals that have left the menu are ignored.
@@ -141,7 +142,7 @@ src/views/            one component per route
 
 ## Testing
 
-The main test input is `src/lib/test/frozen-week.yml`, called the fixture below. The tests name its meals and amounts, so it isn't refreshed with new plans, and it is never published. The Ruby scripts are the spec. `npm test` (needs Ruby) runs them and the JS on the fixture, on `data/fixtures/test-week.yml` and on any files in `data/weeks/`, and compares:
+The main test input is `src/lib/test/frozen-week.yml`, called the fixture below. The tests name its meals and amounts, so it isn't refreshed with new plans, and it is never published. The Ruby scripts are the spec. `npm test` (needs Ruby) runs them and the JS on the fixture and on any files in `data/weeks/`, and compares:
 
 - Day totals, week average and batch accounting against `validate.rb`.
 - Full-week quantities against `shopping.rb`, with its main trip and pickups combined.

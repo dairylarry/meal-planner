@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import Macros from '../components/Macros'
 import Markdown from '../components/Markdown'
-import { MealBody } from '../components/MealCard'
+import { MealBody, SoupTag, hasSoup } from '../components/MealCard'
 import { SLOTS } from '../lib/dates'
 import { PROTEINS, countPicks } from '../lib/fixed'
 import { cap, macrosCover, num, titleCase } from '../lib/format'
@@ -28,7 +28,12 @@ function Row({ entry, n, onChange }) {
         <summary>
           <span className="title">{name}{entry.wantsVeg && <> <span className="veg-mark">[+VEG]</span></>}</span>
           <small>{num(Math.round(meal.macros.calories))} kcal · {entry.slot === 'veg' ? `${Math.round(meal.macros.fiber_g)} g fiber` : `${Math.round(meal.macros.protein_g)} g protein`}</small>
-          {entry.hiKcal && <span className="item-tags"><span className="tag-chip tag-chip--badge badge badge--hi-kcal">Hi kcal</span></span>}
+          {(hasSoup(meal) || entry.hiKcal) && (
+            <span className="item-tags">
+              {hasSoup(meal) && <SoupTag />}
+              {entry.hiKcal && <span className="tag-chip tag-chip--badge badge badge--hi-kcal">Hi kcal</span>}
+            </span>
+          )}
         </summary>
         <div className="card-body">
           {entry.hiKcal && <p className="hi-kcal-rule">Higher kcal: have at most two of these a day.</p>}

@@ -35,7 +35,7 @@ function Huel({ menu }) {
 function Shakes({ shakes }) {
   return (
     <>
-      <p>One scoop. With an add-on, totals are for the whole drink.</p>
+      <p>With an add-on, totals are for the whole drink.</p>
       {shakes.map((s) => (
         <section key={s.id}>
           <h2>{titleCase(s.name)}</h2>
