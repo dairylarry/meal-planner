@@ -1,6 +1,5 @@
 # ============================================================================
 # MEAL-PLAN WEEK FILE — TEMPLATE. Copy to data/weeks/<sunday>.yml and fill in.
-# The worked reference instance is data/fixtures/test-week.yml (a frozen copy).
 #
 # LEAF-ONLY PRINCIPLE: write ONLY facts and the schedule. Everything that is a
 # sum or a roll-up is DERIVED by scripts/validate.rb and the app, and never

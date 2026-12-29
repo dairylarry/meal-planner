@@ -40,7 +40,7 @@ Ask what he plans to cook that week, or wait for him to say. He will name anythi
 
 | File | Role |
 |---|---|
-| `templates/meals-week.template.yml` | Required shape of the week file. `data/fixtures/test-week.yml` is a full worked instance, a frozen copy; don't model on `data/weeks/`, which gets regenerated. |
+| `templates/meals-week.template.yml` | Required shape of the week file; its header comment is the contract. Don't model on old files in `data/weeks/`, which get regenerated. |
 | `data/targets.yml` | Daily targets the gate checks against. |
 | `data/standing.yml` | Standing recipes keyed by id: soups (attached as `add_ons`), breakfasts, the snack rule, supplements, the eyeball guide. **Its recipe macros are the source of truth** — use them as stated, never recompute from ingredients. |
 | `data/huel.yml` | Huel base and topper table. Meals reference a topper by id. |
