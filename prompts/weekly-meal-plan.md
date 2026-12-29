@@ -405,12 +405,12 @@ This is the constraint most likely to break a plan. Four eating events a day: br
 
 Consequence: the lightest breakfast, yogurt or skyr at ~120 kcal, leaves a lot for the rest of the day to carry. Use it when both mains are at the top of the portion range.
 
-**Protein drivers, in order:** chicken (thigh or breast, below), ground beef 93/7, salmon. Build the week on those three. Flank steak and other beef cuts are fine as rotation. Shrimp is a good occasional lean meal.
+**Protein drivers, in order:** chicken (breast, or thigh where it suits the dish; below), ground beef 93/7, salmon. Build the week on those three. Flank steak and other beef cuts are fine as rotation. Shrimp is a good occasional lean meal.
 
-**Chicken: pick the cut that suits the dish; when neither is clearly better, use thigh.** Both are boneless and skinless, weighed raw, and swap 1:1 by weight. Per 8 oz the calories match (thigh 275, breast 272). Thigh has about 6 g less protein and 3 g more fat (USDA, meat only).
+**Chicken: breast by default; thigh where the dish is clearly better for it.** Both are boneless and skinless, weighed raw, and swap 1:1 by weight. Per 8 oz the calories match (thigh 275, breast 272). Thigh has about 6 g less protein and 3 g more fat (USDA, meat only).
 
-- **Thigh** for anything cooked hot, long or twice: stir-fries, skillets, braises, and batch-cooked chicken that reheats over three days. It stays moist where breast dries out.
-- **Breast** for poached or shredded chicken (the bowl), chicken eaten cold, and a day where protein is the tight number. The 200 g floor is a gate fail.
+- **Breast** is the default: the most protein per calorie, and the 200 g floor is a gate fail. Always breast for poached or shredded chicken (the bowl) and chicken eaten cold.
+- **Thigh** where it's clearly the better cut: a high-heat stir-fry, or a braise. It stays moist where breast dries out. Use it for a dish or two a week at most, and only on a day with protein to spare.
 
 Name the cut in the ingredient (`chicken thigh` or `chicken breast`) and use its macros. Thighs need the visible fat trimmed before weighing; untrimmed, packaged thighs carry roughly 30–60 kcal more per 8 oz than the USDA figure. Trimming loses about 10% of the weight, so a pack bought to the gram comes up a little short.
 
@@ -777,7 +777,7 @@ Shopping lines are rendered from `data/grocery.yml` (`name`, `products`, `spec_m
 |---|---|
 | Cottage cheese — 3 tubs | Good Culture cottage cheese 2% — 3 × 16 oz |
 | Ground beef — 2 packs | Ground beef 93/7 — 2 × 1 lb |
-| Chicken — 2 lb | Boneless skinless chicken thigh — 2 lb |
+| Chicken — 2 lb | Boneless skinless chicken breast — 2 lb |
 | Salmon — 3 fillets | Frozen sockeye fillets — 3, not Atlantic |
 | Sardines — 2 cans | Sardines in water, not oil — 2 cans |
 | Zucchini — some | Zucchini — 6 |
