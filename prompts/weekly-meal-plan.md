@@ -137,14 +137,19 @@ Maintenance is ~2,700–2,750, so 2,300 is a ~400–450/day deficit, about 0.8 l
 
 These are hard. A plan that violates them is wrong.
 
-- **Stove top, Instant Pot, rice cooker and microwave. No oven.** No roasting, baking, sheet pans, broiling. Pan, pot, wok. Microwave-steamable is fine.
+- **Stove top (pan, pot, wok, a Chinese stacked steamer), Instant Pot, rice cooker and microwave. No oven.** No roasting, baking, sheet pans, broiling. Microwave-steamable is fine.
 - **The rice cooker works in 0.75-cup scoops.** Brown rice is either **1 scoop (0.75 cup dry, 150 g, 2 servings)** or **2 scoops (1.5 cups dry, 300 g, 4 servings)**; nothing in between, and the gate checks it. White is **3 scoops (2.25 cups dry, 450 g)**. With Japanese sweet potato steaming above, brown is 1 scoop. See the rice arithmetic below.
-- **The Instant Pot is for batch cooks, not single fresh meals.** A pan stir-fry is faster for one plate, and fish and shrimp overcook under pressure. Use it where it saves watching a pot, and say the setting, water, pressure time and release in the steps. Pressure time runs itself, so it doesn't count against the 30 active minutes, and it runs alongside the rice cooker. Sauté mode first, then pressure in the same pot, is still one pot. Plan these with these times:
+- **The Instant Pot is for batch cooks, not single fresh meals.** A pan stir-fry is faster for one plate, and fish and shrimp overcook under pressure. Use it where it saves watching a pot, and say the setting, water, pressure time and release in the steps. Pressure time runs itself, so it doesn't count against the 30 active minutes, and it runs alongside the rice cooker. Sauté mode first, then pressure in the same pot, is still one pot. **One food per cook, no pot-in-pot stacking:** cook times rarely match (eggs 5 min, chicken 8, sweet potato 16), so something overcooks. Run the rice cooker alongside instead. Plan these with these times:
   - **Chicken breast for shredding:** 1 cup water or low-sodium chicken broth (more flavor), trivet, breasts in one layer, high pressure 8 min (10 min for thick ones, 12 from frozen), natural release 5 min, shred with two forks. It's the poached chicken, hands-off.
   - **Boneless chicken thigh braise:** sauté aromatics, 1/2 cup low-sodium chicken broth, high pressure 10 min, natural release 10 min. This is where thigh suits the dish.
   - **Hard-boiled eggs:** 1 cup water, trivet, high pressure 5 min, natural release 5 min, ice bath 5 min. A dozen at once, and they peel easily.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
+- **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
+  - **Cantonese steamed fish:** a thawed fillet on a plate, ginger and scallion, 8–10 min, then 1 tsp light soy and a few drops of sesame oil.
+  - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
+  - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
+- **Cook each ingredient the best simple way, per the table below.** Don't vary the method for its own sake.
 - **One cooking session a day.** Breakfast does not count. One of lunch or dinner is cooked; the other comes out of a batch. Cooking both on the same day is occasional, and when it happens **dinner is the batch cook**, not a second single meal.
 - **A batch is one large dish, not several.** Never design a session producing four different things. One pot or pan, scaled up.
 - **Size batches to whole retail packages.** Ground beef comes in 1 lb packs, so a batch uses 1 lb or 2 lb, never 1.5. Same logic for anything sold in fixed units: flank steak is bought in 0.5 lb increments, so a flank portion is 8 oz, 1 lb and so on. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack. The check is on the week's total: one pack split across two fresh meals is fine, and `shopping.rb` says to freeze the later portion on arrival.
@@ -154,6 +159,30 @@ These are hard. A plan that violates them is wrong.
 - **Carrots come two ways and are interchangeable:** baby carrots from the supermarket for snacks, regular carrots from Chinatown for cooking. Write whichever the meal needs, or use one for both to buy less.
 - **Reuse ingredients across the week** so a batch uses a large quantity of one or two items and the single-meal cooks draw from the same basket.
 - **Soup is never batched.** It's made fresh, one bowl, when wanted.
+
+**Default method by ingredient:**
+
+| Ingredient | Method |
+|---|---|
+| Chicken breast, batch | Instant Pot, shredded (or poached on the stove) |
+| Chicken breast or thigh, one meal | Pan, sliced thin, stir-fried |
+| Chicken thigh, batch | Instant Pot braise |
+| Ground beef or turkey, flank | Pan, high heat |
+| Salmon | Pan-seared; or steamer, Cantonese style |
+| White fish | Steamer, Cantonese style |
+| Shrimp | Pan |
+| Eggs, hard-boiled | Instant Pot 5-5-5 for a dozen; a pot for two |
+| Eggs, scrambled or fried | Pan |
+| Eggs, steamed custard | Steamer |
+| Tofu | Soup pot, or steamer with soy and scallion |
+| Rice | Rice cooker |
+| Japanese sweet potato | Above the rice in the rice cooker; else steamer, or microwave 8 min for one |
+| Kabocha | Steamer |
+| Orange sweet potato (frozen), potato | Microwave; potato also boiled |
+| Frozen vegetables | Microwave, covered |
+| Chinese greens | Blanched in a pot (the standard side) |
+| Pasta, oats | Pot |
+| Whole chicken soup | Instant Pot |
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
 
 ### Shopping pattern
