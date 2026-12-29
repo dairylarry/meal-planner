@@ -38,6 +38,7 @@
 ### Protein
 
 - Chicken breast
+- Chicken thigh
 - Frozen salmon
 - Frozen shrimp
 - Ground beef (93/7)

@@ -65,6 +65,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 |---|---|---|
 | Shrimp | 85 | 20 g |
 | Chicken breast | 120 | 23 g |
+| Chicken thigh, trimmed | 121 | 20 g |
 | Sockeye salmon | 131 | 22 g |
 | Firm tofu | 144 | 17.3 g |
 | Ground beef 93/7 | 152 | 21 g |

@@ -44,6 +44,17 @@ catalog:
     pack: { by: weight }
     freezable: true
     perishable_days: 2
+  chicken-thigh:
+    name: "Chicken thigh"
+    substitute: { item: "boneless skinless chicken thigh", note: "any brand or pack size; same macros once trimmed" }
+    aka: ["chicken thighs", "boneless chicken thigh"]
+    category: protein
+    protein_group: meat
+    store: supermarket
+    pack: { by: weight }
+    freezable: true
+    perishable_days: 2
+    spec_match: "boneless skinless; trim the visible fat before weighing (about 10% of the weight comes off); log USDA \"Chicken, broilers or fryers, thigh, meat only, raw\""
   ground-beef:
     name: "Ground beef 93/7"
     aka: ["beef", "ground beef", "ground beef 93/7"]

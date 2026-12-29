@@ -405,7 +405,14 @@ This is the constraint most likely to break a plan. Four eating events a day: br
 
 Consequence: the lightest breakfast, yogurt or skyr at ~120 kcal, leaves a lot for the rest of the day to carry. Use it when both mains are at the top of the portion range.
 
-**Protein drivers, in order:** chicken breast, ground beef 93/7, salmon. Build the week on those three. Flank steak and other beef cuts are fine as rotation. Shrimp is a good occasional lean meal.
+**Protein drivers, in order:** chicken (thigh or breast, below), ground beef 93/7, salmon. Build the week on those three. Flank steak and other beef cuts are fine as rotation. Shrimp is a good occasional lean meal.
+
+**Chicken: pick the cut that suits the dish; when neither is clearly better, use thigh.** Both are boneless and skinless, weighed raw, and swap 1:1 by weight. Per 8 oz the calories match (thigh 275, breast 272). Thigh has about 6 g less protein and 3 g more fat (USDA, meat only).
+
+- **Thigh** for anything cooked hot, long or twice: stir-fries, skillets, braises, and batch-cooked chicken that reheats over three days. It stays moist where breast dries out.
+- **Breast** for poached or shredded chicken (the bowl), chicken eaten cold, and a day where protein is the tight number. The 200 g floor is a gate fail.
+
+Name the cut in the ingredient (`chicken thigh` or `chicken breast`) and use its macros. Thighs need the visible fat trimmed before weighing; untrimmed, packaged thighs carry roughly 30–60 kcal more per 8 oz than the USDA figure. Trimming loses about 10% of the weight, so a pack bought to the gram comes up a little short.
 
 **Ribeye is not a weekly item.** Never schedule it unless he asks for it at `/gen-meals`, and don't model it as a standing swap. When he asks, put it in as the actual dish in place of a whole-muscle ground beef meal — a skillet or stir-fry, not bolognese or mapo, which need minced meat. The arithmetic: 8 oz ground beef 93/7 is 345 kcal / 48 g protein; 8 oz ribeye is 590 / 45. The +245 kcal comes off by dropping that meal's starch and fruit.
 
@@ -770,7 +777,7 @@ Shopping lines are rendered from `data/grocery.yml` (`name`, `products`, `spec_m
 |---|---|
 | Cottage cheese — 3 tubs | Good Culture cottage cheese 2% — 3 × 16 oz |
 | Ground beef — 2 packs | Ground beef 93/7 — 2 × 1 lb |
-| Chicken — 2 lb | Boneless skinless chicken breast — 2 lb |
+| Chicken — 2 lb | Boneless skinless chicken thigh — 2 lb |
 | Salmon — 3 fillets | Frozen sockeye fillets — 3, not Atlantic |
 | Sardines — 2 cans | Sardines in water, not oil — 2 cans |
 | Zucchini — some | Zucchini — 6 |
@@ -794,6 +801,7 @@ Preferred brands, where he has one:
 | Protein powder | **Orgain** |
 | Meal replacement | **Huel Black** |
 | Chicken breast | Wegmans **Boneless Skinless with Rib Meat, FAMILY PACK** · Whole Foods **365 value pack** |
+| Chicken thigh | **Boneless skinless**, any brand. Trim the visible fat before weighing |
 | Ground beef | **93/7**, never 80/20 |
 | Ground turkey | **99% lean breast.** 93/7 turkey is no better than 93/7 beef — don't bother. **Wegmans sells it own-brand; Whole Foods only has it as Nature's Rancher** — their 365 line stops at 93/7 and 97/3. |
 | Ground chicken | **Don't buy it.** Sold with no lean ratio, 7–15% fat depending on the pack, so it can't be logged accurately. |
@@ -809,7 +817,7 @@ Preferred brands, where he has one:
 
 Plans slip — office days, late nights, a batch cook that moves. What tolerates that is standing knowledge, kept in the catalog (`freezable`, `perishable_days`) so the app can show it every week. The week-specific part goes in an appendix entry tagged `fragile`: which meal the fragile items are for and what to swap if it slips.
 
-**Freezes raw:** chicken breast, ground beef, flank steak, 3–4 months. Salmon is bought frozen and stays frozen; salmon and frozen shrimp thaw in about 10 minutes sealed in cold water, so they get a thaw step in the recipe, not a reminder the night before. He can buy the full list and freeze what he doesn't cook.
+**Freezes raw:** chicken breast and thigh, ground beef, flank steak, 3–4 months. Salmon is bought frozen and stays frozen; salmon and frozen shrimp thaw in about 10 minutes sealed in cold water, so they get a thaw step in the recipe, not a reminder the night before. He can buy the full list and freeze what he doesn't cook.
 
 **Does not freeze:**
 - **Tofu** turns spongy and chewy. It becomes a different ingredient and ruins the soup.
