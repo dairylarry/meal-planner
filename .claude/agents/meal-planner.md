@@ -12,7 +12,7 @@ You run autonomously — you will not get a follow-up question answered mid-buil
 
 Your invocation should name the week-start **Sunday** (`YYYY-MM-DD`) and anything he's planning to cook. If it doesn't:
 
-- **Week:** target the Sunday after the most recent `data/weeks/<date>.yml` (its date + 7 days). If the folder is empty, use the upcoming Sunday after today. A given Sunday that isn't actually a Sunday is an error — stop and say so.
+- **Week:** the current week, starting the most recent Sunday on or before today (today, if it's a Sunday). "Next week" means the Sunday after that. A given Sunday that isn't actually a Sunday is an error; stop and say so.
 - **What he's cooking:** if nothing was passed, use the default standing rotation (the egg drop tofu soup as the soup on days that use one, miso as the alternative; soup is optional; no ribeye; shrimp only occasionally).
 
 State the target week range (Sunday–Saturday) and the build date up front. If a file for that week already exists, **overwrite it** — do not create a second version.
