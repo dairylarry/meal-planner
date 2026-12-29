@@ -54,7 +54,7 @@ Ask what he plans to cook that week, or wait for him to say. He will name anythi
 
 **Dishes are meant to recur. The lineup is not.** The chicken bowl, the flank stir-fry and the salmon are staples — reusing them across weeks is correct. What's wrong is regenerating and getting the same seven dishes in the same slots.
 
-**Regenerating must produce a different set.** Read the previous week's file in `data/weeks/` first (if it is a partial `beta` file or missing, also read the matching `docs/archive/meals-<date>.md`), then:
+**Regenerating must produce a different set.** Read the previous week's file in `data/weeks/` first (if it is a partial `beta` file or missing, also read that previous week's `docs/archive/meals-<date>.md`, if there is one), then:
 
 - **Change at least half the dishes** from the previous week.
 - **Don't carry over both batch dishes.** One can stay, the other changes.
@@ -423,7 +423,7 @@ Those figures assume **firm** tofu at 144 kcal/100 g. Medium-firm is ~110, which
 - **Mapo days already carry tofu** in the dish. Soup there is optional and should drop the tofu if used.
 - **It goes with dinner if the dish allows it.** He prefers it with dinner. Lunch is where it goes when that day's dinner is a Western meal or mapo tofu.
 - **Soup is handy on office days.** It's a known quantity next to an unknown catered lunch. Use it when the day needs it, not by rule.
-- Skip the soup on a day a Chipotle or Sweetgreen bowl is used — the bowl is the whole lunch.
+- **No soup with a Chipotle or Sweetgreen lunch** — the bowl is the whole lunch. A soup planned with that day's dinner stays.
 
 Made in a small pot alongside the main pan. Does not break the one-pan rule.
 
@@ -555,18 +555,11 @@ A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (
 | Brown, 0.75 cup (1 scoop) | 150 g | 2 servings | 275 kcal, 58 g carb, 2.5 g fiber |
 | White, 2.25 cups | 450 g | 6 servings | 270 kcal, 59 g carb |
 
-**A 2-scoop brown batch yields 4 servings at 75 g dry, or 3 bigger ones**; a 1-scoop batch yields 2. Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber.
+**Rice comes in full or half servings only: 75 g dry (≈230 g cooked) or 37 g dry (≈115 g cooked).** Never an odd trim like 50, 60 or 100 g. **A 2-scoop brown batch is 4 full servings, or 3 full and 2 half; a 1-scoop batch is 2 full, or 1 full and 2 half.** `carb_servings` counts meals, so a half serving counts as one. Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber.
 
 **The batch is a hard scheduling unit, not just an arithmetic one.** Every serving a batch cooks gets eaten inside that batch's 3-day window: **no surplus and no shortfall**. The gate checks this through `carb_servings`.
 
-If a half-week wants fewer rice meals, resize the serving so one batch divides into that number rather than cooking a batch you cannot finish:
-
-| Servings wanted | Brown, per serving | White, per serving |
-|---|---|---|
-| 3 | 100 g dry, 365 kcal | 150 g dry, 540 kcal — too much |
-| 4 | 75 g dry, 275 kcal | 112 g dry, 405 kcal |
-| 5 | 60 g dry, 220 kcal | 90 g dry, 325 kcal |
-| 6 | 50 g dry, 185 kcal | 75 g dry, 270 kcal |
+If a half-week wants fewer rice meals, cook the 1-scoop batch, use half servings, or give the extra meals another starch (sweet potato, potato, kabocha, Banza, rye). Don't resize the serving, and don't cook a batch you cannot finish.
 
 ### Other carbs
 

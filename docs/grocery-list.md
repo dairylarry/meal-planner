@@ -84,7 +84,7 @@
 
 ### Greens
 
-Pick one or two a week. All cook the same way: stir-fry with garlic, or boil and dress with soy and oyster sauce. Under six minutes.
+Pick one or two a week. All cook the same way: boiled plain with a pinch of salt (or a garlic stir-fry when the pan is already out). Under six minutes.
 
 **Note**: Most Chinese greens are cool-season crops — best from fall through spring. Only kong xin cai and amaranth are summer greens. Chinese supermarkets stock nearly everything year-round, so "in season" here means better quality and cheaper, not the only time you can buy it.
 
@@ -119,6 +119,7 @@ Not in the rotation: **gai choy (芥菜, mustard greens)** is too bitter and fib
 - Chinese dried 紫菜 (laver) — for the egg drop soup
 - Dried shrimp (虾米) — for the egg drop soup
 - Chicken bouillon powder
+- Fermented black beans (豆豉, douchi) — for flank with gai lan and black bean; rinse and mash before frying
 
 ## Japanese Market
 

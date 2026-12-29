@@ -603,6 +603,15 @@ catalog:
     store: chinatown
     cadence: monthly
     note: "savory-oatmeal topper"
+  fermented-black-beans:
+    name: "Fermented black beans (douchi)"
+    aka: ["fermented black beans", "black beans, fermented", "douchi", "豆豉"]
+    category: pantry
+    store: chinatown
+    cadence: monthly
+    pack: { unit: "bag" }
+    note: "for flank with gai lan and black bean; rinse and mash before frying; salty, so it seasons the dish"
+    supermarket_alt: { item: "black bean garlic sauce", note: "jarred; saltier and has oil, so use half as much", free: false }
 
   # ================================ JAPANESE MARKET ================================
   miso:   { name: "Miso",   category: pantry, store: japanese, cadence: monthly, note: "~6 soup servings/week" }
