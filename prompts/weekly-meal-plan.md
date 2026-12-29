@@ -180,7 +180,7 @@ These are hard. A plan that violates them is wrong.
 
 **Stove top (pan, pot, wok, a Chinese stacked steamer), Instant Pot, rice cooker and microwave. No oven.** No roasting, baking, sheet pans, broiling. Microwave-steamable is fine.
 
-- **The rice cooker works in 0.75-cup scoops.** Brown rice is either **1 scoop (0.75 cup dry, 150 g, 2 servings)** or **2 scoops (1.5 cups dry, 300 g, 4 servings)**; nothing in between, and the gate checks it. White is **3 scoops (2.25 cups dry, 450 g)**. With Japanese sweet potato steaming above, brown is 1 scoop. The arithmetic is in section 7.
+- **The rice cooker works in 0.75-cup scoops, and a serving is half a scoop:** 0.38 cup dry (75 g, ≈230 g cooked). Brown rice is either **1 scoop (0.75 cup dry, 150 g, 2 servings)** or **2 scoops (1.5 cups dry, 300 g, 4 servings)**; nothing in between, and the gate checks it. White is **3 scoops (2.25 cups dry, 450 g)**. With Japanese sweet potato steaming above, brown is 1 scoop. The arithmetic is in section 7.
 - **The Instant Pot is for batch cooks, not single fresh meals.** A pan stir-fry is faster for one plate, and fish and shrimp overcook under pressure. Use it where it saves watching a pot, and say the setting, water, pressure time and release in the steps. Pressure time runs itself, so it doesn't count against the 30 active minutes, and it runs alongside the rice cooker. Sauté mode first, then pressure in the same pot, is still one pot. **One food per cook, no pot-in-pot stacking:** cook times rarely match (eggs 5 min, chicken 8, sweet potato 16), so something overcooks. Run the rice cooker alongside instead. Plan these with these times:
   - **Chicken breast for shredding:** 1 cup water or low-sodium chicken broth (more flavor), trivet, breasts in one layer, high pressure 8 min (10 min for thick ones, 12 from frozen), natural release 5 min, shred with two forks. It's the poached chicken, hands-off.
   - **Boneless chicken thigh braise:** sauté aromatics, 1/2 cup low-sodium chicken broth, high pressure 10 min, natural release 10 min. This is where thigh suits the dish.
@@ -555,11 +555,11 @@ A serving is 75 g dry brown rice, about 230 g cooked. Equal-calorie carb swaps (
 | Brown, 0.75 cup (1 scoop) | 150 g | 2 servings | 275 kcal, 58 g carb, 2.5 g fiber |
 | White, 2.25 cups | 450 g | 6 servings | 270 kcal, 59 g carb |
 
-**Rice comes in full or half servings only: 75 g dry (≈230 g cooked) or 37 g dry (≈115 g cooked).** Never an odd trim like 50, 60 or 100 g. **A 2-scoop brown batch is 4 full servings, or 3 full and 2 half; a 1-scoop batch is 2 full, or 1 full and 2 half.** `carb_servings` counts meals, so a half serving counts as one. Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber.
+**Rice comes in whole servings of half a scoop: 0.38 cup dry (75 g, ≈230 g cooked).** A bigger portion is two servings (a full scoop); never an odd trim like 37, 50, 60 or 100 g. **A 2-scoop brown batch is 4 servings; a 1-scoop batch is 2.** Pick the batch size that matches the rice meals in that batch's window. Two batches can cover up to 8 rice meals, but rice doesn't have to be the starch everywhere: sweet potato, kabocha, Banza, oats and rye bread are all fine, and the mix is better for fiber.
 
 **The batch is a hard scheduling unit, not just an arithmetic one.** Every serving a batch cooks gets eaten inside that batch's 3-day window: **no surplus and no shortfall**. The gate checks this through `carb_servings`.
 
-If a half-week wants fewer rice meals, cook the 1-scoop batch, use half servings, or give the extra meals another starch (sweet potato, potato, kabocha, Banza, rye). Don't resize the serving, and don't cook a batch you cannot finish.
+If a half-week wants fewer rice meals, cook the 1-scoop batch or give the extra meals another starch (sweet potato, potato, kabocha, Banza, rye). Don't resize the serving, and don't cook a batch you cannot finish.
 
 ### Other carbs
 

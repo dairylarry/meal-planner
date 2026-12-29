@@ -342,9 +342,9 @@ days:
       - slot: dinner
         kind: batch_cook
         title: "Ground Beef with Taiwan Cabbage"
-        batch: { id: 2, portions: 3, carb_servings: 5 }
+        batch: { id: 2, portions: 3, carb_servings: 4 }
         add_ons: []
-        macros: { calories: 822, protein_g: 73.5, fat_g: 27.8, carbs_g: 68, fiber_g: 9.9 }
+        macros: { calories: 877, protein_g: 74.7, fat_g: 28.3, carbs_g: 79.6, fiber_g: 10.4 }
         dishes:
           - id: beef-taiwan-cabbage
             name: "Ground beef with Taiwan cabbage, over brown rice"
@@ -357,8 +357,8 @@ days:
                 - { item: "olive oil", amount: 1, unit: tbsp, grams: 13.5, role: fat }
                 - { item: "light soy", amount: 3, unit: tbsp, grams: 48, role: sauce }
                 - { item: "oyster sauce", amount: 2, unit: tbsp, grams: 36, role: sauce }
-                - { item: "brown rice", amount: 1.5, unit: cup, grams: 300, role: carb, basis: dry, note: "5 servings of 60 g" }
-              storage_md: "3 containers: tonight, Thu lunch, Fri lunch. Rice, 5 servings of 60 g dry: tonight, Thu lunch, Fri lunch, Thu dinner (mapo), Fri dinner (salmon)."
+                - { item: "brown rice", amount: 1.5, unit: cup, grams: 300, role: carb, basis: dry, note: "4 servings of 75 g" }
+              storage_md: "3 containers: tonight, Thu lunch, Fri lunch. Rice, 4 servings of 75 g dry (half a scoop each): tonight, Thu lunch, Fri lunch, Thu dinner (mapo)."
             ingredients:
               - { item: "ground beef 93/7", amount: 10.7, unit: oz, grams: 302, role: protein }
               - { item: "Taiwan cabbage", amount: 300, unit: g, grams: 300, role: veg }
@@ -367,14 +367,14 @@ days:
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "oyster sauce", amount: 2, unit: tsp, grams: 12, role: sauce }
-              - { item: "brown rice", amount: 60, unit: g, grams: 60, role: carb, basis: dry }
+              - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
             steps:
               - "1.5 cups (300 g) brown rice into the cooker, start it."
               - "Wok high, 2 lb ground beef in dry, break it up, 6 min until no pink and the water is gone."
               - "Push it aside, 1 tbsp olive oil, 6 cloves garlic and 15 g ginger, sliced, 30 sec."
               - "900 g Taiwan cabbage torn palm-size, in two handfuls, high, 5 min until just wilted."
               - "3 tbsp light soy, 2 tbsp oyster sauce, toss 1 min."
-              - "Split into 3 containers, 2 to the fridge. Tonight: 1 container over a fifth of the rice (60 g dry, about 3/4 cup cooked)."
+              - "Split into 3 containers, 2 to the fridge. Tonight: 1 container over a quarter of the rice (75 g dry, about 1 cup cooked)."
             notes_md: "Beef was bought Sunday and frozen on arrival; it moved to the fridge Tuesday night. Two whole 1 lb packs."
         sides: []
         sides_macros: null
@@ -416,23 +416,24 @@ days:
           - id: beef-taiwan-cabbage
             name: "Ground beef with Taiwan cabbage, over brown rice"
             steps:
-              - "1 container and its 60 g rice serving into a bowl, covered, microwave 3 min, stir, 1 min more."
+              - "1 container and its 75 g rice serving into a bowl, covered, microwave 3 min, stir, 1 min more."
             notes_md: "Reheats whole: the cabbage is cooked into it. Travels if you're out."
 
       - slot: snack
         kind: snack
         add_ons: []
-        macros: { calories: 196, protein_g: 17.4, fat_g: 0.3, carbs_g: 31.1, fiber_g: 4.4 }
+        macros: { calories: 119.5, protein_g: 12.3, fat_g: 0.2, carbs_g: 16.4, fiber_g: 4.2 }
         ingredients:
-          - { item: "skyr", amount: 150, unit: g, grams: 150, role: protein }
-          - { item: "apple", amount: 1, unit: ea, grams: 182, role: other }
+          - { item: "skyr", amount: 100, unit: g, grams: 100, role: protein }
+          - { item: "baby carrots", amount: 150, unit: g, grams: 150, role: other }
+        notes_md: "Smaller than standard: lunch and the mapo already carry the day's protein."
 
       - slot: dinner
         kind: standard
         title: "Turkey Mapo Tofu"
         add_ons: []
         carb_from: 2
-        macros: { calories: 902, protein_g: 106.1, fat_g: 29.9, carbs_g: 63.5, fiber_g: 9.4 }
+        macros: { calories: 957, protein_g: 107.3, fat_g: 30.4, carbs_g: 75.1, fiber_g: 9.9 }
         dishes:
           - id: mapo-tofu-turkey
             name: "Mapo tofu with ground turkey, over brown rice"
@@ -446,14 +447,14 @@ days:
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "cornstarch", amount: 1, unit: tsp, grams: 3, role: sauce }
               - { item: "scallion", amount: 2, unit: ea, grams: 30, role: aromatic }
-              - { item: "brown rice", amount: 60, unit: g, grams: 60, role: carb, basis: dry, note: "batch 2's fourth serving" }
+              - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry, note: "batch 2's fourth serving" }
             steps:
               - "Half a block of firm tofu (8 oz) in 2 cm cubes."
               - "Wok medium-high, 1 tsp olive oil, 8 oz ground turkey, break it up, 4 min."
               - "1 tbsp doubanjiang, 2 cloves garlic and 5 g ginger, minced, 1 min, until the oil runs red."
               - "1 cup water and 1 tbsp light soy, to a simmer. Tofu in, push it, don't stir, 5 min."
               - "1 tsp cornstarch in 2 tbsp water, in, 1 min to thicken. 2 scallions, sliced, over."
-              - "Rice from Wednesday (60 g dry), covered, microwave 1.5 min, mapo over it."
+              - "Rice from Wednesday (75 g dry), covered, microwave 1.5 min, mapo over it."
             notes_md: "Turkey is half of a 1 lb pack bought Sunday, frozen on arrival and moved to the fridge Wednesday night; the other half is Saturday's. The tofu is in the dish, so no soup. Turkey only works in a sauce like this."
 
   # ---------------------------------------------------------------- FRI 01/01 ----
@@ -494,7 +495,7 @@ days:
           - id: beef-taiwan-cabbage
             name: "Ground beef with Taiwan cabbage, over brown rice"
             steps:
-              - "Last container and its 60 g rice serving into a bowl, covered, microwave 3 min, stir, 1 min more."
+              - "Last container and its 75 g rice serving into a bowl, covered, microwave 3 min, stir, 1 min more."
             notes_md: "Last portion of batch 2, day 2. Travels."
 
       - slot: snack
@@ -507,23 +508,23 @@ days:
 
       - slot: dinner
         kind: standard
-        title: "Salmon over Rice with Blanched Taiwan Cabbage"
+        title: "Salmon and Sweet Potato with Blanched Taiwan Cabbage"
         add_ons: []
-        carb_from: 2
-        macros: { calories: 637, protein_g: 59.6, fat_g: 17.3, carbs_g: 63.5, fiber_g: 9.8 }
+        carb_from: null
+        macros: { calories: 632, protein_g: 58.8, fat_g: 15.7, carbs_g: 67.5, fiber_g: 15.2 }
         dishes:
           - id: salmon-rice-greens
-            name: "Pan-seared salmon over brown rice"
+            name: "Pan-seared salmon with sweet potato"
             ingredients:
               - { item: "sockeye salmon", amount: 8, unit: oz, grams: 227, role: protein }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 0.5, unit: tbsp, grams: 8, role: sauce }
-              - { item: "brown rice", amount: 60, unit: g, grams: 60, role: carb, basis: dry, note: "batch 2's fifth serving" }
+              - { item: "frozen sweet potato", amount: 250, unit: g, grams: 250, role: carb }
             steps:
               - "1 sockeye fillet (8 oz) sealed in its bag, into a bowl of cold water, 10 min. Pat bone dry."
               - "Pan medium-high, 1 tsp olive oil, salmon skin-side down 4 min, flip, 3 min. 1/2 tbsp light soy over in the last 30 sec."
-              - "Rice from Wednesday (60 g dry), covered, microwave 1.5 min, salmon on top."
-            notes_md: "Post-lift. Rice bowl rather than the skillet plate from Monday."
+              - "250 g frozen sweet potato, covered, microwave 6 min, salmon alongside."
+            notes_md: "Post-lift. Sweet potato rather than rice: batch 2's rice is four servings, all eaten by Thursday."
           - id: blanched-taiwan-cabbage
             name: "Blanched Taiwan cabbage"
             ingredients:
