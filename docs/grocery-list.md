@@ -58,6 +58,7 @@
 - Chia seeds
 - Honey
 - Metamucil / psyllium husk
+- Chicken broth, low-sodium (32 oz carton) — Instant Pot braises and shredded chicken
 
 ## Chinatown
 

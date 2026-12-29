@@ -406,6 +406,15 @@ catalog:
     store: supermarket
     pack: { unit: "tub" }
     cadence: monthly
+  chicken-broth:
+    name: "Chicken broth, low-sodium"
+    aka: ["chicken broth", "broth", "chicken stock", "low-sodium chicken broth"]
+    category: pantry
+    store: supermarket
+    pack: { unit: "32 oz carton", grams: 946 }
+    cadence: monthly
+    spec_match: "low-sodium or unsalted, about 140 mg sodium a cup or less; regular broth is ~900 mg a cup"
+    note: "for Instant Pot braises and shredded chicken; once opened it keeps 4–5 days in the fridge, so freeze the rest in 1/2-cup portions"
 
   # ============================= CHINATOWN (closes ~7pm) =============================
   # Prefer the supermarket_alt when the 7pm close is tight.
