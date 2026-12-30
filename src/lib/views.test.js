@@ -205,11 +205,12 @@ it('has protein shakes whose toppers all exist', () => {
 describe('overnight oats to prepare', () => {
   const oats = (...dates) => ({ days: dates.map((date) => ({ date, meals: [{ slot: 'breakfast', dishes: [{ id: 'overnight-oats' }] }] })) })
 
-  it('makes back-to-back days together, the night before the first', () => {
+  it('makes back-to-back days together, then checks for the rest each night', () => {
     const plan = [loadWeek(FIXTURE)]
     const days = week.days.map((d) => d.date)
-    expect(days.filter((d) => prepareOn(d, plan).length)).toEqual(['2026-12-31'])
-    expect(prepareOn('2026-12-31', plan)).toEqual([{ id: 'overnight-oats', servings: 2, for: ['2027-01-01 breakfast', '2027-01-02 breakfast'] }])
+    expect(days.filter((d) => prepareOn(d, plan).length)).toEqual(['2026-12-31', '2027-01-01'])
+    expect(prepareOn('2026-12-31', plan)).toEqual([{ id: 'overnight-oats', servings: 2, for: ['2027-01-01 breakfast', '2027-01-02 breakfast'], ifNeeded: false }])
+    expect(prepareOn('2027-01-01', plan)).toEqual([{ id: 'overnight-oats', servings: 1, for: ['2027-01-02 breakfast'], ifNeeded: true }])
   })
   it('makes separate batches when there is a gap', () => {
     const plan = [oats('2027-01-05', '2027-01-07')]

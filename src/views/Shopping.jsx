@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import CopyButton from '../components/CopyButton'
 import FixedToggle from '../components/FixedToggle'
 import FreezeThaw from '../components/FreezeThaw'
 import Macros from '../components/Macros'
@@ -8,19 +9,14 @@ import WeekLabel from '../components/WeekLabel'
 import { swaps } from '../lib/data'
 import { SLOTS, formatDay } from '../lib/dates'
 import { cap, formatAmount, formatMeal, macrosCover, titleCase, withPounds } from '../lib/format'
+import { CLASS_NAMES, STORE_NAMES, laterText, listText } from '../lib/listText'
 import { fixedShoppingFor, shoppingFrom, today, week, when } from '../lib/plan'
 import { useFixedMode, usePicks } from '../lib/saved'
 import { bestCarbSwap } from '../lib/swaps'
 
-const STORES = {
-  supermarket: ['Supermarket', 'Wegmans or Whole Foods'],
-  chinatown: ['Chinatown'],
-  japanese: ['Japanese Market'],
-  online: ['Online'],
-}
+const STORE_HINTS = { supermarket: 'Wegmans or Whole Foods' }
 // The two stores you walk around in; the rest go under More.
 const TABS = ['supermarket', 'chinatown']
-const CLASSES = { meat: 'Meat and Fish', dairy: 'Dairy', protein: 'Protein', 'other-protein': 'Other Protein', carb: 'Carbs', veg: 'Veg', fruit: 'Fruit', aromatic: 'Aromatics', other: 'Other' }
 
 // Tags sit on their own line under the item's name, each kind in its own color.
 function Tags({ tags }) {
@@ -34,7 +30,7 @@ const itemTags = (item) => [
   { kind: 'week', text: item.restock && !item.unplanned && 'For this week' },
   { kind: 'topper', text: item.topper },
   { kind: 'keep', text: item.keep }, // Fixed Meals only
-  ...item.later.map((l) => ({ kind: 'later', text: item.now ? `${withPounds(l.qty.buy)} for ${formatDay(l.date)}` : `For ${formatDay(l.date)}` })),
+  ...laterText(item).map((t) => ({ kind: 'later', text: cap(t) })),
 ]
 
 function Item({ item }) {
@@ -67,7 +63,7 @@ function Item({ item }) {
 function Classes({ classes }) {
   return classes.map((c) => (
     <div key={c.class}>
-      <h3>{CLASSES[c.class]}</h3>
+      <h3>{CLASS_NAMES[c.class]}</h3>
       <ul className="rows panel">{c.items.map((i) => <Item key={i.id} item={i} />)}</ul>
     </div>
   ))
@@ -149,6 +145,12 @@ function ByMeal({ sections }) {
   )
 }
 
+// Under the switch, level with the week's dates. `dates` heads the copied text.
+function CopyList({ list, dates }) {
+  const text = listText(list, dates)
+  return text && <CopyButton text={text} label="Copy list" />
+}
+
 // The list itself, the same for a dated week and for Fixed Meals.
 function StoreList({ list, sections }) {
   const [store, setStore] = useState(TABS[0])
@@ -161,18 +163,18 @@ function StoreList({ list, sections }) {
       <div className="tabs">
         {TABS.map((id) => (
           <button key={id} aria-pressed={store === id} onClick={() => setStore(id)}>
-            {STORES[id][0]} <small>{itemCount(id)}</small>
+            {STORE_NAMES[id]} <small>{itemCount(id)}</small>
           </button>
         ))}
       </div>
-      {STORES[store][1] && <p className="store-hint">{STORES[store][1]}</p>}
+      {STORE_HINTS[store] && <p className="store-hint">{STORE_HINTS[store]}</p>}
       {itemCount(store) > 0 ? <Classes classes={classesOf(store)} /> : <p>Nothing to buy here.</p>}
 
       <h2>More</h2>
       <FreezeThaw freeze={list.thaw.filter((t) => t.freezeOn)} thaw={list.thaw} dates />
-      {Object.keys(STORES).filter((id) => !TABS.includes(id) && itemCount(id) > 0).map((id) => (
+      {Object.keys(STORE_NAMES).filter((id) => !TABS.includes(id) && itemCount(id) > 0).map((id) => (
         <details key={id} className="card">
-          <summary><span className="title">{STORES[id][0]}</span><small>{itemCount(id)} to buy</small></summary>
+          <summary><span className="title">{STORE_NAMES[id]}</span><small>{itemCount(id)} to buy</small></summary>
           <div className="card-body"><Classes classes={classesOf(id)} /></div>
         </details>
       ))}
@@ -197,7 +199,7 @@ function StoreList({ list, sections }) {
         <div className="card-body">
           <ul className="rows">
             {list.restock.map((r) => (
-              <li key={r.id}><span>{r.name}<Tags tags={[{ kind: 'topper', text: r.topper }]} /><small>{STORES[r.store]?.[0]}</small></span></li>
+              <li key={r.id}><span>{r.name}<Tags tags={[{ kind: 'topper', text: r.topper }]} /><small>{STORE_NAMES[r.store]}</small></span></li>
             ))}
           </ul>
         </div>
@@ -229,6 +231,7 @@ function WeekShopping() {
   return (
     <>
       <WeekLabel />
+      <CopyList list={list} dates={`${formatDay(fromToday ? start.date : week.start)} – ${formatDay(week.end)}`} />
       <div className="toggle">
         <button aria-pressed={!fromToday} onClick={() => setFromToday(false)}>Full week</button>
         <button aria-pressed={fromToday} onClick={() => setFromToday(true)}>From today</button>
@@ -278,7 +281,12 @@ function FixedShopping() {
     ingredients: m.ingredients,
     status: 'Nothing to buy.',
   }))
-  return <StoreList list={list} sections={sections} />
+  return (
+    <>
+      <CopyList list={list} />
+      <StoreList list={list} sections={sections} />
+    </>
+  )
 }
 
 export default function Shopping() {

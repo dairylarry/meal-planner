@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatDay } from './dates.js'
+import { listText } from './listText.js'
 import { buildShopping } from './shopping.js'
 import { FIXTURE, fixtureVariant, grocery, loadWeek, rubyShopping, standing, weekPaths } from './test/ruby.js'
 
@@ -307,5 +308,42 @@ describe('full week tags', () => {
     expect(flank.qty).toEqual({ buy: '8 oz', need: '227 g' })
     expect(flank.now).toBeNull()
     expect(flank.later.map((l) => l.date)).toEqual(['2026-12-29'])
+  })
+})
+
+describe('the list as text', () => {
+  const qty = (buy) => ({ buy, need: null })
+  const item = (name, buy, more) => ({ name, qty: qty(buy), now: qty(buy), later: [], ...more })
+
+  it('groups by store and class, with notes in brackets', () => {
+    const tue = { date: '2026-12-29', qty: qty('8 oz') }
+    const list = {
+      unmatched: [],
+      stores: [
+        { store: 'chinatown', classes: [{ class: 'veg', items: [item('Gai lan', '600 g', { now: null, later: [tue] })] }] },
+        { store: 'supermarket', classes: [
+          { class: 'meat', items: [item('Chicken breast', '32 oz', { qty: { buy: '32 oz', need: '907 g' }, later: [tue] }), item('Frozen shrimp', '1 × bag', {
+            qty: { buy: '1 × bag', need: '340 g needed' }, restock: true,
+            shelf: { brands: [{ store: 'Wegmans', name: 'A' }, { name: 'B' }], spec: 'raw', substitute: { item: 'prawns', note: 'same weight' } },
+          })] },
+          { class: 'dairy', items: [item('Fairlife', '1 × bottle', { restock: true, unplanned: true })] },
+        ] },
+      ],
+    }
+    expect(listText(list, 'Sun 12/27 – Sat 1/2')).toBe([
+      'Shopping List: Sun 12/27 – Sat 1/2', '',
+      'SUPERMARKET (Wegmans/Whole Foods)', '', 'Meat and Fish', '• Chicken breast: 32 oz / 2 lb (8 oz / 0.5 lb for Tue 12/29)', '• Frozen shrimp: 1 × bag, 340 g needed (only if low)', '  Wegmans: A; B', '  raw', "  If it's out: prawns (same weight)", '',
+      'CHINATOWN', '', 'Veg', '• Gai lan: 600 g (for Tue 12/29)',
+    ].join('\n'))
+    expect(listText({ ...list, unmatched: ['durian'] })).toMatch(/^Shopping List\n[^]*\n\nNot on this list: durian$/)
+    expect(listText({ unmatched: [], stores: [] })).toBeNull()
+  })
+  it('has every planned item of a real list once, and nothing else', () => {
+    const list = build(FIXTURE)
+    const lines = listText(list).split('\n').filter((l) => l.startsWith('• '))
+    const planned = allItems(list).filter((i) => !i.unplanned)
+    expect(lines).toHaveLength(planned.length)
+    for (const i of planned) expect(lines.filter((l) => l.startsWith(`• ${i.name}: `))).toHaveLength(1)
+    expect(listText(list)).not.toMatch(/undefined|null/)
   })
 })

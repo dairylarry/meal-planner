@@ -57,7 +57,7 @@ export default function FreezeThaw({ title = 'Freeze and Thaw', proteins = [], f
         {prepare.length > 0 && (
           <section>
             <h4>Prepare the Night Before</h4>
-            <ul>{prepare.map((p) => <li key={p.id}><strong>{nightOf(p.doOn, dates)}:</strong> {p.servings} {p.servings === 1 ? 'serving' : 'servings'} of {p.name.toLowerCase()}, for {p.for.map(formatMeal).join(' and ')}</li>)}</ul>
+            <ul>{prepare.map((p) => <li key={p.id}><strong>{nightOf(p.doOn, dates)}:</strong> {p.servings} {p.servings === 1 ? 'serving' : 'servings'} of {p.name.toLowerCase()}{p.ifNeeded && ', if not already made'}, for {p.for.map(formatMeal).join(' and ')}</li>)}</ul>
           </section>
         )}
       </div>

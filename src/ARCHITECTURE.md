@@ -35,7 +35,7 @@ Meals and Shopping List link to each other from the top right corner. Under that
 - An open slot shows its target macros, then its options. On office days it also shows the eyeball guide for catered food (`eating_out.eyeball_guide` in `standing.yml`).
 - A day's header shows any office or holiday flag.
 - The "Week" view opens with the week's banner and ends with its appendix notes.
-- "Freeze, Thaw, and Prepare" shows reminders on the day they're due, assuming a Sunday shop. It starts expanded and can be closed, with a separate list for each. First comes "Proteins for This Day": the meat and fish on each meal, and whether to cook it, batch cook it (raw weight of the whole batch, and servings) or that it's already prepped. Canned fish, eggs, dairy, tofu and powders are left out. Prepare covers overnight oats, with the number of servings: back-to-back days are made together, the night before the first. Saturday covers the next week's Sunday once that week's file exists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder can't be closed.
+- "Freeze, Thaw, and Prepare" shows reminders on the day they're due, assuming a Sunday shop. It starts expanded and can be closed, with a separate list for each. First comes "Proteins for This Day": the meat and fish on each meal, and whether to cook it, batch cook it (raw weight of the whole batch, and servings) or that it's already prepped. Canned fish, eggs, dairy, tofu and powders are left out. Prepare covers overnight oats, with the number of servings: back-to-back days are made together, the night before the first. Each night after that, the servings still to come are listed again with "if not already made". Saturday covers the next week's Sunday once that week's file exists. Food with `thaw_reminder: false` in the catalog has none. A "buy today" reminder can't be closed.
 
 #### Huel on a meal
 
@@ -53,6 +53,7 @@ Two modes:
 Layout:
 
 - Supermarket and Chinatown are tabs, one shown at a time, with item counts. They keep their place when switching between Full week and From today. Online and the Japanese market sit under More.
+- **Copy list**, under the Fixed meals switch, copies the list as plain text, for Notes or an agent: every store, grouped by class, for the mode and days chosen. Under each item are its brands, spec and substitute, when the catalog has them. Packs also say how much is needed. Monthly staples say "(only if low)", and items bought later keep their day. Items no meal needs, Already Have, Freeze and Thaw and the monthly restock list are left out.
 - Within a store, grouped by class: meat and fish, dairy, other protein (from the catalog's `protein_group`), carbs, veg, fruit, aromatics, other.
 - Each line has the product name and quantity. Meat sold by weight shows ounces and pounds. Tapping an item with shelf detail shows the brand for each store, the spec to match, and what to buy if it's out.
 - A monthly staple that a meal uses is on the main list with the amount needed, tagged "Restock if low" and "For this week". The ones marked `main_list: true` in the catalog (brown rice, salmon, shrimp, frozen berries, Fairlife) are there every week: when no meal uses one, it shows one pack without the "For this week" tag. Anything on the main list that no meal needs, shake toppers included, has a light gray row. Other unused staples sit in their own "restock if low" section.
@@ -118,6 +119,7 @@ src/lib/dates.js      date and meal-order helpers
 src/lib/today.js      getToday(), the beta rule, picking the week to show
 src/lib/catalog.js    ingredient -> catalog item (port of scripts/lib/catalog.rb)
 src/lib/week.js       resolved meals, day totals, week average (from validate.rb)
+src/lib/listText.js   the shopping list as text to copy
 src/lib/shopping.js   shopping list, buy-later tags, freeze and thaw (from shopping.rb)
 src/lib/proteins.js   the meat and fish on a day's meals
 src/lib/prepare.js    breakfasts to make the night before
