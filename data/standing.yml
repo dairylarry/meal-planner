@@ -58,10 +58,10 @@ standing:
     savory-oatmeal:
       type: breakfast
       name: "Savory oatmeal porridge"
-      macros: { calories: 294, protein_g: 20, fat_g: 6, carbs_g: 37, fiber_g: 7.4 }   # base, no dairy side
+      macros: { calories: 268, protein_g: 14.5, fat_g: 5.9, carbs_g: 36.6, fiber_g: 7.4 }   # base, no dairy side; 55 g egg whites (was 105 g, 294 / 20; he prefers the texture, 2027-01-01)
       ingredients:
         - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
-        - { item: "liquid egg whites", amount: "6–8 tbsp", grams: 105, role: protein }
+        - { item: "liquid egg whites", amount: "about 3½ tbsp", grams: 55, role: protein }
         - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
         - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
       steps:
@@ -70,16 +70,17 @@ standing:
         - "Bamboo shoots on top."
       pairings:
         note_md: |
-          Only 20 g protein alone — always pair with a dairy side, whichever dairy
+          Only 14.5 g protein alone — always pair with a dairy side, whichever dairy
           you don't want at the snack. Never the same dairy twice in a day.
         options:
-          - { side: "150 g skyr", total: { calories: 394, protein_g: 37, fat_g: 6, carbs_g: 43, fiber_g: 7.4 } }
-          - { side: "200 g Good Culture cottage cheese", total: { calories: 458, protein_g: 45, fat_g: 11, carbs_g: 44, fiber_g: 7.4 } }
-          - { side: "170 g Fage 1%", total: { calories: 413, protein_g: 38, fat_g: 9 } }
+          - { side: "150 g skyr", total: { calories: 368, protein_g: 31.5, fat_g: 5.9, carbs_g: 42.6, fiber_g: 7.4 } }
+          - { side: "150 g Good Culture cottage cheese", total: { calories: 391, protein_g: 33.3, fat_g: 9.6, carbs_g: 41.9, fiber_g: 7.4 } }
+          - { side: "200 g Good Culture cottage cheese", total: { calories: 432, protein_g: 39.5, fat_g: 10.9, carbs_g: 43.6, fiber_g: 7.4 } }
+          - { side: "170 g Fage 1%", total: { calories: 387, protein_g: 32.5, fat_g: 8.9 } }
       variations:
-        - { name: "No peas", change_md: "—", macros: { calories: 240, protein_g: 16.5, fiber_g: 4 } }
-        - { name: "1/4 cup peas (35 g)", change_md: "Fewer peas", macros: { calories: 268, protein_g: 18, fiber_g: 5.8 } }
-        - { name: "1 cup peas (134 g)", change_md: "A lot of peas", macros: { calories: 349, protein_g: 24, fiber_g: 11 } }
+        - { name: "No peas", change_md: "—", macros: { calories: 214, protein_g: 11, fiber_g: 4 } }
+        - { name: "1/4 cup peas (35 g)", change_md: "Fewer peas", macros: { calories: 242, protein_g: 12.5, fiber_g: 5.8 } }
+        - { name: "1 cup peas (134 g)", change_md: "A lot of peas", macros: { calories: 323, protein_g: 18.5, fiber_g: 11 } }
         - { name: "Leaner", change_md: "Drop the bamboo shoots", delta: true, macros: { calories: -35, fat_g: -3.5 } }
         - { name: "More egg whites", change_md: "+100 g liquid egg whites stirred in off the heat", delta: true, macros: { calories: 52, protein_g: 10.9, fat_g: 0.2, carbs_g: 0.7, fiber_g: 0 } }
 

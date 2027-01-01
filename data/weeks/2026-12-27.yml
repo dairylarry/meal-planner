@@ -284,13 +284,13 @@ days:
         kind: standard
         title: "Savory Oatmeal with Skyr"
         add_ons: []
-        macros: { calories: 394, protein_g: 37, fat_g: 6, carbs_g: 43, fiber_g: 7.4 }
+        macros: { calories: 368, protein_g: 31.5, fat_g: 5.9, carbs_g: 42.6, fiber_g: 7.4 }
         dishes:
           - id: savory-oatmeal
             name: "Savory oatmeal porridge"
             ingredients:
               - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
-              - { item: "liquid egg whites", amount: 105, unit: g, grams: 105, role: protein }
+              - { item: "liquid egg whites", amount: 55, unit: g, grams: 55, role: protein }
               - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
               - { item: "skyr 1%", amount: 1, unit: container, grams: 150, role: protein }
@@ -471,13 +471,13 @@ days:
         kind: standard
         title: "Savory Oatmeal with Cottage Cheese"
         add_ons: []
-        macros: { calories: 458, protein_g: 45, fat_g: 11, carbs_g: 44, fiber_g: 7.4 }
+        macros: { calories: 432, protein_g: 39.5, fat_g: 10.9, carbs_g: 43.6, fiber_g: 7.4 }
         dishes:
           - id: savory-oatmeal
             name: "Savory oatmeal porridge"
             ingredients:
               - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
-              - { item: "liquid egg whites", amount: 105, unit: g, grams: 105, role: protein }
+              - { item: "liquid egg whites", amount: 55, unit: g, grams: 55, role: protein }
               - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
               - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }

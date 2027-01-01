@@ -121,7 +121,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 |---|---|---|---|
 | Egg drop tofu soup, 8 oz firm tofu + 1 egg + 紫菜 | 424 | 49 g | 25 g |
 | Miso soup, 8 oz firm tofu + mushrooms | 386 | 43 g | 21 g |
-| Savory oatmeal (oats, egg whites, peas) + 150 g skyr | 394 | 37 g | 6 g |
+| Savory oatmeal (oats, 55 g egg whites, peas) + 150 g skyr | 368 | 31.5 g | 6 g |
 | Overnight oats (oats, Fairlife, 1 scoop Boba, 1 tsp chia, berries) | 359 | 37 g | 9 g |
 | Sardines on rye + fried egg | 390 | 23 g | 17 g |
 | Poached chicken bowl (8 oz chicken, veg, rice) | 692 | 62 g | 14.5 g |

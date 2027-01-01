@@ -50,10 +50,10 @@ Tofu firmness matters more than anything else here. Firm is 144 kcal / 17.3 g pr
 
 ## Savory Oatmeal Porridge
 
-**294 kcal · 20 g protein · 6 g fat · 37 g carbs · 7.4 g fiber**
+**268 kcal · 14.5 g protein · 6 g fat · 36.6 g carbs · 7.4 g fiber**
 
 - 1/2 cup (40 g) plain oats
-- 6–8 tbsp (~105 g) liquid egg whites
+- About 3½ tbsp (55 g) liquid egg whites
 - **1/2 cup (67 g) frozen peas**
 - 1 tbsp (15 g) bamboo shoots in chili oil
 
@@ -61,13 +61,14 @@ Tofu firmness matters more than anything else here. Firm is 144 kcal / 17.3 g pr
 
 ### Standard pairing
 
-Oatmeal alone is only 20 g of protein, the lightest breakfast in the rotation. Always pair it with a dairy side — **skyr or cottage cheese, whichever you don't want at the snack.**
+Oatmeal alone is only 14.5 g of protein, the lightest breakfast in the rotation. Always pair it with a dairy side — **skyr or cottage cheese, whichever you don't want at the snack.**
 
 | Side | Breakfast total |
 |---|---|
-| 150 g skyr | 394 kcal · 37 g protein · 6 g fat · 43 g carbs · 7.4 g fiber |
-| 200 g Good Culture cottage cheese | 458 kcal · 45 g protein · 11 g fat · 44 g carbs · 7.4 g fiber |
-| 170 g Fage 1% | 413 kcal · 38 g protein · 9 g fat |
+| 150 g skyr | 368 kcal · 31.5 g protein · 6 g fat · 42.6 g carbs · 7.4 g fiber |
+| 150 g Good Culture cottage cheese | 391 kcal · 33.3 g protein · 9.6 g fat · 41.9 g carbs · 7.4 g fiber (the fixed meals' version) |
+| 200 g Good Culture cottage cheese | 432 kcal · 39.5 g protein · 10.9 g fat · 43.6 g carbs · 7.4 g fiber |
+| 170 g Fage 1% | 387 kcal · 32.5 g protein · 9 g fat |
 
 **Never the same dairy twice in a day.** Skyr at breakfast means cottage cheese at the snack, and vice versa.
 
@@ -75,8 +76,8 @@ Either path lands in the same place:
 
 | | Breakfast | Snack | Combined |
 |---|---|---|---|
-| Skyr first | 394 · 37 g | 200 g cottage cheese + apple, 259 · 25.5 g | **653 kcal · 62.5 g** |
-| Cottage cheese first | 458 · 45 g | 150 g skyr + apple, 195 · 17.5 g | **653 kcal · 62.5 g** |
+| Skyr first | 368 · 31.5 g | 200 g cottage cheese + apple, 259 · 25.5 g | **627 kcal · 57 g** |
+| Cottage cheese first | 432 · 39.5 g | 150 g skyr + apple, 195 · 17.5 g | **627 kcal · 57 g** |
 
 Identical. Pick on preference, not macros.
 
@@ -84,9 +85,9 @@ Identical. Pick on preference, not macros.
 
 | | Change | Macros |
 |---|---|---|
-| **No peas** | — | 240 kcal · 16.5 g protein · 4 g fiber |
-| **1/4 cup peas** (35 g) | Where it was before | 268 kcal · 18 g protein · 5.8 g fiber |
-| **1 cup peas** (134 g) | A lot of peas — try it once | 349 kcal · 24 g protein · 11 g fiber |
+| **No peas** | — | 214 kcal · 11 g protein · 4 g fiber |
+| **1/4 cup peas** (35 g) | Where it was before | 242 kcal · 12.5 g protein · 5.8 g fiber |
+| **1 cup peas** (134 g) | A lot of peas — try it once | 323 kcal · 18.5 g protein · 11 g fiber |
 | **Leaner** | Drop the bamboo shoots | −35 kcal · −3.5 g fat |
 
 Reference: 1 cup frozen peas = 134 g. Per 100 g: 81 kcal / 5.4 g protein / 5.1 g fiber / 14 g carbs.

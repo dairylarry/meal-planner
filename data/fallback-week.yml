@@ -36,22 +36,23 @@ days:
     meals:
       - slot: breakfast
         kind: standard
-        title: "Savory Oatmeal"
+        title: "Savory Oatmeal with Cottage Cheese"
         add_ons: []
-        macros: { calories: 346, protein_g: 30.9, fat_g: 6.2, carbs_g: 37.7, fiber_g: 7.4 }
+        macros: { calories: 391, protein_g: 33.3, fat_g: 9.6, carbs_g: 41.9, fiber_g: 7.4 }
         dishes:
           - id: savory-oatmeal
-            name: "Savory oatmeal porridge"
+            name: "Savory oatmeal porridge, cottage cheese on the side"
             ingredients:
               - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
-              - { item: "liquid egg whites", amount: 205, unit: g, grams: 205, role: protein }
+              - { item: "liquid egg whites", amount: 55, unit: g, grams: 55, role: protein }
               - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
+              - { item: "Good Culture cottage cheese 2%", amount: 150, unit: g, grams: 150, role: protein }
             steps:
               - "40 g oats and 67 g peas into water, simmer."
-              - "Nearly done, off the heat, 205 g egg whites in, keep stirring until thick."
-              - "1 tbsp bamboo shoots on top."
-            notes_md: "The standing recipe with its 'more egg whites' scale-up (+100 g), so it sits with the overnight oats in size."
+              - "Nearly done, off the heat, 55 g (about 3½ tbsp) egg whites in, keep stirring until thick."
+              - "1 tbsp bamboo shoots on top, 150 g cottage cheese on the side."
+            notes_md: "The standing recipe with its 150 g cottage cheese side, which carries the protein the 55 g of egg whites doesn't. Cottage cheese is ~450 mg sodium at 150 g."
       - slot: lunch
         kind: standard
         title: "Chicken and Sweet Potato"
@@ -511,22 +512,23 @@ days:
     meals:
       - slot: breakfast
         kind: standard
-        title: "Savory Oatmeal"
+        title: "Savory Oatmeal with Cottage Cheese"
         add_ons: []
-        macros: { calories: 346, protein_g: 30.9, fat_g: 6.2, carbs_g: 37.7, fiber_g: 7.4 }
+        macros: { calories: 391, protein_g: 33.3, fat_g: 9.6, carbs_g: 41.9, fiber_g: 7.4 }
         dishes:
           - id: savory-oatmeal
-            name: "Savory oatmeal porridge"
+            name: "Savory oatmeal porridge, cottage cheese on the side"
             ingredients:
               - { item: "plain oats", amount: 0.5, unit: cup, grams: 40, role: carb }
-              - { item: "liquid egg whites", amount: 205, unit: g, grams: 205, role: protein }
+              - { item: "liquid egg whites", amount: 55, unit: g, grams: 55, role: protein }
               - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
+              - { item: "Good Culture cottage cheese 2%", amount: 150, unit: g, grams: 150, role: protein }
             steps:
               - "40 g oats and 67 g peas into water, simmer."
-              - "Nearly done, off the heat, 205 g egg whites in, keep stirring until thick."
-              - "1 tbsp bamboo shoots on top."
-            notes_md: "The standing recipe with its 'more egg whites' scale-up (+100 g), so it sits with the overnight oats in size."
+              - "Nearly done, off the heat, 55 g (about 3½ tbsp) egg whites in, keep stirring until thick."
+              - "1 tbsp bamboo shoots on top, 150 g cottage cheese on the side."
+            notes_md: "The standing recipe with its 150 g cottage cheese side, which carries the protein the 55 g of egg whites doesn't. Cottage cheese is ~450 mg sodium at 150 g."
       - slot: lunch
         kind: standard
         title: "Egg and Pea Scramble on Rye"

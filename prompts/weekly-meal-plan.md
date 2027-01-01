@@ -401,7 +401,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 **Dairy rules:**
 
 - **Cap dairy at roughly 200 g a day, ~1,400 g a week.** The 200 g is an average, not a per-day cap. The gate totals catalog items marked `dairy` (cottage cheese, yogurt/skyr, kefir), fails a week more than 10% over 1,400 g, and fails the same dairy twice in a day. He eats a lot of dairy and likes it, but 300–350 g of cottage cheese in one sitting is past comfortable. A snack that large is a symptom: the mains didn't deliver enough protein and the snack is backfilling 40 g+.
-- **Never the same dairy twice in a day.** The savory oatmeal takes either as its side, so whichever goes at breakfast, the other goes at the snack. Both paths land identically — 653 kcal and 62.5 g across the two — so pick on preference. On skyr-and-honey mornings the snack is cottage cheese by default; on cottage-cheese mornings it's skyr or a non-dairy protein.
+- **Never the same dairy twice in a day.** The savory oatmeal takes either as its side, so whichever goes at breakfast, the other goes at the snack. Both paths land identically — 627 kcal and 57 g across the two — so pick on preference. On skyr-and-honey mornings the snack is cottage cheese by default; on cottage-cheese mornings it's skyr or a non-dairy protein.
 - **Keep dairy even across days: 100–250 g every day.** The gate fails a live week with a day outside that band, so a 0 g day or a 350 g day has to be rebalanced (move a skyr, or make one snack non-dairy). Cottage cheese runs ~300 mg sodium per 100 g and a tablespoon of miso ~600 mg. A week swinging from 0 g of dairy one day to 350 g the next moves sodium by ~1,000 mg, which `winter-2027.md` warns shows up as 1–2 lb of water and a false stall on the 7-day trend. Flat beats optimal here.
 
 ### Soup
@@ -646,7 +646,7 @@ Brown rice is the weak one. A rice-heavy week lands around 20–25 g of fiber on
 | Baby carrots | Raw snack, no prep | 35 kcal · 2.8 g fiber |
 | Spinach | Handful into soup or stir-fry at the end | 23 kcal · 2.2 g fiber |
 
-Peas are the best of these per calorie — a legume, so protein and fiber both. In the savory oatmeal, 100 g takes that breakfast from 240 kcal / 16.5 g protein / 4 g fiber to 321 / 22 / 9. Edamame is the only vegetable here carrying real protein, which matters at a 205 g target.
+Peas are the best of these per calorie — a legume, so protein and fiber both. In the savory oatmeal, 100 g takes that breakfast from 214 kcal / 11 g protein / 4 g fiber to 295 / 16.5 / 9. Edamame is the only vegetable here carrying real protein, which matters at a 205 g target.
 
 **If food still leaves a gap, close it with psyllium.** A daily apple, generous vegetable portions and Banza where it already fits get you to roughly 28–30 g. He tops the rest up with Metamucil or psyllium, about 3 g of fiber per rounded teaspoon. Budget 1–2 tsp/day and note it in the plan rather than pretending the food alone covers it. Do not design a week needing 3+ tsp — that is a lot of gel to drink, and at that point an actual food source is better. Psyllium replaces fiber only. It brings none of the protein or micronutrients that beans or vegetables would.
 

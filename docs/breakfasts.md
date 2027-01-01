@@ -8,7 +8,7 @@
 ### 1. Savory Oatmeal Porridge
 - **Ingredients:**
   - 1/2 cup plain oats
-  - 6–8 tbsp egg whites (mixed in)
+  - About 3½ tbsp (55 g) egg whites (mixed in)
   - 1/2 cup (67 g) frozen peas
   - 1 tbsp bamboo shoots in chili oil
 - *Full recipe and variations: [recipes.md](recipes.md)*
