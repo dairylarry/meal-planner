@@ -86,6 +86,10 @@
 .include button::after { content: ''; position: absolute; inset: -5px; }
 .include button[aria-pressed='true'] { border-color: rgba(0, 0, 0, 0.12); background: var(--fill); color: #111; font-weight: 500; }
 .include button[aria-pressed='true']::before { content: '✓'; border-color: #111; background: #111; }
+/* Batches that should be cooked by now: a full row each, amber until checked */
+.include--wide { grid-template-columns: 1fr; }
+.include--wide button { --fill: #fff; height: auto; min-height: 44px; padding: 0.45rem 0.6rem; border-color: #e0b252; background: #fff6e0; color: #111; font-weight: 500; }
+.include--wide small { display: block; color: #555; font-weight: 400; }
 
 /* Store tabs: underlined, so they read as one level below the week toggle */
 /* An icon and a label under the Fixed meals switch, level with the week's dates. The tap
@@ -136,7 +140,6 @@
 .badge--hi-kcal { background: #e8dabd; color: #58410f; }
 .badge--later { background: #111; color: #fff; }
 
-.page .start .hint { margin: -0.25rem 0 0; color: #555; font-size: 0.8rem; line-height: 1.4; }
 .start .reminders { margin: 0; color: #111; font-size: 0.85rem; }
 .page .reminders { background: #fff; border: 1px solid #111; border-radius: 4px; padding: 0.6rem 0.75rem 0.35rem 0.4rem; }
 

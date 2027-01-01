@@ -48,7 +48,7 @@ Meals and Shopping List link to each other from the top right corner. Under that
 Two modes:
 
 - **Full week:** everything for all seven days, as if bought on Sunday. A line under the buttons says "From Sun 12/27". An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
-- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns that day's meals on or off, and changing the day resets it. Everything starts on except prepped meals. Later days are always included in full. A meal cooked as a batch that day is marked "(Batch)", and a leftover "(Prepped, 2 left)", with the servings left from that day on. On a day with a prepped meal, a line below says to turn it on if it isn't made.
+- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns that day's meals on or off, and changing the day resets it. Everything starts on, and later days are always included in full. "Already cooked?" lists each batch that was due before then and that a remaining meal still needs, with those meals. It starts unchecked, so the batch is bought until it's checked. A meal cooked as a batch that day is marked "(Batch)", and a leftover of a checked batch "(Prepped, 2 left)", with the servings left from that day on.
 
 Layout:
 
@@ -62,8 +62,8 @@ Layout:
 
 Rules:
 
-- **Batches count as made.** If a batch's cook is before the first day, or is turned off under "Include", nothing in `cook_ingredients` is bought, including spare rice or sweet potato for another meal. Fresh extras and sides for the remaining portions are still bought. Otherwise the whole batch is bought.
-- **A prepped meal that's off is already made.** Only its soup and fresh sides are bought, since they aren't in the batch. Turning it on means it isn't made: the list buys every serving left of that batch, plus the rice or sweet potato other meals would have taken from it.
+- **A batch due before the list starts is bought again unless it's checked as cooked.** That means its cook is before the first day, or is turned off under "Include". Unchecked, the list buys every serving the remaining meals still need, plus the rice or sweet potato other meals would have taken from it. Checked, only soup, fresh extras and sides are bought. A batch cooked on or after the first day is bought whole.
+- **Turning a meal off only skips that meal.** It says nothing about whether a batch is cooked, so later meals from the same batch are still bought. (On 12/31 a lunch turned off took Friday's beef off the list.)
 - **Rice for a batch made again** is rounded up to an amount the cooker does (`batch_g`; one scoop is the smallest). A note under Include says how much to cook. For a single serving it suggests the highest-protein carb swap instead.
 - **Shake toppers are always listed** (`topper` in the catalog, which is also the tag's text), so a shake is always possible. One the meals use is an ordinary item. If no meal uses it, the list adds one pack, tagged "Shake topper". Monthly toppers stay under "Restock if low", with the tag only when no meal uses them.
 - **Food marked `on_hand: true` on its line in the week file isn't bought.** It's listed under "Already Have", with the meals it's for, so it can be checked before shopping. Meat and fish are assumed to be in the freezer, so they still get a thaw reminder. This is separate from `on_hand` in the catalog, which hides an item completely.
@@ -160,7 +160,8 @@ The deploy workflow runs `npm test`, so a mismatch blocks publishing.
 | Sun 12/27, dinner only | All of batch 1; no salmon for Sunday lunch |
 | Mon 12/28 | Nothing from batch 1, including Monday dinner's rice |
 | Tue 12/29, dinner only | Tuesday's flank steak, all of batch 2, no Tuesday breakfast sardines |
-| Thu 12/31 | Nothing from batch 2, including Friday dinner's rice, except the fresh green beans for its leftovers |
+| Thu 12/31, batch 2 uncooked, no lunch | Friday lunch's share of batch 2 |
+| Thu 12/31, batch 2 cooked | Nothing from batch 2, including Friday dinner's rice, except the fresh green beans for its leftovers |
 
 Sides, unknown macros, a missing meal and an item not in the catalog aren't in the fixture. The tests make temporary edited copies of it for those, and compare them with Ruby too.
 

@@ -71,18 +71,17 @@ function Classes({ classes }) {
 
 const mealAt = (date, slot) => week.days.find((d) => d.date === date)?.meals.find((m) => m.slot === slot)
 
-// "Dinner (Batch)" is cooked that day; "Lunch (Prepped, 2 left)" comes from an earlier
-// cook, with the servings of it left from that day on.
-function slotLabel(date, slot) {
+// "Dinner (Batch)" is cooked that day; "Lunch (Prepped, 2 left)" comes from a batch that's
+// already cooked, with the servings of it left from that day on.
+function slotLabel(date, slot, cooked) {
   const meal = mealAt(date, slot)
   if (meal?.kind === 'batch_cook') return `${cap(slot)} (Batch)`
-  if (meal?.kind !== 'batch_leftover') return cap(slot)
+  if (meal?.kind !== 'batch_leftover' || !cooked.includes(meal.batchId)) return cap(slot)
   const left = week.days.filter((d) => d.date >= date).flatMap((d) => d.meals).filter((m) => m.batchId === meal.batchId)
   return `${cap(slot)} (Prepped, ${left.length} left)`
 }
 
-// Everything on, except food that's already made.
-const startOn = (date) => ({ date, slots: SLOTS.filter((s) => mealAt(date, s)?.kind !== 'batch_leftover') })
+const startOn = (date) => ({ date, slots: SLOTS })
 
 const servings = (n) => `${n} ${n === 1 ? 'serving' : 'servings'}`
 
@@ -100,11 +99,11 @@ function RiceNote({ rice }) {
   )
 }
 
-// What checking a prepped meal adds.
+// What a batch that isn't cooked adds.
 function Remade({ batch }) {
   return (
     <ul className="reminders">
-      <li>Buying for <strong>{servings(batch.servings)}</strong> of {titleCase(batch.title ?? 'this batch')}, to cook fresh.</li>
+      {batch.servings > 0 && <li>Buying for <strong>{servings(batch.servings)}</strong> of {titleCase(batch.title ?? 'this batch')}, to cook fresh.</li>}
       {batch.rice.map((r) => <RiceNote key={r.id} rice={r} />)}
     </ul>
   )
@@ -213,11 +212,13 @@ function WeekShopping() {
   const inWeek = when === 'current'
   const [fromToday, setFromToday] = useState(inWeek && today > week.start)
   const [start, setStart] = useState(() => week && startOn(inWeek ? today : week.start))
-  const toggleSlot = (s) => setStart({
-    ...start,
-    slots: start.slots.includes(s) ? start.slots.filter((x) => x !== s) : [...start.slots, s],
-  })
-  const list = useMemo(() => week && shoppingFrom(fromToday ? start : null), [fromToday, start])
+  // Batches are bought until they're marked as cooked, so a missed question can't leave food off.
+  const [cooked, setCooked] = useState([])
+  const toggle = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
+  const list = useMemo(() => {
+    const uncooked = week?.batches.map((b) => b.id).filter((id) => !cooked.includes(id))
+    return week && shoppingFrom(fromToday ? { ...start, uncooked } : null)
+  }, [fromToday, start, cooked])
   if (!week?.days.length) return <NoWeek />
 
   const sections = list.byMeal.map((m) => ({
@@ -247,11 +248,20 @@ function WeekShopping() {
           <div role="group" aria-label="Include">
             Include (For {formatDay(start.date)} only)
             <div className="include">
-              {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => toggleSlot(s)}>{slotLabel(start.date, s)}</button>)}
+              {SLOTS.map((s) => <button key={s} className={`meal--${s}`} aria-pressed={start.slots.includes(s)} onClick={() => setStart({ ...start, slots: toggle(start.slots, s) })}>{slotLabel(start.date, s, cooked)}</button>)}
             </div>
           </div>
-          {SLOTS.some((s) => mealAt(start.date, s)?.kind === 'batch_leftover') && (
-            <p className="hint">Don't have a prepped meal? Check it to add its ingredients.</p>
+          {list.earlier.length > 0 && (
+            <div role="group" aria-label="Already cooked?">
+              Already cooked?
+              <div className="include include--wide">
+                {list.earlier.map((b) => (
+                  <button key={b.id} aria-pressed={cooked.includes(b.id)} onClick={() => setCooked(toggle(cooked, b.id))}>
+                    <span>{titleCase(b.title ?? 'Batch')}<small>For {b.for.map(formatMeal).join(', ')}</small></span>
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
           {list.remade.map((b) => <Remade key={b.id} batch={b} />)}
         </div>
