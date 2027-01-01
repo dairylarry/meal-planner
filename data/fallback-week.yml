@@ -57,20 +57,20 @@ days:
         kind: standard
         title: "Chicken and Sweet Potato"
         add_ons: []
-        macros: { calories: 630, protein_g: 56.5, fat_g: 15.2, carbs_g: 64.3, fiber_g: 9.7 }
+        macros: { calories: 628, protein_g: 79.3, fat_g: 18.1, carbs_g: 32.1, fiber_g: 4.9 }
         dishes:
           - id: fallback-lunch-chicken
             name: "Chicken and Sweet Potato"
             ingredients:
-              - { item: "chicken breast", amount: 8, unit: oz, grams: 227, role: protein }
-              - { item: "frozen sweet potato", amount: 320, unit: g, grams: 320, role: carb }
+              - { item: "chicken breast", amount: 1, unit: breast, grams: 340, role: protein }
+              - { item: "frozen sweet potato", amount: 160, unit: g, grams: 160, role: carb }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
             steps:
-              - "320 g frozen sweet potato, covered, microwave 7 min."
-              - "Pan medium-high, 1 tsp olive oil, 8 oz chicken sliced thin, 5–6 min until cooked through."
+              - "160 g frozen sweet potato (about half the bag), covered, microwave 4 min."
+              - "Pan medium-high, 1 tsp olive oil, 1 chicken breast (about 12 oz) sliced thin, 6–7 min until cooked through."
               - "Over the sweet potato, 1 tsp olive oil and 1 tsp light soy."
-            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. **Carb swap**, same calories as the 320 g sweet potato: 1 Japanese sweet potato, about 212 g (pierce, microwave 8 min) · 1 large potato, about 357 g raw, skin on (cube and boil 15 min, or pierce and microwave 8–10 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
+            notes_md: "Assumes will be eaten with a vegetable side (~60 kcal, 6 g fiber), not included in the numbers above. A whole breast, so the sweet potato is half a serving to keep the calories. **Carb swap**, same calories as the 160 g sweet potato: half a Japanese sweet potato, about 106 g (pierce, microwave 5 min) · half a large potato, about 180 g raw, skin on (cube and boil 15 min). **Sodium:** the 1 tsp light soy is about 280 mg of this meal. Go lighter on it on a salty day."
         alt: { source: huel, topper: fairlife, notes_md: "Best kept to a few lunches a week." }
         veg_side: true
         hi_kcal: true
@@ -563,26 +563,26 @@ days:
         kind: standard
         title: "Chicken and Broccoli Lo Mein, Egg Drop Soup"
         add_ons: [egg-drop-tofu-soup]
-        macros: { calories: 732, protein_g: 75.4, fat_g: 17.6, carbs_g: 73.3, fiber_g: 16.6 }
+        macros: { calories: 731.9, protein_g: 93.7, fat_g: 19.9, carbs_g: 46.2, fiber_g: 13 }
         dishes:
           - id: fallback-chicken-lomein
             name: "Chicken and Broccoli Lo Mein, Egg Drop Soup"
             ingredients:
-              - { item: "chicken breast", amount: 8, unit: oz, grams: 227, role: protein }
+              - { item: "chicken breast", amount: 1, unit: breast, grams: 340, role: protein }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "frozen broccoli", amount: 300, unit: g, grams: 300, role: veg }
               - { item: "garlic", amount: 2, unit: clove, grams: 6, role: aromatic }
               - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
               - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
               - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
-              - { item: "Barilla protein pasta", amount: 81, unit: g, grams: 81, role: carb, basis: dry }
+              - { item: "Barilla protein pasta", amount: 41, unit: g, grams: 41, role: carb, basis: dry }
             steps:
-              - "81 g dry Barilla Protein+ spaghetti into boiling water, 10 min, drain."
+              - "41 g dry Barilla Protein+ spaghetti (about 1.5 oz) into boiling water, 10 min, drain."
               - "300 g frozen broccoli, covered, microwave 5 min, drain."
-              - "8 oz chicken sliced thin. Pan high, 1 tsp olive oil, chicken 5–6 min until cooked through."
+              - "1 chicken breast (about 12 oz) sliced thin. Pan high, 1 tsp olive oil, chicken 6–7 min until cooked through."
               - "2 cloves garlic, sliced, 30 sec."
               - "Pasta and broccoli in, 1 tbsp light soy, 1 tbsp oyster sauce, toss 1 min. Heat off, 1 tsp sesame oil."
-            notes_md: "**Carb swap**, same calories as the 81 g Barilla: 81 g dry Banza (boil a minute under the box time) · 75 g dry brown rice (boil 30 min), with the chicken and broccoli over it. **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
+            notes_md: "A whole breast, so the pasta is half a serving to keep the calories. **Carb swap**, same calories as the 41 g Barilla: 41 g dry Banza (boil a minute under the box time). **Soup swap:** the miso soup works in place of the egg drop soup: about 40 kcal and 6 g protein less, and a little more sodium (~630 mg a bowl vs ~425). **Sodium:** the 1 tbsp light soy and the 1 tbsp oyster sauce are about 1,390 mg of this meal. Go lighter on either, or drop the oyster sauce, on a salty day."
 extras:
   - slot: dinner
     kind: standard
