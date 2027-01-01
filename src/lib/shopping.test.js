@@ -188,8 +188,24 @@ describe('from a given meal', () => {
     // Either way, it says which meals are counting on the batch.
     const asked = build(FIXTURE, start).earlier
     expect(asked).toMatchObject([{ id: 2 }])
-    expect(asked[0].for).toContain('2027-01-01 lunch')
-    expect(asked[0].for).not.toContain('2026-12-31 lunch')
+    expect(asked[0].for).toEqual(['2027-01-01 lunch'])
+  })
+
+  it('keeps meals that only use a batch\'s spare rice apart from its leftovers', () => {
+    const [mon] = build(FIXTURE, { date: '2026-12-28' }).earlier
+    expect(mon.for).toEqual(['2026-12-28 lunch', '2026-12-29 lunch'])
+    expect(mon.spare).toEqual({ name: 'Brown rice', for: ['2026-12-28 dinner'] })
+  })
+
+  it.each(weekPaths)('names only a batch\'s own meals, from any day: %s', (path) => {
+    const week = loadWeek(path)
+    const meals = new Map(week.days.flatMap((d) => d.meals.map((m) => [`${d.date} ${m.slot}`, m])))
+    const asked = week.days.flatMap((d) => build(path, { date: d.date }).earlier)
+    if (path === FIXTURE) expect(asked.length).toBeGreaterThan(0)
+    for (const b of asked) {
+      for (const key of b.for) expect([key, meals.get(key).batch?.id ?? meals.get(key).batch_ref]).toEqual([key, b.id])
+      for (const key of b.spare?.for ?? []) expect([key, meals.get(key).carb_from]).toEqual([key, b.id])
+    }
   })
 
   it('asks about a batch only while a meal still needs it', () => {

@@ -29,6 +29,7 @@ Meals and Shopping List link to each other from the top right corner. Under that
 - A Sun–Sat strip switches days. A "Week" button shows all seven days.
 - A meal card shows the slot, title and macros. Tapping it shows ingredients, steps and the Huel option. A meal with more than one dish (a side or soup) has an expandable section for each, with the first open. Macros then say what they cover: "Whole meal", "This dish only", or that a dish is counted in the whole meal, when the data has no numbers for it alone. A batch cook's say "one plate".
 - Card macros include soup and sides. The day total sits in its own box, calories large and against target. A line below says what supplements add, so the cards add up to it. Macros are rounded to whole numbers on screen only.
+- Rice in an ingredient list shows its dry and cooked weight ("75 g dry / ≈230 g cooked"). The cooked weight is worked out from the catalog's `cooked_yield`, to the nearest 10 g, so changing the yield updates every recipe.
 - Instructions show as one step per line. The app uses a dish's `steps` list when there is one, and otherwise splits its notes by sentence. A note under the steps is laid out for reading: each bold topic ("Carb swap", "Sodium") is a bullet, and options separated by " · " become a list under it. A note with one topic stays a paragraph. A "Soup swap" topic moves from the main dish's note to the soup's section.
 - A leftover is tagged "Prepped". It takes its macros and ingredients from its cook meal, and shows its own reheat steps.
 - A snack has no title in the data, so its title is built from its ingredients.
@@ -48,7 +49,7 @@ Meals and Shopping List link to each other from the top right corner. Under that
 Two modes:
 
 - **Full week:** everything for all seven days, as if bought on Sunday. A line under the buttons says "From Sun 12/27". An item that won't keep until it's eaten stays on the list, tagged "For Tue 12/29": the first day it's eaten, which is also the day to buy it.
-- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns that day's meals on or off, and changing the day resets it. Everything starts on, and later days are always included in full. "Already cooked?" lists each batch that was due before then and that a remaining meal still needs, with those meals. It starts unchecked, so the batch is bought until it's checked. A meal cooked as a batch that day is marked "(Batch)", and a leftover of a checked batch "(Prepped, 2 left)", with the servings left from that day on.
+- **From today:** only what the remaining meals need. A picker sets the first day (today by default). "Include" turns that day's meals on or off, and changing the day resets it. Everything starts on, and later days are always included in full. "Already cooked?" lists each batch that was due before then and that a remaining meal still needs, with those meals. A meal that only takes its spare rice is named apart from its leftovers. It starts unchecked, so the batch is bought until it's checked. A meal cooked as a batch that day is marked "(Batch)", and a leftover of a checked batch "(Prepped, 2 left)", with the servings left from that day on.
 
 Layout:
 

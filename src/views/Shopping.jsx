@@ -83,6 +83,13 @@ function slotLabel(date, slot, cooked) {
 
 const startOn = (date) => ({ date, slots: SLOTS })
 
+// "For Tue 12/29 lunch. Its brown rice is also for Tue 12/29 dinner."
+function batchUse({ for: meals, spare }) {
+  const list = (keys) => keys.map(formatMeal).join(', ')
+  const rice = spare && `Its ${(spare.name || 'starch').toLowerCase()} is ${meals.length ? 'also ' : ''}for ${list(spare.for)}`
+  return [meals.length > 0 && `For ${list(meals)}`, rice].filter(Boolean).join('. ')
+}
+
 const servings = (n) => `${n} ${n === 1 ? 'serving' : 'servings'}`
 
 function RiceNote({ rice }) {
@@ -257,7 +264,7 @@ function WeekShopping() {
               <div className="include include--wide">
                 {list.earlier.map((b) => (
                   <button key={b.id} aria-pressed={cooked.includes(b.id)} onClick={() => setCooked(toggle(cooked, b.id))}>
-                    <span>{titleCase(b.title ?? 'Batch')}<small>For {b.for.map(formatMeal).join(', ')}</small></span>
+                    <span>{titleCase(b.title ?? 'Batch')}<small>{batchUse(b)}</small></span>
                   </button>
                 ))}
               </div>

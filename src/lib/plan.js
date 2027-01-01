@@ -1,5 +1,5 @@
 // The week the app is showing, resolved once from the bundled data.
-import { createCatalog } from './catalog.js'
+import { cookedWeight, createCatalog } from './catalog.js'
 import { catalog, fallbackWeek, huel, standing, weeks } from './data.js'
 import { fixedMenu, fixedShopping, vegSides } from './fixed.js'
 import { suggestHuel } from './huel.js'
@@ -28,6 +28,7 @@ export const fixedEntries = [...fixedMeals, ...fixedSides] // everything that ca
 export const fixedShoppingFor = (picks) => fixedShopping(fixedEntries, picks, standing, catalog)
 export const proteinsFor = (day) => proteinsOn(day, week, createCatalog(catalog))
 const products = createCatalog(catalog)
+export const cookedOf = (ingredient) => cookedWeight(products, ingredient)
 // The Huel swap for a meal, its ingredients under the names on the shopping list.
 export function huelFor(meal) {
   const h = suggestHuel(meal, week, huel)

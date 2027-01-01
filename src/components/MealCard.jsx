@@ -3,19 +3,22 @@ import Macros from './Macros'
 import Markdown from './Markdown'
 import Steps from './Steps'
 import { formatDay } from '../lib/dates'
-import { cap, formatAmount, formatMeal, macrosCover, titleCase } from '../lib/format'
-import { eyeballGuide, huelFor } from '../lib/plan'
+import { cap, formatAmount, formatCooked, formatMeal, macrosCover, titleCase } from '../lib/format'
+import { cookedOf, eyeballGuide, huelFor } from '../lib/plan'
 
 function Ingredients({ items }) {
   if (!items.length) return null
   return (
     <ul className="rows">
-      {items.map((i, n) => (
-        <li key={n}>
-          <span>{i.item}{i.note && <small>{i.note}</small>}</span>
-          <span className="qty">{formatAmount(i)}</span>
-        </li>
-      ))}
+      {items.map((i, n) => {
+        const cooked = cookedOf(i)
+        return (
+          <li key={n}>
+            <span>{i.item}{i.note && <small>{i.note}</small>}</span>
+            <span className="qty">{cooked ? formatCooked(cooked) : formatAmount(i)}</span>
+          </li>
+        )
+      })}
     </ul>
   )
 }

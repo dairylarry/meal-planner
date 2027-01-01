@@ -76,17 +76,19 @@ const MAX_PROTEIN_LOSS = 10 // g
 
 // The Huel to offer in place of a meal: the add-on the plan names, else the closest to
 // the main (soup and sides stay), by validate.rb's rule: closest in calories among those
-// at most 10 g of protein short, or the most protein if none are. Null for a snack.
+// at most 10 g of protein short, or the most protein if none are. A dinner isn't offered
+// one with caffeine, unless the plan names it. Null for a snack.
 export function suggestHuel(meal, week, h) {
   if (meal.kind === 'snack') return null
   const options = [baseOption(h), ...topperOptions(h)]
   const named = meal.alt && options.find((o) => o.id === meal.alt.topper)
   const { calories, protein_g: protein } = meal.ownMacros
   if (!named && (protein == null || calories == null)) return null
+  const offered = options.filter((o) => meal.slot !== 'dinner' || !h.toppers?.[o.id]?.caffeine)
   const gap = (o) => Math.abs(o.macros.calories - calories)
-  const enough = options.filter((o) => o.macros.protein_g >= protein - MAX_PROTEIN_LOSS)
+  const enough = offered.filter((o) => o.macros.protein_g >= protein - MAX_PROTEIN_LOSS)
   const moreProtein = (a, b) => b.macros.protein_g - a.macros.protein_g
-  const option = named || (enough.length ? enough.sort((a, b) => gap(a) - gap(b) || moreProtein(a, b)) : options.sort(moreProtein))[0]
+  const option = named || (enough.length ? enough.sort((a, b) => gap(a) - gap(b) || moreProtein(a, b)) : offered.sort(moreProtein))[0]
   return { ...option, notes: named ? meal.alt.notes : null, batchCost: batchCost(meal, week) }
 }
 

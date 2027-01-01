@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, macrosCover, titleCase, withPounds } from './format.js'
+import { formatAmount, formatCooked, macrosCover, titleCase, withPounds } from './format.js'
 import { huelAddOns, huelMenu, shakeMenus, suggestHuel } from './huel.js'
 import { instructions, layOutNote, moveSoupSwap } from './instructions.js'
 import { parseYaml } from './parse.js'
-import { createCatalog } from './catalog.js'
+import { cookedWeight, createCatalog } from './catalog.js'
 import { prepareOn } from './prepare.js'
 import { proteinsOn } from './proteins.js'
 import { bestCarbSwap } from './swaps.js'
@@ -23,6 +23,15 @@ describe('Huel for a meal', () => {
     expect(pick(659, 64.3)).toBe('huel-scoop')
     expect(pick(1100, 110)).toBe('cottage-fairlife') // none has enough, so the most protein
     for (const m of week.days.flatMap((d) => d.meals)) expect(suggestHuel(m, week, huel) === null).toBe(m.kind === 'snack')
+  })
+  it('offers no caffeine at dinner', () => {
+    const caffeine = Object.entries(huel.toppers).filter(([, t]) => t.caffeine)
+    expect(caffeine.length).toBeGreaterThan(0)
+    for (const [id, t] of caffeine) {
+      const same = { alt: null, ownMacros: t.total }
+      expect(suggest('2026-12-29 lunch', same).id).toBe(id)
+      expect(suggest('2026-12-29 dinner', same).id).not.toBe(id)
+    }
   })
   it('uses the add-on the plan names, with its note', () => {
     const s = suggest('2026-12-29 dinner')
@@ -154,6 +163,17 @@ it('puts titles in Title Case', () => {
   expect(titleCase('Good Culture cottage cheese 2%, apple')).toBe('Good Culture Cottage Cheese 2%, Apple')
   expect(titleCase('flank stir-fry with pepper and onion')).toBe('Flank Stir-Fry with Pepper and Onion')
   expect(titleCase("+ 200 g cottage cheese + 1 bottle (14 oz) StarKist")).toBe('+ 200 g Cottage Cheese + 1 Bottle (14 oz) StarKist')
+})
+
+it('shows rice dry and cooked, from the catalog\'s yield', () => {
+  const catalog = createCatalog({ rice: { name: 'Rice', cooked_yield: 3.1 }, oats: { name: 'Oats' } })
+  const text = (i) => { const w = cookedWeight(catalog, i); return w && formatCooked(w) }
+  expect(text({ item: 'rice', grams: 75, basis: 'dry' })).toBe('75 g dry / ≈230 g cooked')
+  expect(text({ item: 'rice', grams: 300, basis: 'dry' })).toBe('300 g dry / ≈930 g cooked')
+  expect(text({ item: 'rice', grams: 200, basis: 'cooked' })).toBe('200 g cooked')
+  expect(text({ item: 'oats', grams: 40, basis: 'dry' })).toBeNull()
+  const real = createCatalog(grocery)
+  for (const item of ['brown rice', 'white rice']) expect(cookedWeight(real, { item, grams: 75 }).cooked).toBeGreaterThan(150)
 })
 
 it('formats amounts', () => {

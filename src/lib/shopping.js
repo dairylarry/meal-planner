@@ -151,7 +151,15 @@ function collectUses(file, recipes, catalog, start) {
     // Spare rice or sweet potato for another meal counts too.
     const spareFor = meals.filter((m) => m.carb_from === id && isFrom(start, m.date, m.slot))
     if (!made || !(eaters.length + spareFor.length)) continue
-    earlier.push({ id, title: b.cook.title ?? null, for: mealKeys([...eaters, ...spareFor]) })
+    const spareIds = spareFor.flatMap((m) => (m.dishes ?? []).flatMap((d) => d.ingredients ?? []))
+      .filter((i) => i.role === 'carb').flatMap((i) => catalog.resolve(i.item)).filter((c) => b.cookIds.has(c))
+    earlier.push({
+      id,
+      title: b.cook.title ?? null,
+      for: mealKeys(eaters),
+      // Other meals that only take its spare rice or sweet potato.
+      spare: spareFor.length ? { name: [...new Set(spareIds)].map((c) => catalog.items[c].name).join(', '), for: mealKeys(spareFor) } : null,
+    })
     if (!start.uncooked?.includes(id)) continue
     b.remade = true
     // One plate's worth of what was in the pot, for each serving left.

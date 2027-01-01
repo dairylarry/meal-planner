@@ -41,6 +41,9 @@ function amountText(n) {
 const PLURALS = { clove: 'cloves', slice: 'slices', can: 'cans', cup: 'cups', scoop: 'scoops', head: 'heads', bunch: 'bunches', piece: 'pieces', pouch: 'pouches', container: 'containers' }
 const unitText = (amount, unit) => (amount > 1 ? (PLURALS[unit] ?? unit) : unit)
 
+// "75 g dry / ≈230 g cooked", from cookedWeight
+export const formatCooked = ({ dry, cooked }) => (dry == null ? `${num(cooked)} g cooked` : `${num(dry)} g dry / ≈${num(cooked)} g cooked`)
+
 // "9 oz (255 g)", "1/2 cup (40 g)", "150 g", "2"
 export function formatAmount({ amount, unit, grams }) {
   const g = grams != null ? `${num(grams)} g` : null

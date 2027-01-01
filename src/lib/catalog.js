@@ -29,3 +29,13 @@ export function createCatalog(items) {
 
   return { items: items ?? {}, resolve, unmatched }
 }
+
+// What an ingredient weighs once cooked, for food the catalog gives a `cooked_yield`
+// (rice): { dry, cooked } in grams. The cooked weight is an estimate, so it's to the
+// nearest 10 g. One already measured cooked has no dry weight. Null for anything else.
+export function cookedWeight(catalog, { item, grams, basis }) {
+  const ids = catalog.resolve(item)
+  const times = ids.length === 1 && catalog.items[ids[0]].cooked_yield
+  if (!times || !grams) return null
+  return basis === 'cooked' ? { dry: null, cooked: grams } : { dry: grams, cooked: Math.round((grams * times) / 10) * 10 }
+}
