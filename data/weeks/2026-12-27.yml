@@ -324,57 +324,10 @@ days:
         notes_md: "Non-dairy because the skyr was at breakfast."
 
       - slot: dinner
-        kind: batch_cook
-        title: "Ground Beef Rice Skillet"
-        batch: { id: 2, portions: 4, carb_servings: 4 }
-        add_ons: []
-        macros: { calories: 791.9, protein_g: 74.7, fat_g: 19.3, carbs_g: 78.3, fiber_g: 6.9 }
-        alt: { source: huel, topper: cottage-fairlife }
-        dishes:
-          - id: beef-rice-skillet
-            name: "Ground beef skillet with zucchini and peppers over brown rice"
-            cook:
-              cook_ingredients:
-                - { item: "ground beef 93/7", amount: 2, unit: lb, grams: 908, role: protein }
-                - { item: "liquid egg whites", amount: 600, unit: g, grams: 600, role: protein }
-                - { item: "onion", amount: 1, unit: ea, grams: 240, role: veg }
-                - { item: "garlic", amount: 5, unit: clove, grams: 16, role: aromatic }
-                - { item: "zucchini", amount: 600, unit: g, grams: 600, role: veg }
-                - { item: "bell pepper", amount: 3, unit: ea, grams: 320, role: veg }
-                - { item: "light soy", amount: 4, unit: tbsp, grams: 64, role: sauce }
-                - { item: "oyster sauce", amount: 4, unit: tbsp, grams: 72, role: sauce }
-                - { item: "brown rice", amount: 1.5, unit: cup, grams: 300, role: carb, basis: dry, note: "2 scoops, 4 servings" }
-              storage_md: "Three containers, each a quarter of the skillet over ~230 g cooked rice: Thu lunch, Fri lunch, Sat lunch. Saturday's is day 3, the last day the batch keeps."
-            ingredients:
-              - { item: "ground beef 93/7", amount: 8, unit: oz, grams: 227, role: protein }
-              - { item: "liquid egg whites", amount: 150, unit: g, grams: 150, role: protein }
-              - { item: "onion", amount: 60, unit: g, grams: 60, role: veg }
-              - { item: "garlic", amount: 1.3, unit: clove, grams: 4, role: aromatic }
-              - { item: "zucchini", amount: 150, unit: g, grams: 150, role: veg }
-              - { item: "bell pepper", amount: 80, unit: g, grams: 80, role: veg }
-              - { item: "light soy", amount: 1, unit: tbsp, grams: 16, role: sauce }
-              - { item: "oyster sauce", amount: 1, unit: tbsp, grams: 18, role: sauce }
-              - { item: "brown rice", amount: 0.38, unit: cup, grams: 75, role: carb, basis: dry }
-            steps:
-              - "300 g dry brown rice (2 scoops) into the rice cooker, brown setting."
-              - "Large pan or wok high, no oil, 2 lb ground beef 93/7 in, break it up, 7–8 min until browned."
-              - "1 large onion diced and 5 cloves garlic minced in, 2 min."
-              - "600 g zucchini in half-moons and 3 bell peppers diced in, 4 min."
-              - "4 tbsp light soy and 4 tbsp oyster sauce, toss 1 min. Push it to the sides, 600 g liquid egg whites into the middle, scramble 2 min until just set, fold through. Split the pan in four."
-              - "Rice done (~930 g cooked): one ~230 g plate for tonight, three ~230 g portions into the containers."
-              - "Tonight's plate: a quarter of the skillet over the rice, the gai lan alongside."
-            notes_md: "93/7 renders enough fat to brown without oil. 8 oz of beef a portion, with 150 g of egg whites scrambled through to bring it back over 200 g protein a day. Beef is bought Sunday and frozen on arrival; it moves to the fridge Tuesday night."
-        sides:
-          - id: blanched-gai-lan
-            name: "Blanched gai lan"
-            ingredients:
-              - { item: "gai lan", amount: 300, unit: g, grams: 300, role: veg }
-              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
-            steps:
-              - "Pot of water to a boil, 300 g gai lan in, 2–3 min for the stems, drain well, a pinch of salt."
-            notes_md: "The rest of Sunday's gai lan, on day 3 of its 3–4 day life. If it's gone limp, swap in 300 g Taiwan cabbage."
-        sides_macros: { calories: 66, protein_g: 3.3, fat_g: 2.1, carbs_g: 11.4, fiber_g: 7.5 }
-        no_alt_md: "Move the cook rather than skip it: it feeds Thu, Fri and Sat lunch."
+        kind: open_slot
+        title: "Off-plan (skillet not cooked)"
+        target: { calories: 857.9, protein_g: 78, fat_g: 21.4, carbs_g: 89.7, fiber_g: 14.4 }
+        notes_md: "The beef skillet batch wasn't cooked. Counted at what was planned (the skillet portion and the gai lan side); the real meal is in Cronometer."
 
   # ---------------------------------------------------------------- THU 12/31 ----
   - date: 2026-12-31
@@ -404,27 +357,10 @@ days:
               - "1 can MW Polar on the toast, egg on top, squeeze of 1/2 lemon, 1 tsp chili crisp."
 
       - slot: lunch
-        kind: batch_leftover
-        title: "Ground Beef Rice Skillet"
-        from: { date: 2026-12-30, slot: dinner }
-        batch_ref: 2
-        add_ons: []
-        dishes:
-          - id: beef-rice-skillet
-            name: "Ground beef skillet with zucchini and peppers over brown rice"
-            steps:
-              - "Skillet and rice together, covered, microwave 2.5 min, stir halfway."
-            notes_md: "Reheats whole: the vegetables are already cooked into the sauce. Travels in one container."
-        sides:
-          - id: blanched-napa
-            name: "Blanched napa"
-            ingredients:
-              - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
-              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
-            steps:
-              - "Pot of water to a boil, 300 g napa cut in 2-inch pieces, 2 min, drain well, a pinch of salt."
-            notes_md: "Napa keeps two weeks, so it covers the back half of the week."
-        sides_macros: { calories: 39, protein_g: 3.3, fat_g: 0.6, carbs_g: 6.6, fiber_g: 3.6 }
+        kind: open_slot
+        title: "Off-plan (skillet not cooked)"
+        target: { calories: 830.9, protein_g: 78, fat_g: 19.9, carbs_g: 84.9, fiber_g: 10.5 }
+        notes_md: "The beef skillet wasn't cooked, so there was no leftover. Counted at what was planned; the real meal is in Cronometer."
 
       - slot: snack
         kind: snack
@@ -473,7 +409,7 @@ days:
         kind: standard
         title: "Savory Oatmeal with Cottage Cheese"
         add_ons: []
-        macros: { calories: 432, protein_g: 39.5, fat_g: 10.9, carbs_g: 43.6, fiber_g: 7.4 }
+        macros: { calories: 473, protein_g: 45.8, fat_g: 12.2, carbs_g: 45.4, fiber_g: 7.4 }
         dishes:
           - id: savory-oatmeal
             name: "Savory oatmeal porridge"
@@ -482,35 +418,36 @@ days:
               - { item: "liquid egg whites", amount: 55, unit: g, grams: 55, role: protein }
               - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
-              - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "Good Culture cottage cheese 2%", amount: 250, unit: g, grams: 250, role: protein }
             steps:
               - "40 g oats and 67 g frozen peas into water, simmer 5 min."
               - "Nearly done, off the heat, 55 g (about 3½ tbsp) egg whites in, keep stirring until thick."
-              - "1 tbsp bamboo shoots on top. 200 g cottage cheese on the side."
-            notes_md: "The standing pairing with cottage cheese, so the snack is non-dairy today."
+              - "1 tbsp bamboo shoots on top. 250 g cottage cheese on the side."
+            notes_md: "The standing pairing with cottage cheese, scaled to 250 g for protein. The snack is non-dairy today."
 
       - slot: lunch
-        kind: batch_leftover
-        title: "Ground Beef Rice Skillet"
-        from: { date: 2026-12-30, slot: dinner }
-        batch_ref: 2
+        kind: standard
+        title: "Tuna and Edamame with Eggs and Japanese Sweet Potato"
         add_ons: []
+        macros: { calories: 866.1, protein_g: 75.2, fat_g: 26, carbs_g: 89.9, fiber_g: 17.6 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
-          - id: beef-rice-skillet
-            name: "Ground beef skillet with zucchini and peppers over brown rice"
-            steps:
-              - "Skillet and rice together, covered, microwave 2.5 min, stir halfway."
-            notes_md: "Reheats whole and travels in one container. Third portion of batch 2 (day 2); Saturday's is the last."
-        sides:
-          - id: blanched-napa
-            name: "Blanched napa"
+          - id: tuna-pouch-bowl
+            name: "Tuna pouch bowl with edamame, cucumber and eggs"
             ingredients:
-              - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
-              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+              - { item: "StarKist chunk light tuna pouch", amount: 2, unit: pouch, grams: 148, role: protein }
+              - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
+              - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "cucumber", amount: 150, unit: g, grams: 150, role: veg }
+              - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
+              - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
             steps:
-              - "Pot of water to a boil, 300 g napa cut in 2-inch pieces, 2 min, drain well, a pinch of salt."
-            notes_md: "The second half of the napa."
-        sides_macros: { calories: 39, protein_g: 3.3, fat_g: 0.6, carbs_g: 6.6, fiber_g: 3.6 }
+              - "2 eggs into boiling water, 9 min, into cold water, peel, halve."
+              - "1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once."
+              - "200 g frozen edamame, covered, microwave 4 min, drain."
+              - "150 g cucumber sliced. 2 pouches tuna, edamame and cucumber in a bowl, 1 tsp sesame oil, 1 tsp light soy, toss. Eggs on top, sweet potato alongside."
+            notes_md: "Rebuilt Fri 1/1: the skillet this lunch was planned around wasn't cooked, so Saturday's tuna bowl moves here, with 2 hard-boiled eggs for protein. Assembly, not a cook: dinner is today's cook. Two of the three tuna pouches the week allows."
 
       - slot: snack
         kind: snack
@@ -571,42 +508,35 @@ days:
         kind: standard
         title: "Sunny-Side Eggs with Rye"
         add_ons: []
-        macros: { calories: 412, protein_g: 26.9, fat_g: 16.2, carbs_g: 34.7, fiber_g: 8 }
+        macros: { calories: 484, protein_g: 33.2, fat_g: 21, carbs_g: 35.1, fiber_g: 8 }
         dishes:
           - id: sunny-side-eggs
             name: "Sunny-side up eggs"
             ingredients:
-              - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
+              - { item: "whole egg", amount: 3, unit: egg, grams: 150, role: protein }
               - { item: "liquid egg whites", amount: 100, unit: g, grams: 100, role: protein }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "Mestemacher whole rye", amount: 1, unit: slice, grams: 71, role: carb }
             steps:
-              - "1 tsp olive oil in a cold pan, 2 eggs in, 100 g liquid egg whites poured around them, low heat, lid on, 3–4 min."
+              - "1 tsp olive oil in a cold pan, 3 eggs in, 100 g liquid egg whites poured around them, low heat, lid on, 3–4 min."
               - "Toast 1 slice rye."
-            notes_md: "The standing recipe with its egg-white scale-up (+52 kcal, +10.9 g): pickleball or a run today."
+            notes_md: "The standing recipe with two scale-ups, a third egg (+72 kcal, +6.3 g) and egg whites (+52, +10.9 g): pickleball or a run today, and lunch is a Huel."
 
       - slot: lunch
-        kind: batch_leftover
-        title: "Ground Beef Rice Skillet"
-        from: { date: 2026-12-30, slot: dinner }
-        batch_ref: 2
+        kind: standard
+        title: "Huel with Fruit and Fairlife"
         add_ons: []
+        macros: { calories: 610, protein_g: 64, fat_g: 16.5, carbs_g: 54.5, fiber_g: 12.5 }
         dishes:
-          - id: beef-rice-skillet
-            name: "Ground beef skillet with zucchini and peppers over brown rice"
-            steps:
-              - "Skillet and rice together, covered, microwave 2.5 min, stir halfway."
-            notes_md: "Last portion of batch 2, day 3: the last day it keeps. If Saturday slips, it goes in the bin rather than to Sunday."
-        sides:
-          - id: blanched-napa
-            name: "Blanched napa"
+          - id: huel-fruit-fairlife
+            name: "Huel with fruit and Fairlife"
             ingredients:
-              - { item: "napa cabbage", amount: 300, unit: g, grams: 300, role: veg }
-              - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
+              - { item: "Huel Black", amount: 2, unit: scoop, grams: 90, role: protein }
+              - { item: "frozen berry mix", amount: 1, unit: cup, grams: 140, role: other }
+              - { item: "Fairlife fat-free milk", amount: 1.75, unit: cup, grams: 414, role: protein }
             steps:
-              - "Pot of water to a boil, 300 g napa cut in 2-inch pieces, 2 min, drain well, a pinch of salt."
-            notes_md: "Napa keeps two weeks; buy 300 g more with the rest."
-        sides_macros: { calories: 39, protein_g: 3.3, fat_g: 0.6, carbs_g: 6.6, fiber_g: 3.6 }
+              - "2 scoops Huel Black, 1 cup frozen berries and 14 oz (1¾ cups) Fairlife, blended. About 2 min."
+            notes_md: "Rebuilt Fri 1/1: no skillet left and dinner is today's cook, so lunch is the zero-prep Huel. Huel Black 2 scoops 400 kcal / 40 g (label), fruit ~70 kcal, Fairlife 14 oz 140 kcal / 23 g."
 
       - slot: snack
         kind: snack
@@ -621,25 +551,25 @@ days:
         kind: standard
         title: "Chicken with Tomato and Zucchini over Banza"
         add_ons: []
-        macros: { calories: 827.7, protein_g: 98.7, fat_g: 23.6, carbs_g: 60.7, fiber_g: 11.7 }
+        macros: { calories: 963.4, protein_g: 108, fat_g: 26.1, carbs_g: 83.6, fiber_g: 15.3 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: chicken-banza
             name: "Chicken with tomato and zucchini over Banza"
             ingredients:
               - { item: "chicken breast", amount: 1, unit: breast, grams: 340, role: protein }
-              - { item: "banza", amount: 73, unit: g, grams: 73, role: carb }
+              - { item: "banza", amount: 113, unit: g, grams: 113, role: carb }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "garlic", amount: 3, unit: clove, grams: 9, role: aromatic }
               - { item: "tomatoes", amount: 250, unit: g, grams: 250, role: veg }
               - { item: "zucchini", amount: 200, unit: g, grams: 200, role: veg }
               - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
             steps:
-              - "Pot of water to a boil, 73 g Banza (about a third of the box), 1 min under the box time, drain."
+              - "Pot of water to a boil, 113 g Banza (half the box), 1 min under the box time, drain."
               - "1 chicken breast (about 12 oz) sliced thin. Pan medium-high, 1 tsp olive oil, chicken 6–7 min until cooked through, out."
               - "1 tsp olive oil, 3 cloves garlic sliced 30 sec, 250 g tomatoes chopped and 200 g zucchini in half-moons, a pinch of salt, 5 min until saucy."
               - "Chicken back in, Banza in, toss 30 sec."
-            notes_md: "The breast frozen on Sunday; it moves to the fridge Friday night. A whole breast, so the Banza is trimmed to keep the calories. Western plate, so no soup."
+            notes_md: "The breast frozen on Sunday; it moves to the fridge Friday night. A whole breast with the full half box of Banza: lunch is a Huel, so the day has room. Western plate, so no soup."
 
 appendix:
   - tag: holidays
@@ -647,6 +577,6 @@ appendix:
   - tag: late-build
     md: "Built Tue 12/29, so Sunday and Monday are already past. For what's left to buy, run `ruby scripts/shopping.rb data/weeks/2026-12-27.yml --from 2026-12-29`."
   - tag: outlier
-    md: "Monday's flank dinner has no starch and runs the day's fat high, by design: the egg drop soup carries the meal and batch 1's fourth rice serving goes to Tuesday. The beef skillet is 8 oz of beef with 150 g egg whites scrambled through, four portions from 2 lb: Wednesday dinner, then Thursday, Friday and Saturday lunch. Saturday's is day 3, with no slack."
+    md: "Monday's flank dinner has no starch and runs the day's fat high, by design: the egg drop soup carries the meal and batch 1's fourth rice serving goes to Tuesday. The beef skillet wasn't cooked: Wednesday dinner and Thursday lunch are counted at what was planned, and Friday and Saturday were rebuilt on Fri 1/1 from what was bought (the tuna bowl moved to Friday lunch, Huel for Saturday lunch)."
   - tag: fragile
     md: "The Chinese leafy greens are tong hao (Tue dinner, day 2) and gai lan (Mon dinner, Wed side, day 3). If either meal slips, swap in napa or Taiwan cabbage at the same weight. Both keep two weeks and are already in the Sunday load."

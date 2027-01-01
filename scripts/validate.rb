@@ -322,7 +322,8 @@ days.each do |day|
     # A generated week names the closest Huel swap on every cooked lunch and dinner
     # (the fallback keeps its standing Fairlife swap). Missing follows status; a
     # different topper is a notice, so a deliberate pick still goes through.
-    if !FALLBACK && %w[lunch dinner].include?(m['slot']) && %w[standard batch_cook].include?(m['kind']) && m['macros'] && !HUEL_OPTS.empty?
+    is_huel = ((m['dishes'] || []).flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])).any? { |i| CAT.resolve(i['item'], track: false).include?('huel-black') }
+    if !FALLBACK && !is_huel && %w[lunch dinner].include?(m['slot']) && %w[standard batch_cook].include?(m['kind']) && m['macros'] && !HUEL_OPTS.empty?
       best, bm = closest_huel.(m['macros'])
       landing = "#{bm['calories']} kcal / #{bm['protein_g']} g"
       if !(alt.is_a?(Hash) && alt['source'] == 'huel')
