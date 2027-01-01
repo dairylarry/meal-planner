@@ -190,7 +190,7 @@ These are hard. A plan that violates them is wrong.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
 - **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
-  - **Steamed fish, the simple version:** a frozen fillet (the salmon, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and a few drops of sesame oil. Never a whole fish, and no hot-oil pour.
+  - **Steamed fish, the simple version:** frozen fish (2 salmon pieces, about 210 g, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and a few drops of sesame oil. Never a whole fish, and no hot-oil pour.
   - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
   - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
@@ -309,7 +309,7 @@ Sunday midday is the busiest grocery window of the week and both his stores are 
 
 **Four eating events a day: breakfast, lunch, dinner, one snack.** This is the constraint most likely to break a plan. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs. Fruit, cucumber salad, kimchi, soup and natto eaten alongside a meal are part of that meal and do not count.
 
-**Lunch and dinner carry the load.** A main usually lands around **55–80 g of protein**, about 8–11 oz raw meat or fish rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
+**Lunch and dinner carry the load.** A main usually lands around **47–80 g of protein**, from the standard portions below (8 oz beef, 1 chicken breast, 2 pieces of salmon or an equivalent) rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
 
 | | kcal | Protein |
 |---|---|---|
@@ -354,9 +354,11 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 - **Thigh** where it's clearly the better cut: a high-heat stir-fry, or a braise. It stays moist where breast dries out. Use it for a dish or two a week at most, and only on a day with protein to spare.
 - Name the cut in the ingredient (`chicken thigh` or `chicken breast`) and use its macros. Thighs need the visible fat trimmed before weighing; untrimmed, packaged thighs carry roughly 30–60 kcal more per 8 oz than the USDA figure. Trimming loses about 10% of the weight, so a pack bought to the gram comes up a little short.
 
-**Portions of chicken and ground beef** (approved 2027-01-01):
+**Standard portions** (approved 2027-01-01):
 
 - **Ground beef: 8 oz (227 g) a portion, always.** A 1 lb pack makes 2 portions, so a beef batch is 2 lb for 4 portions: 3 portions of 8 oz would strand half a pack. On a day an 8 oz skillet portion leaves protein under 200 g, add 150 g liquid egg whites (78 kcal, 16 g protein), scrambled into the skillet. The fixed meals' ground beef dinner stays at 1 lb.
+- **Salmon: 2 pieces, about 210 g raw** (~275 kcal / 47 g). Each frozen piece is about 111 g, so one piece is half a portion.
+- **Everything else: an equivalent portion**, about 47–77 g of protein from the main protein, the range those three give. Flank 8 oz (48 g), ground turkey 8 oz (59 g), shrimp 1 bag / 12 oz (68 g), chicken thighs 2 / 8 oz (45 g). An egg or tuna main counts the whole dish.
 - **Chicken breast, one meal: 1 whole breast, about 12 oz (340 g) raw** (408 kcal / 77 g / 9 g). Take about 135 kcal out of the rest of the meal to make room, mostly from the starch.
 - **Chicken breast, a batch: 1.5 lb (2 breasts) for 3 portions** of about 8 oz.
 - **Chicken thigh: 2 thighs a meal, about 8 oz.** Thigh size isn't confirmed yet; weigh the first pack.
@@ -482,12 +484,12 @@ Guidance, not rules:
 |---|---|---|
 | Breakfast, whole food | 300 | 28 g |
 | Lunch main with rice | 740 | 70 g |
-| Dinner, light starch — 8 oz shrimp or 7 oz chicken + skillet veg + 150 g kabocha | 392 | 57.5 g |
+| Dinner, light starch — 1 bag (12 oz) shrimp + skillet veg + 150 g kabocha | 488 | 80 g |
 | Huel Black | 400 | 40 g |
 | Fruit and a snack | 400 | 10 g |
-| **Total** | **2,232** | **205.5 g** |
+| **Total** | **2,328** | **228 g** |
 
-Costs ~15 g of protein against the all-food day at the same calories, and still clears the 200 g floor. Use it on nights he won't want to cook a full dinner. What to avoid is the *unplanned* version: reaching for Huel at the end of a day already at 2,100 kcal and short on protein. That is a planning failure, not a Huel problem.
+Clears the 200 g floor with room to spare. Use it on nights he won't want to cook a full dinner. What to avoid is the *unplanned* version: reaching for Huel at the end of a day already at 2,100 kcal and short on protein. That is a planning failure, not a Huel problem.
 
 ### Office days
 
@@ -759,7 +761,7 @@ This applies whenever you add or edit an entry in `data/grocery.yml`, not to the
 | Cottage cheese — 3 tubs | Good Culture cottage cheese 2% — 3 × 16 oz |
 | Ground beef — 2 packs | Ground beef 93/7 — 2 × 1 lb |
 | Chicken — 2 lb | Boneless skinless chicken breast — 2 lb |
-| Salmon — 3 fillets | Frozen sockeye fillets — 3, not Atlantic |
+| Salmon — some | Frozen sockeye — 1 lb bag (about 4 pieces), not Atlantic |
 | Sardines — 2 cans | Sardines in water, not oil — 2 cans |
 | Zucchini — some | Zucchini — 6 |
 
@@ -786,7 +788,7 @@ Preferred brands, where he has one:
 | Ground beef | **93/7**, never 80/20 |
 | Ground turkey | **99% lean breast.** 93/7 turkey is no better than 93/7 beef — don't bother. **Wegmans sells it own-brand; Whole Foods only has it as Nature's Rancher** — their 365 line stops at 93/7 and 97/3. |
 | Ground chicken | **Don't buy it.** Sold with no lean ratio, 7–15% fat depending on the pack, so it can't be logged accurately. |
-| Salmon | **Sockeye**, frozen fillets. Not Atlantic — it adds ~160 kcal and 19 g fat per fillet |
+| Salmon | **Sockeye**, frozen, about 111 g a piece. Not Atlantic — it adds ~140 kcal and 17 g fat per 210 g portion |
 | Tofu | **Firm**, 16 oz blocks. Not silken |
 | Rice | **Brown**, long or medium grain |
 | Sweet potato, frozen | Orange diced, 12 oz bags |

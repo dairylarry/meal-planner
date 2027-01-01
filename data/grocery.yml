@@ -83,14 +83,14 @@ catalog:
     category: protein
     protein_group: meat
     store: supermarket
-    pack: { unit: "1 lb (2 fillets)", grams: 454 }
+    pack: { unit: "1 lb bag (about 4 pieces)", grams: 454 }   # ~111 g a piece as weighed; a portion is 2 pieces, ~210 g
     cadence: monthly
     main_list: true    # always on the main trip, tagged restock if low
-    products: { whole_foods: "frozen wild sockeye, 1 lb bag (2 fillets)", wegmans: "Wild Caught Sockeye Salmon Fillets, FAMILY PACK, frozen, individually wrapped (label says 32 oz; check)" }
+    products: { whole_foods: "frozen wild sockeye, 1 lb bag", wegmans: "Wild Caught Sockeye Salmon Fillets, FAMILY PACK, frozen, individually wrapped (label says 32 oz; check)" }
     freezable: true
     sold_frozen: true
     thaw_reminder: false   # stays frozen; thaws in ~10 min in cold water
-    spec_match: "sockeye or coho; not farmed Atlantic (adds ~160 kcal / 19 g fat per fillet)"
+    spec_match: "sockeye or coho; not farmed Atlantic (adds ~140 kcal / 17 g fat per 210 g portion)"
   shrimp:
     name: "Frozen shrimp"
     aka: ["shrimp"]

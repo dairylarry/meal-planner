@@ -98,7 +98,7 @@ days:
               - "Shred with two forks. Weigh the shredded chicken, split it into three equal piles."
               - "Rice done (~930 g cooked): one ~230 g plate for tonight, three ~230 g containers for the fridge."
               - "Tonight's plate: 200 g frozen broccoli, covered, microwave 4 min. Over the rice with one pile of chicken, 1 tbsp light soy, 1 tsp sesame oil, 1 sliced scallion."
-            notes_md: "Breast, per the default for shredded chicken. Buy 2 lb: 1.5 lb cooks here, the other 8 oz goes into the freezer on arrival for Saturday's dinner."
+            notes_md: "Breast, per the default for shredded chicken. Buy 3 breasts (about 2.25 lb): 2 cook here, the third goes into the freezer on arrival for Saturday's dinner."
         sides: []
         sides_macros: null
         no_alt_md: "Move the cook rather than skip it: it feeds Mon and Tue lunch, and its fourth rice serving is Tue dinner."
@@ -514,30 +514,30 @@ days:
         kind: snack
         title: "Egg White Omelette and Baby Carrots"
         add_ons: []
-        macros: { calories: 224.5, protein_g: 23.9, fat_g: 8.6, carbs_g: 11.6, fiber_g: 3.5 }
+        macros: { calories: 250.5, protein_g: 29.4, fat_g: 8.7, carbs_g: 12.0, fiber_g: 3.5 }
         ingredients:
           - { item: "whole egg", amount: 1, unit: egg, grams: 50, role: protein }
-          - { item: "liquid egg whites", amount: 150, unit: g, grams: 150, role: protein }
+          - { item: "liquid egg whites", amount: 200, unit: g, grams: 200, role: protein }
           - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
           - { item: "chili crisp", amount: 1, unit: tsp, grams: 5, role: sauce }
           - { item: "baby carrots", amount: 100, unit: g, grams: 100, role: other }
         steps:
-          - "1 egg and 150 g liquid egg whites beaten with 1 sliced scallion."
+          - "1 egg and 200 g liquid egg whites beaten with 1 sliced scallion."
           - "Nonstick pan medium, no oil, eggs in, lid on, 2–3 min until set, fold."
           - "1 tsp chili crisp on top, 100 g baby carrots alongside."
-        notes_md: "The week's one hot snack. Non-dairy because the cottage cheese was at breakfast."
+        notes_md: "The week's one hot snack. Non-dairy because the cottage cheese was at breakfast. 200 g of egg whites because dinner's salmon is the new 210 g portion."
 
       - slot: dinner
         kind: standard
         title: "Miso-Glazed Salmon with Japanese Sweet Potato"
         add_ons: []
-        macros: { calories: 746, protein_g: 60.5, fat_g: 16.9, carbs_g: 93.5, fiber_g: 14.8 }
+        macros: { calories: 723.7, protein_g: 56.7, fat_g: 16.1, carbs_g: 93.5, fiber_g: 14.8 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: salmon-miso-glazed
             name: "Miso-glazed salmon with Japanese sweet potato"
             ingredients:
-              - { item: "sockeye salmon", amount: 1, unit: fillet, grams: 227, role: protein }
+              - { item: "sockeye salmon", amount: 2, unit: piece, grams: 210, role: protein }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "miso", amount: 1, unit: tbsp, grams: 17, role: sauce }
               - { item: "honey", amount: 1, unit: tsp, grams: 7, role: sauce }
@@ -545,7 +545,7 @@ days:
               - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
             steps:
               - "1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once."
-              - "1 frozen sockeye fillet (8 oz), sealed, in cold water 10 min, pat dry."
+              - "2 frozen sockeye pieces (about 210 g), sealed, in cold water 10 min, pat dry."
               - "1 tbsp miso, 1 tsp honey, 1 tsp light soy and 1 tbsp water stirred into a glaze."
               - "Pan medium, 1 tsp olive oil, salmon skin side down 3 min, flip, glaze over the top, lid on, low, 3 min."
               - "Salmon with the sweet potato, the cabbage alongside."
@@ -619,29 +619,29 @@ days:
         kind: standard
         title: "Chicken with Tomato and Zucchini over Banza"
         add_ons: []
-        macros: { calories: 827.8, protein_g: 82.6, fat_g: 23.1, carbs_g: 83.6, fiber_g: 15.3 }
+        macros: { calories: 827.7, protein_g: 98.7, fat_g: 23.6, carbs_g: 60.7, fiber_g: 11.7 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: chicken-banza
             name: "Chicken with tomato and zucchini over Banza"
             ingredients:
-              - { item: "chicken breast", amount: 8, unit: oz, grams: 227, role: protein }
-              - { item: "banza", amount: 4, unit: oz, grams: 113, role: carb }
+              - { item: "chicken breast", amount: 1, unit: breast, grams: 340, role: protein }
+              - { item: "banza", amount: 73, unit: g, grams: 73, role: carb }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "garlic", amount: 3, unit: clove, grams: 9, role: aromatic }
               - { item: "tomatoes", amount: 250, unit: g, grams: 250, role: veg }
               - { item: "zucchini", amount: 200, unit: g, grams: 200, role: veg }
               - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
             steps:
-              - "Pot of water to a boil, 113 g Banza (half the box), 1 min under the box time, drain."
-              - "8 oz chicken breast sliced thin. Pan medium-high, 1 tsp olive oil, chicken 5–6 min until cooked through, out."
+              - "Pot of water to a boil, 73 g Banza (about a third of the box), 1 min under the box time, drain."
+              - "1 chicken breast (about 12 oz) sliced thin. Pan medium-high, 1 tsp olive oil, chicken 6–7 min until cooked through, out."
               - "1 tsp olive oil, 3 cloves garlic sliced 30 sec, 250 g tomatoes chopped and 200 g zucchini in half-moons, a pinch of salt, 5 min until saucy."
               - "Chicken back in, Banza in, toss 30 sec."
-            notes_md: "The 8 oz of breast frozen on Sunday; it moves to the fridge Friday night. Western plate, so no soup."
+            notes_md: "The breast frozen on Sunday; it moves to the fridge Friday night. A whole breast, so the Banza is trimmed to keep the calories. Western plate, so no soup."
 
 appendix:
   - tag: holidays
-    md: "Thu 12/31 and Fri 1/1 assume dinners at home. Everything from Thursday on comes from the freezer or the Sunday load (shrimp, salmon, the 8 oz of chicken), so the holidays need no store trip. If he eats out on New Year's Eve, skip the shrimp. Batch 2's spare rice serving then goes in the bin, and Thursday is an off-plan day: log it and resume Friday."
+    md: "Thu 12/31 and Fri 1/1 assume dinners at home. Everything from Thursday on comes from the freezer or the Sunday load (shrimp, salmon, the chicken breast), so the holidays need no store trip. If he eats out on New Year's Eve, skip the shrimp. Batch 2's spare rice serving then goes in the bin, and Thursday is an off-plan day: log it and resume Friday."
   - tag: late-build
     md: "Built Tue 12/29, so Sunday and Monday are already past. For what's left to buy, run `ruby scripts/shopping.rb data/weeks/2026-12-27.yml --from 2026-12-29`."
   - tag: outlier
