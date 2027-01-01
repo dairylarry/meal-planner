@@ -190,7 +190,7 @@ These are hard. A plan that violates them is wrong.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
 - **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
-  - **Steamed fish, the simple version:** frozen fish (333 g salmon, about 3 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and ½ tsp sesame oil. Never a whole fish, and no hot-oil pour.
+  - **Steamed fish, the simple version:** frozen fish (210 g salmon, 2 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and ½ tsp sesame oil. Never a whole fish, and no hot-oil pour.
   - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
   - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
@@ -363,14 +363,15 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 | Ground turkey 99% | 0.75 lb (340 g) | 364 / 88 g / 3 g |
 | Ground beef 93/7 | 0.75 lb (340 g) | 517 / 71 g / 24 g |
 | Shrimp | 1 bag, 12 oz (340 g) | 289 / 68 g / 2 g |
-| Salmon | 333 g, about 3 frozen pieces | 436 / 74 g / 16 g |
+| Salmon | 210 g, 2 frozen pieces (the cap), plus a protein side (below) | 275 / 47 g / 10 g for the salmon alone |
 | Flank | 8 oz (227 g) | 375 / 48 g / 19 g |
 
 - **Flank is the exception.** It's bought in 0.5 lb steps, and 1 lb would be ~750 kcal, so it stays at 8 oz and the day makes up the protein elsewhere (an egg-white omelette snack, a bigger dairy snack).
 - **Beef is the heavy one:** ~110 kcal and 15 g fat over a breast. A beef day takes it out of the snack or the breakfast, not by shrinking the beef.
 - **Batches:** chicken breast is 3 breasts (2.25 lb) for 3 portions. Ground beef or turkey is 3 lb (three 1 lb packs) for 4 portions of 0.75 lb. No egg whites are needed in either.
 - **Single meals of ground beef or turkey use 0.75 lb and strand a quarter pound.** Keep the week's total to whole pounds (four single meals, or a batch), or put the last 4 oz into a dish that takes a small amount (mapo with tofu, fried rice).
-- **Write salmon in grams**, e.g. "333 g frozen sockeye salmon (about 3 pieces)", never "a fillet". A 1 lb bag is about 4 pieces.
+- **Salmon is capped at 2 pieces (210 g)**, so a salmon meal brings itself up to a breast with a side: **200 g frozen shelled edamame by default** (the meal's salmon + edamame is ~515 kcal / 69 g / 20 g fat, +10 g fiber; take the extra ~100 kcal out of the starch), or **half a bag of shrimp (170 g)** on a day tight on calories (~420 kcal / 81 g / 12 g fat). A 1 lb bag is about 4 pieces, two salmon meals.
+- **Write salmon in grams**, e.g. "210 g frozen sockeye salmon (about 2 pieces)", never "a fillet".
 - An egg or tuna main counts the whole dish toward the same target.
 - The fixed meals keep their own portions.
 
@@ -799,7 +800,7 @@ Preferred brands, where he has one:
 | Ground beef | **93/7**, never 80/20 |
 | Ground turkey | **99% lean breast.** 93/7 turkey is no better than 93/7 beef — don't bother. **Wegmans sells it own-brand; Whole Foods only has it as Nature's Rancher** — their 365 line stops at 93/7 and 97/3. |
 | Ground chicken | **Don't buy it.** Sold with no lean ratio, 7–15% fat depending on the pack, so it can't be logged accurately. |
-| Salmon | **Sockeye**, frozen, about 111 g a piece. Not Atlantic — it adds ~235 kcal and 28 g fat per 333 g portion |
+| Salmon | **Sockeye**, frozen, about 111 g a piece. Not Atlantic — it adds ~140 kcal and 17 g fat per 210 g portion |
 | Tofu | **Firm**, 16 oz blocks. Not silken |
 | Rice | **Brown**, long or medium grain |
 | Sweet potato, frozen | Orange diced, 12 oz bags |

@@ -83,7 +83,7 @@ catalog:
     category: protein
     protein_group: meat
     store: supermarket
-    pack: { unit: "1 lb bag (454 g, about 4 pieces)", grams: 454 }   # ~111 g a piece as weighed; a portion is 333 g, about 3 pieces
+    pack: { unit: "1 lb bag (454 g, about 4 pieces)", grams: 454 }   # ~111 g a piece as weighed; a portion is 210 g, 2 pieces (the cap), so a bag is two salmon meals
     cadence: monthly
     main_list: true    # always on the main trip, tagged restock if low
     products: { whole_foods: "frozen wild sockeye, 1 lb bag", wegmans: "Wild Caught Sockeye Salmon Fillets, FAMILY PACK, frozen, individually wrapped (label says 32 oz; check)" }

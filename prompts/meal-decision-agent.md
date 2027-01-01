@@ -71,7 +71,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Ground beef 93/7 | 152 | 21 g |
 | Ground turkey breast 99/1 | 107 | 26 g |
 
-**Standard portions, raw:** sized to one 0.75 lb chicken breast (~408 kcal / 77 g). Chicken breast 1 (340 g; a batch is 3 for 3) · chicken thigh 340 g · ground turkey 340 g · ground beef 340 g (a batch is 3 lb for 4) · shrimp 1 bag, 340 g · salmon 333 g (about 3 frozen pieces) · flank 8 oz, the exception.
+**Standard portions, raw:** sized to one 0.75 lb chicken breast (~408 kcal / 77 g). Chicken breast 1 (340 g; a batch is 3 for 3) · chicken thigh 340 g · ground turkey 340 g · ground beef 340 g (a batch is 3 lb for 4) · shrimp 1 bag, 340 g · salmon 210 g (2 frozen pieces, the cap) plus 200 g edamame or ½ bag shrimp · flank 8 oz, the exception.
 | Flank steak | 155 | 21 g |
 | Ribeye | 260 | 20 g |
 | Egg whites | 52 | 11 g |
@@ -128,7 +128,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Sardines on rye + fried egg | 427 | 23 g | 19 g |
 | Poached chicken bowl (1 breast, veg, rice) | 828 | 87 g | 17.5 g |
 | Ground beef & rice skillet (0.75 lb beef, pepper-onion, rice) | 938 | 82 g | 31.4 g |
-| Pan-seared salmon (333 g) + skillet veg + sweet potato | 716 | 80 g | 19.5 g |
+| Pan-seared salmon (210 g) + 200 g edamame + skillet veg + sweet potato | 795 | 75 g | 24 g |
 | Flank stir-fry (8 oz, greens, kabocha) | 596 | 55 g | 20.5 g |
 | Skillet bolognese + Banza | 638 | 56 g | 20.5 g |
 | Mapo tofu over rice | 947 | 75 g | 42 g |
