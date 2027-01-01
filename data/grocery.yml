@@ -251,6 +251,7 @@ catalog:
     category: veg
     store: supermarket
     pack: { unit: "bag", grams: 340 }
+    cadence: monthly    # a freezer staple: restock if low every week
     freezable: true
   stir-fry-blend:
     name: "Frozen stir-fry vegetable blend"
