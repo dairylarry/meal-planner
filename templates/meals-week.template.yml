@@ -85,9 +85,9 @@ days:
             steps:              # in order, one action or tight group each, quantities included
               - "<step>"
             notes_md: "<optional asides: reasons, travel, swaps; never the time>"
-        alt: null               # optional: the app offers Huel on every meal. Set
-                                # { source: huel, topper: <id>, notes_md } only to name a specific
-                                # topper; topper: none = Huel base alone
+        alt: { source: huel, topper: <id> }   # required on every cooked lunch and dinner: the closest
+                                # topper (calories first, protein no more than 10 g under; no Boba at
+                                # dinner). The gate names it. topper: none = Huel base alone
 
       - slot: snack
         kind: snack
@@ -125,7 +125,7 @@ days:
             notes_md: "<optional asides>"
         sides: []               # optional fresh side (e.g. a blanched green), same shape as dishes;
         sides_macros: null      #   all five for the sides, required when sides is non-empty
-        alt: null
+        alt: { source: huel, topper: <id> }   # required, as above
         no_alt_md: "<optional: move the cook rather than skip it; it feeds <n> meals>"
 
   # ---------------------------------------------------------------- DAY 2 ----
