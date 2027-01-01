@@ -182,26 +182,27 @@ days:
 
       - slot: dinner
         kind: standard
-        title: "Steamed Salmon with Edamame and Spinach"
+        title: "Steamed Salmon and Shrimp with Edamame and Spinach"
         add_ons: []
-        macros: { calories: 686, protein_g: 80.2, fat_g: 24, carbs_g: 47, fiber_g: 20.1 }
+        macros: { calories: 701.8, protein_g: 90, fat_g: 18, carbs_g: 52.1, fiber_g: 15.7 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: salmon-steamed-ginger-scallion
-            name: "Steamed salmon with ginger and scallion, edamame and kabocha"
+            name: "Steamed salmon and shrimp with ginger and scallion, edamame and sweet potato"
             ingredients:
               - { item: "sockeye salmon", amount: 210, unit: g, grams: 210, role: protein, note: "about 2 pieces" }
-              - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "frozen shrimp", amount: 115, unit: g, grams: 115, role: protein, note: "about a third of the bag" }
+              - { item: "frozen shelled edamame", amount: 75, unit: g, grams: 75, role: protein }
               - { item: "ginger", amount: 5, unit: g, grams: 5, role: aromatic }
               - { item: "scallion", amount: 1, unit: ea, grams: 15, role: aromatic }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
               - { item: "sesame oil", amount: 0.5, unit: tsp, grams: 2.25, role: fat }
-              - { item: "frozen kabocha squash", amount: 200, unit: g, grams: 200, role: carb }
+              - { item: "frozen sweet potato", amount: 160, unit: g, grams: 160, role: carb }
             steps:
-              - "210 g frozen sockeye salmon (about 2 pieces), sealed, in cold water 10 min, pat dry."
-              - "On a plate with 5 g ginger sliced and 1 scallion sliced, into the steamer over boiling water, lid on, 8–10 min."
-              - "Meanwhile 200 g frozen kabocha, covered, microwave 5 min. Then 200 g frozen edamame, covered, microwave 4 min."
-              - "Salmon out, 1 tsp light soy and ½ tsp sesame oil over. Edamame and kabocha alongside."
+              - "210 g frozen sockeye salmon (about 2 pieces) and 115 g frozen shrimp, sealed, in cold water 10 min, pat dry."
+              - "Salmon on a plate with 5 g ginger sliced and 1 scallion sliced, into the steamer over boiling water, lid on. After 5 min add the shrimp around it, 4 min more until pink."
+              - "Meanwhile 160 g frozen sweet potato, covered, microwave 4 min. Then 75 g (½ cup) frozen edamame, covered, microwave 2 min."
+              - "Salmon and shrimp out, 1 tsp light soy and ½ tsp sesame oil over. Edamame and sweet potato alongside."
           - id: blanched-chinese-spinach
             name: "Blanched 菠菜"
             ingredients:
@@ -445,16 +446,17 @@ days:
 
       - slot: dinner
         kind: standard
-        title: "Steamed Egg with Edamame"
+        title: "Steamed Egg with Shrimp and Edamame"
         add_ons: []
-        macros: { calories: 888, protein_g: 72.3, fat_g: 27.9, carbs_g: 87.1, fiber_g: 16.8 }
+        macros: { calories: 903.5, protein_g: 78, fat_g: 28.2, carbs_g: 86, fiber_g: 16.8 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: steamed-egg-edamame
-            name: "蒸水蛋 steamed egg with edamame and Japanese sweet potato"
+            name: "虾仁蒸蛋 steamed egg with shrimp, edamame and Japanese sweet potato"
             ingredients:
               - { item: "whole egg", amount: 3, unit: egg, grams: 150, role: protein }
-              - { item: "liquid egg whites", amount: 250, unit: g, grams: 250, role: protein }
+              - { item: "liquid egg whites", amount: 100, unit: g, grams: 100, role: protein }
+              - { item: "frozen shrimp", amount: 110, unit: g, grams: 110, role: protein, note: "the rest of the bag" }
               - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
               - { item: "sesame oil", amount: 0.5, unit: tsp, grams: 2.25, role: fat }
@@ -462,11 +464,12 @@ days:
               - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
               - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
             steps:
-              - "3 eggs and 250 g liquid egg whites beaten with a pinch of salt and about 600 ml water (1.5 times the egg), strained into two shallow bowls."
-              - "Into the steamer over boiling water, covered, low heat, 12–15 min until the centre just sets."
+              - "110 g frozen shrimp, sealed, in cold water 10 min, pat dry."
+              - "3 eggs and 100 g liquid egg whites beaten with a pinch of salt and about 375 ml water (1.5 times the egg), strained into a wide shallow bowl."
+              - "Into the steamer over boiling water, covered, low heat, 6 min. Shrimp pressed onto the half-set top, 6 min more until the centre just sets and the shrimp is pink."
               - "Meanwhile 1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once. Then 200 g frozen edamame, covered, microwave 4 min."
               - "1 tsp light soy, ½ tsp sesame oil and 1 sliced scallion over the egg. Edamame and sweet potato alongside."
-            notes_md: "The week's egg main, and the one dinner with no meat. The steamer runs itself, which suits an office evening. The edamame brings the plate close to a breast's protein."
+            notes_md: "The week's egg main, and the one dinner with no meat. The steamer runs itself, which suits an office evening. The shrimp and edamame bring the plate to a breast's protein with only 100 g of egg whites."
 
   # ---------------------------------------------------------------- FRI 1/8 ----
   - date: 2027-01-08
@@ -521,24 +524,25 @@ days:
 
       - slot: dinner
         kind: standard
-        title: "Pan-Seared Salmon with Edamame over Rice"
+        title: "Pan-Seared Salmon and Shrimp with Edamame over Rice"
         add_ons: []
-        macros: { calories: 883, protein_g: 79, fat_g: 27.6, carbs_g: 85.9, fiber_g: 16.1 }
+        macros: { calories: 830.8, protein_g: 88.3, fat_g: 21.7, carbs_g: 74.8, fiber_g: 9.9 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: salmon-pan-seared-edamame-rice
-            name: "Pan-seared salmon with edamame over brown rice"
+            name: "Pan-seared salmon and shrimp with edamame over brown rice"
             ingredients:
               - { item: "sockeye salmon", amount: 210, unit: g, grams: 210, role: protein, note: "about 2 pieces" }
+              - { item: "frozen shrimp", amount: 115, unit: g, grams: 115, role: protein, note: "about a third of the bag" }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 2, unit: tsp, grams: 10, role: sauce }
-              - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "frozen shelled edamame", amount: 75, unit: g, grams: 75, role: protein }
               - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
             steps:
               - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked). Start it first."
-              - "210 g frozen sockeye salmon (about 2 pieces), sealed, in cold water 10 min, pat dry."
-              - "Pan medium-high, 1 tsp olive oil, salmon skin side down 4 min, flip, 3 min. 2 tsp light soy over in the last 30 sec."
-              - "200 g frozen edamame, covered, microwave 4 min. Salmon and edamame over the rice, napa alongside."
+              - "210 g frozen sockeye salmon (about 2 pieces) and 115 g frozen shrimp, sealed, in cold water 10 min, pat dry."
+              - "Pan medium-high, 1 tsp olive oil, salmon skin side down 4 min, flip, shrimp in around it, 3 min until the shrimp is pink. 2 tsp light soy over in the last 30 sec."
+              - "75 g (½ cup) frozen edamame, covered, microwave 2 min. Salmon, shrimp and edamame over the rice, napa alongside."
           - id: blanched-napa
             name: "Blanched napa"
             ingredients:

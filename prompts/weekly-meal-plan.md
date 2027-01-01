@@ -363,14 +363,14 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 | Ground turkey 99% | 0.75 lb (340 g) | 364 / 88 g / 3 g |
 | Ground beef 93/7 | 0.75 lb (340 g) | 517 / 71 g / 24 g |
 | Shrimp | 1 bag, 12 oz (340 g) | 289 / 68 g / 2 g |
-| Salmon | 210 g, 2 frozen pieces (the cap), plus a protein side (below) | 275 / 47 g / 10 g for the salmon alone |
+| Salmon | 210 g, 2 frozen pieces (the cap), plus 115 g shrimp and 75 g edamame (below) | 463 / 78 g / 14 g with the sides |
 | Flank | 8 oz (227 g) | 375 / 48 g / 19 g |
 
 - **Flank is the exception.** It's bought in 0.5 lb steps, and 1 lb would be ~750 kcal, so it stays at 8 oz and the day makes up the protein elsewhere (an egg-white omelette snack, a bigger dairy snack).
 - **Beef is the heavy one:** ~110 kcal and 15 g fat over a breast. A beef day takes it out of the snack or the breakfast, not by shrinking the beef.
 - **Batches:** chicken breast is 3 breasts (2.25 lb) for 3 portions. Ground beef or turkey is 3 lb (three 1 lb packs) for 4 portions of 0.75 lb. No egg whites are needed in either.
 - **Single meals of ground beef or turkey use 0.75 lb and strand a quarter pound.** Keep the week's total to whole pounds (four single meals, or a batch), or put the last 4 oz into a dish that takes a small amount (mapo with tofu, fried rice).
-- **Salmon is capped at 2 pieces (210 g)**, so a salmon meal brings itself up to a breast with a side: **200 g frozen shelled edamame by default** (the meal's salmon + edamame is ~515 kcal / 69 g / 20 g fat, +10 g fiber; take the extra ~100 kcal out of the starch), or **half a bag of shrimp (170 g)** on a day tight on calories (~420 kcal / 81 g / 12 g fat). A 1 lb bag is about 4 pieces, two salmon meals.
+- **Salmon is capped at 2 pieces (210 g)**, so a salmon meal brings itself up to a breast with **⅓ bag of shrimp (115 g) and ½ cup edamame (75 g)**: salmon + shrimp + edamame is ~463 kcal / 78 g / 14 g fat, a breast's protein for ~55 kcal more. Cook the shrimp with the salmon (the last 3–4 min in the pan or steamer); microwave the edamame. A 1 lb bag of salmon is about 4 pieces, two salmon meals, and the shrimp bag covers three ⅓-bag uses.
 - **Write salmon in grams**, e.g. "210 g frozen sockeye salmon (about 2 pieces)", never "a fillet".
 - An egg or tuna main counts the whole dish toward the same target.
 - The fixed meals keep their own portions.
