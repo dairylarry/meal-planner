@@ -59,7 +59,7 @@ Ask what he plans to cook that week, or wait for him to say. He will name anythi
 - **Change at least half the dishes** from the previous week.
 - **Don't carry over both batch dishes.** One can stay, the other changes.
 - **Vary the preparation when a protein recurs.** Flank with napa and oyster sauce one week, with pepper and black bean the next. Salmon pan-seared one week, miso-glazed the next. Same ingredient, different meal.
-- **Never run the same dish more than three times in a week**, and only batch portions should hit three. A ground beef batch is the exception: its 4 portions of 8 oz appear four times.
+- **Never run the same dish more than three times in a week**, and only batch portions should hit three. A ground beef or turkey batch is the exception: its 4 portions appear four times.
 - **Batch dishes repeat within a week by design** — six meals from two dishes is the whole point of batching. **Fresh meals are where variety lives.** Six fresh slots should carry four to six distinct dishes, never two.
 - Build from the ingredient list, not from dishes whose macros you've already computed. Pre-computed macros are convenience for you, not a reason to repeat a meal.
 
@@ -190,7 +190,7 @@ These are hard. A plan that violates them is wrong.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
 - **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
-  - **Steamed fish, the simple version:** frozen fish (210 g salmon, about 2 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and ½ tsp sesame oil. Never a whole fish, and no hot-oil pour.
+  - **Steamed fish, the simple version:** frozen fish (333 g salmon, about 3 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and ½ tsp sesame oil. Never a whole fish, and no hot-oil pour.
   - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
   - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
@@ -225,9 +225,9 @@ These are hard. A plan that violates them is wrong.
 
 - **One cooking session a day.** Breakfast does not count. One of lunch or dinner is cooked; the other comes out of a batch. Cooking both on the same day is occasional, and when it happens **dinner is the batch cook**, not a second single meal. **Sunday is the standing exception:** it's the shop and batch day with no batch yet to eat, so it normally cooks a fresh lunch and the batch dinner. The office arithmetic in section 6 assumes this. Assembly (overnight oats, a no-cook plate), a soup, a five-minute omelette snack and a blanched green don't count as a cook.
 - **A batch is one large dish, not several.** Never design a session producing four different things. One pot or pan, scaled up.
-- **Portions: 3 by default, 4 at most.** A 4-portion batch has no slack: skip one lunch and the last portion lands on day 4 and gets binned. Three portions matches a week with 2–3 office days. **Ground beef batches are the exception: 2 lb for 4 portions of 8 oz** (section 6), so plan the fourth portion inside the window.
+- **Portions: 3 by default, 4 at most.** A 4-portion batch has no slack: skip one lunch and the last portion lands on day 4 and gets binned. Three portions matches a week with 2–3 office days. **Ground beef and turkey batches are the exception: 3 lb for 4 portions of 0.75 lb** (section 6), so plan the fourth portion inside the window.
 - **The window: finished by day 3, with the cook day as day 0.** A Sunday batch is finished by Wednesday, a Wednesday batch by Saturday. **Cooked rice and cooked chicken: 3 days maximum from the cook session.** This is a hard cap, not a target. Other batched items — stir-fried beef, bolognese sauce, mapo tofu — get the same 3-day cap; they tend to land on day 2 naturally. The gate shows each batch's day count and flags any item landing on day 3 (zero slack). Name that item in the leftover's `notes_md` as the thing to eat first if the week shifts.
-- **Size batches to whole retail packages.** Ground beef comes in 1 lb packs, so a batch uses 1 lb or 2 lb, never 1.5. Same logic for anything sold in fixed units: flank steak is bought in 0.5 lb increments, so a flank portion is 8 oz, 1 lb and so on. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack. The check is on the week's total: one pack split across two fresh meals is fine, and `shopping.rb` says to freeze the later portion on arrival.
+- **Size batches to whole retail packages.** Ground beef and turkey come in 1 lb packs, so a batch uses whole pounds (3 lb for 4 portions), never 1.5 or 2.25. Same logic for anything sold in fixed units: flank steak is bought in 0.5 lb increments, so a flank portion is 8 oz, 1 lb and so on. Adjust the portion size and the snack to absorb it rather than stranding half a pack. `shopping.rb` checks this for catalog items marked `pack.whole` (ground beef, ground turkey) and fails a live week that buys a fraction of a pack. The check is on the week's total: one pack split across two fresh meals is fine, and `shopping.rb` says to freeze the later portion on arrival.
 - **A batch cook is 30 minutes or less.** Count **active time only.** Rice-cooker time does not count, and neither does anything else that runs itself — poaching, simmering, pressure time, a steam bag. If a batch needs more than 30 active minutes, it is too complicated; simplify it.
 - **Batch lunches are portable.** He takes a container to the office when the catering doesn't look clean, so an office day does not break a batch. Say in each batch leftover's `notes_md` that it travels.
 - **Reuse ingredients across the week** so a batch uses a large quantity of one or two items and the single-meal cooks draw from the same basket.
@@ -283,7 +283,7 @@ These are hard. A plan that violates them is wrong.
 
 **Resolve the leafy-green clock by variety, not by extra trips.** Leafy greens limp in 3–4 days, but cabbage types keep two weeks. Buy everything Sunday and assign varieties by when they'll be eaten: gai lan or tong hao for early-week meals, Taiwan cabbage or napa for Friday and Saturday. State the reasoning in that green's `notes_md` so he can swap sensibly. Meat is the exception that gets bought close to the cook; produce goes in the Sunday load.
 
-**Buy the full grocery list and freeze raw.** Chicken breast and ground beef freeze fine uncooked, which sidesteps the no-stored-meat preference entirely — that applies to Chinatown freshness, not the freezer. For chicken, buy 2 lb, cook 1.5, freeze the rest. Ground beef doesn't need this: its batches use whole 1 lb packs.
+**Buy the full grocery list and freeze raw.** Chicken breast and ground beef freeze fine uncooked, which sidesteps the no-stored-meat preference entirely — that applies to Chinatown freshness, not the freezer. Chicken is bought by the breast (0.75 lb each): 3 for a batch, 1 for a single meal. Ground beef and turkey batches use whole 1 lb packs.
 
 ### The derived shopping list
 
@@ -309,19 +309,19 @@ Sunday midday is the busiest grocery window of the week and both his stores are 
 
 **Four eating events a day: breakfast, lunch, dinner, one snack.** This is the constraint most likely to break a plan. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs. Fruit, cucumber salad, kimchi, soup and natto eaten alongside a meal are part of that meal and do not count.
 
-**Lunch and dinner carry the load.** A main usually lands around **47–80 g of protein**, from the standard portions below (8 oz beef, 1 chicken breast, 210 g salmon or an equivalent) rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
+**Lunch and dinner carry the load.** A main usually lands around **70–95 g of protein**, from a standard portion (the macros of one 0.75 lb chicken breast; section 6) rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
 
 | | kcal | Protein |
 |---|---|---|
 | Breakfast, from `breakfasts.md` | ~300 | ~28 g |
-| Main × 2 at ~65 g each | ~1,480 | ~131 g |
-| Dairy top-up — cottage cheese plus Greek yogurt | ~310 | ~51 g |
-| Fruit or a larger rice portion | ~210 | — |
-| **Total** | **~2,300** | **~210 g** |
+| Main × 2, a standard portion each with rice and veg | ~1,600 | ~170 g |
+| Snack: skyr + apple | ~195 | ~18 g |
+| Fruit, or a soup on one of the mains | ~200 | — |
+| **Total** | **~2,300** | **~216 g** |
 
 That clears the target with no powder at all. A shake closes a gap; it is not a daily fixture. Do **not** build the alternative shape of two medium mains plus three protein drinks. It hits the same numbers but turns the day into five or six eating events, most of which are not meals.
 
-Consequence for the shopping list: roughly **8 lb of raw meat and fish a week** rather than the ~5.5 lb a 6 oz portion implies. The derived list shows it. Don't shrink portions to make it look smaller.
+Consequence for the shopping list: roughly **10 lb of raw meat and fish a week** (14 mains at about 0.75 lb) rather than the ~5.5 lb a 6 oz portion implies. The derived list shows it. Don't shrink portions to make it look smaller.
 
 **Protein comes from food, not powder.** This is a stated preference, not a tiebreaker. Yogurt, cottage cheese, kefir and skyr count as food. When a day still needs topping up, work down this order and stop as soon as it's covered:
 
@@ -354,14 +354,25 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 - **Thigh** where it's clearly the better cut: a high-heat stir-fry, or a braise. It stays moist where breast dries out. Use it for a dish or two a week at most, and only on a day with protein to spare.
 - Name the cut in the ingredient (`chicken thigh` or `chicken breast`) and use its macros. Thighs need the visible fat trimmed before weighing; untrimmed, packaged thighs carry roughly 30–60 kcal more per 8 oz than the USDA figure. Trimming loses about 10% of the weight, so a pack bought to the gram comes up a little short.
 
-**Standard portions** (approved 2027-01-01):
+**Standard portions** (approved 2027-01-01): **every main protein is sized to the macros of one raw chicken breast, 0.75 lb (340 g): about 408 kcal / 77 g protein / 9 g fat.** Equal weight isn't equal calories, so each protein gets the amount closest to that, within what it's sold in. Weigh raw.
 
-- **Ground beef: 8 oz (227 g) a portion, always.** A 1 lb pack makes 2 portions, so a beef batch is 2 lb for 4 portions: 3 portions of 8 oz would strand half a pack. On a day an 8 oz skillet portion leaves protein under 200 g, add 150 g liquid egg whites (78 kcal, 16 g protein), scrambled into the skillet. The fixed meals' ground beef dinner stays at 1 lb.
-- **Salmon: 210 g raw** (~275 kcal / 47 g), about 2 frozen pieces at ~111 g each. Write salmon in grams, e.g. "210 g frozen sockeye salmon (about 2 pieces)", never "a fillet".
-- **Everything else: an equivalent portion**, about 47–77 g of protein from the main protein, the range those three give. Flank 8 oz (48 g), ground turkey 8 oz (59 g), shrimp 1 bag / 12 oz (68 g), chicken thighs 2 / 8 oz (45 g). An egg or tuna main counts the whole dish.
-- **Chicken breast, one meal: 1 whole breast, about 12 oz (340 g) raw** (408 kcal / 77 g / 9 g). Take about 135 kcal out of the rest of the meal to make room, mostly from the starch. Rice can't be trimmed (whole servings only), so over rice take it from the oil or the rest of the day, or swap the rice for a lighter starch such as kabocha.
-- **Chicken breast, a batch: 1.5 lb (2 breasts) for 3 portions** of about 8 oz.
-- **Chicken thigh: 2 thighs a meal, about 8 oz.** Thigh size isn't confirmed yet; weigh the first pack.
+| Protein | Portion | kcal / protein / fat |
+|---|---|---|
+| Chicken breast | 1 breast, 0.75 lb (340 g) | 408 / 77 g / 9 g |
+| Chicken thigh | 0.75 lb (340 g), about 3 thighs (weigh the first pack) | 411 / 67 g / 14 g |
+| Ground turkey 99% | 0.75 lb (340 g) | 364 / 88 g / 3 g |
+| Ground beef 93/7 | 0.75 lb (340 g) | 517 / 71 g / 24 g |
+| Shrimp | 1 bag, 12 oz (340 g) | 289 / 68 g / 2 g |
+| Salmon | 333 g, about 3 frozen pieces | 436 / 74 g / 16 g |
+| Flank | 8 oz (227 g) | 375 / 48 g / 19 g |
+
+- **Flank is the exception.** It's bought in 0.5 lb steps, and 1 lb would be ~750 kcal, so it stays at 8 oz and the day makes up the protein elsewhere (an egg-white omelette snack, a bigger dairy snack).
+- **Beef is the heavy one:** ~110 kcal and 15 g fat over a breast. A beef day takes it out of the snack or the breakfast, not by shrinking the beef.
+- **Batches:** chicken breast is 3 breasts (2.25 lb) for 3 portions. Ground beef or turkey is 3 lb (three 1 lb packs) for 4 portions of 0.75 lb. No egg whites are needed in either.
+- **Single meals of ground beef or turkey use 0.75 lb and strand a quarter pound.** Keep the week's total to whole pounds (four single meals, or a batch), or put the last 4 oz into a dish that takes a small amount (mapo with tofu, fried rice).
+- **Write salmon in grams**, e.g. "333 g frozen sockeye salmon (about 3 pieces)", never "a fillet". A 1 lb bag is about 4 pieces.
+- An egg or tuna main counts the whole dish toward the same target.
+- The fixed meals keep their own portions.
 
 **Ground turkey, 99% lean breast:** 107 kcal / 26 g protein per 100 g raw, **24 g per 100 kcal — tied with the tuna pouch for the best ratio available, and it's a main rather than a snack.** 8 oz is 240 kcal / 58 g against 345 / 48 for the same weight of 93/7 beef. Frees ~7 g of fat against an equal weight of 93/7 beef, which makes it the pick for a day already running heavy on fat. Beef carries ~2.5× the iron and ~3× the zinc, so don't move every dish off it.
 
@@ -788,7 +799,7 @@ Preferred brands, where he has one:
 | Ground beef | **93/7**, never 80/20 |
 | Ground turkey | **99% lean breast.** 93/7 turkey is no better than 93/7 beef — don't bother. **Wegmans sells it own-brand; Whole Foods only has it as Nature's Rancher** — their 365 line stops at 93/7 and 97/3. |
 | Ground chicken | **Don't buy it.** Sold with no lean ratio, 7–15% fat depending on the pack, so it can't be logged accurately. |
-| Salmon | **Sockeye**, frozen, about 111 g a piece. Not Atlantic — it adds ~140 kcal and 17 g fat per 210 g portion |
+| Salmon | **Sockeye**, frozen, about 111 g a piece. Not Atlantic — it adds ~235 kcal and 28 g fat per 333 g portion |
 | Tofu | **Firm**, 16 oz blocks. Not silken |
 | Rice | **Brown**, long or medium grain |
 | Sweet potato, frozen | Orange diced, 12 oz bags |
