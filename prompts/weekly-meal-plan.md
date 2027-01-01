@@ -190,7 +190,7 @@ These are hard. A plan that violates them is wrong.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
 - **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
-  - **Steamed fish, the simple version:** frozen fish (210 g salmon, about 2 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and a few drops of sesame oil. Never a whole fish, and no hot-oil pour.
+  - **Steamed fish, the simple version:** frozen fish (210 g salmon, about 2 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and ½ tsp sesame oil. Never a whole fish, and no hot-oil pour.
   - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
   - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
@@ -236,7 +236,7 @@ These are hard. A plan that violates them is wrong.
 
 ### Dinners must be stupid simple
 
-**Twenty minutes active, one pan.** This is a hard constraint, not a preference. The model is dump-and-stir: everything into a skillet or wok and move it around, or boil pasta, drain, combine. A microwave steam bag counts as zero effort and does not break the one-pan rule, and neither does the small soup pot or the pot for a blanched green.
+**Twenty minutes active, one pan.** This is a hard constraint, not a preference. The model is dump-and-stir: everything into a skillet or wok and move it around, or boil pasta, drain, combine. A microwave steam bag counts as zero effort and does not break the one-pan rule, and neither does the small soup pot, the pot for a blanched green, or a pot boiling one serving of rice.
 
 - **Keep every dinner under 20 minutes active.** That's a planning rule; the time isn't written in the file.
 - A dinner needing three components across two pans is wrong. Redesign it or move it to lunch.
@@ -359,7 +359,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 - **Ground beef: 8 oz (227 g) a portion, always.** A 1 lb pack makes 2 portions, so a beef batch is 2 lb for 4 portions: 3 portions of 8 oz would strand half a pack. On a day an 8 oz skillet portion leaves protein under 200 g, add 150 g liquid egg whites (78 kcal, 16 g protein), scrambled into the skillet. The fixed meals' ground beef dinner stays at 1 lb.
 - **Salmon: 210 g raw** (~275 kcal / 47 g), about 2 frozen pieces at ~111 g each. Write salmon in grams, e.g. "210 g frozen sockeye salmon (about 2 pieces)", never "a fillet".
 - **Everything else: an equivalent portion**, about 47–77 g of protein from the main protein, the range those three give. Flank 8 oz (48 g), ground turkey 8 oz (59 g), shrimp 1 bag / 12 oz (68 g), chicken thighs 2 / 8 oz (45 g). An egg or tuna main counts the whole dish.
-- **Chicken breast, one meal: 1 whole breast, about 12 oz (340 g) raw** (408 kcal / 77 g / 9 g). Take about 135 kcal out of the rest of the meal to make room, mostly from the starch.
+- **Chicken breast, one meal: 1 whole breast, about 12 oz (340 g) raw** (408 kcal / 77 g / 9 g). Take about 135 kcal out of the rest of the meal to make room, mostly from the starch. Rice can't be trimmed (whole servings only), so over rice take it from the oil or the rest of the day, or swap the rice for a lighter starch such as kabocha.
 - **Chicken breast, a batch: 1.5 lb (2 breasts) for 3 portions** of about 8 oz.
 - **Chicken thigh: 2 thighs a meal, about 8 oz.** Thigh size isn't confirmed yet; weigh the first pack.
 
@@ -473,7 +473,7 @@ Built from ~90 g rib meat off 150 g bone-in (250 kcal / 22 g), 45–110 kcal of 
 
 Guidance, not rules:
 
-- **Closest means calories first,** among toppers whose protein is no more than 10 g under the meal's own (the one with the most protein if none qualify). The gate works it out and names it. A dairy topper is food and has the better ratio; an extra Huel scoop is the weakest.
+- **Closest means calories first,** among toppers whose protein is no more than 10 g under the meal's own (the one with the most protein if none qualify). At dinner, Boba (caffeine) is left out. The gate works it out and names it. A dairy topper is food and has the better ratio; an extra Huel scoop is the weakest.
 - **A topper usually comes before adding a soup.** Use the soup instead when the day already has its dairy. Either is fine as long as the day's macros land.
 - **Swapping a batch leftover strands that portion** unless it's eaten the next day, inside its 3-day window, or it's binned. On a batch-cook night, the better move is cooking earlier (at lunch) and having Huel at the other meal, because skipping the cook empties the next two lunches.
 - **More than one Huel a day is a lot of liquid** (~940 kcal for two). Fine now and then, not as a pattern: protein should mostly come from food.

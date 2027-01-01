@@ -93,12 +93,15 @@ topper_ok = ->(t) { t.nil? || t == 'none' || HUEL.key?(t) } # nil / 'none' = Hue
 
 # The Huel swap closest to a meal: calories first, among options whose protein is
 # no more than 10 g under the meal's own (the most protein if none are). Options
-# are the base alone ('none') and each topper's total, all with the fruit.
+# are the base alone ('none') and each topper's total, all with the fruit. At
+# dinner, toppers marked caffeine: true (Boba) aren't offered.
 HUEL_OPTS = ([['none', huel && huel.dig('base', 'macros')]] + HUEL.map { |id, t| [id, t['total']] }).select { |_, m| m }
-closest_huel = lambda do |mac|
+CAFFEINE = HUEL.select { |_, t| t['caffeine'] }.keys
+closest_huel = lambda do |mac, slot = nil|
+  opts = slot == 'dinner' ? HUEL_OPTS.reject { |id, _| CAFFEINE.include?(id) } : HUEL_OPTS
   p = mac['protein_g'].to_f; k = mac['calories'].to_f
-  ok = HUEL_OPTS.select { |_, t| t['protein_g'].to_f >= p - 10 }
-  ok.empty? ? HUEL_OPTS.max_by { |_, t| t['protein_g'].to_f } : ok.min_by { |_, t| [(t['calories'].to_f - k).abs, -t['protein_g'].to_f] }
+  ok = opts.select { |_, t| t['protein_g'].to_f >= p - 10 }
+  ok.empty? ? opts.max_by { |_, t| t['protein_g'].to_f } : ok.min_by { |_, t| [(t['calories'].to_f - k).abs, -t['protein_g'].to_f] }
 end
 # Every Huel option's ingredients resolve in the catalog (the app lists them).
 (huel ? [['plain', huel['plain']], ['base', huel['base']]] + HUEL.to_a : []).each do |id, o|
@@ -324,7 +327,7 @@ days.each do |day|
     # different topper is a notice, so a deliberate pick still goes through.
     is_huel = ((m['dishes'] || []).flat_map { |d| d['ingredients'] || [] } + (m['ingredients'] || [])).any? { |i| CAT.resolve(i['item'], track: false).include?('huel-black') }
     if !FALLBACK && !is_huel && %w[lunch dinner].include?(m['slot']) && %w[standard batch_cook].include?(m['kind']) && m['macros'] && !HUEL_OPTS.empty?
-      best, bm = closest_huel.(m['macros'])
+      best, bm = closest_huel.(m['macros'], m['slot'])
       landing = "#{bm['calories']} kcal / #{bm['protein_g']} g"
       if !(alt.is_a?(Hash) && alt['source'] == 'huel')
         hard.("#{where}: no Huel swap; add alt: { source: huel, topper: #{best} } (closest: #{landing})")
