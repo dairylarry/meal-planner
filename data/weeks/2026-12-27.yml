@@ -409,7 +409,7 @@ days:
         kind: standard
         title: "Savory Oatmeal with Cottage Cheese"
         add_ons: []
-        macros: { calories: 473, protein_g: 45.8, fat_g: 12.2, carbs_g: 45.4, fiber_g: 7.4 }
+        macros: { calories: 432, protein_g: 39.5, fat_g: 10.9, carbs_g: 43.6, fiber_g: 7.4 }
         dishes:
           - id: savory-oatmeal
             name: "Savory oatmeal porridge"
@@ -418,36 +418,34 @@ days:
               - { item: "liquid egg whites", amount: 55, unit: g, grams: 55, role: protein }
               - { item: "frozen peas", amount: 0.5, unit: cup, grams: 67, role: veg }
               - { item: "bamboo shoots in chili oil", amount: 1, unit: tbsp, grams: 15, role: other }
-              - { item: "Good Culture cottage cheese 2%", amount: 250, unit: g, grams: 250, role: protein }
+              - { item: "Good Culture cottage cheese 2%", amount: 200, unit: g, grams: 200, role: protein }
             steps:
               - "40 g oats and 67 g frozen peas into water, simmer 5 min."
               - "Nearly done, off the heat, 55 g (about 3½ tbsp) egg whites in, keep stirring until thick."
-              - "1 tbsp bamboo shoots on top. 250 g cottage cheese on the side."
-            notes_md: "The standing pairing with cottage cheese, scaled to 250 g for protein. The snack is non-dairy today."
+              - "1 tbsp bamboo shoots on top. 200 g cottage cheese on the side."
+            notes_md: "The standing pairing with cottage cheese, so the snack is non-dairy today."
 
       - slot: lunch
         kind: standard
-        title: "Tuna and Edamame with Eggs and Japanese Sweet Potato"
+        title: "Chicken Breast with Peas and Rice"
         add_ons: []
-        macros: { calories: 866.1, protein_g: 75.2, fat_g: 26, carbs_g: 89.9, fiber_g: 17.6 }
+        macros: { calories: 887.5, protein_g: 90.9, fat_g: 20.7, carbs_g: 80.0, fiber_g: 10.3 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
-          - id: tuna-pouch-bowl
-            name: "Tuna pouch bowl with edamame, cucumber and eggs"
+          - id: chicken-peas-rice
+            name: "Pan-seared chicken breast with peas over brown rice"
             ingredients:
-              - { item: "StarKist chunk light tuna pouch", amount: 2, unit: pouch, grams: 148, role: protein }
-              - { item: "whole egg", amount: 2, unit: egg, grams: 100, role: protein }
-              - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
-              - { item: "cucumber", amount: 150, unit: g, grams: 150, role: veg }
-              - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "chicken breast", amount: 1, unit: breast, grams: 340, role: protein }
+              - { item: "brown rice", amount: 75, unit: g, grams: 75, role: carb, basis: dry }
+              - { item: "frozen peas", amount: 150, unit: g, grams: 150, role: veg }
+              - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
-              - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
+              - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
             steps:
-              - "2 eggs into boiling water, 9 min, into cold water, peel, halve."
-              - "1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once."
-              - "200 g frozen edamame, covered, microwave 4 min, drain."
-              - "150 g cucumber sliced. 2 pouches tuna, edamame and cucumber in a bowl, 1 tsp sesame oil, 1 tsp light soy, toss. Eggs on top, sweet potato alongside."
-            notes_md: "Rebuilt Fri 1/1: the skillet this lunch was planned around wasn't cooked, so Saturday's tuna bowl moves here, with 2 hard-boiled eggs for protein. Assembly, not a cook: dinner is today's cook. Two of the three tuna pouches the week allows."
+              - "75 g dry brown rice into a pot of boiling water, 30 min, drain (about 230 g cooked). Start it first."
+              - "1 chicken breast (about 12 oz) sliced thin. Pan medium-high, 1 tsp olive oil, chicken 6–7 min until cooked through."
+              - "150 g frozen peas into the pan for the last 2 min, 1 tsp light soy, toss. Heat off, 1 tsp sesame oil. Over the rice."
+            notes_md: "Rebuilt Fri 1/1 around the second chicken breast. Today cooks twice (this and the salmon), which is fine on a day at home."
 
       - slot: snack
         kind: snack
@@ -520,23 +518,30 @@ days:
             steps:
               - "1 tsp olive oil in a cold pan, 3 eggs in, 100 g liquid egg whites poured around them, low heat, lid on, 3–4 min."
               - "Toast 1 slice rye."
-            notes_md: "The standing recipe with two scale-ups, a third egg (+72 kcal, +6.3 g) and egg whites (+52, +10.9 g): pickleball or a run today, and lunch is a Huel."
+            notes_md: "The standing recipe with two scale-ups, a third egg (+72 kcal, +6.3 g) and egg whites (+52, +10.9 g): pickleball or a run today."
 
       - slot: lunch
         kind: standard
-        title: "Huel with Fruit and Fairlife"
+        title: "Tuna and Edamame with Japanese Sweet Potato"
         add_ons: []
-        macros: { calories: 610, protein_g: 64, fat_g: 16.5, carbs_g: 54.5, fiber_g: 12.5 }
+        macros: { calories: 723.1, protein_g: 62.6, fat_g: 16.5, carbs_g: 89.2, fiber_g: 17.6 }
+        alt: { source: huel, topper: cottage-fairlife }
         dishes:
-          - id: huel-fruit-fairlife
-            name: "Huel with fruit and Fairlife"
+          - id: tuna-pouch-bowl
+            name: "Tuna pouch bowl with edamame and cucumber"
             ingredients:
-              - { item: "Huel Black", amount: 2, unit: scoop, grams: 90, role: protein }
-              - { item: "frozen berry mix", amount: 1, unit: cup, grams: 140, role: other }
-              - { item: "Fairlife fat-free milk", amount: 1.75, unit: cup, grams: 414, role: protein }
+              - { item: "StarKist chunk light tuna pouch", amount: 2, unit: pouch, grams: 148, role: protein }
+              - { item: "frozen shelled edamame", amount: 200, unit: g, grams: 200, role: protein }
+              - { item: "cucumber", amount: 150, unit: g, grams: 150, role: veg }
+              - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
+              - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
+              - { item: "japanese sweet potato", amount: 1, unit: ea, grams: 212, role: carb }
             steps:
-              - "2 scoops Huel Black, 1 cup frozen berries and 14 oz (1¾ cups) Fairlife, blended. About 2 min."
-            notes_md: "Rebuilt Fri 1/1: no skillet left and dinner is today's cook, so lunch is the zero-prep Huel. Huel Black 2 scoops 400 kcal / 40 g (label), fruit ~70 kcal, Fairlife 14 oz 140 kcal / 23 g."
+              - "1 Japanese sweet potato (~212 g), pierced, microwave 8 min, turning once."
+              - "200 g frozen edamame, covered, microwave 4 min, drain."
+              - "150 g cucumber sliced. 2 pouches tuna, edamame and cucumber in a bowl, 1 tsp sesame oil, 1 tsp light soy, toss."
+              - "Sweet potato alongside."
+            notes_md: "No-cook plate, since dinner is today's cook. Two of the three tuna pouches the week allows."
 
       - slot: snack
         kind: snack
@@ -551,25 +556,25 @@ days:
         kind: standard
         title: "Chicken with Tomato and Zucchini over Banza"
         add_ons: []
-        macros: { calories: 963.4, protein_g: 108, fat_g: 26.1, carbs_g: 83.6, fiber_g: 15.3 }
+        macros: { calories: 827.7, protein_g: 98.7, fat_g: 23.6, carbs_g: 60.7, fiber_g: 11.7 }
         alt: { source: huel, topper: cottage-fairlife }
         dishes:
           - id: chicken-banza
             name: "Chicken with tomato and zucchini over Banza"
             ingredients:
               - { item: "chicken breast", amount: 1, unit: breast, grams: 340, role: protein }
-              - { item: "banza", amount: 113, unit: g, grams: 113, role: carb }
+              - { item: "banza", amount: 73, unit: g, grams: 73, role: carb }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "garlic", amount: 3, unit: clove, grams: 9, role: aromatic }
               - { item: "tomatoes", amount: 250, unit: g, grams: 250, role: veg }
               - { item: "zucchini", amount: 200, unit: g, grams: 200, role: veg }
               - { item: "salt", amount: "a pinch", grams: 0.4, role: sauce }
             steps:
-              - "Pot of water to a boil, 113 g Banza (half the box), 1 min under the box time, drain."
+              - "Pot of water to a boil, 73 g Banza (about a third of the box), 1 min under the box time, drain."
               - "1 chicken breast (about 12 oz) sliced thin. Pan medium-high, 1 tsp olive oil, chicken 6–7 min until cooked through, out."
               - "1 tsp olive oil, 3 cloves garlic sliced 30 sec, 250 g tomatoes chopped and 200 g zucchini in half-moons, a pinch of salt, 5 min until saucy."
               - "Chicken back in, Banza in, toss 30 sec."
-            notes_md: "The breast frozen on Sunday; it moves to the fridge Friday night. A whole breast with the full half box of Banza: lunch is a Huel, so the day has room. Western plate, so no soup."
+            notes_md: "The breast frozen on Sunday; it moves to the fridge Friday night. A whole breast, so the Banza is trimmed to keep the calories. Western plate, so no soup."
 
 appendix:
   - tag: holidays
@@ -577,6 +582,6 @@ appendix:
   - tag: late-build
     md: "Built Tue 12/29, so Sunday and Monday are already past. For what's left to buy, run `ruby scripts/shopping.rb data/weeks/2026-12-27.yml --from 2026-12-29`."
   - tag: outlier
-    md: "Monday's flank dinner has no starch and runs the day's fat high, by design: the egg drop soup carries the meal and batch 1's fourth rice serving goes to Tuesday. The beef skillet wasn't cooked: Wednesday dinner and Thursday lunch are counted at what was planned, and Friday and Saturday were rebuilt on Fri 1/1 from what was bought (the tuna bowl moved to Friday lunch, Huel for Saturday lunch)."
+    md: "Monday's flank dinner has no starch and runs the day's fat high, by design: the egg drop soup carries the meal and batch 1's fourth rice serving goes to Tuesday. The beef skillet wasn't cooked: Wednesday dinner and Thursday lunch are counted at what was planned, and Friday and Saturday were rebuilt on Fri 1/1 from what was bought (the second chicken breast is Friday lunch; Saturday keeps the tuna bowl and the chicken dinner)."
   - tag: fragile
     md: "The Chinese leafy greens are tong hao (Tue dinner, day 2) and gai lan (Mon dinner, Wed side, day 3). If either meal slips, swap in napa or Taiwan cabbage at the same weight. Both keep two weeks and are already in the Sunday load."
