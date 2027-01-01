@@ -93,7 +93,7 @@ days:
           - id: fallback-salmon
             name: "Salmon with Broccoli and Sweet Potato"
             ingredients:
-              - { item: "sockeye salmon", amount: 16, unit: oz, grams: 454, role: protein }
+              - { item: "sockeye salmon", amount: 454, unit: g, grams: 454, role: protein }
               - { item: "olive oil", amount: 2, unit: tsp, grams: 9, role: fat }
               - { item: "frozen broccoli", amount: 300, unit: g, grams: 300, role: veg }
               - { item: "garlic", amount: 2, unit: clove, grams: 6, role: aromatic }
@@ -102,7 +102,7 @@ days:
               - { item: "sesame oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "frozen sweet potato", amount: 320, unit: g, grams: 320, role: carb }
             steps:
-              - "2 fillets (1 lb) frozen salmon, sealed, in cold water 10 min, pat dry."
+              - "454 g frozen sockeye salmon (a 1 lb bag, about 4 pieces), sealed, in cold water 10 min, pat dry."
               - "320 g frozen sweet potato, covered, microwave 7 min."
               - "300 g frozen broccoli, covered, microwave 5 min, drain."
               - "Pan medium-high, 2 tsp olive oil, salmon skin side down 4 min, flip, 3 min."
@@ -219,12 +219,12 @@ days:
           - id: fallback-lunch-salmon
             name: "Salmon and Sweet Potato"
             ingredients:
-              - { item: "sockeye salmon", amount: 1, unit: fillet, grams: 227, role: protein }
+              - { item: "sockeye salmon", amount: 227, unit: g, grams: 227, role: protein }
               - { item: "frozen sweet potato", amount: 320, unit: g, grams: 320, role: carb }
               - { item: "olive oil", amount: 1, unit: tsp, grams: 4.5, role: fat }
               - { item: "light soy", amount: 1, unit: tsp, grams: 5, role: sauce }
             steps:
-              - "1 frozen salmon fillet, sealed, in cold water 10 min, pat dry."
+              - "227 g frozen sockeye salmon (about 2 pieces), sealed, in cold water 10 min, pat dry."
               - "320 g frozen sweet potato, covered, microwave 7 min."
               - "Pan medium-high, 1 tsp olive oil, salmon skin side down 4 min, flip, 3 min."
               - "Over the sweet potato, 1 tsp light soy over it."

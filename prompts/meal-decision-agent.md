@@ -71,7 +71,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Ground beef 93/7 | 152 | 21 g |
 | Ground turkey breast 99/1 | 107 | 26 g |
 
-**Standard portions, raw:** ground beef 8 oz · chicken breast 1 whole, about 12 oz (a batch is 1.5 lb for 3) · salmon 2 frozen pieces, about 210 g · flank 8 oz · ground turkey 8 oz · shrimp 1 bag, 12 oz · chicken thighs 2, about 8 oz.
+**Standard portions, raw:** ground beef 8 oz · chicken breast 1 whole, about 12 oz (a batch is 1.5 lb for 3) · salmon 210 g (about 2 frozen pieces) · flank 8 oz · ground turkey 8 oz · shrimp 1 bag, 12 oz · chicken thighs 2, about 8 oz.
 | Flank steak | 155 | 21 g |
 | Ribeye | 260 | 20 g |
 | Egg whites | 52 | 11 g |
@@ -128,7 +128,7 @@ Logs everything in **Cronometer** using lab-analyzed sources (USDA, NCCDB). Take
 | Sardines on rye + fried egg | 427 | 23 g | 19 g |
 | Poached chicken bowl (8 oz chicken, veg, rice) | 692 | 62 g | 14.5 g |
 | Ground beef & rice skillet (8 oz beef, pepper-onion, rice) | 766 | 58 g | 23.5 g |
-| Pan-seared salmon (2 pieces, 210 g) + skillet veg + sweet potato | 555 | 53 g | 13.7 g |
+| Pan-seared salmon (210 g) + skillet veg + sweet potato | 555 | 53 g | 13.7 g |
 | Flank stir-fry (8 oz, greens, kabocha) | 596 | 55 g | 20.5 g |
 | Skillet bolognese + Banza | 638 | 56 g | 20.5 g |
 | Mapo tofu over rice | 947 | 75 g | 42 g |

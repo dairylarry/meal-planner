@@ -59,7 +59,7 @@ Ask what he plans to cook that week, or wait for him to say. He will name anythi
 - **Change at least half the dishes** from the previous week.
 - **Don't carry over both batch dishes.** One can stay, the other changes.
 - **Vary the preparation when a protein recurs.** Flank with napa and oyster sauce one week, with pepper and black bean the next. Salmon pan-seared one week, miso-glazed the next. Same ingredient, different meal.
-- **Never run the same dish more than three times in a week**, and only batch portions should hit three.
+- **Never run the same dish more than three times in a week**, and only batch portions should hit three. A ground beef batch is the exception: its 4 portions of 8 oz appear four times.
 - **Batch dishes repeat within a week by design** — six meals from two dishes is the whole point of batching. **Fresh meals are where variety lives.** Six fresh slots should carry four to six distinct dishes, never two.
 - Build from the ingredient list, not from dishes whose macros you've already computed. Pre-computed macros are convenience for you, not a reason to repeat a meal.
 
@@ -190,7 +190,7 @@ These are hard. A plan that violates them is wrong.
   - **Japanese sweet potato, whole:** 1 cup water, trivet, high pressure 16 min, natural release 10 min.
   - **Chinese whole chicken soup:** quartered bird and water to the max line, high pressure 30 min, natural release. Skin and skim as usual.
 - **The Chinese steamer** (water in the base, a tier above, on the stove) is for gentle, oil-free cooking of one food at a time. Its times:
-  - **Steamed fish, the simple version:** frozen fish (2 salmon pieces, about 210 g, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and a few drops of sesame oil. Never a whole fish, and no hot-oil pour.
+  - **Steamed fish, the simple version:** frozen fish (210 g salmon, about 2 pieces, or cod if it's in the catalog), thawed sealed in cold water 10 min, on a plate with a few slices of ginger and a sliced scallion, steamed 8–10 min, then 1 tsp light soy and a few drops of sesame oil. Never a whole fish, and no hot-oil pour.
   - **Steamed egg (蒸水蛋):** eggs and egg whites beaten with 1.5 times their volume of water, covered, low heat 12 min.
   - **Japanese sweet potato or kabocha:** when the rice cooker isn't steaming one. Whole sweet potato 25–30 min, kabocha wedges 12–15 min.
 - **Chinese pantry is fully stocked.** Light soy, oyster sauce, Shaoxing, sesame oil, cornstarch, black vinegar, doubanjiang, sriracha, chili crisp. Write them into recipes. They are `on_hand` in `data/grocery.yml`, so the derived shopping list never includes them.
@@ -309,7 +309,7 @@ Sunday midday is the busiest grocery window of the week and both his stores are 
 
 **Four eating events a day: breakfast, lunch, dinner, one snack.** This is the constraint most likely to break a plan. A day listing five or six Extras is wrong even if the macros are right. Put the sides and fruit on the meal plates and keep the snack as a single protein-dense occasion, usually 150–350 kcal and 15–30 g protein, sized to what the day still needs. Fruit, cucumber salad, kimchi, soup and natto eaten alongside a meal are part of that meal and do not count.
 
-**Lunch and dinner carry the load.** A main usually lands around **47–80 g of protein**, from the standard portions below (8 oz beef, 1 chicken breast, 2 pieces of salmon or an equivalent) rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
+**Lunch and dinner carry the load.** A main usually lands around **47–80 g of protein**, from the standard portions below (8 oz beef, 1 chicken breast, 210 g salmon or an equivalent) rather than the 6–7 oz a normal recipe calls for. Size it to whatever lands the day, with or without soup. Larger portions have been explicitly accepted. One way a day can look:
 
 | | kcal | Protein |
 |---|---|---|
@@ -357,7 +357,7 @@ No ready-to-drink protein shakes (Core Power and the like): he doesn't drink the
 **Standard portions** (approved 2027-01-01):
 
 - **Ground beef: 8 oz (227 g) a portion, always.** A 1 lb pack makes 2 portions, so a beef batch is 2 lb for 4 portions: 3 portions of 8 oz would strand half a pack. On a day an 8 oz skillet portion leaves protein under 200 g, add 150 g liquid egg whites (78 kcal, 16 g protein), scrambled into the skillet. The fixed meals' ground beef dinner stays at 1 lb.
-- **Salmon: 2 pieces, about 210 g raw** (~275 kcal / 47 g). Each frozen piece is about 111 g, so one piece is half a portion.
+- **Salmon: 210 g raw** (~275 kcal / 47 g), about 2 frozen pieces at ~111 g each. Write salmon in grams, e.g. "210 g frozen sockeye salmon (about 2 pieces)", never "a fillet".
 - **Everything else: an equivalent portion**, about 47–77 g of protein from the main protein, the range those three give. Flank 8 oz (48 g), ground turkey 8 oz (59 g), shrimp 1 bag / 12 oz (68 g), chicken thighs 2 / 8 oz (45 g). An egg or tuna main counts the whole dish.
 - **Chicken breast, one meal: 1 whole breast, about 12 oz (340 g) raw** (408 kcal / 77 g / 9 g). Take about 135 kcal out of the rest of the meal to make room, mostly from the starch.
 - **Chicken breast, a batch: 1.5 lb (2 breasts) for 3 portions** of about 8 oz.
@@ -761,7 +761,7 @@ This applies whenever you add or edit an entry in `data/grocery.yml`, not to the
 | Cottage cheese — 3 tubs | Good Culture cottage cheese 2% — 3 × 16 oz |
 | Ground beef — 2 packs | Ground beef 93/7 — 2 × 1 lb |
 | Chicken — 2 lb | Boneless skinless chicken breast — 2 lb |
-| Salmon — some | Frozen sockeye — 1 lb bag (about 4 pieces), not Atlantic |
+| Salmon — some | Frozen sockeye — 1 lb bag (454 g, about 4 pieces), not Atlantic |
 | Sardines — 2 cans | Sardines in water, not oil — 2 cans |
 | Zucchini — some | Zucchini — 6 |
 
