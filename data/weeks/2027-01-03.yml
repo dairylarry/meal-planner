@@ -61,7 +61,7 @@ days:
               - "Wok high, 1 tsp olive oil, shrimp in one layer, 1 min a side, out."
               - "1 tsp olive oil, 1 beaten egg, scramble 30 sec. 2 cloves garlic minced and 100 g frozen peas, 2 min."
               - "Rice in, press and toss 2 min. Shrimp back in, 1 tbsp light soy, toss 30 sec."
-            notes_md: "From the freezer and pantry, before the shop. The week's one shrimp meal."
+            notes_md: "From the freezer and pantry, before the shop: a bag already in the freezer. This week's new bag goes to the two salmon dinners and Thursday's steamed egg."
 
       - slot: snack
         kind: snack
@@ -211,7 +211,7 @@ days:
             steps:
               - "Pot of water to a boil, 300 g 菠菜, 1 min, drain well, a pinch of salt."
             notes_md: "菠菜 keeps 3 days, so it's the Monday green (day 1 from the Sunday buy). If dinner slips, swap in napa at the same weight."
-        notes_md: "Salmon is capped at 2 pieces; the 200 g edamame brings it up to a breast's protein. Kabocha is the light starch here, which keeps the edamame's extra calories out of the day."
+        notes_md: "Salmon is capped at 2 pieces; 115 g shrimp and 75 g edamame bring the plate up to a breast's protein. Half a serving of sweet potato as the starch."
 
   # ---------------------------------------------------------------- TUE 1/5 ----
   - date: 2027-01-05
@@ -551,7 +551,7 @@ days:
             steps:
               - "Rice drained, same pot with fresh water to a boil, 300 g napa cut in 2-inch strips, 2 min, drain well, a pinch of salt."
             notes_md: "Napa keeps two weeks, so it's the back-half green. It comes from the same head as Sunday's batch."
-        notes_md: "The second salmon meal, finishing the 1 lb bag. The 200 g edamame brings it up to a breast's protein. Rice rather than kabocha tonight, after the upper-body lift."
+        notes_md: "The second salmon meal, finishing the 1 lb bag. 115 g shrimp and 75 g edamame bring it up to a breast's protein. A full rice serving tonight, after the upper-body lift."
 
   # ---------------------------------------------------------------- SAT 1/9 ----
   - date: 2027-01-09
